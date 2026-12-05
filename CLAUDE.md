@@ -44,6 +44,6 @@ The marketing, content and free-tools site for the iOS app **Secret Photo Vault:
 | `public/_headers` | Security headers and the tools' CSP |
 | `worker/index.js` | The only server code: the first-party analytics proxy for `/a/*` (`npm run test:worker`) |
 | `scripts/` | Content guard, SEO lint, engine scripts (`scripts/engine/`) |
-| `.github/workflows/` | Check, content engine, IndexNow, Lighthouse (weekly scores) |
+| `.github/workflows/` | Check, Deploy (to Cloudflare on every push to `main`), content engine, IndexNow, Lighthouse (weekly scores) |
 
 URLs always end in a slash (`/guides/hide-photos-on-iphone/`).

@@ -27,24 +27,32 @@ Then keep up the [routine](#routine). Separately, two [app suggestions](#app-sug
 
 ## 2. Deploy on Cloudflare
 
-1. Open **Workers & Pages › Create**, choose **Import a repository**, and connect GitHub. Give Cloudflare access to the `quantum-website` repository only.
-2. Use these settings:
-   - **Project name:** `quantum-website` (must match `name` in `wrangler.jsonc`)
-   - **Production branch:** `main`
-   - **Build command:** `npm run verify` (content guard, build and SEO lint; a broken page fails the build instead of going live)
-   - **Deploy command:** `npx wrangler deploy` (the default)
-   - **Non-production branch builds:** on, if offered. Every engine pull request then gets a preview link, so you can read the page as visitors will.
-3. After the first deploy, open the Worker's **Settings › Domains & Routes › Add › Custom domain** and add `quantumlock.app`.
-4. Send `www` to the main domain:
-   1. In **DNS**, add a record: type `AAAA`, name `www`, content `100::`, **Proxied**.
+GitHub deploys the site: the [Deploy workflow](../.github/workflows/deploy.yml) checks, builds and uploads it to Cloudflare on every change to `main`. Cloudflare's own GitHub app isn't used, because its connect step loops ([DECISIONS D2](DECISIONS.md)).
+
+1. **Create an API token.** In Cloudflare, open **My Profile › API Tokens › Create Token** and choose **Use template** next to **Edit Cloudflare Workers**.
+   - **Account Resources:** Include › your account.
+   - **Zone Resources:** Include › Specific zone › `quantumlock.app`.
+   - Choose **Continue to summary › Create Token** and copy the token. Cloudflare shows it only once.
+2. **Copy your Account ID.** It's in the right-hand column of your account home page, and under **Workers & Pages**.
+3. **Add both to GitHub.** In the `quantum-website` repository, open **Settings › Secrets and variables › Actions › New repository secret** and add:
+   - `CLOUDFLARE_API_TOKEN`: the token
+   - `CLOUDFLARE_ACCOUNT_ID`: the account ID
+
+   Never paste either into a file or a chat.
+4. **Run the first deploy.** In GitHub, open **Actions › Deploy › Run workflow**. It takes about 3 minutes, and creates the `quantum-website` Worker with a `workers.dev` address you can open.
+5. **Connect the domain.** In Cloudflare, open **Workers & Pages › quantum-website › Settings › Domains & Routes › Add › Custom domain**, enter `quantumlock.app` and choose **Add domain**. Cloudflare sets up the DNS record and certificate itself, which takes a few minutes.
+6. **Send `www` to the main domain:**
+   1. In the domain's **DNS › Records**, add a record: type `AAAA`, name `www`, IPv6 address `100::`, **Proxied**.
    2. In **Rules**, create a redirect rule from the **"Redirect from WWW to root"** template.
-5. Check that `https://quantumlock.app/` loads and that `https://www.quantumlock.app/guides/` redirects to `https://quantumlock.app/guides/`.
-6. Once it loads, open the app in **App Store Connect** and set the links on its listing:
+7. **Check** that `https://quantumlock.app/` loads and that `https://www.quantumlock.app/guides/` redirects to `https://quantumlock.app/guides/`.
+8. Once it loads, open the app in **App Store Connect** and set the links on its listing:
    - **Marketing URL:** `https://quantumlock.app/`
    - **Support URL:** `https://quantumlock.app/support/`
    - **Privacy Policy URL** (under App Privacy): `https://quantumlock.app/privacy/`
 
    The App Store then links back to the site, which helps people and search engines tie the two together.
+
+From then on, every merge to `main` goes live in about 3 minutes. Watch it under **Actions › Deploy**.
 
 ## 3. Keep AI crawlers allowed
 
@@ -173,7 +181,7 @@ Mentions on other sites drive AI recommendations more than anything on our own p
 ## Routine
 
 - **Daily, about 15 minutes.** Review the engine's pull request.
-  - Read it on the preview link.
+  - Read the page in the pull request: **Files changed › ⋯ › View file** shows it as written.
   - Check its fact table.
   - Try any iOS steps on your iPhone.
   - Merge it, or comment and close.

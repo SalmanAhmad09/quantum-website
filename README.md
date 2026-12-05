@@ -25,7 +25,7 @@ npm run verify
 
 ## How it works
 
-- **Astro 7**, static output, with articles written in MDX. Cloudflare Workers Builds deploys every push to `main`.
+- **Astro 7**, static output, with articles written in MDX. GitHub Actions deploys every push to `main` to Cloudflare Workers (`.github/workflows/deploy.yml`).
 - **`src/config/site.ts`** holds every product fact, price and link, so a change there reaches every page.
 - **A daily content engine** (Claude Code in GitHub Actions) finds the search the site most needs to answer, drafts or improves one page and opens a pull request for review. See [docs/engine/README.md](docs/engine/README.md).
 

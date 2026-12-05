@@ -138,6 +138,7 @@ jobs:
     permissions:
       contents: write
       pull-requests: write
+      actions: write # start the Deploy workflow after an auto-merge
     steps:
       - uses: actions/checkout@v7
         with:
@@ -191,11 +192,12 @@ jobs:
 
       # Off by default: a person merges each page. Set the repository variable ENGINE_AUTOMERGE to "true"
       # to publish without review. A merge made with this workflow's token doesn't trigger other workflows,
-      # so this step also notifies IndexNow itself once the deploy is live.
+      # so this step starts the Deploy workflow itself, then notifies IndexNow once the page is live.
       - name: Publish without review (only if ENGINE_AUTOMERGE is on)
         if: vars.ENGINE_AUTOMERGE == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh pr merge "${{ steps.pr.outputs.url }}" --squash --delete-branch
+          gh workflow run deploy.yml --ref main
           node scripts/engine/indexnow.mjs --wait $(cat "$RUNNER_TEMP/changed-files.txt")
