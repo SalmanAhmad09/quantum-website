@@ -6,7 +6,7 @@ These steps need your accounts, money or judgment. Everything else is in the rep
 |---|---|---|---|---|
 | 1 | [Buy the domain](#1-buy-the-domain) | 10 min | about $14/year | ☑ |
 | 2 | [Deploy on Cloudflare](#2-deploy-on-cloudflare) | 15 min | free | ☑ |
-| 3 | [Keep AI crawlers allowed](#3-keep-ai-crawlers-allowed) | 2 min | free | ☐ |
+| 3 | [Keep AI crawlers allowed](#3-keep-ai-crawlers-allowed) | 2 min | free | ☑ |
 | 4 | [Forward support@ email](#4-forward-support-email) | 5 min | free | ☐ |
 | 5 | [Google Search Console](#5-google-search-console) | 20 min | free | ☐ |
 | 6 | [Bing Webmaster Tools and IndexNow](#6-bing-webmaster-tools-and-indexnow) | 10 min | free | ☐ |
@@ -57,6 +57,8 @@ GitHub deploys the site: the [Deploy workflow](../.github/workflows/deploy.yml) 
 From then on, every merge to `main` goes live in about 3 minutes. Watch it under **Actions › Deploy**.
 
 ## 3. Keep AI crawlers allowed
+
+**Done on 2026-12-06.** Search, training and agent crawlers are all set to Allow; Bot Preference Sync (managed robots.txt), Bot Fight Mode and AI Labyrinth are off. Keep it that way.
 
 Being readable by ChatGPT, Claude, Perplexity, Copilot and Google's AI is part of the strategy ([DECISIONS D13](DECISIONS.md)). Cloudflare can block these crawlers at the edge, whatever `robots.txt` says. In your domain's dashboard:
 

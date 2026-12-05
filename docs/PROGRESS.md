@@ -95,7 +95,7 @@ The living checklist and log. **New session? Read this file first**, then `CLAUD
 
 ## Next up
 
-1. **Owner:** OWNER-TASKS 3–7. The App Store listing links are set on the next app version, which goes out with the owner's next code changes. Domain, Cloudflare, Search Console, Bing and the engine token make the site live and start the daily loop.
+1. **Owner:** OWNER-TASKS 4–7. The App Store listing links are set on the next app version, which goes out with the owner's next code changes. Domain, Cloudflare, Search Console, Bing and the engine token make the site live and start the daily loop.
 2. **Claude:** the iPhone Privacy Checkup tool.
 3. **After launch:**
    - Verify the Smart App Banner and campaign tokens on a real iPhone.
@@ -124,3 +124,4 @@ The living checklist and log. **New session? Read this file first**, then `CLAUD
   - Moved the site from quantumphotovault.com to `quantumlock.app`, which the owner bought: config, support@ address, SEO lint, engine and docs. Alternatives checked are in DECISIONS D1.
   - Cloudflare's GitHub app looped on "Connect GitHub" (a known dashboard bug), so GitHub Actions now deploys instead (`deploy.yml`, DECISIONS D2). Engine auto-merges start it with `gh workflow run`. OWNER-TASKS 2 rewritten: API token and account ID as repository secrets.
   - **Site live at https://quantumlock.app/.** First deploy from GitHub Actions; custom domain and www → root redirect (301, keeps query strings) set up by the owner. Checked: key pages, robots, sitemap, llms.txt and the `/a/` proxy return 200, unknown paths 404, and the security headers are present.
+  - OWNER-TASKS 3 done: AI crawlers allowed in Cloudflare. robots.txt is the site's own, and GPTBot, OAI-SearchBot, ChatGPT-User, ClaudeBot, Claude-SearchBot, PerplexityBot, Googlebot, bingbot and Applebot user agents all get 200.
