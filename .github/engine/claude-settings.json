@@ -1,0 +1,36 @@
+{
+  "permissions": {
+    "defaultMode": "dontAsk",
+    "allow": [
+      "Read",
+      "Glob",
+      "Grep",
+      "WebSearch",
+      "WebFetch",
+      "Edit(src/content/**)",
+      "Edit(docs/engine/**)",
+      "Edit(docs/VERIFIED-FACTS.md)",
+      "Edit(.engine/**)",
+      "Bash(npm run verify)",
+      "Bash(node scripts/check-content.mjs)",
+      "Bash(node scripts/check-content.mjs *)",
+      "Bash(node scripts/engine/suggest.mjs *)"
+    ],
+    "deny": [
+      "Edit(.github/**)",
+      "Edit(.claude/**)",
+      "Edit(scripts/**)",
+      "Edit(public/**)",
+      "Edit(package.json)",
+      "Edit(package-lock.json)",
+      "Edit(astro.config.mjs)",
+      "Edit(src/content.config.ts)",
+      "Bash(curl *)",
+      "Bash(wget *)",
+      "Bash(git push *)",
+      "Bash(gh *)",
+      "Bash(npm install *)",
+      "Bash(npx *)"
+    ]
+  }
+}

@@ -1,0 +1,413 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import AuroraBg from '../components/ui/AuroraBg.astro';
+import Screen from '../components/ui/Screen.astro';
+import CalculatorDemo from '../components/demo/CalculatorDemo.astro';
+import AppStoreBadge from '../components/cta/AppStoreBadge.astro';
+import QrCode from '../components/cta/QrCode.astro';
+import FactsBar from '../components/sections/FactsBar.astro';
+import CompareTable from '../components/sections/CompareTable.astro';
+import Pricing from '../components/sections/Pricing.astro';
+import Faq from '../components/sections/Faq.astro';
+import FinalCta from '../components/sections/FinalCta.astro';
+import iconCalculator from '../assets/brand/icon-calculator.png';
+import iconNotebook from '../assets/brand/icon-notebook.png';
+import iconForecast from '../assets/brand/icon-forecast.png';
+import iconConverter from '../assets/brand/icon-converter.png';
+import { APP, SITE, IOS } from '../config/site';
+import { graph, organization, website, author, mobileApp, webPage, faq } from '../lib/schema';
+
+const title = SITE.titleDefault;
+const description = SITE.description;
+const P = APP.price;
+
+const covers = [
+  { shot: 'calculator', icon: iconCalculator, label: 'Calculator', how: 'Type your code, then =', alt: 'Quantum disguised as a calculator, showing 2,486 on its display' },
+  { shot: 'cover-notebook', icon: iconNotebook, label: 'Notebook', how: 'Type your code in Search', alt: 'Quantum disguised as a notebook app with a shopping list and other everyday notes' },
+  { shot: 'cover-forecast', icon: iconForecast, label: 'Weather', how: 'Type your code in Search', alt: 'Quantum disguised as a weather app showing a ten-day forecast for New York' },
+  { shot: 'cover-tools', icon: iconConverter, label: 'Unit converter', how: 'Type your code in Search', alt: 'Quantum disguised as a unit converter turning metres into feet' },
+];
+
+const chests = [
+  { n: 1, t: 'Its own key', d: 'A new 256-bit AES key, made for that one file alone.' },
+  { n: 2, t: 'Your vault key', d: 'Seals every file key, and every name and thumbnail too.' },
+  { n: 3, t: 'Your passcode', d: 'Stretched 600,000 times (PBKDF2-SHA256) to slow every guess.' },
+  { n: 4, t: 'This iPhone', d: 'A 256-bit secret held in its Keychain. It never leaves the device.' },
+  { n: 5, t: 'The iPhone itself', d: 'Apple’s hardware encryption, around it all.' },
+];
+
+const faqs = [
+  { q: 'Is Quantum free?', a: `<p>No. Quantum needs Quantum Pro: ${P.monthlyLabel} a month after a ${P.trialDays}-day free trial, or ${P.lifetimeLabel} once for lifetime access (US prices). There is no free version, and there are no ads.</p>` },
+  { q: 'How do I open the vault if it looks like a calculator?', a: '<p>Type your passcode and press <b>=</b>. In the notebook, weather and unit-converter covers, type your passcode into the search box and press Search. You can also press and hold the calculator’s display (or a cover’s title) for a second to bring up the normal lock screen.</p>' },
+  { q: 'What if I forget my passcode?', a: '<p>Nobody can reset it, including us. Quantum has no backdoor and we hold no copy of your vault or its key, so without the passcode the contents can’t be recovered. You can tap “Forgot?” on the lock screen and choose “Erase everything” to start a new vault.</p>' },
+  { q: 'Does Quantum upload my photos anywhere?', a: '<p>No. There is no account and no server. Your files are encrypted and stay on your iPhone or iPad, Quantum works offline, and its App Store privacy label is “Data Not Collected”.</p>' },
+  { q: 'Can I move my vault to a new iPhone?', a: '<p>Yes, by exporting and re-importing. On the old iPhone go to Settings › Export to save your original files, then import them into Quantum on the new one. A device backup or transfer doesn’t carry a vault across, because part of its key exists only on the original device.</p>' },
+  { q: 'What happens to my files if my subscription ends?', a: '<p>Nothing is deleted. Your files stay encrypted on your device, and the purchase screen has an “Export my files” link that saves the originals wherever you like. Subscribe again, or buy Lifetime, and the vault opens as before.</p>' },
+  { q: 'Why is there no Face ID?', a: '<p>On purpose. Your passcode is part of the key that decrypts the vault, so there is no way to open it with a face or fingerprint instead, and no one can unlock it by holding your iPhone up to your face.</p>' },
+  { q: 'Does it work on iPad?', a: `<p>Yes. Quantum runs on iPhone and iPad with iOS or iPadOS ${APP.minOS} or later. Each device keeps its own vault.</p>` },
+];
+
+const jsonLd = graph(
+  organization(),
+  website(),
+  author(),
+  mobileApp(),
+  webPage({ path: '/', title, description }),
+  faq(faqs, '/'),
+);
+---
+
+<Base title={title} titleExact description={description} pageType="home" overHero themeColor="#120b2e" jsonLd={jsonLd}>
+  <!-- ============ HERO ============ -->
+  <section class="hero aurora" aria-labelledby="hero-h" data-hide-sticky>
+    <AuroraBg />
+    <div class="container wide hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow hero-eyebrow"><span class="dot"></span>Secret photo vault for iPhone</p>
+        <h1 id="hero-h">Private photos, hidden in a <span class="tint on-color">working calculator</span>.</h1>
+        <p class="lede">Quantum locks your photos, videos and files with AES-256 encryption, right on your iPhone. To anyone else it’s just a calculator. Type your code, press =, and your vault opens.</p>
+        <ul class="pills" aria-label="At a glance">
+          <li>No account</li><li>No cloud</li><li>No ads</li><li>Data Not Collected</li>
+        </ul>
+        <div class="hero-ctas">
+          <AppStoreBadge type="home" placement="hero" height={54} />
+          <a class="btn btn-glass" href="#how">See how it works</a>
+        </div>
+        <p class="hero-meta">Free for {P.trialDays} days, then {P.monthlyLabel}/month. Or {P.lifetimeLabel} once, for life. iPhone & iPad.</p>
+        <p class="android-note" role="note">Quantum is an iPhone and iPad app. Open this page on your iPhone to get it.</p>
+        <QrCode type="home" class="hero-qr" />
+      </div>
+
+      <div class="hero-visual">
+        <CalculatorDemo />
+        <p class="float f1 glass" aria-hidden="true"><span class="ico">🔒</span> Wrong code? Just a calculator.</p>
+        <p class="float f2 glass" aria-hidden="true"><b>AES-256</b> · on your iPhone</p>
+      </div>
+    </div>
+
+    <div class="container wide">
+      <FactsBar class="hero-facts glass" />
+    </div>
+  </section>
+
+  <!-- ============ HOW IT WORKS ============ -->
+  <section class="section" id="how" aria-labelledby="how-h">
+    <div class="container">
+      <header class="section-head center">
+        <p class="eyebrow"><span class="dot"></span>How it works</p>
+        <h2 id="how-h">A vault no one knows is <span class="tint">there</span>.</h2>
+        <p>Set it up once in about a minute. After that, Quantum looks like an ordinary app until the moment you type your code.</p>
+      </header>
+      <ol class="steps">
+        <li class="step reveal">
+          <Screen name="disguise" alt="Quantum's Disguise settings: app icons, cover icons and the app it opens as" sizes="(min-width: 900px) 260px, 70vw" />
+          <div class="step-text">
+            <span class="step-n">1</span>
+            <h3>Pick a disguise</h3>
+            <p>Quantum opens as a calculator that really calculates, or as a notebook, a weather app or a unit converter. Change its Home Screen icon and name to match.</p>
+          </div>
+        </li>
+        <li class="step reveal" style="--d: 90ms">
+          <Screen name="add" alt="The Add to vault sheet with Photos, Camera, Scan, Files, Note and Folder" sizes="(min-width: 900px) 260px, 70vw" />
+          <div class="step-text">
+            <span class="step-n">2</span>
+            <h3>Move your private things in</h3>
+            <p>Add photos and videos from your library and let Quantum delete the originals from Photos. Or shoot, scan and write straight into the vault.</p>
+          </div>
+        </li>
+        <li class="step reveal" style="--d: 180ms">
+          <Screen name="home" alt="The open vault with folders for Travel, IDs and Cards, and Private, plus photos, videos and notes" sizes="(min-width: 900px) 260px, 70vw" />
+          <div class="step-text">
+            <span class="step-n">3</span>
+            <h3>Only your code opens it</h3>
+            <p>Type your passcode and press =. Everyone else gets a calculator, and nothing on your iPhone hints that a vault exists.</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============ COVERS ============ -->
+  <section class="section alt covers below-fold" aria-labelledby="covers-h">
+    <div class="container wide">
+      <header class="section-head center">
+        <p class="eyebrow"><span class="dot"></span>Hidden in plain sight</p>
+        <h2 id="covers-h">Not a vault. <span class="tint">A calculator.</span></h2>
+        <p>Or a notebook, a weather app or a unit converter. Each cover is a small working app: the calculator calculates, the notebook keeps notes, the converter converts, and the weather app shows believable weather without ever going online.</p>
+      </header>
+      <div class="cover-row">
+        {covers.map((c, i) => (
+          <figure class="cover reveal" style={`--d:${i * 70}ms`}>
+            <Screen name={c.shot} alt={c.alt} sizes="(min-width: 1100px) 250px, (min-width: 700px) 22vw, 58vw" />
+            <figcaption>
+              <Image src={c.icon} alt="" width={44} height={44} class="cover-icon" />
+              <span><strong>{c.label}</strong><small>{c.how}</small></span>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FEATURES ============ -->
+  <section class="section features below-fold" aria-labelledby="feat-h">
+    <div class="container wide">
+      <header class="section-head center">
+        <p class="eyebrow"><span class="dot"></span>Built for real life</p>
+        <h2 id="feat-h">Ready for the moment someone <span class="tint">picks up your phone</span>.</h2>
+      </header>
+
+      <div class="bento">
+        <article class="tile tile-decoy reveal">
+          <div class="tile-text">
+            <h3>A second code opens a decoy</h3>
+            <p>If someone pushes you to unlock it, use your decoy code. They see a harmless vault you’ve filled; your real one stays out of sight. Eight identical key slots mean the vault never shows how many vaults it holds.</p>
+            <a class="more" href="/features/decoy-vault/">How the decoy vault works</a>
+          </div>
+          <Screen name="decoy" alt="A decoy vault holding recipes, a workout plan and ordinary photos" class="tile-shot" sizes="(min-width: 900px) 240px, 60vw" />
+        </article>
+
+        <article class="tile tile-breakin reveal" style="--d: 80ms">
+          <div class="tile-text">
+            <h3>See who tried to get in</h3>
+            <p>Turn on break-in alerts and, from the second wrong passcode in a row, Quantum logs each attempt with its time and a front-camera photo. You can also have it erase everything after 10 wrong tries.</p>
+            <a class="more" href="/features/break-in-alerts/">About break-in alerts</a>
+          </div>
+          <Screen name="breakins" alt="Break-in alerts listing three failed attempts, each with a photo of the person and the time" class="tile-shot" sizes="(min-width: 900px) 240px, 60vw" />
+        </article>
+
+        <article class="tile small reveal">
+          <span class="tile-ico" aria-hidden="true">📷</span>
+          <h3>Private camera and scanner</h3>
+          <p>Take photos and scan documents straight into the vault, not your camera roll.</p>
+        </article>
+
+        <article class="tile small reveal" style="--d: 60ms">
+          <span class="tile-ico" aria-hidden="true">🎞️</span>
+          <h3>Videos that stay encrypted</h3>
+          <p>Videos stream from the encrypted file, decrypted in memory, with scrubbing and speed control.</p>
+        </article>
+
+        <article class="tile small reveal" style="--d: 120ms">
+          <span class="tile-ico" aria-hidden="true">🔤</span>
+          <h3>Even the names are hidden</h3>
+          <p>File names, folders, thumbnails and notes are encrypted too, not just the pictures.</p>
+        </article>
+
+        <article class="tile small reveal" style="--d: 180ms">
+          <span class="tile-ico" aria-hidden="true">🙃</span>
+          <h3>Flip face-down to lock</h3>
+          <p>Auto-lock the moment you leave, or turn your iPhone over to lock it instantly.</p>
+        </article>
+
+        <article class="tile tile-export reveal">
+          <div class="tile-text">
+            <h3>Never locked in</h3>
+            <p>Export everything, or just what you pick, to Files, Photos or any app. Your originals come back out exactly as they went in.</p>
+          </div>
+          <Screen name="export" alt="The Export screen choosing photos, documents, videos and notes, sending 45 items to Files" class="tile-shot" sizes="(min-width: 900px) 220px, 60vw" />
+        </article>
+
+        <article class="tile tile-private reveal" style="--d: 80ms">
+          <div class="tile-text">
+            <h3>No account. No cloud. No ads.</h3>
+            <p>Nothing to sign up for and nothing sent anywhere. Quantum works offline, and its App Store privacy label says it plainly: <strong>Data Not Collected</strong>.</p>
+          </div>
+          <div class="label-card" aria-hidden="true">
+            <span class="label-ico">✓</span>
+            <strong>Data Not Collected</strong>
+            <small>The developer does not collect any data from this app.</small>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SECURITY ============ -->
+  <section class="security aurora night below-fold" aria-labelledby="sec-h">
+    <AuroraBg threads={false} />
+    <div class="container wide sec-grid">
+      <div class="sec-visual reveal-scale">
+        <Screen name="seal-done" alt="Quantum's sealing animation: a file locked inside five nested glowing chests" glow sizes="(min-width: 900px) 320px, 66vw" />
+      </div>
+      <div class="sec-copy">
+        <p class="eyebrow on-dark"><span class="dot"></span>Security</p>
+        <h2 id="sec-h">Sealed <span class="tint on-color">five chests deep</span>.</h2>
+        <p class="sec-lede">Every file is locked inside five layers before it’s stored. Each one has to be opened in turn to read it, and only your passcode lifts the lids.</p>
+        <ol class="chests">
+          {chests.map((c, i) => (
+            <li class="reveal" style={`--d:${i * 70}ms`}>
+              <span class="chest-n">{c.n}</span>
+              <div><strong>{c.t}</strong><span>{c.d}</span></div>
+            </li>
+          ))}
+        </ol>
+        <p class="sec-note">Break-in records are sealed with X-Wing, a post-quantum key exchange (ML-KEM-768 + X25519). There is no backdoor, no master key and no copy on any server, which is also why no one can reset a forgotten passcode.</p>
+        <a class="btn btn-glass" href="/security/">Read the full security design</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ COMPARE ============ -->
+  <section class="section below-fold" aria-labelledby="cmp-h">
+    <div class="container">
+      <header class="section-head center">
+        <p class="eyebrow"><span class="dot"></span>Compared</p>
+        <h2 id="cmp-h">Why not just use the <span class="tint">Hidden album</span>?</h2>
+        <p>The iPhone’s Hidden album is free and built in, and for some people it’s enough. Here’s what it doesn’t do.</p>
+      </header>
+      <CompareTable
+        caption="Quantum compared with the iPhone's built-in Hidden album"
+        columns={['Quantum', 'iPhone Hidden album']}
+        rows={[
+          { label: 'Its own passcode, separate from your iPhone’s', values: [true, false], note: 'The Hidden album opens with your iPhone’s Face ID, Touch ID or passcode.' },
+          { label: 'Looks like a different app', values: [true, false] },
+          { label: 'Decoy vault for a second code', values: [true, false] },
+          { label: 'Photo of anyone who keeps guessing', values: [true, false] },
+          { label: 'Stays out of iCloud Photos', values: ['Never synced anywhere', 'Syncs with iCloud Photos when it’s on'] },
+          { label: 'Holds documents and notes too', values: [true, false] },
+          { label: 'Price', values: [`${P.monthlyLabel}/mo or ${P.lifetimeLabel} once`, 'Free'] },
+        ]}
+        source={`Hidden album behaviour per Apple Support and the iPhone User Guide, checked on iOS ${IOS.current}.`}
+      />
+      <p class="cmp-more">Only need to tuck a few photos out of sight? Our guide shows <a href="/guides/hide-photos-on-iphone/">every way to hide photos on iPhone</a>, free ones first.</p>
+    </div>
+  </section>
+
+  <!-- ============ PRICING ============ -->
+  <section class="section alt below-fold" id="pricing" aria-labelledby="price-h">
+    <div class="container">
+      <header class="section-head center">
+        <p class="eyebrow"><span class="dot"></span>Pricing</p>
+        <h2 id="price-h">One price. <span class="tint">Every feature.</span></h2>
+        <p>Try everything free for {P.trialDays} days. Then keep it monthly, or pay once and own it for good.</p>
+      </header>
+      <Pricing type="home" />
+    </div>
+  </section>
+
+  <!-- ============ MAKER ============ -->
+  <section class="section tight below-fold" aria-labelledby="maker-h">
+    <div class="container maker">
+      <h2 id="maker-h" class="sr-only">Who makes Quantum</h2>
+      <p class="maker-quote">“Quantum makes money one way: from the people who choose to pay for it. No ads, no data, nothing else to sell.”</p>
+      <p class="maker-by">Salman Ahmad, independent iOS developer and maker of Quantum · <a href="/about/">About</a></p>
+    </div>
+  </section>
+
+  <!-- ============ FAQ ============ -->
+  <section class="section below-fold" aria-labelledby="faq-h">
+    <div class="container faq-wrap">
+      <header class="section-head">
+        <p class="eyebrow"><span class="dot"></span>Questions</p>
+        <h2 id="faq-h">Good to know <span class="tint">before you install</span>.</h2>
+        <p>More answers on the <a href="/support/">support page</a>.</p>
+      </header>
+      <Faq items={faqs} />
+    </div>
+  </section>
+
+  <FinalCta type="home" />
+</Base>
+
+<style>
+  /* ---------- Hero ---------- */
+  .hero { padding-top: calc(var(--header-h) + clamp(2rem, 1rem + 4vw, 4.5rem)); padding-bottom: clamp(2.5rem, 2rem + 2vw, 3.5rem); }
+  .hero-grid { display: grid; gap: clamp(3.5rem, 2rem + 4vw, 5rem); align-items: center; }
+  @media (min-width: 960px) { .hero-grid { grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr); min-height: min(calc(100svh - var(--header-h) - 12rem), 760px); } }
+  .hero-eyebrow { color: rgb(255 255 255 / 0.86); }
+  .hero h1 { font-size: clamp(2.55rem, 1.45rem + 4.6vw, 5.1rem); font-weight: 820; letter-spacing: -0.045em; line-height: 0.98; margin-top: 1.1rem; max-width: 13ch; }
+  .lede { font-size: clamp(1.08rem, 1rem + 0.45vw, 1.3rem); line-height: 1.55; margin-top: 1.4rem; max-width: 34rem; color: rgb(255 255 255 / 0.88); }
+  .pills { display: flex; flex-wrap: wrap; gap: 0.5rem; list-style: none; padding: 0; margin-top: 1.4rem; }
+  .pills li { font-size: var(--step--1); font-weight: 620; padding: 0.38em 0.85em; border-radius: var(--r-full); background: rgb(255 255 255 / 0.12); border: 1px solid rgb(255 255 255 / 0.24); }
+  .hero-ctas { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1rem; margin-top: 2rem; }
+  .hero-ctas :global(.appstore-badge) { margin: 0; }
+  .hero-meta { margin-top: 1rem; font-size: var(--step--1); color: rgb(255 255 255 / 0.78); }
+  .android-note { display: none; margin-top: 1rem; padding: 0.75rem 1rem; border-radius: var(--r-m); background: rgb(255 255 255 / 0.14); border: 1px solid rgb(255 255 255 / 0.28); font-weight: 600; max-width: 30rem; }
+  :global(html.is-android) .android-note { display: block; }
+  .hero-copy :global(.hero-qr) { margin-top: 1.6rem; }
+
+  .hero-visual { position: relative; justify-self: center; width: min(76vw, 330px); }
+  .float { position: absolute; z-index: 8; display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.6rem 0.95rem; font-size: 0.86rem; font-weight: 600; white-space: nowrap; border-radius: var(--r-full); animation: bob 7s var(--ease-in-out) infinite alternate; }
+  .f1 { top: 14%; left: -32%; }
+  .f2 { bottom: 22%; right: -26%; animation-delay: -3s; }
+  .ico { font-size: 0.95em; }
+  .hero-visual:has(.is-unlocked) .float { opacity: 0; transition: opacity 300ms; }
+  @media (max-width: 700px) { .f1 { left: -8%; top: -4%; } .f2 { right: -6%; bottom: 13%; } }
+  @keyframes bob { from { transform: translateY(-5px); } to { transform: translateY(6px); } }
+
+  .hero :global(.hero-facts) { margin-top: clamp(3.5rem, 2.5rem + 3vw, 5rem); padding: 1.6rem 1.5rem 1.3rem; border-radius: var(--r-xl); }
+
+  /* ---------- Steps ---------- */
+  .steps { list-style: none; padding: 0; display: grid; gap: clamp(2.5rem, 2rem + 2vw, 3rem); grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); }
+  .step { display: grid; gap: 1.4rem; justify-items: center; text-align: center; }
+  .step :global(.phone-screen) { width: min(64vw, 240px); }
+  .step-text { display: grid; justify-items: center; gap: 0.5rem; max-width: 22rem; }
+  .step-n { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--q-grad); color: #fff; font-weight: 800; font-size: 0.95rem; box-shadow: var(--glow); }
+  .step h3 { font-size: var(--step-1); }
+  .step p { color: var(--ink-2); }
+
+  /* ---------- Covers ---------- */
+  .cover-row { display: grid; grid-auto-flow: column; grid-auto-columns: min(60vw, 250px); gap: clamp(1rem, 0.5rem + 2vw, 2rem); overflow-x: auto; scroll-snap-type: x mandatory; padding: 0.5rem var(--gutter) 1.5rem; margin-inline: calc(var(--gutter) * -1); scrollbar-width: none; }
+  .cover-row::-webkit-scrollbar { display: none; }
+  @media (min-width: 1100px) { .cover-row { grid-auto-flow: row; grid-template-columns: repeat(4, 1fr); overflow: visible; margin: 0; padding-inline: 0; } }
+  .cover { scroll-snap-align: center; display: grid; gap: 1.1rem; }
+  .cover:nth-child(even) { transform: translateY(1.5rem); }
+  @media (max-width: 1099px) { .cover:nth-child(even) { transform: none; } }
+  .cover figcaption { display: flex; align-items: center; gap: 0.75rem; }
+  .cover figcaption span { display: grid; line-height: 1.25; }
+  .cover small { color: var(--ink-3); font-size: var(--step--1); }
+  .cover :global(.cover-icon) { width: 44px; height: 44px; border-radius: 22.5%; box-shadow: var(--shadow-1); }
+
+  /* ---------- Bento ---------- */
+  .bento { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); }
+  @media (min-width: 1000px) {
+    .bento { grid-template-columns: repeat(4, 1fr); }
+    .tile-decoy, .tile-breakin, .tile-export, .tile-private { grid-column: span 2; }
+  }
+  .tile { position: relative; overflow: hidden; border-radius: var(--r-xl); padding: clamp(1.4rem, 1.1rem + 1vw, 2rem); background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow-1); display: flex; flex-direction: column; gap: 0.6rem; }
+  .tile h3 { font-size: var(--step-1); letter-spacing: -0.02em; }
+  .tile p { color: var(--ink-2); }
+  .tile-decoy, .tile-breakin, .tile-export, .tile-private { display: grid; gap: 1.5rem; align-items: center; }
+  @media (min-width: 640px) { .tile-decoy, .tile-breakin, .tile-export, .tile-private { grid-template-columns: 1fr minmax(0, 0.8fr); } }
+  .tile-text { display: grid; gap: 0.6rem; align-content: start; }
+  .tile :global(.tile-shot) { width: min(100%, 220px); justify-self: center; margin-bottom: -4.5rem; }
+  .tile-decoy { background: linear-gradient(160deg, #fff7ed, var(--surface) 70%); }
+  .tile-breakin { background: linear-gradient(160deg, #fdf2f8, var(--surface) 70%); }
+  .tile-export { background: linear-gradient(160deg, #ecfeff, var(--surface) 70%); }
+  .tile-private { background: linear-gradient(160deg, #f5f3ff, var(--surface) 70%); }
+  @media (prefers-color-scheme: dark) {
+    .tile-decoy, .tile-breakin, .tile-export, .tile-private { background: var(--surface); }
+  }
+  .more { font-weight: 650; text-decoration: none; margin-top: 0.3rem; }
+  .more::after { content: " →"; }
+  .tile-ico { font-size: 1.7rem; line-height: 1; }
+  .label-card { justify-self: center; display: grid; justify-items: center; gap: 0.3rem; text-align: center; padding: 1.5rem 1.3rem; border-radius: var(--r-l); background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow-2); max-width: 15rem; }
+  .label-ico { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; color: #fff; background: #0a84ff; font-weight: 800; font-size: 1.3rem; }
+  .label-card small { color: var(--ink-3); font-size: var(--step--2); }
+
+  /* ---------- Security ---------- */
+  .security { padding-block: var(--section); }
+  .sec-grid { display: grid; gap: clamp(3rem, 2rem + 4vw, 5rem); align-items: center; }
+  @media (min-width: 960px) { .sec-grid { grid-template-columns: 0.8fr 1.2fr; } }
+  .sec-visual { justify-self: center; width: min(66vw, 310px); }
+  .on-dark { color: rgb(255 255 255 / 0.78); }
+  .security h2 { font-size: var(--step-4); letter-spacing: -0.04em; line-height: 1.02; margin-top: 0.9rem; }
+  .sec-lede { margin-top: 1rem; font-size: var(--step-1); color: rgb(255 255 255 / 0.85); max-width: 36rem; }
+  .chests { list-style: none; padding: 0; margin: 1.8rem 0; display: grid; gap: 0.7rem; }
+  .chests li { display: flex; gap: 1rem; align-items: flex-start; padding: 0.95rem 1.1rem; border-radius: var(--r-m); background: rgb(255 255 255 / 0.06); border: 1px solid rgb(255 255 255 / 0.12); }
+  .chests strong { display: block; }
+  .chests li span:not(.chest-n) { color: rgb(255 255 255 / 0.76); font-size: var(--step--1); }
+  .chest-n { flex: none; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 9px; font-weight: 800; font-size: 0.9rem; background: var(--q-grad); color: #fff; }
+  .sec-note { color: rgb(255 255 255 / 0.72); font-size: var(--step--1); max-width: 38rem; margin-bottom: 1.6rem; }
+
+  /* ---------- Compare, maker, FAQ ---------- */
+  .cmp-more { text-align: center; margin-top: 1.5rem; color: var(--ink-2); }
+  .maker { text-align: center; max-width: 44rem; }
+  .maker-quote { font-family: var(--font-display); font-size: var(--step-2); font-weight: 650; letter-spacing: -0.025em; line-height: 1.3; text-wrap: balance; }
+  .maker-by { margin-top: 1rem; color: var(--ink-3); font-size: var(--step--1); }
+  .faq-wrap { max-width: 50rem; }
+
+  @media (prefers-reduced-motion: reduce) { .float { animation: none; } }
+</style>

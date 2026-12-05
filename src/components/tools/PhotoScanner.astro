@@ -1,0 +1,487 @@
+---
+/**
+ * Photo Privacy Scanner UI. Everything happens in the browser: the photo is read with FileReader APIs, metadata
+ * is parsed by ExifReader (loaded on first use from this site), and the clean copy is built in memory.
+ * The only network request a visitor can trigger is the optional "Open in Apple Maps" link.
+ */
+import GetAppButton from '../cta/GetAppButton.astro';
+import QMark from '../brand/QMark.astro';
+---
+
+<div class="ps" data-ps>
+  <div class="ps-drop" data-drop>
+    <input id="ps-file" class="sr-only" type="file" accept="image/*,.heic,.heif,.avif" multiple data-input />
+    <div class="ps-art" aria-hidden="true">
+      <svg viewBox="0 0 120 96" width="120" height="96" fill="none">
+        <defs>
+          <linearGradient id="ps-g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8b5cf6" /><stop offset="1" stop-color="#22d3ee" /></linearGradient>
+          <linearGradient id="ps-g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a1b5e" /><stop offset="0.6" stop-color="#9a4f8c" /><stop offset="1" stop-color="#f29a6b" /></linearGradient>
+        </defs>
+        <rect x="8" y="10" width="78" height="62" rx="10" fill="url(#ps-g2)" />
+        <circle cx="62" cy="50" r="9" fill="#ffe3a8" />
+        <path d="M8 60 C 26 46, 40 48, 54 60 L54 72 L18 72 A10 10 0 0 1 8 62 Z" fill="#241640" />
+        <rect x="8" y="10" width="78" height="62" rx="10" stroke="rgb(255 255 255 / .35)" />
+        <g class="ps-pin"><path d="M38 20c-6.6 0-12 5.1-12 11.5C26 40 38 50 38 50s12-10 12-18.5C50 25.1 44.6 20 38 20Z" fill="#fff" /><circle cx="38" cy="31.5" r="4.6" fill="url(#ps-g1)" /></g>
+        <g class="ps-lens"><circle cx="86" cy="62" r="17" fill="rgb(255 255 255 / .16)" stroke="url(#ps-g1)" stroke-width="5" /><path d="m98.5 74.5 12 12" stroke="url(#ps-g1)" stroke-width="7" stroke-linecap="round" /></g>
+      </svg>
+    </div>
+    <p class="ps-title">Drop a photo here to see what it gives away</p>
+    <p class="ps-sub">JPEG, HEIC, PNG, WebP or AVIF. Checked on this device and never uploaded.</p>
+    <div class="ps-actions">
+      <label for="ps-file" class="btn btn-primary">Choose photos</label>
+      <button type="button" class="btn btn-quiet" data-sample data-src="/tools/sample-photo.jpg">Try a sample photo</button>
+    </div>
+    <p class="ps-ios">On iPhone, the photo picker’s <b>Options</b> menu decides whether a photo’s location reaches this page. <a href="#iphone-uploads">Why that matters</a></p>
+  </div>
+
+  <div class="ps-toolbar" data-toolbar hidden>
+    <p class="ps-count" data-count-all></p>
+    <button type="button" class="btn btn-quiet btn-small" data-clear>Clear all</button>
+  </div>
+  <div class="ps-results" data-results></div>
+  <p class="sr-only" aria-live="polite" data-announce></p>
+
+  <aside class="ps-app" data-app hidden>
+    <span class="ps-app-mark"><QMark size={44} glow /></span>
+    <div class="ps-app-copy">
+      <p class="ps-app-title">The photos you’d never share shouldn’t sit in your camera roll.</p>
+      <p class="ps-app-sub">Quantum keeps them encrypted on your iPhone, behind a calculator that really calculates. No account, no cloud.</p>
+    </div>
+    <GetAppButton type="tool" placement="tool" size="small" label="Get Quantum" />
+  </aside>
+
+  <template data-tpl>
+    <article class="ps-card">
+      <header class="ps-head">
+        <div class="ps-thumb"><img alt="" decoding="async" data-thumb /><span class="ps-thumb-fallback" data-thumb-fallback hidden>
+          <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3" /><circle cx="9" cy="10" r="2" /><path d="m21 16-5-5-9 9" /></svg>
+        </span></div>
+        <div class="ps-head-text">
+          <p class="ps-file"><span class="ps-name" data-name></span> <span class="ps-size" data-size></span></p>
+          <h3 class="ps-verdict" data-verdict>Reading the photo…</h3>
+          <p class="ps-verdict-sub" data-verdict-sub></p>
+        </div>
+        <span class="ps-badge" data-badge hidden></span>
+      </header>
+      <ul class="ps-findings" data-findings></ul>
+      <div class="ps-loc" data-loc hidden>
+        <a class="btn btn-quiet btn-small" data-maps target="_blank" rel="noopener noreferrer">Open in Apple Maps</a>
+        <span class="ps-loc-note">Opens Apple Maps, which then receives these coordinates.</span>
+      </div>
+      <details class="ps-all" data-all hidden>
+        <summary>All metadata fields (<span data-count></span>)</summary>
+        <div class="ps-table" data-table></div>
+      </details>
+      <div class="ps-clean" data-clean>
+        <p class="ps-working" data-working><span class="ps-spinner" aria-hidden="true"></span><span data-working-text>Reading the photo…</span></p>
+        <div class="ps-done" data-done hidden>
+          <p class="ps-done-title" data-done-title></p>
+          <p class="ps-done-detail" data-done-detail></p>
+          <p class="ps-done-check" data-done-check></p>
+          <div class="ps-done-actions" data-done-actions>
+            <a class="btn btn-primary btn-small" data-download>Download clean copy</a>
+            <button type="button" class="btn btn-quiet btn-small" data-share hidden>Share or save…</button>
+          </div>
+        </div>
+        <p class="ps-error" data-error hidden></p>
+      </div>
+    </article>
+  </template>
+</div>
+
+<style>
+  .ps { display: grid; gap: 1.25rem; }
+
+  /* Drop zone */
+  .ps-drop {
+    position: relative; display: grid; justify-items: center; text-align: center; gap: 0.6rem;
+    padding: clamp(1.75rem, 1.2rem + 2.5vw, 3rem) clamp(1rem, 0.5rem + 2vw, 2.5rem);
+    border-radius: var(--r-xl); background: var(--surface); box-shadow: var(--shadow-2);
+    border: 1.5px dashed color-mix(in srgb, var(--q-violet) 38%, var(--line-strong));
+    transition: transform var(--dur-2) var(--ease-out), border-color var(--dur-2), box-shadow var(--dur-2), background var(--dur-2);
+  }
+  .ps-drop::before { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; background: radial-gradient(70% 90% at 50% 0%, color-mix(in srgb, var(--q-violet) 9%, transparent), transparent 70%); }
+  .ps-drop.is-over { transform: scale(1.012); border-style: solid; border-color: var(--q-violet); box-shadow: var(--glow), var(--shadow-2); background: color-mix(in srgb, var(--q-violet) 5%, var(--surface)); }
+  .ps-art { margin-bottom: 0.25rem; filter: drop-shadow(0 14px 22px rgb(76 29 149 / 0.25)); }
+  .ps-art svg { overflow: visible; }
+  .ps-pin { animation: ps-bob 2.8s var(--ease-in-out) infinite; transform-origin: 38px 50px; }
+  .ps-lens { animation: ps-scan 5s var(--ease-in-out) infinite; }
+  @keyframes ps-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+  @keyframes ps-scan { 0%, 100% { transform: translate(0, 0); } 35% { transform: translate(-30px, -18px); } 65% { transform: translate(-12px, -26px); } }
+  .ps-title { font-family: var(--font-display); font-size: var(--step-2); font-weight: 720; letter-spacing: -0.025em; line-height: 1.15; max-width: 22ch; text-wrap: balance; position: relative; }
+  .ps-sub { color: var(--ink-2); font-size: var(--step--1); max-width: 40ch; position: relative; }
+  .ps-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; justify-content: center; margin-top: 0.5rem; position: relative; }
+  .ps-actions label { cursor: pointer; }
+  #ps-file:focus-visible ~ .ps-actions label { outline: 3px solid var(--q-cyan); outline-offset: 3px; }
+  .ps-ios { display: none; position: relative; font-size: var(--step--1); color: var(--ink-3); max-width: 44ch; margin-top: 0.4rem; }
+  :global(html.is-ios) .ps-ios { display: block; }
+
+  /* Toolbar */
+  .ps-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+  .ps-toolbar[hidden] { display: none; }
+  .ps-count { font-size: var(--step--1); color: var(--ink-3); font-weight: 600; }
+
+  /* Result card */
+  .ps-results { display: grid; gap: 1rem; }
+  .ps-card { border-radius: var(--r-l); background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow-1); padding: clamp(1rem, 0.8rem + 1vw, 1.5rem); display: grid; gap: 1rem; animation: ps-in 520ms var(--ease-out) both; scroll-margin-top: calc(var(--header-h) + 1rem); }
+  @keyframes ps-in { from { opacity: 0; transform: translateY(14px) scale(0.985); } }
+  .ps-head { display: grid; grid-template-columns: auto 1fr auto; gap: 1rem; align-items: center; }
+  @media (max-width: 560px) { .ps-head { grid-template-columns: auto 1fr; } .ps-badge { grid-column: 1 / -1; justify-self: start; } }
+  .ps-thumb { width: 76px; height: 76px; border-radius: 16px; overflow: hidden; background: var(--bg-2); border: 1px solid var(--line); display: grid; place-items: center; color: var(--ink-3); }
+  .ps-thumb img { width: 100%; height: 100%; object-fit: cover; }
+  .ps-file { font-size: var(--step--1); color: var(--ink-3); overflow-wrap: anywhere; }
+  .ps-name { font-weight: 650; color: var(--ink-2); }
+  .ps-verdict { font-size: var(--step-1); letter-spacing: -0.02em; line-height: 1.2; margin-top: 0.15rem; }
+  .ps-verdict-sub { color: var(--ink-2); font-size: var(--step--1); margin-top: 0.25rem; max-width: 60ch; }
+  .ps-badge { font-size: var(--step--2); font-weight: 750; letter-spacing: 0.08em; text-transform: uppercase; padding: 0.45em 0.8em; border-radius: var(--r-full); white-space: nowrap; }
+  .ps-card[data-level="high"] .ps-badge { color: var(--danger); background: var(--tint-rose); }
+  .ps-card[data-level="medium"] .ps-badge { color: var(--warn); background: var(--tint-amber); }
+  .ps-card[data-level="low"] .ps-badge, .ps-card[data-level="none"] .ps-badge { color: var(--ok); background: var(--tint-green); }
+  .ps-card[data-level="high"] { border-color: color-mix(in srgb, var(--danger) 28%, var(--line)); }
+
+  /* Findings */
+  .ps-findings { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.5rem; }
+  .ps-findings:empty { display: none; }
+  :global(.ps-f) { display: grid; grid-template-columns: 2.25rem 1fr; gap: 0.75rem; align-items: start; padding: 0.7rem 0.85rem; border-radius: var(--r-m); background: var(--surface-2); border: 1px solid var(--line); }
+  :global(.ps-f-ico) { width: 2.25rem; height: 2.25rem; border-radius: 11px; display: grid; place-items: center; }
+  :global(.ps-f.lvl-high .ps-f-ico) { color: var(--danger); background: var(--tint-rose); }
+  :global(.ps-f.lvl-medium .ps-f-ico) { color: var(--warn); background: var(--tint-amber); }
+  :global(.ps-f.lvl-low .ps-f-ico) { color: var(--ink-3); background: var(--bg-2); }
+  :global(.ps-f-label) { display: block; font-size: var(--step--2); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); }
+  :global(.ps-f-value) { display: block; font-weight: 650; overflow-wrap: anywhere; margin-top: 0.1rem; }
+  :global(.ps-f-detail) { display: block; font-size: var(--step--1); color: var(--ink-2); margin-top: 0.1rem; }
+  :global(.ps-f-detail:empty) { display: none; }
+  .ps-loc { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.8rem; margin-top: 0.55rem; }
+  .ps-loc[hidden] { display: none; }
+  .ps-loc-note { font-size: var(--step--1); color: var(--ink-3); }
+
+  /* All fields */
+  .ps-all { border-radius: var(--r-m); border: 1px solid var(--line); background: var(--surface); }
+  .ps-all summary { cursor: pointer; padding: 0.7rem 0.95rem; font-weight: 650; font-size: var(--step--1); color: var(--ink-2); }
+  .ps-table { padding: 0 0.95rem 0.9rem; max-height: 22rem; overflow: auto; }
+  :global(.ps-table h4) { font-size: var(--step--2); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); margin: 0.9rem 0 0.35rem; }
+  :global(.ps-table table) { width: 100%; border-collapse: collapse; font-size: var(--step--1); }
+  :global(.ps-table th), :global(.ps-table td) { text-align: left; vertical-align: top; padding: 0.3rem 0.5rem 0.3rem 0; border-bottom: 1px solid var(--line); }
+  :global(.ps-table th) { font-weight: 600; color: var(--ink-2); width: 40%; overflow-wrap: anywhere; }
+  :global(.ps-table td) { font-family: var(--font-mono); font-size: 0.86em; overflow-wrap: anywhere; }
+
+  /* Clean copy */
+  .ps-clean { border-radius: var(--r-m); padding: 0.95rem 1.05rem; background: var(--tint-green); border: 1px solid color-mix(in srgb, var(--ok) 25%, transparent); }
+  .ps-card[data-state="working"] .ps-clean { background: var(--surface-2); border-color: var(--line); }
+  .ps-card[data-state="error"] .ps-clean { background: var(--tint-amber); border-color: color-mix(in srgb, var(--warn) 30%, transparent); }
+  .ps-working { display: flex; align-items: center; gap: 0.6rem; font-size: var(--step--1); color: var(--ink-2); }
+  .ps-working[hidden] { display: none; }
+  .ps-spinner { width: 16px; height: 16px; border-radius: 50%; border: 2px solid color-mix(in srgb, var(--q-violet) 25%, transparent); border-top-color: var(--q-violet); animation: ps-spin 0.8s linear infinite; }
+  @keyframes ps-spin { to { transform: rotate(360deg); } }
+  .ps-done { display: grid; gap: 0.35rem; }
+  .ps-done[hidden] { display: none; }
+  .ps-done-title { font-weight: 720; display: flex; align-items: center; gap: 0.45rem; color: var(--ok); }
+  .ps-done-title::before { content: ""; width: 1.15rem; height: 1.15rem; flex: none; border-radius: 50%; background: var(--ok) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 12.5 4 4 8-9'/%3E%3C/svg%3E") center / 72% no-repeat; }
+  .ps-done-detail, .ps-done-check { font-size: var(--step--1); color: var(--ink-2); }
+  .ps-done-check:empty { display: none; }
+  .ps-done-actions { display: flex; flex-wrap: wrap; gap: 0.55rem; margin-top: 0.45rem; }
+  .ps-done-actions[hidden] { display: none; }
+  .ps-error { font-size: var(--step--1); color: var(--ink); }
+
+  /* App nudge */
+  .ps-app { display: grid; grid-template-columns: auto 1fr auto; gap: 1rem; align-items: center; padding: 1rem 1.2rem; border-radius: var(--r-l); color: #fff; background: radial-gradient(120% 160% at 0% 0%, #4c1d95 0%, #1e1446 55%, #0f172a 100%); box-shadow: var(--shadow-2); }
+  .ps-app[hidden] { display: none; }
+  .ps-app-title { font-weight: 720; letter-spacing: -0.01em; line-height: 1.3; }
+  .ps-app-sub { font-size: var(--step--1); color: rgb(255 255 255 / 0.78); margin-top: 0.2rem; }
+  @media (max-width: 640px) { .ps-app { grid-template-columns: auto 1fr; } .ps-app :global(.btn) { grid-column: 1 / -1; justify-self: start; } }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ps-pin, .ps-lens, .ps-spinner, .ps-card { animation: none; }
+    .ps-drop { transition: none; }
+  }
+</style>
+
+<script>
+  import { analyze, clean, formatBytes, appleMapsUrl, CleanError, type Report, type CleanResult, type FindingId } from '../../lib/tools/photo-privacy';
+
+  type Q = { qtrack?: (e: string, p?: Record<string, string | number>) => void };
+  const track = (e: string, p: Record<string, string | number> = {}) => (window as unknown as Q).qtrack?.(e, { tool: 'photo-privacy-scanner', ...p });
+
+  const s = (d: string) => `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+  const ICONS: Record<FindingId, string> = {
+    location: s('<path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/>'),
+    place: s('<path d="m3 6 6-2 6 2 6-2v14l-6 2-6-2-6 2Z"/><path d="M9 4v14M15 6v14"/>'),
+    people: s('<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>'),
+    serial: s('<path d="M4 6v12M7 6v12M11 6v12M14 6v12M17 6v12M20 6v12"/>'),
+    taken: s('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'),
+    device: s('<rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M11 18.5h2"/>'),
+    uid: s('<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>'),
+    text: s('<path d="M5 4h14v12l-4 4H5Z"/><path d="M9 9h6M9 13h4"/>'),
+    preview: s('<rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/>'),
+    history: s('<path d="m12 3 9 5-9 5-9-5Z"/><path d="m3 13 9 5 9-5"/>'),
+    camera: s('<circle cx="12" cy="12" r="9"/><path d="m14.3 3.3-4.6 8M20.5 9h-9.2M17.7 18l-4.6-8M9.7 20.7l4.6-8M3.5 15h9.2M6.3 6l4.6 8"/>'),
+    maker: s('<rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/>'),
+  };
+
+  const root = document.querySelector<HTMLElement>('[data-ps]');
+  if (root) init(root);
+
+  function init(root: HTMLElement) {
+    const $ = <T extends Element>(sel: string, el: ParentNode = root) => el.querySelector<T>(sel)!;
+    const input = $<HTMLInputElement>('[data-input]');
+    const drop = $<HTMLElement>('[data-drop]');
+    const results = $<HTMLElement>('[data-results]');
+    const tpl = $<HTMLTemplateElement>('[data-tpl]');
+    const app = $<HTMLElement>('[data-app]');
+    const toolbar = $<HTMLElement>('[data-toolbar]');
+    const countAll = $<HTMLElement>('[data-count-all]');
+    const announce = $<HTMLElement>('[data-announce]');
+    const sample = $<HTMLButtonElement>('[data-sample]');
+    const isIOS = document.documentElement.classList.contains('is-ios');
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const urls: string[] = [];
+    let queue: Promise<void> = Promise.resolve();
+    let scanned = 0;
+
+    input.addEventListener('change', () => {
+      if (input.files?.length) handle([...input.files]);
+      input.value = '';
+    });
+
+    const hasFiles = (e: DragEvent) => !!e.dataTransfer && [...e.dataTransfer.types].includes('Files');
+    drop.addEventListener('dragenter', (e) => { if (hasFiles(e)) { e.preventDefault(); drop.classList.add('is-over'); } });
+    drop.addEventListener('dragover', (e) => { if (hasFiles(e)) { e.preventDefault(); e.dataTransfer!.dropEffect = 'copy'; } });
+    drop.addEventListener('dragleave', (e) => { if (!drop.contains(e.relatedTarget as Node | null)) drop.classList.remove('is-over'); });
+    // A photo dropped anywhere on the page is scanned rather than opened by the browser.
+    window.addEventListener('dragover', (e) => { if (hasFiles(e)) e.preventDefault(); });
+    window.addEventListener('drop', (e) => {
+      if (!hasFiles(e)) return;
+      e.preventDefault();
+      drop.classList.remove('is-over');
+      const files = [...(e.dataTransfer?.files ?? [])];
+      if (files.length) handle(files);
+    });
+
+    sample.addEventListener('click', async () => {
+      sample.disabled = true;
+      try {
+        const res = await fetch(sample.dataset.src!);
+        const blob = await res.blob();
+        handle([new File([blob], 'sample-photo.jpg', { type: 'image/jpeg' })], true);
+      } catch {
+        sample.textContent = 'Sample unavailable';
+      } finally {
+        sample.disabled = false;
+      }
+    });
+
+    $<HTMLButtonElement>('[data-clear]').addEventListener('click', () => {
+      results.replaceChildren();
+      urls.splice(0).forEach((u) => URL.revokeObjectURL(u));
+      scanned = 0;
+      toolbar.hidden = true;
+      app.hidden = true;
+      drop.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+    });
+
+    function handle(files: File[], isSample = false) {
+      const list = files.slice(0, 20);
+      let first: HTMLElement | null = null;
+      for (const file of list) {
+        const card = makeCard(file, isSample);
+        results.append(card.el);
+        first ??= card.el;
+        queue = queue.then(() => run(file, card, isSample)).catch(() => undefined);
+      }
+      scanned += list.length;
+      toolbar.hidden = false;
+      countAll.textContent = `${scanned} ${scanned === 1 ? 'photo' : 'photos'} checked on this device`;
+      if (files.length > list.length) announce.textContent = `Checking the first ${list.length} photos.`;
+      first?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+    }
+
+    type Card = ReturnType<typeof makeCard>;
+
+    function makeCard(file: File, isSample: boolean) {
+      const frag = tpl.content.cloneNode(true) as DocumentFragment;
+      const el = frag.querySelector<HTMLElement>('.ps-card')!;
+      const q = <T extends Element>(sel: string) => el.querySelector<T>(sel)!;
+      el.dataset.state = 'working';
+      el.setAttribute('aria-label', `Results for ${file.name}`);
+      q('[data-name]').textContent = isSample ? 'Sample photo (made-up details)' : file.name;
+      q('[data-size]').textContent = `· ${formatBytes(file.size)}`;
+      const img = q<HTMLImageElement>('[data-thumb]');
+      const url = URL.createObjectURL(file);
+      urls.push(url);
+      img.addEventListener('error', () => { img.hidden = true; q<HTMLElement>('[data-thumb-fallback]').hidden = false; }, { once: true });
+      img.src = url;
+      return { el, q };
+    }
+
+    async function run(file: File, card: Card, isSample: boolean) {
+      const { el, q } = card;
+      const fail = (msg: string) => {
+        el.dataset.state = 'error';
+        q<HTMLElement>('[data-working]').hidden = true;
+        const err = q<HTMLElement>('[data-error]');
+        err.hidden = false;
+        err.textContent = msg;
+      };
+      const looksLikeImage = file.type.startsWith('image/') || /\.(heic|heif|avif|jpe?g|png|webp|gif|tiff?|bmp)$/i.test(file.name);
+      if (!looksLikeImage) {
+        q('[data-verdict]').textContent = 'This doesn’t look like a photo.';
+        return fail('Choose a JPEG, HEIC, PNG, WebP or AVIF image.');
+      }
+      if (file.size > 80 * 1024 * 1024) {
+        q('[data-verdict]').textContent = 'This file is too large to check here.';
+        return fail('The scanner handles files up to 80 MB.');
+      }
+      let buf: ArrayBuffer;
+      let report: Report;
+      try {
+        buf = await file.arrayBuffer();
+        report = await analyze(buf);
+      } catch {
+        q('[data-verdict]').textContent = 'This photo couldn’t be read.';
+        return fail('The file may be damaged, or in a format this browser can’t open.');
+      }
+      showReport(card, report, isSample);
+      track('tool_use', { result: report.location ? 'location' : report.worst });
+
+      if (report.fieldCount === 0 && report.findings.length === 0) {
+        q<HTMLElement>('[data-working]').hidden = true;
+        el.dataset.state = 'done';
+        const done = q<HTMLElement>('[data-done]');
+        done.hidden = false;
+        q('[data-done-title]').textContent = 'Nothing to remove';
+        q('[data-done-detail]').textContent = 'This file carries no metadata we can find, so it’s already clean.';
+        q<HTMLElement>('[data-done-actions]').hidden = true;
+        announce.textContent = `${file.name}: no metadata found.`;
+        return;
+      }
+
+      q('[data-working-text]').textContent = 'Making a clean copy…';
+      try {
+        const result = await clean(file, buf, report);
+        const check = await analyze(await result.blob.arrayBuffer());
+        showClean(card, result, file, report, check);
+        announce.textContent = `${isSample ? 'Sample photo' : file.name}: ${q('[data-verdict]').textContent} Clean copy ready.`;
+      } catch (e) {
+        fail(e instanceof CleanError ? e.message : 'Something went wrong while making the clean copy. The file may be damaged.');
+      }
+    }
+
+    function showReport({ el, q }: Card, r: Report, isSample: boolean) {
+      app.hidden = false;
+      el.dataset.level = r.location ? 'high' : r.worst;
+      const has = (id: FindingId) => r.findings.some((f) => f.id === id);
+      let verdict: string, sub: string, badge: string;
+      if (r.location) {
+        verdict = 'This photo shows where it was taken.';
+        sub = r.location.accuracy !== undefined && r.location.accuracy < 50
+          ? `Anyone who gets the original file can put this spot on a map, to within about ${Math.max(1, Math.round(r.location.accuracy))} metres.`
+          : 'Anyone who gets the original file can put this spot on a map.';
+        badge = 'Location inside';
+      } else if (r.worst === 'high') {
+        verdict = has('people') ? 'This photo carries names.' : has('place') ? 'This photo names a place.' : 'This photo carries details that identify a camera.';
+        sub = 'They travel with the file wherever you send it.';
+        badge = 'Identifying details';
+      } else if (r.worst === 'medium') {
+        verdict = 'No location, but the photo still says more than you might think.';
+        const bits = [has('taken') && 'when it was taken', has('device') && 'what took it', has('text') && 'captions or keywords', has('preview') && 'a hidden preview'].filter(Boolean) as string[];
+        sub = bits.length ? `It records ${list(bits)}.` : 'It carries other details.';
+        badge = 'Some details';
+      } else if (r.worst === 'low') {
+        verdict = 'No personal details found.';
+        sub = 'Only camera settings remain, which say nothing about you.';
+        badge = 'Looks clean';
+      } else {
+        verdict = 'No metadata found.';
+        sub = 'This file carries no location, names, dates or device details.';
+        badge = 'Clean';
+      }
+      if (!r.location && isIOS && !isSample) sub += ' On iPhone, the photo picker can leave location out, so check its Options menu if you expected one.';
+      q('[data-verdict]').textContent = verdict;
+      q('[data-verdict-sub]').textContent = sub;
+      const b = q<HTMLElement>('[data-badge]');
+      b.textContent = badge;
+      b.hidden = false;
+
+      const ul = q<HTMLUListElement>('[data-findings]');
+      for (const f of r.findings) {
+        const li = document.createElement('li');
+        li.className = `ps-f lvl-${f.level}`;
+        li.innerHTML = `<span class="ps-f-ico">${ICONS[f.id]}</span><span><span class="ps-f-label"></span><span class="ps-f-value"></span><span class="ps-f-detail"></span></span>`;
+        li.querySelector('.ps-f-label')!.textContent = f.label;
+        li.querySelector('.ps-f-value')!.textContent = f.value;
+        li.querySelector('.ps-f-detail')!.textContent = f.detail ?? '';
+        if (f.id === 'location' && r.location) {
+          const loc = q<HTMLElement>('[data-loc]');
+          q<HTMLAnchorElement>('[data-maps]').href = appleMapsUrl(r.location);
+          loc.hidden = false;
+          li.lastElementChild!.append(loc);
+        }
+        ul.append(li);
+      }
+      if (r.fieldCount) {
+        q('[data-count]').textContent = String(r.fieldCount);
+        const table = q<HTMLElement>('[data-table]');
+        for (const g of r.groups) {
+          const h = document.createElement('h4');
+          h.textContent = g.name;
+          const t = document.createElement('table');
+          for (const [k, v] of g.rows) {
+            const tr = t.insertRow();
+            const th = document.createElement('th');
+            th.scope = 'row';
+            th.textContent = k;
+            tr.append(th);
+            tr.insertCell().textContent = v;
+          }
+          table.append(h, t);
+        }
+        q<HTMLElement>('[data-all]').hidden = false;
+      }
+    }
+
+    function showClean({ el, q }: Card, res: CleanResult, file: File, before: Report, check: Report) {
+      q<HTMLElement>('[data-working]').hidden = true;
+      el.dataset.state = 'done';
+      q<HTMLElement>('[data-done]').hidden = false;
+      q('[data-done-title]').textContent = 'Clean copy ready';
+      if (res.lossless) {
+        const saved = file.size - res.blob.size;
+        const amount = saved > 0 ? `${formatBytes(saved)} of metadata` : 'the metadata';
+        const what = res.removed.length ? `Removed ${amount}: ${list(res.removed)}.` : `Removed ${amount}.`;
+        const rot = before.orientation > 1 ? ', and the photo keeps its rotation' : '';
+        q('[data-done-detail]').textContent = `${what} Every pixel is untouched${rot}.`;
+      } else {
+        q('[data-done-detail]').textContent = `${res.note ?? ''} New file: ${formatBytes(res.blob.size)}.`.trim();
+      }
+      const left = check.findings.filter((f) => f.level !== 'low');
+      q('[data-done-check]').textContent = left.length
+        ? `Still in the clean copy: ${list(left.map((f) => f.label.toLowerCase()))}.`
+        : 'We checked the clean copy: no location, names, dates or device details.';
+
+      const url = URL.createObjectURL(res.blob);
+      urls.push(url);
+      const a = q<HTMLAnchorElement>('[data-download]');
+      a.href = url;
+      a.download = res.name;
+      a.addEventListener('click', () => track('tool_download'));
+
+      const shareFile = new File([res.blob], res.name, { type: res.blob.type });
+      const nav = navigator as Navigator & { canShare?: (d: ShareData) => boolean };
+      if (nav.canShare?.({ files: [shareFile] })) {
+        const btn = q<HTMLButtonElement>('[data-share]');
+        btn.hidden = false;
+        btn.addEventListener('click', async () => {
+          try {
+            await navigator.share({ files: [shareFile] });
+            track('tool_share');
+          } catch { /* the visitor closed the share sheet */ }
+        });
+      }
+    }
+
+    function list(items: string[]): string {
+      if (items.length < 2) return items.join('');
+      return `${items.slice(0, -1).join(', ')} and ${items[items.length - 1]}`;
+    }
+  }
+</script>

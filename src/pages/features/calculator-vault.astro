@@ -1,0 +1,140 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/sections/PageHero.astro';
+import CalculatorDemo from '../../components/demo/CalculatorDemo.astro';
+import Screen from '../../components/ui/Screen.astro';
+import Icon from '../../components/ui/Icon.astro';
+import Path from '../../components/content/Path.astro';
+import Faq from '../../components/sections/Faq.astro';
+import FinalCta from '../../components/sections/FinalCta.astro';
+import iconCalculator from '../../assets/brand/icon-calculator.png';
+import iconNotebook from '../../assets/brand/icon-notebook.png';
+import iconForecast from '../../assets/brand/icon-forecast.png';
+import iconConverter from '../../assets/brand/icon-converter.png';
+import { APP } from '../../config/site';
+import { graph, organization, website, mobileApp, webPage, breadcrumbs, faq } from '../../lib/schema';
+
+const path = '/features/calculator-vault/';
+const title = 'Calculator Photo Vault for iPhone: Try It Here';
+const description = 'Quantum opens as a real, working calculator. Type your passcode and press = to open an AES-256 encrypted photo vault. Try the live demo on this page.';
+const crumbs = [{ name: 'Home', path: '/' }, { name: 'Features', path: '/features/' }, { name: 'Calculator disguise', path }];
+const P = APP.price;
+
+const covers = [
+  { shot: 'calculator', icon: iconCalculator, name: 'Calculator', how: 'Type your passcode, then press =.', d: 'A full calculator, with a scientific mode one tap away.', alt: 'Quantum disguised as a calculator, showing 2,486 on its display' },
+  { shot: 'cover-notebook', icon: iconNotebook, name: 'Notebook', how: 'Type your passcode in Search.', d: 'Keeps real notes. They live outside the vault, unencrypted on purpose, because they’re part of the disguise.', alt: 'Quantum disguised as a notebook app with a shopping list and other everyday notes' },
+  { shot: 'cover-forecast', icon: iconForecast, name: 'Weather', how: 'Type your passcode in Search.', d: 'Shows believable weather that’s generated on your iPhone, so it never needs to go online.', alt: 'Quantum disguised as a weather app showing a ten-day forecast for New York' },
+  { shot: 'cover-tools', icon: iconConverter, name: 'Unit converter', how: 'Type your passcode in Search.', d: 'Converts units for real, from metres to feet and beyond.', alt: 'Quantum disguised as a unit converter turning metres into feet' },
+];
+
+const faqs = [
+  { q: 'How do I open the vault from the calculator?', a: '<p>Type your 4-digit passcode and press <b>=</b>. In the notebook, weather and unit-converter covers, type the passcode into the search box and tap Search. To get the normal lock screen instead, press and hold the calculator’s display, or a cover’s title, for a second.</p>' },
+  { q: 'What happens if someone types a wrong code?', a: '<p>They see an ordinary calculation. Behind the scenes, a 4-digit number entered on its own and followed by = is checked as a passcode, so a wrong one counts as a failed attempt, just as it would on the lock screen. With <a href="/features/break-in-alerts/">break-in alerts</a> on, repeated wrong guesses are logged and can be photographed.</p>' },
+  { q: 'Can I still use it as a normal calculator?', a: '<p>Yes. It’s a complete calculator with a scientific mode. Sums like 12 + 30 = never open anything; only your exact passcode, on its own, followed by =, does.</p>' },
+  { q: 'Is a calculator vault actually secure?', a: '<p>Only if it encrypts your files. The disguise just stops people noticing the vault; encryption is what keeps them out. Quantum seals every file with AES-256 under its own key. Our guide explains <a href="/learn/calculator-vault-apps/">how to judge any calculator vault app</a>.</p>' },
+  { q: 'Is Quantum’s calculator vault free?', a: `<p>No. Quantum costs ${P.monthlyLabel} a month after a ${P.trialDays}-day free trial, or ${P.lifetimeLabel} once (US prices). Every cover and feature is included.</p>` },
+];
+
+const jsonLd = graph(organization(), website(), mobileApp(), webPage({ path, title, description }), breadcrumbs(crumbs), faq(faqs, path));
+---
+
+<Base title={title} description={description} pageType="feature" cpp="calculator" overHero themeColor="#120b2e" jsonLd={jsonLd}>
+  <PageHero crumbs={crumbs} eyebrow="Calculator disguise" cpp="calculator" lede="Quantum opens as a calculator that really calculates. Type your passcode and press =, and your encrypted vault opens. Anyone else just gets a calculator.">
+    <Fragment slot="title">A real calculator, <span class="tint on-color">with a vault behind&nbsp;=</span></Fragment>
+    <div slot="visual" class="demo-wrap">
+      <CalculatorDemo />
+      <p class="demo-cap">This calculator works. Type <b>2486</b>, then <b>=</b>.</p>
+    </div>
+  </PageHero>
+
+  <section class="section" aria-labelledby="ways-h">
+    <div class="container wide">
+      <header class="section-head center">
+        <p class="eyebrow"><span class="dot"></span>Getting in</p>
+        <h2 id="ways-h">Three ways in, <span class="tint">none of them obvious</span>.</h2>
+      </header>
+      <ul class="grid-cards">
+        <li class="reveal"><article class="card"><span class="card-ico"><Icon name="calculator" /></span><h3>Type your code, press =</h3><p>In the calculator, your 4-digit passcode followed by = opens the vault. Everything else is just arithmetic.</p></article></li>
+        <li class="reveal" style="--d:60ms"><article class="card"><span class="card-ico"><Icon name="search" /></span><h3>Search for your code</h3><p>In the notebook, weather and unit-converter covers, type your passcode into the search box and tap Search. A wrong code just finds nothing.</p></article></li>
+        <li class="reveal" style="--d:120ms"><article class="card"><span class="card-ico"><Icon name="hand" /></span><h3>Hold for the lock screen</h3><p>Press and hold the calculator’s display, or a cover’s title, for a second to bring up Quantum’s normal passcode screen.</p></article></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section alt" id="covers" aria-labelledby="covers-h">
+    <div class="container wide">
+      <header class="section-head center">
+        <p class="eyebrow"><span class="dot"></span>Four covers</p>
+        <h2 id="covers-h">Pick the app it <span class="tint">pretends to be</span>.</h2>
+        <p>Each cover is a small app that genuinely works, so it holds up if someone opens it and pokes around.</p>
+      </header>
+      <ul class="cover-grid">
+        {covers.map((c, i) => (
+          <li class="cover reveal" style={`--d:${i * 70}ms`}>
+            <Screen name={c.shot} alt={c.alt} sizes="(min-width: 1100px) 240px, (min-width: 700px) 40vw, 70vw" />
+            <div class="cover-text">
+              <Image src={c.icon} alt="" width={44} height={44} class="cover-icon" />
+              <div><h3>{c.name}</h3><p class="how">{c.how}</p></div>
+            </div>
+            <p class="cover-d">{c.d}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="match-h">
+    <div class="container wide split">
+      <div class="copy-col">
+        <p class="eyebrow"><span class="dot"></span>Your Home Screen</p>
+        <h2 id="match-h">Make the icon <span class="tint">match the cover</span>.</h2>
+        <p>Everything lives in <Path to="Settings > Protection > Disguise" /> inside Quantum.</p>
+        <ul class="ticks">
+          <li><strong>App icon.</strong> Keep the Quantum icon, or switch to Light, Neon or the near-black Stealth.</li>
+          <li><strong>Cover icons.</strong> Calc, Notebook, Forecast or Tools. Choosing a cover icon switches its cover on with it.</li>
+          <li><strong>Opens as.</strong> Turn on the calculator, notes, weather or unit-converter cover, or none.</li>
+          <li><strong>Home Screen name.</strong> Give the icon a name of your own with the Shortcuts app.</li>
+          <li><strong>Or hide it completely.</strong> Touch and hold the Quantum icon until the Quick Actions menu opens, tap <b>Require Face ID</b>, then <b>Hide and Require Face ID</b>, authenticate, and tap <b>Hide App</b>. iOS moves it to the Hidden folder at the bottom of the App Library, and it stops appearing in search.</li>
+        </ul>
+      </div>
+      <div class="shot-col reveal-scale">
+        <Screen name="disguise" alt="Quantum's Disguise settings: app icons Quantum, Light, Neon and Stealth, cover icons Calc, Notebook, Forecast and Tools, an Opens as list and a Home Screen name option" sizes="(min-width: 900px) 280px, 62vw" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section tight" aria-labelledby="honest-h">
+    <div class="container">
+      <div class="limits">
+        <h2 id="honest-h">A disguise is camouflage. Encryption is the lock.</h2>
+        <p>The calculator stops people from noticing your vault. It isn’t what keeps them out. If someone does find it, every file inside is sealed with AES-256 under a key of its own, behind your passcode and a secret that never leaves your iPhone. <a href="/security/">See the full security design</a>.</p>
+        <p>A disguise also has limits. It changes what people see on your Home Screen and when the app opens. It doesn’t change the app’s name in places like Settings or your App Store purchase history. Not every calculator vault app encrypts your files, either. Here’s <a href="/learn/calculator-vault-apps/">how to tell whether one does</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section tight" aria-labelledby="faq-h">
+    <div class="container faq-wrap">
+      <h2 id="faq-h" class="faq-title">Calculator vault questions</h2>
+      <Faq items={faqs} />
+    </div>
+  </section>
+
+  <FinalCta type="feature" cpp="calculator" heading="Looks like a calculator." />
+</Base>
+
+<style>
+  .demo-wrap { display: grid; gap: 1rem; justify-items: center; }
+  .demo-cap { font-size: var(--step--1); color: rgb(255 255 255 / 0.82); text-align: center; }
+  .cover-grid { list-style: none; padding: 0; display: grid; gap: clamp(2rem, 1.5rem + 2vw, 2.5rem) clamp(1rem, 0.5rem + 2vw, 2rem); grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); }
+  .cover { display: grid; gap: 1rem; align-content: start; }
+  .cover :global(.phone-screen) { width: min(70vw, 240px); justify-self: center; }
+  .cover-text { display: flex; align-items: center; gap: 0.75rem; }
+  .cover-text h3 { font-size: var(--step-1); }
+  .how { font-size: var(--step--1); color: var(--ink-3); }
+  .cover-d { color: var(--ink-2); font-size: var(--step--1); }
+  .cover :global(.cover-icon) { width: 44px; height: 44px; border-radius: 22.5%; box-shadow: var(--shadow-1); flex: none; }
+  .faq-wrap { max-width: 50rem; }
+  .faq-title { font-size: var(--step-3); margin-bottom: 1.5rem; }
+</style>

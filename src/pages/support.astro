@@ -1,0 +1,140 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/sections/PageHero.astro';
+import Icon, { type IconName } from '../components/ui/Icon.astro';
+import Faq from '../components/sections/Faq.astro';
+import { APP, SITE } from '../config/site';
+import { graph, organization, website, mobileApp, webPage, breadcrumbs, faq } from '../lib/schema';
+
+const P = APP.price;
+const path = '/support/';
+const title = 'Quantum Support: Help, How-Tos and Contact';
+const description = 'Help with Quantum: open a disguised vault, change your passcode, set up a decoy, export your files, move to a new iPhone, restore a purchase, or contact us.';
+const crumbs = [{ name: 'Home', path: '/' }, { name: 'Support', path }];
+
+type Task = { id: string; icon: IconName; q: string; steps: string[] };
+const tasks: Task[] = [
+  { id: 'open', icon: 'calculator', q: 'Open the vault when Quantum looks like another app', steps: [
+    'In the calculator, type your passcode and press <b>=</b>.',
+    'In the notebook, weather or unit-converter cover, type your passcode into the search box and tap <b>Search</b>.',
+    'Or press and hold the calculator’s display, or a cover’s title, for one second to show the normal lock screen.',
+  ] },
+  { id: 'passcode', icon: 'lock', q: 'Change your passcode', steps: [
+    'Open your vault, then <span class="p">Settings › Lock › Change passcode</span>.',
+    'Choose a new 4-digit passcode. From then on, only the new one opens this vault.',
+  ] },
+  { id: 'decoy', icon: 'layers', q: 'Set up a decoy vault', steps: [
+    'In your main vault, open <span class="p">Settings › Protection › Decoy vault</span> and tap <b>Create decoy vault</b>.',
+    'Choose a passcode that’s different from your main one.',
+    'Lock Quantum, unlock with the decoy passcode and add a few ordinary items. <a href="/features/decoy-vault/">More about decoys</a>.',
+  ] },
+  { id: 'breakins', icon: 'camera', q: 'Turn on break-in photos', steps: [
+    'Open <span class="p">Settings › Protection › Break-in alerts</span> and turn on <b>Take a photo</b>.',
+    'Allow camera access when iOS asks. If you said no earlier, open the iPhone Settings app, go to <span class="p">Apps › Quantum</span> and turn on <b>Camera</b>.',
+  ] },
+  { id: 'disguise', icon: 'eyeoff', q: 'Change or switch off the disguise', steps: [
+    'Open <span class="p">Settings › Protection › Disguise</span>.',
+    'Pick an app icon, a cover icon, and what Quantum opens as. Switch every cover off to open straight to the lock screen.',
+  ] },
+  { id: 'export', icon: 'export', q: 'Export your files', steps: [
+    'Open <span class="p">Settings › Your data › Export</span>.',
+    'Choose everything, or only the photos, videos, documents or notes you want, then send them to Files, Photos or any app.',
+  ] },
+  { id: 'deleted', icon: 'trash', q: 'Get back something you deleted', steps: [
+    'Open <span class="p">Settings › Your data › Recently Deleted</span>.',
+    'Tap an item and choose <b>Put back</b>. Deleted items are erased for good after 30 days.',
+  ] },
+  { id: 'restore', icon: 'download', q: 'Restore Quantum Pro on a new device', steps: [
+    'Open Quantum and enter your passcode.',
+    'Tap <b>Restore</b> at the bottom of the purchase screen, using the same Apple Account you bought it with.',
+  ] },
+  { id: 'cancel', icon: 'ban', q: 'Cancel your subscription', steps: [
+    'Open the iPhone <b>Settings</b> app, tap your name, then <b>Subscriptions</b>.',
+    'Choose Quantum and cancel. Nothing in your vault is deleted. Refunds are handled by Apple at <a href="https://reportaproblem.apple.com" rel="noopener">reportaproblem.apple.com</a>.',
+  ] },
+  { id: 'erase', icon: 'flame', q: 'Erase a vault, or everything', steps: [
+    'Open <span class="p">Settings › Erase › Erase…</span>',
+    'Choose <b>Erase this vault</b> or <b>Erase everything</b>. This can’t be undone, so export anything you want to keep first.',
+  ] },
+];
+
+const trouble = [
+  { q: 'It says “Made on another device”', a: '<p>The vault was copied onto this device by a backup or a phone-to-phone transfer. A vault opens only on the device that made it, because part of its key never leaves that device, so no passcode works here. Export your files from Quantum on the old device and import them here. If the old device is gone, you can erase this locked copy and start a new vault. See <a href="/guides/move-photo-vault-to-new-iphone/">how to move a vault to a new iPhone</a>.</p>' },
+  { q: 'I forgot my passcode', a: '<p>Nobody can reset it, including us: there’s no backdoor and we hold no copy of your vault or its key. Without the passcode the contents can’t be recovered. To start again, tap <b>Forgot?</b> on the lock screen and choose <b>Erase everything</b>. See <a href="/guides/forgot-photo-vault-password/">what you can and can’t recover</a>.</p>' },
+  { q: 'Quantum says “Try again in…”', a: '<p>After the fifth wrong passcode in a row, Quantum makes you wait before the next try: 30 seconds, then 1, 5 and 15 minutes, then an hour. Wait it out, then enter the right passcode; that resets the count.</p>' },
+  { q: 'I can’t find Quantum on my Home Screen', a: '<p>If you hid it with iOS’s <b>Hide and Require Face ID</b>, it’s in the locked Hidden folder at the bottom of the App Library. If you gave it a custom name with Shortcuts, look for that name. Hidden apps don’t appear in search, so open the Hidden folder in the App Library and unlock it. You’ll also find them under <b>Settings › Apps › Hidden Apps</b>.</p>' },
+  { q: 'Break-in photos aren’t being taken', a: '<p>Check that <b>Take a photo</b> is on in <b>Settings › Protection › Break-in alerts</b>, and that Quantum is allowed to use the camera in the iPhone Settings app under <b>Apps › Quantum</b>. The first wrong passcode is never photographed, so a single typo doesn’t count.</p>' },
+];
+
+const faqs = [
+  { q: 'Is Quantum free?', a: `<p>No. Quantum needs Quantum Pro: ${P.monthlyLabel} a month after a ${P.trialDays}-day free trial, or ${P.lifetimeLabel} once for lifetime access (US prices). There is no free version and no ads.</p>` },
+  { q: 'Does Quantum upload my photos anywhere?', a: '<p>No. There is no account and no server. Your files are encrypted and stay on your device, Quantum works offline, and its App Store privacy label is “Data Not Collected”.</p>' },
+  { q: 'Why is there no Face ID?', a: '<p>Your passcode is part of the key that decrypts the vault, so a face or fingerprint can’t stand in for it, and nobody can open the vault by holding your iPhone up to your face.</p>' },
+  { q: 'Does my vault sync between my iPhone and iPad?', a: '<p>No. Each device keeps its own vault, and Quantum never syncs or uploads your files. (If iCloud Backup is on, your iPhone’s backup includes the vault’s encrypted files, which only that iPhone can open.) Quantum Pro, though, works on every device signed in to the same Apple Account.</p>' },
+  { q: 'Which devices does Quantum support?', a: `<p>iPhone and iPad with iOS or iPadOS ${APP.minOS} or later.</p>` },
+];
+
+const jsonLd = graph(organization(), website(), mobileApp(), webPage({ path, title, description }), breadcrumbs(crumbs), faq([...trouble, ...faqs], path));
+---
+
+<Base title={title} description={description} pageType="page" overHero themeColor="#120b2e" jsonLd={jsonLd}>
+  <PageHero crumbs={crumbs} eyebrow="Support" type="page" cta={false} palette="ocean" lede="Quick answers to the things people ask most, step-by-step help for every setting, and a real person on the other end of the email.">
+    <Fragment slot="title">How can we <span class="tint on-color">help</span>?</Fragment>
+    <a class="btn btn-glass mail" href={`mailto:${SITE.email}?subject=Quantum%20support`}><Icon name="mail" size={20} /> {SITE.email}</a>
+  </PageHero>
+
+  <section class="section" aria-labelledby="tasks-h">
+    <div class="container wide">
+      <header class="section-head">
+        <h2 id="tasks-h">How do I…</h2>
+        <p>Every path starts inside your vault, from the gear button at the top, unless it mentions the iPhone Settings app.</p>
+      </header>
+      <ul class="tasks">
+        {tasks.map((t) => (
+          <li id={t.id} class="card task">
+            <span class="card-ico"><Icon name={t.icon} /></span>
+            <h3>{t.q}</h3>
+            <ol>{t.steps.map((s) => <li set:html={s} />)}</ol>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section alt" aria-labelledby="trouble-h">
+    <div class="container faq-wrap">
+      <h2 id="trouble-h" class="faq-title">Something’s not right</h2>
+      <Faq items={trouble} group="trouble" />
+    </div>
+  </section>
+
+  <section class="section tight" aria-labelledby="faq-h">
+    <div class="container faq-wrap">
+      <h2 id="faq-h" class="faq-title">Before you buy</h2>
+      <Faq items={faqs} />
+    </div>
+  </section>
+
+  <section class="section tight" aria-labelledby="contact-h">
+    <div class="container">
+      <div class="limits contact">
+        <h2 id="contact-h">Still stuck?</h2>
+        <p>Email <a href={`mailto:${SITE.email}?subject=Quantum%20support`}>{SITE.email}</a> and tell us your device, iOS version and what you see. We read every message. Please never send your passcode or vault files: we can’t use them, and nobody should ask for them.</p>
+        <p class="faint">Looking for privacy details? Read the <a href="/privacy/">privacy policy</a>. Writing about Quantum? See the <a href="/press/">press kit</a>.</p>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .page-hero :global(.mail), .mail { margin-top: 1.6rem; gap: 0.55rem; }
+  .tasks { list-style: none; padding: 0; display: grid; gap: 1.1rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); }
+  .task { scroll-margin-top: calc(var(--header-h) + 1rem); }
+  .task h3 { font-size: var(--step-1); }
+  .task ol { margin-top: 0.7rem; padding-left: 1.2rem; display: grid; gap: 0.4rem; color: var(--ink-2); font-size: var(--step--1); line-height: 1.55; }
+  .task :global(.p) { font-weight: 650; color: var(--ink); white-space: normal; }
+  .task:target { outline: 2px solid var(--q-violet); outline-offset: 3px; }
+  .faq-wrap { max-width: 50rem; }
+  .faq-title { font-size: var(--step-3); margin-bottom: 1.5rem; }
+  .contact { max-width: 50rem; margin: 0 auto; }
+</style>

@@ -1,0 +1,752 @@
+---
+/**
+ * "How long would it take to crack this?" An honest brute-force calculator.
+ *
+ * - Runs entirely in the browser: no requests, no storage, and nothing the visitor enters is sent.
+ * - All maths is done in log10 space, and exact counts with BigInt, so 2²⁵⁶ or 95⁶⁴ never overflow.
+ * - The server renders the default answer (an AES-256 key at 10¹⁸ guesses a second), so a result
+ *   shows before the script runs. The script redraws an element only when its spoken text
+ *   (data-say) changes, so the first run leaves the server's markup alone.
+ * - Analytics: one `tool_use` event on the first interaction, never the inputs.
+ *
+ * The pure maths sits between the "maths" markers in the script so it can be tested in Node.
+ */
+const targets = [
+  { id: 'aes128', label: 'AES-128 key' },
+  { id: 'aes256', label: 'AES-256 key' },
+  { id: 'pin4', label: '4-digit PIN' },
+  { id: 'pin6', label: '6-digit PIN' },
+  { id: 'password', label: 'Password' },
+  { id: 'passphrase', label: 'Passphrase' },
+];
+const speeds = [
+  { exp: 9, name: 'One laptop', say: '1 billion' },
+  { exp: 12, name: 'A GPU rig', say: '1 trillion' },
+  { exp: 15, name: 'A large botnet', say: '1 quadrillion' },
+  { exp: 18, name: 'Every computer on Earth, generously', say: '1 quintillion' },
+];
+const sets = [
+  { size: 26, label: 'a–z', name: 'Lowercase a–z' },
+  { size: 26, label: 'A–Z', name: 'Uppercase A–Z' },
+  { size: 10, label: '0–9', name: 'Digits 0–9' },
+  { size: 33, label: 'Symbols', name: 'Symbols' },
+];
+const startTarget = 'aes256';
+const startSpeed = 18;
+---
+
+<div class="ct edge" data-crack-time data-hide-sticky>
+  <div class="ct-grid">
+    <div class="ct-controls">
+      <div class="group">
+        <p class="group-h" id="ct-what"><span class="n" aria-hidden="true">1</span>What’s being guessed</p>
+        <div class="seg" role="radiogroup" aria-labelledby="ct-what" data-group="target">
+          {targets.map((t) => (
+            <button type="button" role="radio" aria-checked={t.id === startTarget ? 'true' : 'false'} tabindex={t.id === startTarget ? 0 : -1} data-value={t.id}>{t.label}</button>
+          ))}
+        </div>
+
+        <div class="detail">
+          <p class="desc" data-desc="aes128" hidden>A random 128-bit key, the smallest size AES allows.</p>
+          <p class="desc" data-desc="aes256">A random 256-bit key, the size Quantum uses for every file.</p>
+          <p class="desc" data-desc="pin4" hidden>Any code from 0000 to 9999.</p>
+          <p class="desc" data-desc="pin6" hidden>Any code from 000000 to 999999.</p>
+          <div class="opt" data-desc="password" hidden>
+            <div class="slider">
+              <label for="ct-len">Length</label>
+              <output for="ct-len" class="slider-val"><span data-len-out>12</span> characters</output>
+              <input class="range" type="range" id="ct-len" min="4" max="64" step="1" value="12" aria-valuetext="12 characters" autocomplete="off" />
+            </div>
+            <fieldset class="sets">
+              <legend>Characters it can use</legend>
+              <div class="chips">
+                {sets.map((s) => (
+                  <label class="set">
+                    <input type="checkbox" checked data-set={s.size} aria-label={`${s.name}, ${s.size} characters`} autocomplete="off" />
+                    <span>{s.label}</span>
+                    <span class="set-n" aria-hidden="true">{s.size}</span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+            <p class="desc">Assumes every character was picked at random.</p>
+          </div>
+          <div class="opt" data-desc="passphrase" hidden>
+            <div class="slider">
+              <label for="ct-words">Words</label>
+              <output for="ct-words" class="slider-val"><span data-words-out>6</span> words</output>
+              <input class="range" type="range" id="ct-words" min="3" max="10" step="1" value="6" aria-valuetext="6 words" autocomplete="off" />
+            </div>
+            <p class="desc">Assumes each word was picked at random, for example with dice, from a 7,776-word Diceware list.</p>
+          </div>
+        </div>
+
+        <p class="space">
+          <span class="space-label">Search space</span>
+          <span class="space-val" data-space data-say="2 to the power of 256, about 1.16 times 10 to the power of 77 possibilities"><span aria-hidden="true">2<sup>256</sup> ≈ 1.16&nbsp;×&nbsp;10<sup>77</sup> possibilities</span><span class="sr-only">2 to the power of 256, about 1.16 times 10 to the power of 77 possibilities</span></span>
+          <span class="bits" data-bits data-say="256 bits"><span aria-hidden="true">256 bits</span><span class="sr-only">256 bits</span></span>
+        </p>
+      </div>
+
+      <div class="group">
+        <p class="group-h" id="ct-speed"><span class="n" aria-hidden="true">2</span>How fast the attacker guesses</p>
+        <div class="list" role="radiogroup" aria-labelledby="ct-speed" data-group="speed">
+          {speeds.map((s) => (
+            <button type="button" role="radio" class="row" aria-checked={s.exp === startSpeed ? 'true' : 'false'} tabindex={s.exp === startSpeed ? 0 : -1} data-value={String(s.exp)} aria-label={`${s.name}, ${s.say} guesses a second`}>
+              <span class="row-name">{s.name}</span>
+              <span class="row-rate" aria-hidden="true">10<sup>{s.exp}</sup>/s</span>
+              <svg class="check" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5 8 14l7.5-8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+            </button>
+          ))}
+          <button type="button" role="radio" class="row" aria-checked="false" tabindex="-1" data-value="custom" aria-label="Custom speed">
+            <span class="row-name">Custom</span>
+            <span class="row-rate" aria-hidden="true" data-custom-rate>Any speed</span>
+            <svg class="check" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5 8 14l7.5-8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+          </button>
+        </div>
+        <div class="custom" data-custom hidden>
+          <label for="ct-custom">Guesses a second</label>
+          <input class="field" id="ct-custom" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" aria-describedby="ct-custom-help" />
+          <p class="hint" id="ct-custom-help" data-custom-help aria-live="polite">Plain numbers or powers of ten, like 250000, 2e12 or 10^20.</p>
+        </div>
+      </div>
+
+      <div class="group">
+        <p class="group-h" id="ct-more"><span class="n" aria-hidden="true">3</span>Defenses and what-ifs</p>
+        <div class="list" role="group" aria-labelledby="ct-more">
+          <div class="sw-row">
+            <div class="sw-text">
+              <label for="ct-stretch">Stretched with PBKDF2-SHA256, 600,000 rounds</label>
+              <span class="sw-note" id="ct-stretch-note">
+                <span data-stretch-note="on" hidden>Each guess first runs 600,000 rounds of HMAC-SHA256, so the attacker guesses 600,000 times more slowly.</span>
+                <span data-stretch-note="off">Raw AES keys aren’t stretched: they’re random already, so attackers guess the key itself.</span>
+              </span>
+            </div>
+            <span class="sw">
+              <input type="checkbox" role="switch" id="ct-stretch" aria-describedby="ct-stretch-note" autocomplete="off" disabled />
+              <span class="sw-track" aria-hidden="true"><span class="sw-thumb"></span></span>
+            </span>
+          </div>
+          <div class="sw-row">
+            <div class="sw-text">
+              <label for="ct-quantum">Quantum computer (Grover’s algorithm)</label>
+              <span class="sw-note" id="ct-quantum-note">Adds a theoretical quantum attacker, who needs about √N steps to search N possibilities.</span>
+            </div>
+            <span class="sw">
+              <input type="checkbox" role="switch" id="ct-quantum" aria-describedby="ct-quantum-note" autocomplete="off" />
+              <span class="sw-track" aria-hidden="true"><span class="sw-thumb"></span></span>
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ct-result">
+      <div class="r-card">
+        <output class="r-live" data-live aria-live="polite" aria-atomic="true">
+          <span class="r-block">
+            <span class="r-label">Expected time to find it</span>
+            <span class="big" data-time data-say="1.8 times 10 to the power of 51 years"><span aria-hidden="true">1.8&nbsp;×&nbsp;10<sup>51</sup><span class="unit">&nbsp;years</span></span><span class="sr-only">1.8 times 10 to the power of 51 years</span></span>
+            <span class="r-context" data-context data-say="about 10 to the power of 41 times the age of the universe"><span aria-hidden="true">about 10<sup>41</sup> times the age of the universe</span><span class="sr-only">about 10 to the power of 41 times the age of the universe</span></span>
+          </span>
+          <span class="r-block r-quantum" data-q hidden>
+            <span class="r-label">With a quantum computer, in theory</span>
+            <span class="big q-big" data-qtime></span>
+            <span class="r-context" data-qcontext></span>
+          </span>
+        </output>
+
+        <dl class="r-work">
+          <div><dt>Average guesses</dt><dd data-avg data-say="5.8 times 10 to the power of 76"><span aria-hidden="true">5.8&nbsp;×&nbsp;10<sup>76</sup></span><span class="sr-only">5.8 times 10 to the power of 76</span></dd></div>
+          <div><dt>Guess rate</dt><dd data-rate data-say="10 to the power of 18 a second"><span aria-hidden="true">10<sup>18</sup> a second</span><span class="sr-only">10 to the power of 18 a second</span></dd></div>
+          <div data-q-row hidden><dt>Grover steps (√N)</dt><dd data-steps></dd></div>
+        </dl>
+
+        <p class="caveat" data-caveat hidden><strong>Theory only.</strong> Grover’s algorithm needs error-corrected quantum computers far beyond today’s, and it parallelizes poorly: its steps must run one after another. This assumes each step is as fast as one guess above, which is generous. NIST says it will likely give “little or no advantage” against AES.</p>
+      </div>
+
+      <div class="note">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.25" fill="none" stroke="currentColor" stroke-width="1.6" /><path d="M10 9v5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" /><circle cx="10" cy="6.3" r="1.05" fill="currentColor" /></svg>
+        <p data-note="aes"><strong>In practice,</strong> nobody attacks <span data-aes-name>AES-256</span> head-on. Attacks go after the password, the device or the person. <a href="/learn/aes-256-encryption/">AES-256, explained</a></p>
+        <p data-note="pin" hidden><strong>In practice,</strong> real attackers rarely brute-force; they try common PINs first, so a PIN a person chose falls far faster than this. And many apps limit guesses: Quantum, for example, makes you wait up to an hour between wrong passcodes after the fifth. <a href="/security/">How Quantum protects its passcode</a></p>
+        <p data-note="password" hidden><strong>In practice,</strong> real attackers rarely brute-force; they guess common passwords first, so a human-chosen password falls far faster than this. And many apps limit guesses: Quantum, for example, makes you wait up to an hour between wrong passcodes after the fifth. <a href="/security/">How Quantum protects its passcode</a></p>
+        <p data-note="passphrase" hidden><strong>In practice,</strong> real attackers rarely brute-force; they guess common phrases first, so a phrase a person chose falls far faster than this. And many apps limit guesses: Quantum, for example, makes you wait up to an hour between wrong passcodes after the fifth. <a href="/security/">How Quantum protects its passcode</a></p>
+      </div>
+    </div>
+  </div>
+  <noscript><p class="nojs">Changing the inputs needs JavaScript. The answer shown is for a random AES-256 key at 10<sup>18</sup> guesses a second.</p></noscript>
+</div>
+
+<style>
+  .ct {
+    --track: color-mix(in srgb, var(--ink) 6%, var(--surface));
+    --thumb: var(--surface);
+    --thumb-shadow: 0 1px 2px rgb(16 12 40 / 0.14), 0 3px 10px -2px rgb(16 12 40 / 0.12);
+    --sw-off: color-mix(in srgb, var(--ink) 15%, var(--surface));
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--r-xl);
+    box-shadow: var(--shadow-2);
+    padding: clamp(0.9rem, 0.4rem + 2.2vw, 2rem);
+  }
+  @media (prefers-color-scheme: dark) {
+    .ct {
+      --track: color-mix(in srgb, var(--ink) 7%, var(--surface));
+      --thumb: color-mix(in srgb, var(--ink) 17%, var(--surface));
+      --thumb-shadow: 0 1px 2px rgb(0 0 0 / 0.5);
+      --sw-off: color-mix(in srgb, var(--ink) 22%, var(--surface));
+    }
+  }
+  .ct [hidden] { display: none !important; }
+
+  .ct-grid { display: grid; gap: clamp(1.75rem, 1rem + 2.5vw, 2.75rem); }
+  @media (min-width: 920px) {
+    .ct-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
+  }
+  @media (min-width: 920px) and (min-height: 700px) {
+    .ct-result { position: sticky; top: calc(var(--header-h) + 1rem); }
+  }
+
+  /* ---- Controls ---- */
+  .ct-controls { display: grid; gap: 1.75rem; min-width: 0; }
+  .group { min-width: 0; }
+  .group-h { display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.75rem; font-weight: 720; font-size: var(--step-0); letter-spacing: -0.012em; line-height: 1.3; }
+  .n { display: inline-grid; place-items: center; flex: none; width: 1.55rem; height: 1.55rem; border-radius: 8px; background: var(--q-grad); color: #fff; font-size: 0.8rem; font-weight: 800; box-shadow: 0 6px 14px -8px rgb(124 58 237 / 0.8); }
+
+  /* Segmented control: iOS track with a raised thumb on the chosen segment */
+  .seg { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3px; padding: 3px; border-radius: 15px; background: var(--track); }
+  @media (max-width: 379px) { .seg { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .seg button { min-height: 44px; padding: 0.45rem 0.35rem; border-radius: 12px; font-size: var(--step--1); font-weight: 640; line-height: 1.2; color: var(--ink-2); transition: background-color var(--dur-1) var(--ease-out), color var(--dur-1), box-shadow var(--dur-1); -webkit-tap-highlight-color: transparent; }
+  .seg button:hover { color: var(--ink); }
+  .seg button[aria-checked='true'] { background: var(--thumb); color: var(--ink); box-shadow: var(--thumb-shadow); }
+  .seg button:focus-visible { outline-offset: 1px; border-radius: 12px; }
+
+  .detail { margin-top: 0.85rem; }
+  .desc { color: var(--ink-2); font-size: var(--step--1); line-height: 1.5; }
+  .opt { display: grid; }
+  .opt > .desc { margin-top: 0.7rem; }
+
+  .slider { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 0.15rem 1rem; }
+  .slider label { font-size: var(--step--1); font-weight: 650; }
+  .slider-val { font-size: var(--step--1); font-weight: 720; font-variant-numeric: tabular-nums; }
+  .range { grid-column: 1 / -1; width: 100%; height: 30px; margin: 0; accent-color: var(--q-violet); cursor: pointer; }
+  .range:focus-visible { outline-offset: 2px; border-radius: 8px; }
+
+  .sets { min-width: 0; margin: 0.8rem 0 0; padding: 0; border: 0; }
+  .sets legend { padding: 0; margin-bottom: 0.5rem; font-size: var(--step--1); font-weight: 650; }
+  .chips { display: grid; grid-template-columns: repeat(auto-fill, minmax(6.4rem, 1fr)); gap: 0.45rem; }
+  .set { display: flex; align-items: center; gap: 0.5rem; min-height: 44px; padding: 0.4rem 0.75rem 0.4rem 0.65rem; border-radius: 12px; border: 1px solid var(--line-strong); background: var(--surface); font-size: var(--step--1); font-weight: 650; cursor: pointer; transition: border-color var(--dur-1), background-color var(--dur-1); -webkit-tap-highlight-color: transparent; }
+  .set:has(input:checked) { border-color: color-mix(in srgb, var(--q-violet) 50%, var(--line-strong)); background: color-mix(in srgb, var(--q-violet) 9%, var(--surface)); }
+  .set:has(input:focus-visible) { outline: 2.5px solid var(--q-violet); outline-offset: 2px; }
+  .set input { flex: none; width: 1.05rem; height: 1.05rem; margin: 0; accent-color: var(--q-violet); cursor: pointer; }
+  .set input:focus-visible { outline: none; }
+  .set-n { margin-left: auto; font-size: 0.75rem; font-weight: 700; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+
+  .space { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.2rem 0.7rem; min-height: 4.4rem; margin-top: 0.9rem; padding: 0.7rem 0.9rem; border-radius: 12px; background: var(--track); font-variant-numeric: tabular-nums; }
+  .space-label { width: 100%; font-size: var(--step--2); font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-3); }
+  .space-val { font-weight: 680; }
+  .bits { font-size: var(--step--1); color: var(--ink-3); }
+  .space :global(sup) { font-size: 0.7em; }
+
+  /* Grouped list (iOS Settings style) */
+  .list { overflow: hidden; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); }
+  .row { display: flex; align-items: center; gap: 0.75rem; width: 100%; min-height: 50px; padding: 0.7rem 0.95rem; text-align: left; font-size: var(--step--1); font-weight: 620; line-height: 1.3; transition: background-color var(--dur-1); -webkit-tap-highlight-color: transparent; }
+  .row + .row { border-top: 1px solid var(--line); }
+  .row:hover { background: color-mix(in srgb, var(--ink) 3%, transparent); }
+  .row[aria-checked='true'] { background: color-mix(in srgb, var(--q-violet) 8%, transparent); }
+  .row:focus-visible { outline-offset: -3px; border-radius: 14px; }
+  .row-name { flex: 1; min-width: 0; }
+  .row-rate { color: var(--ink-3); font-weight: 650; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .row-rate :global(sup) { font-size: 0.7em; }
+  .check { flex: none; width: 18px; height: 18px; color: var(--q-violet); opacity: 0; transition: opacity var(--dur-1); }
+  .row[aria-checked='true'] .check { opacity: 1; }
+
+  .custom { display: grid; gap: 0.4rem; margin-top: 0.75rem; }
+  .custom label { font-size: var(--step--1); font-weight: 650; }
+  .field { width: 100%; min-height: 46px; padding: 0.6rem 0.9rem; border-radius: 12px; border: 1px solid var(--line-strong); background: var(--track); font-size: 1rem; font-variant-numeric: tabular-nums; }
+  .field:focus-visible { outline-offset: 2px; border-radius: 12px; }
+  .field[aria-invalid='true'] { border-color: var(--danger); }
+  .hint { font-size: 0.82rem; line-height: 1.45; color: var(--ink-3); }
+  .hint.bad { color: var(--danger); }
+
+  .sw-row { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.85rem 0.95rem; }
+  .sw-row + .sw-row { border-top: 1px solid var(--line); }
+  .sw-text { display: grid; gap: 0.2rem; min-width: 0; }
+  .sw-text label { font-size: var(--step--1); font-weight: 650; line-height: 1.3; cursor: pointer; }
+  .sw-row:has(input:disabled) label { color: var(--ink-3); cursor: default; }
+  .sw-note { font-size: 0.82rem; line-height: 1.45; color: var(--ink-3); }
+  .sw { position: relative; flex: none; width: 51px; height: 31px; }
+  .sw input { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+  .sw input:disabled { cursor: not-allowed; }
+  .sw-track { position: absolute; inset: 0; border-radius: var(--r-full); background: var(--sw-off); transition: background-color var(--dur-2) var(--ease-out); }
+  .sw-thumb { position: absolute; top: 2px; left: 2px; width: 27px; height: 27px; border-radius: 50%; background: #fff; box-shadow: 0 3px 8px rgb(0 0 0 / 0.15), 0 1px 1px rgb(0 0 0 / 0.16); transition: transform var(--dur-2) var(--spring); }
+  .sw input:checked + .sw-track { background: var(--q-violet); }
+  .sw input:checked + .sw-track .sw-thumb { transform: translateX(20px); }
+  .sw input:focus-visible + .sw-track { outline: 2.5px solid var(--q-violet); outline-offset: 3px; }
+  .sw input:disabled + .sw-track { opacity: 0.4; }
+
+  /* ---- Result ---- */
+  .ct-result { display: grid; gap: 1rem; align-content: start; min-width: 0; container-type: inline-size; }
+  .r-card { overflow: hidden; padding: clamp(1.15rem, 0.8rem + 1.5vw, 1.75rem); border-radius: var(--r-l); border: 1px solid var(--line); background: radial-gradient(120% 90% at 0% 0%, color-mix(in srgb, var(--q-violet) 13%, transparent), transparent 62%), radial-gradient(110% 90% at 100% 100%, color-mix(in srgb, var(--q-cyan) 11%, transparent), transparent 60%), var(--surface-2); }
+  .r-live { display: grid; gap: 1.25rem; }
+  .r-block { display: grid; gap: 0.45rem; min-width: 0; container-type: inline-size; }
+  .r-quantum { padding-top: 1.15rem; border-top: 1px solid var(--line); }
+  @container (min-width: 36rem) {
+    .r-live.has-q { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .has-q .r-quantum { padding: 0 0 0 1.25rem; border-top: 0; border-left: 1px solid var(--line); }
+  }
+  .r-label { font-size: var(--step--2); font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-3); }
+  .big { width: fit-content; max-width: 100%; font-family: var(--font-display); font-size: clamp(1.9rem, 15cqi, 4.6rem); font-weight: 820; letter-spacing: -0.045em; line-height: 1.08; white-space: nowrap; font-variant-numeric: tabular-nums; background: var(--q-grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .big :global(sup) { font-size: 0.5em; vertical-align: super; line-height: 0; letter-spacing: -0.01em; }
+  .big :global(.unit) { font-size: 0.42em; font-weight: 750; letter-spacing: -0.015em; }
+  .q-big { font-size: clamp(1.6rem, 11cqi, 3.2rem); }
+  .r-context { min-height: calc(2 * 1.45em); font-size: var(--step--1); line-height: 1.45; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+  .r-context :global(sup) { font-size: 0.7em; }
+
+  .r-work { display: grid; gap: 0.4rem; margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid var(--line); font-size: var(--step--1); }
+  .r-work > div { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
+  .r-work dt { color: var(--ink-3); }
+  .r-work dd { margin: 0; font-weight: 660; text-align: right; font-variant-numeric: tabular-nums; }
+  .r-work :global(sup) { font-size: 0.7em; }
+  .caveat { margin-top: 1rem; font-size: 0.84rem; line-height: 1.5; color: var(--ink-2); }
+  .caveat strong { color: var(--ink); }
+
+  .note { display: flex; gap: 0.75rem; padding: 1rem 1.1rem; border-radius: var(--r-m); border: 1px solid var(--line); background: var(--surface-2); font-size: var(--step--1); line-height: 1.55; color: var(--ink-2); }
+  .note svg { flex: none; width: 20px; height: 20px; margin-top: 0.1rem; color: var(--q-violet); }
+  .note strong { color: var(--ink); }
+  .note a { font-weight: 650; }
+
+  .nojs { margin-top: 1rem; font-size: var(--step--1); color: var(--ink-3); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .seg button, .row, .set, .check, .sw-track, .sw-thumb { transition: none; }
+  }
+</style>
+
+<script>
+  // ---- maths: pure functions, no DOM. Everything is in log10, exact counts in BigInt. ----
+  type Tok = string | { sup: string } | { unit: string };
+  interface Rich { toks: Tok[]; say: string }
+  type Kind = 'instant' | 'short' | 'years' | 'sci';
+  interface Dur extends Rich { kind: Kind }
+  type Target = 'aes128' | 'aes256' | 'pin4' | 'pin6' | 'password' | 'passphrase';
+  interface State {
+    target: Target;
+    length: number;
+    /** Size of the password's character set (sum of the ticked sets). */
+    charset: number;
+    words: number;
+    /** log10 of a preset's guesses a second, or 'custom'. */
+    speed: number | 'custom';
+    customLog: number;
+    stretch: boolean;
+    quantum: boolean;
+  }
+
+  const LOG2 = Math.log10(2);
+  const LOG_YEAR = Math.log10(365.25 * 86400);
+  const LOG_UNIVERSE = Math.log10(13.8e9);
+  const STRETCH_ROUNDS = 600_000;
+  const LOG_STRETCH = Math.log10(STRETCH_ROUNDS);
+  const DICEWARE_WORDS = 7776;
+  /** Custom speeds outside this range (log10 of guesses a second) are refused. */
+  const RATE_MIN = -12;
+  const RATE_MAX = 60;
+  const NB = ' ';
+  const TIMES = `${NB}×${NB}`;
+  const f2 = new Intl.NumberFormat('en-US', { maximumSignificantDigits: 2 });
+  const f3 = new Intl.NumberFormat('en-US', { maximumSignificantDigits: 3 });
+  const fInt = new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 });
+  const UNITS: [number, string, string, number][] = [
+    [1, 'second', 'seconds', 60],
+    [60, 'minute', 'minutes', 60],
+    [3600, 'hour', 'hours', 24],
+    [86400, 'day', 'days', 365],
+  ];
+  const TINY: [number, string][] = [[-3, 'millisecond'], [-6, 'microsecond'], [-9, 'nanosecond']];
+
+  const sig = (x: number, d: number) => Number(x.toPrecision(d));
+  const text = (s: string): Rich => ({ toks: [s], say: s });
+  const supText = (e: number) => (e < 0 ? `−${-e}` : String(e));
+  const supSay = (e: number) => (e < 0 ? `minus ${-e}` : String(e));
+  const flat = (toks: Tok[]): Tok[] => toks.map((t) => (typeof t === 'object' && 'unit' in t ? NB + t.unit : t));
+
+  /** m × 10^e with d significant figures, from a log10 value. */
+  function sci(log: number, d: number): Rich {
+    let e = Math.floor(log);
+    let m = sig(10 ** (log - e), d);
+    if (m >= 10) { m = sig(m / 10, d); e += 1; }
+    return { toks: [`${m}${TIMES}10`, { sup: supText(e) }], say: `${m} times 10 to the power of ${supSay(e)}` };
+  }
+
+  /** base^power, exactly below 10¹³, otherwise to three significant figures from the exact digits. */
+  function possibilities(base: number, power: number): Rich {
+    const b = fInt.format(base);
+    const head: Tok[] = [b, { sup: String(power) }];
+    const said = `${b} to the power of ${power}`;
+    const digits = (BigInt(base) ** BigInt(power)).toString();
+    if (digits.length <= 13) {
+      const v = fInt.format(Number(digits));
+      return { toks: [...head, ` = ${v}`], say: `${said}, ${v}` };
+    }
+    let lead = Math.round(Number(digits.slice(0, 4)) / 10);
+    let e = digits.length - 1;
+    if (lead >= 1000) { lead = 100; e += 1; }
+    const m = lead / 100;
+    return { toks: [...head, ` ≈ ${m}${TIMES}10`, { sup: String(e) }], say: `${said}, about ${m} times 10 to the power of ${e}` };
+  }
+
+  function bits(power: number, base: number): Rich {
+    const b = power * Math.log2(base);
+    if (Math.abs(b - Math.round(b)) < 1e-9) return text(`${Math.round(b)} bits`);
+    return { toks: [`≈ ${b.toFixed(1)} bits`], say: `about ${b.toFixed(1)} bits` };
+  }
+
+  /** A count (average guesses, Grover steps): plain below a million, m × 10^e above. */
+  function count(log: number): Rich {
+    return log < 6 ? text(f3.format(10 ** log)) : sci(log, 2);
+  }
+
+  /** Guesses a second. Exact powers of ten stay as 10ⁿ. */
+  function rate(log: number): Rich {
+    const n = Math.round(log);
+    if (Math.abs(log - n) < 1e-9) {
+      if (n >= 0 && n <= 5) return text(fInt.format(10 ** n));
+      return { toks: ['10', { sup: supText(n) }], say: `10 to the power of ${supSay(n)}` };
+    }
+    if (log >= 6 || log < -3) return sci(log, 3);
+    const v = 10 ** log;
+    return text(v >= 1000 ? fInt.format(v) : f3.format(v));
+  }
+
+  /** Seconds (as log10) → "Instantly", "3 seconds", "8,600 years" or "1.8 × 10⁵¹ years". */
+  function duration(logSec: number): Dur {
+    if (logSec < 0) return { toks: ['Instantly'], say: 'Instantly', kind: 'instant' };
+    if (logSec < LOG_YEAR) {
+      const t = 10 ** logSec;
+      for (const [secs, one, many, next] of UNITS) {
+        // Reaching a bigger unit means the smaller one rounded up to it, so 59.6 seconds is "1 minute", not "0.99 minutes".
+        const v = Math.max(1, sig(t / secs, 2));
+        if (v < next) {
+          const u = v === 1 ? one : many;
+          return { toks: [f2.format(v), { unit: u }], say: `${f2.format(v)} ${u}`, kind: 'short' };
+        }
+      }
+    }
+    const ly = logSec - LOG_YEAR;
+    if (ly < 6) {
+      const v = Math.max(1, sig(10 ** ly, 2));
+      if (v < 1e6) {
+        const u = v === 1 ? 'year' : 'years';
+        return { toks: [f2.format(v), { unit: u }], say: `${f2.format(v)} ${u}`, kind: 'years' };
+      }
+    }
+    const n = sci(ly, 2);
+    return { toks: [...n.toks, { unit: 'years' }], say: `${n.say} years`, kind: 'sci' };
+  }
+
+  /** How far under a second. */
+  function subSecond(logSec: number): Rich {
+    for (let i = 0; i < TINY.length; i++) {
+      const [p, name] = TINY[i];
+      if (logSec < p) continue;
+      const v = sig(10 ** (logSec - p), 2);
+      if (v >= 1000) return text(i === 0 ? 'just under a second' : `about 1 ${TINY[i - 1][1]}`);
+      return text(`about ${f2.format(v)} ${name}${v === 1 ? '' : 's'}`);
+    }
+    return text('less than a billionth of a second');
+  }
+
+  /** Years (as log10) against the age of the universe, 13.8 billion years. */
+  function universe(ly: number): Rich {
+    const r = ly - LOG_UNIVERSE;
+    const tail = ' times the age of the universe';
+    if (r >= 6) {
+      let e = Math.floor(r);
+      let m = Math.round(10 ** (r - e));
+      if (m >= 10) { m = 1; e += 1; }
+      return m === 1
+        ? { toks: ['about 10', { sup: String(e) }, tail], say: `about 10 to the power of ${e}${tail}` }
+        : { toks: [`about ${m}${TIMES}10`, { sup: String(e) }, tail], say: `about ${m} times 10 to the power of ${e}${tail}` };
+    }
+    const x = 10 ** r;
+    if (x >= 1.5) return text(`about ${f2.format(x)}${tail}`);
+    if (x > 1 / 1.5) return text('about the age of the universe');
+    if (x >= 0.1) return text(`about ${f2.format(x * 100)}% of the age of the universe`);
+    const parts = f2.format(1 / x);
+    return { toks: [`about 1/${parts} of the age of the universe`], say: `about one ${parts}th of the age of the universe` };
+  }
+
+  /** The line under a time: a sub-second figure, the worst case, or the universe comparison. */
+  function context(d: Dur, logSec: number, quantum: boolean): Rich {
+    if (d.kind === 'instant') return subSecond(logSec);
+    if (d.kind === 'sci') return universe(logSec - LOG_YEAR);
+    if (quantum) return text('on a quantum computer that doesn’t exist yet');
+    const worst = duration(logSec + LOG2);
+    return { toks: ['or up to ', ...flat(worst.toks), ' if it’s the last one tried'], say: `or up to ${worst.say} if it’s the last one tried` };
+  }
+
+  function searchSpace(s: State): { base: number; power: number } {
+    switch (s.target) {
+      case 'aes128': return { base: 2, power: 128 };
+      case 'aes256': return { base: 2, power: 256 };
+      case 'pin4': return { base: 10, power: 4 };
+      case 'pin6': return { base: 10, power: 6 };
+      case 'password': return { base: s.charset, power: s.length };
+      case 'passphrase': return { base: DICEWARE_WORDS, power: s.words };
+    }
+  }
+
+  /** Expected time = half the possibilities ÷ guesses a second; Grover needs about √N steps. */
+  function crack(s: State) {
+    const { base, power } = searchSpace(s);
+    const isKey = s.target === 'aes128' || s.target === 'aes256';
+    const stretched = s.stretch && !isKey;
+    const logN = power * Math.log10(base);
+    const logRate = (s.speed === 'custom' ? s.customLog : s.speed) - (stretched ? LOG_STRETCH : 0);
+    return {
+      base, power, isKey, stretched, logN, logRate,
+      logAvg: logN - LOG2,
+      logSec: logN - LOG2 - logRate,
+      logSteps: logN / 2,
+      logQSec: logN / 2 - logRate,
+    };
+  }
+
+  /** "250000", "2e12", "10^20", "2×10^12", "5 billion" → log10, or null. */
+  function parseRate(raw: string): number | null {
+    const s = raw.toLowerCase().replace(/[\s,_]/g, '').replace(/(guesses)?(\/s|\/sec|persecond|asecond)$/, '');
+    const words: Record<string, number> = { thousand: 3, million: 6, billion: 9, trillion: 12, quadrillion: 15, quintillion: 18 };
+    let m: RegExpMatchArray | null;
+    let log: number | null = null;
+    if ((m = s.match(/^(\d*\.?\d+)(?:e([+-]?\d+))?$/))) log = Math.log10(Number(m[1])) + Number(m[2] ?? 0);
+    else if ((m = s.match(/^(?:(\d*\.?\d+)[x×*])?10(?:\^|\*\*)([+-]?\d+(?:\.\d+)?)$/))) log = Math.log10(Number(m[1] ?? 1)) + Number(m[2]);
+    else if ((m = s.match(/^(\d*\.?\d+)(thousand|million|billion|trillion|quadrillion|quintillion)$/))) log = Math.log10(Number(m[1])) + words[m[2]];
+    return log !== null && Number.isFinite(log) ? log : null;
+  }
+  // ---- end maths ----
+
+  const root = document.querySelector<HTMLElement>('[data-crack-time]');
+  if (root) init(root);
+
+  function init(root: HTMLElement) {
+    const $ = <T extends HTMLElement = HTMLElement>(sel: string) => root.querySelector<T>(sel)!;
+    const $$ = <T extends HTMLElement = HTMLElement>(sel: string) => [...root.querySelectorAll<T>(sel)];
+
+    const targetGroup = $('[data-group="target"]');
+    const speedGroup = $('[data-group="speed"]');
+    const descs = $$('[data-desc]');
+    const lenInput = $<HTMLInputElement>('#ct-len');
+    const wordsInput = $<HTMLInputElement>('#ct-words');
+    const setInputs = $$<HTMLInputElement>('[data-set]');
+    const customWrap = $('[data-custom]');
+    const customInput = $<HTMLInputElement>('#ct-custom');
+    const customHelp = $('[data-custom-help]');
+    const customRate = $('[data-custom-rate]');
+    const stretchInput = $<HTMLInputElement>('#ct-stretch');
+    const quantumInput = $<HTMLInputElement>('#ct-quantum');
+    const live = $('[data-live]');
+    const qParts = $$('[data-q], [data-q-row], [data-caveat]');
+    const notes = $$('[data-note]');
+    const out = {
+      len: $('[data-len-out]'), words: $('[data-words-out]'), space: $('[data-space]'), bits: $('[data-bits]'),
+      time: $('[data-time]'), context: $('[data-context]'), avg: $('[data-avg]'), rate: $('[data-rate]'),
+      qtime: $('[data-qtime]'), qcontext: $('[data-qcontext]'), steps: $('[data-steps]'), aes: $('[data-aes-name]'),
+      stretchOn: $('[data-stretch-note="on"]'), stretchOff: $('[data-stretch-note="off"]'),
+    };
+    const hintText = customHelp.textContent ?? '';
+
+    const chosen = (group: HTMLElement) => group.querySelector<HTMLElement>('[aria-checked="true"]')?.dataset.value;
+    const charset = () => setInputs.reduce((n, c) => n + (c.checked ? Number(c.dataset.set) : 0), 0);
+    const speedOf = (v?: string): number | 'custom' => (v === 'custom' ? 'custom' : Number(v ?? 18));
+
+    let stretchWanted = false;
+    let lastGood = '';
+    const state: State = {
+      target: (chosen(targetGroup) ?? 'aes256') as Target,
+      length: Number(lenInput.value),
+      charset: charset(),
+      words: Number(wordsInput.value),
+      speed: speedOf(chosen(speedGroup)),
+      customLog: 18,
+      stretch: false,
+      quantum: quantumInput.checked,
+    };
+
+    // One analytics event per page view, on first use. It never carries what was entered.
+    let used = false;
+    const touched = () => {
+      if (used) return;
+      used = true;
+      (window as unknown as { qtrack?: (event: string, props?: Record<string, string>) => void }).qtrack?.('tool_use', { tool: 'crack-time' });
+    };
+
+    /** Redraws an element only when its spoken text changes, so unchanged results aren't re-announced. */
+    function draw(el: HTMLElement, r: Rich) {
+      if (el.dataset.say === r.say) return;
+      el.dataset.say = r.say;
+      const vis = document.createElement('span');
+      vis.setAttribute('aria-hidden', 'true');
+      for (const t of r.toks) {
+        if (typeof t === 'string') vis.append(t);
+        else {
+          const el2 = document.createElement('sup' in t ? 'sup' : 'span');
+          if ('sup' in t) el2.textContent = t.sup;
+          else { el2.className = 'unit'; el2.textContent = NB + t.unit; }
+          vis.append(el2);
+        }
+      }
+      const sr = document.createElement('span');
+      sr.className = 'sr-only';
+      sr.textContent = r.say;
+      el.replaceChildren(vis, sr);
+    }
+    const join = (r: Rich, tail: string): Rich => ({ toks: [...r.toks, tail], say: r.say + tail });
+
+    function render() {
+      const r = crack(state);
+      for (const el of descs) el.hidden = el.dataset.desc !== state.target;
+      const noteKind = r.isKey ? 'aes' : state.target === 'pin4' || state.target === 'pin6' ? 'pin' : state.target;
+      for (const el of notes) el.hidden = el.dataset.note !== noteKind;
+      if (r.isKey) out.aes.textContent = state.target === 'aes128' ? 'AES-128' : 'AES-256';
+
+      // Stretching applies to secrets people choose, not to random keys.
+      stretchInput.disabled = r.isKey;
+      stretchInput.checked = !r.isKey && stretchWanted;
+      out.stretchOn.hidden = r.isKey;
+      out.stretchOff.hidden = !r.isKey;
+
+      customWrap.hidden = state.speed !== 'custom';
+      if (lastGood) draw(customRate, join(rate(state.customLog), '/s'));
+      out.len.textContent = String(state.length);
+      out.words.textContent = String(state.words);
+
+      draw(out.space, join(possibilities(r.base, r.power), ' possibilities'));
+      draw(out.bits, bits(r.power, r.base));
+
+      const d = duration(r.logSec);
+      draw(out.time, d);
+      draw(out.context, context(d, r.logSec, false));
+      draw(out.avg, count(r.logAvg));
+      draw(out.rate, join(rate(r.logRate), r.stretched ? ' a second, stretched' : ' a second'));
+
+      for (const el of qParts) el.hidden = !state.quantum;
+      live.classList.toggle('has-q', state.quantum);
+      if (state.quantum) {
+        const q = duration(r.logQSec);
+        draw(out.qtime, q);
+        draw(out.qcontext, context(q, r.logQSec, true));
+        draw(out.steps, count(r.logSteps));
+      }
+    }
+
+    /** ARIA radio group: roving tabindex, arrow keys move and select, Home/End jump. */
+    function radioGroup(group: HTMLElement, onPick: (value: string) => void) {
+      const items = [...group.querySelectorAll<HTMLButtonElement>('[role="radio"]')];
+      const pick = (btn: HTMLButtonElement, focus: boolean) => {
+        for (const b of items) {
+          const on = b === btn;
+          b.setAttribute('aria-checked', String(on));
+          b.tabIndex = on ? 0 : -1;
+        }
+        if (focus) btn.focus();
+        touched();
+        onPick(btn.dataset.value ?? '');
+      };
+      group.addEventListener('click', (e) => {
+        const btn = (e.target as Element).closest<HTMLButtonElement>('[role="radio"]');
+        if (btn) pick(btn, false);
+      });
+      group.addEventListener('keydown', (e) => {
+        const i = items.indexOf(document.activeElement as HTMLButtonElement);
+        if (i < 0) return;
+        const moves: Record<string, number> = { ArrowRight: i + 1, ArrowDown: i + 1, ArrowLeft: i - 1, ArrowUp: i - 1, Home: 0, End: items.length - 1 };
+        const next = moves[e.key];
+        if (next === undefined) return;
+        e.preventDefault();
+        pick(items[(next + items.length) % items.length], true);
+      });
+    }
+
+    radioGroup(targetGroup, (v) => {
+      state.target = v as Target;
+      render();
+    });
+
+    radioGroup(speedGroup, (v) => {
+      const before = state.speed;
+      state.speed = speedOf(v);
+      if (state.speed === 'custom' && !lastGood) {
+        // Start the custom field from the speed that was chosen, written out in full.
+        const from = typeof before === 'number' ? before : 18;
+        customInput.value = (10n ** BigInt(from)).toLocaleString('en-US');
+        lastGood = customInput.value;
+        state.customLog = from;
+      }
+      render();
+    });
+
+    // While a slider is dragged, hold announcements until it's let go.
+    for (const input of [lenInput, wordsInput]) {
+      input.addEventListener('pointerdown', () => live.setAttribute('aria-busy', 'true'));
+      for (const ev of ['change', 'pointerup', 'pointercancel', 'blur']) input.addEventListener(ev, () => live.removeAttribute('aria-busy'));
+    }
+    lenInput.addEventListener('input', () => {
+      touched();
+      state.length = Number(lenInput.value);
+      lenInput.setAttribute('aria-valuetext', `${state.length} characters`);
+      render();
+    });
+    wordsInput.addEventListener('input', () => {
+      touched();
+      state.words = Number(wordsInput.value);
+      wordsInput.setAttribute('aria-valuetext', `${state.words} words`);
+      render();
+    });
+    for (const box of setInputs) {
+      box.addEventListener('change', () => {
+        touched();
+        if (!setInputs.some((c) => c.checked)) box.checked = true; // a password needs at least one set
+        state.charset = charset();
+        render();
+      });
+    }
+
+    let typing = 0;
+    const hint = (message: string, bad: boolean) => {
+      customHelp.textContent = message;
+      customHelp.classList.toggle('bad', bad);
+      customInput.setAttribute('aria-invalid', String(bad));
+    };
+    customInput.addEventListener('input', () => {
+      touched();
+      const log = parseRate(customInput.value);
+      if (log === null) return hint('Enter a number above zero, like 250000, 2e12 or 10^20.', true);
+      if (log < RATE_MIN || log > RATE_MAX) return hint('Use a speed between 10⁻¹² and 10⁶⁰ guesses a second.', true);
+      hint(hintText, false);
+      lastGood = customInput.value;
+      state.customLog = log;
+      clearTimeout(typing);
+      typing = window.setTimeout(render, 200);
+    });
+    customInput.addEventListener('change', () => {
+      if (customInput.getAttribute('aria-invalid') !== 'true') return;
+      customInput.value = lastGood;
+      hint(hintText, false);
+    });
+
+    stretchInput.addEventListener('change', () => {
+      touched();
+      stretchWanted = stretchInput.checked;
+      state.stretch = stretchWanted;
+      render();
+    });
+    quantumInput.addEventListener('change', () => {
+      touched();
+      state.quantum = quantumInput.checked;
+      render();
+    });
+
+    render();
+  }
+</script>

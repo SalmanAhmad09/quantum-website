@@ -1,0 +1,61 @@
+---
+/** Index page for a content collection (/guides/, /learn/, /compare/). */
+import Base from '../../layouts/Base.astro';
+import Breadcrumbs from './Breadcrumbs.astro';
+import { KINDS, entries, urlOf, formatDate, type Kind } from '../../lib/content';
+import { graph, organization, website, webPage, breadcrumbs } from '../../lib/schema';
+
+interface Props { kind: Kind }
+const { kind } = Astro.props;
+const meta = KINDS[kind];
+const list = await entries(kind);
+const path = `/${kind}/`;
+const heads: Record<Kind, { title: string; h1: string; tint: string }> = {
+  guides: { title: 'iPhone Privacy Guides: Hide Photos, Lock Apps and More', h1: 'iPhone privacy guides,', tint: 'step by step' },
+  learn: { title: 'Encryption and Privacy, Explained in Plain English', h1: 'Encryption and privacy,', tint: 'explained' },
+  compare: { title: 'Photo Vault App Comparisons for iPhone', h1: 'Photo vault apps,', tint: 'compared fairly' },
+};
+const h = heads[kind];
+const crumbs = [{ name: 'Home', path: '/' }, { name: meta.name, path }];
+const jsonLd = graph(organization(), website(), webPage({ path, title: h.title, description: meta.blurb, type: 'CollectionPage' }), breadcrumbs(crumbs));
+---
+
+<Base title={h.title} description={meta.blurb} pageType={meta.pageType} jsonLd={jsonLd}>
+  <header class="hub-head">
+    <div class="container">
+      <Breadcrumbs items={crumbs} />
+      <h1>{h.h1} <span class="tint">{h.tint}</span></h1>
+      <p class="lede">{meta.blurb}</p>
+    </div>
+  </header>
+  <section class="section tight">
+    <div class="container">
+      {list.length === 0 ? (
+        <p class="muted">New articles are on the way.</p>
+      ) : (
+        <ul class="hub-grid">
+          {list.map((e, i) => (
+            <li class="reveal" style={`--d:${Math.min(i, 6) * 50}ms`}>
+              <a class="card hub-card" href={urlOf(kind, e.id)}>
+                <h2>{e.data.title}</h2>
+                <p>{e.data.description}</p>
+                <span class="hub-meta">Updated {formatDate(e.data.updated)}{e.data.checkedOn ? ` · iOS ${e.data.checkedOn}` : ''}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hub-head { padding: clamp(2rem, 1.5rem + 3vw, 4rem) 0 clamp(1.5rem, 1rem + 2vw, 2.5rem); background: radial-gradient(120% 140% at 0% 0%, color-mix(in srgb, var(--q-violet) 12%, transparent), transparent 60%), radial-gradient(100% 120% at 100% 0%, color-mix(in srgb, var(--q-cyan) 10%, transparent), transparent 55%); border-bottom: 1px solid var(--line); }
+  h1 { font-size: var(--step-5); letter-spacing: -0.04em; line-height: 1.02; margin-top: 1rem; max-width: 18ch; }
+  .lede { font-size: var(--step-1); color: var(--ink-2); margin-top: 1rem; max-width: 38rem; }
+  .hub-grid { list-style: none; padding: 0; display: grid; gap: 1.1rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); }
+  .hub-card { height: 100%; display: flex; flex-direction: column; gap: 0.55rem; }
+  .hub-card h2 { font-size: var(--step-1); letter-spacing: -0.015em; line-height: 1.25; }
+  .hub-card p { color: var(--ink-2); font-size: var(--step--1); flex: 1; }
+  .hub-meta { font-size: var(--step--2); color: var(--ink-3); font-weight: 600; }
+</style>

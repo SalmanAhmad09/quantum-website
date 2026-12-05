@@ -1,0 +1,168 @@
+---
+title: "Quantum vs the iPhone Hidden Album: Which Should You Use?"
+seoTitle: "Quantum vs iPhone Hidden Album: Which to Use"
+description: "The iPhone Hidden album is free and locked with Face ID. Quantum adds its own passcode and a decoy, and never syncs to iCloud. A fair, sourced comparison."
+query: "hidden album vs photo vault app"
+published: 2026-12-05
+updated: 2026-12-05
+checkedOn: "27.2"
+answer: "Use the Hidden album if you just want photos out of your main library and no one else knows your iPhone passcode: it's free, built in and locked with Face ID. Choose a vault app like Quantum if someone close knows your passcode, you share iCloud or a Shared Library, or you want a decoy, because it has its own passcode and never syncs files to iCloud, though it costs money and can't reset a forgotten passcode."
+takeaways:
+  - "The Hidden album opens with your iPhone's Face ID, Touch ID or passcode, so anyone who knows that passcode can open it."
+  - "With iCloud Photos on, hidden photos are on every device that uses your library and on iCloud.com, and a photo hidden in a Shared Library stays visible to everyone in it."
+  - "Quantum opens only with its own passcode, keeps files encrypted on your device with no account or cloud, and can show a calculator and a decoy vault instead."
+  - "The Hidden album is free and, with iCloud Photos, comes back with your Apple Account. Quantum costs $4.99 a month after a 7-day trial or $19.99 once, and a forgotten Quantum passcode can't be reset."
+cta: hide
+faq:
+  - q: "Is a photo vault app safer than the Hidden album?"
+    a: "It's safer against different people. The Hidden album already keeps out anyone who can't unlock your iPhone. A vault app with its own passcode also keeps out people who know your iPhone passcode, and an on-device vault keeps photos out of iCloud Photos. Check that the app really encrypts your files before you trust it."
+  - q: "Can my partner see my Hidden album?"
+    a: "Only if they can unlock it. It opens with your iPhone's Face ID, Touch ID or passcode, so a partner who knows your passcode can open it. In an iCloud Shared Library, a photo you hide moves to the Hidden album for every participant, and any of them can view or unhide it."
+  - q: "Does Quantum upload my photos to iCloud?"
+    a: "No. Quantum has no account and no cloud, works offline, and its App Store privacy label says Data Not Collected. Files stay encrypted on your iPhone or iPad. The flip side is that Quantum keeps no backup of its own, so export a copy of anything you can't afford to lose."
+  - q: "Can I use the Hidden album and Quantum together?"
+    a: "Yes. You can keep everyday private photos in the Hidden album and move only what needs a separate passcode into Quantum. After moving photos into any vault app, delete the originals from Photos and then from Recently Deleted, where they otherwise stay for 30 days."
+  - q: "What happens if I forget my Quantum passcode?"
+    a: "It can't be reset, by you or by us. The passcode is part of the key that decrypts the vault and there is no backdoor, so without it the vault can't be opened. The Hidden album is more forgiving, because it uses your iPhone's passcode and, with iCloud Photos, your Apple Account."
+sources:
+  - title: "Hide photos on your iPhone, iPad, Mac, or Apple Vision Pro with the Hidden album"
+    url: "https://support.apple.com/en-us/104987"
+    publisher: "Apple Support"
+  - title: "Delete or hide photos and videos on iPhone"
+    url: "https://support.apple.com/guide/iphone/delete-or-hide-photos-and-videos-iphb4defbde9/ios"
+    publisher: "Apple iPhone User Guide"
+  - title: "Hide your photos and videos on iCloud.com"
+    url: "https://support.apple.com/guide/icloud/mmea67686c65/icloud"
+    publisher: "Apple iCloud User Guide"
+  - title: "iCloud data security overview"
+    url: "https://support.apple.com/en-us/102651"
+    publisher: "Apple Support"
+  - title: "Lock or hide an app on iPhone"
+    url: "https://support.apple.com/guide/iphone/lock-or-hide-an-app-iph00f208d05/ios"
+    publisher: "Apple iPhone User Guide"
+  - title: "Secret Photo Vault: Quantum"
+    url: "https://apps.apple.com/us/app/secret-photo-vault-quantum/id6837414279"
+    publisher: "App Store"
+related:
+  - "learn/is-the-hidden-album-safe"
+  - "guides/hide-photos-on-iphone"
+  - "guides/hide-photos-from-shared-library"
+  - "compare/how-to-choose-a-photo-vault-app"
+shot: calculator
+shotAlt: "Quantum disguised as a working calculator, with 2,486 on its display"
+changelog:
+  - date: 2026-12-05
+    note: "First published."
+---
+
+The iPhone's **Hidden album** and a photo vault app like **Quantum** both keep private photos out of your main library, but they protect you from different people. The Hidden album is free, built in and locked with your iPhone's Face ID. Quantum is a paid app with a passcode of its own that keeps files encrypted on your device and never sends them to iCloud. We make Quantum, so everything below sticks to what you can check: Apple's documentation for the Hidden album, checked on iOS 27.2, and Quantum's published design.
+
+## The short verdict
+
+Choose by who you're keeping the photos from, not by which tool sounds more secure.
+
+- **Use the Hidden album** if you just want photos out of the main grid and nobody else knows your iPhone passcode. It's free, already on your iPhone, and locked by default.
+- **Use Quantum** if someone close to you knows your passcode, you share an iCloud Shared Library or a device signed in to your Apple Account, or you want a disguise or a decoy to show instead.
+- **Stay with the Hidden album** if you don't want to pay, worry about forgetting a second passcode, or rely on iCloud to back up everything.
+
+## Quantum and the Hidden album side by side
+
+<CompareTable
+  caption="Quantum compared with the iPhone Hidden album, checked on iOS 27.2"
+  columns={["Quantum", "iPhone Hidden album"]}
+  rows={[
+    { label: "Opens with", values: ["Its own 4-digit passcode", "Your iPhone's Face ID, Touch ID or passcode"] },
+    { label: "Stays shut to someone who knows your iPhone passcode", values: [true, false] },
+    { label: "Unlocks with Face ID", values: [false, true], note: "Quantum leaves out Face ID by design: the passcode is part of its encryption key." },
+    { label: "Where the photos are", values: ["Only on your device", "Your library, plus iCloud and your other devices when iCloud Photos is on"] },
+    { label: "Who holds the keys in iCloud", values: ["No one: backups hold only encrypted files", "Apple, unless Advanced Data Protection is on"] },
+    { label: "Hidden from people in your Shared Library", values: [true, false], note: "Apple: a photo hidden in a Shared Library moves to the Hidden album for all participants." },
+    { label: "Looks like a different app", values: ["Calculator, notes, weather or converter cover", "No, but the album itself can be hidden"] },
+    { label: "Decoy for a second passcode", values: [true, false] },
+    { label: "Logs wrong passcodes, with a front-camera photo", values: [true, false], note: "Quantum logs wrong passcodes typed into Quantum from the second in a row, not your iPhone's Lock Screen." },
+    { label: "Holds documents and notes", values: [true, "Photos and videos only"] },
+    { label: "If you forget the code", values: ["No reset: the vault can't be opened", "Copies stay in iCloud if iCloud Photos is on"] },
+    { label: "Moving to a new iPhone", values: ["Export, then import", "Comes across with iCloud Photos"] },
+    { label: "Price", values: ["$4.99/mo after a 7-day free trial, or $19.99 once", "Free"] },
+  ]}
+  source="Hidden album: Apple Support, the iPhone User Guide and the iCloud User Guide, checked on iOS 27.2 on December 5, 2026. Quantum: version 1.0, US prices."
+/>
+
+## Who can open it
+
+The Hidden album opens for anyone who can unlock your iPhone; Quantum opens only for someone who knows Quantum's own passcode.
+
+Since iOS 16, the Hidden album is locked by default. It opens with Face ID, Touch ID or your iPhone passcode, and there's no option to give it a password of its own. That keeps out a stranger or a friend scrolling through your camera roll. It doesn't keep out a partner, parent or anyone else who knows your passcode. The lock is also just a setting: if **Use Face ID** is turned off in <Path to="Settings > Apps > Photos" />, the album opens for anyone holding your unlocked iPhone.
+
+Quantum uses a 4-digit passcode that's separate from your iPhone's, and it has no Face ID on purpose: the passcode is part of the key that decrypts the vault, so no one can open it by holding your iPhone up to your face. Pick a code you don't use anywhere else. If someone keeps guessing, [break-in alerts](/features/break-in-alerts/) log each wrong passcode from the second in a row and can take a front-camera photo. They cover wrong passcodes typed into Quantum, not your iPhone's Lock Screen.
+
+For a closer look at the built-in option's weak spots, read [is the iPhone Hidden album safe?](/learn/is-the-hidden-album-safe/)
+
+## iCloud and your other devices
+
+With iCloud Photos on, hidden photos are stored in iCloud and on every device that uses your library; Quantum never syncs or uploads files. If iCloud Backup is on, your backup holds only encrypted copies, which no other iPhone can open.
+
+Apple says photos you hide on one device are hidden on your other devices too, which also means they're *on* those devices: in the Hidden album on your iPad, on your Mac and on iCloud.com. On a Mac the album is off by default, but once it's shown it unlocks with Touch ID or the Mac's login password. On iCloud.com, Apple's guide lists hidden photos under **Hidden** in the sidebar once you've signed in to your Apple Account.
+
+Under standard data protection, which is the default, iCloud Photos is encrypted in transit and on Apple's servers, but Apple holds the keys. If you turn on **Advanced Data Protection** (iOS 16.2 or later), iCloud Photos becomes end-to-end encrypted, meaning only your trusted devices hold the keys.
+
+Quantum has no account, no cloud and no servers, and it works offline. Each file is sealed on your device with AES-256-GCM under a key of its own, and names, folders and thumbnails are encrypted too. Its App Store privacy label reads **Data Not Collected**, and the full design is on our [security page](/security/). The flip side: Quantum keeps no backup of its own. If your iPhone is lost or broken, you lose the vault with it, unless you've exported a copy.
+
+## Shared Library
+
+In an iCloud Shared Photo Library, hiding a photo doesn't hide it from the other people in the library; files in Quantum aren't in any library.
+
+Apple's iCloud guide is explicit: a photo you hide in your Shared Library "moves to the Hidden album for all participants," and any of them can view it or stop hiding it. Advanced Data Protection doesn't change that. It keeps a Shared Library end-to-end encrypted only when every participant has it turned on, and even then it keeps the library private from Apple, not from the people you share it with.
+
+If you use a Shared Library, keep private photos in your Personal Library or move them out of Photos entirely. Our guide shows [how to keep photos away from a Shared Library](/guides/hide-photos-from-shared-library/). Nothing in Quantum lives in either library, so other participants never see it.
+
+## Disguise and decoy
+
+You can hide the Hidden album from view but not disguise it; Quantum can look like a different app and open a decoy for a second passcode.
+
+Turning off **Show Hidden Album** in <Path to="Settings > Apps > Photos" /> removes the album from the Photos app until you turn it back on, and you can lock the whole Photos app with Face ID. But Photos still looks like Photos: apps that come with your iPhone can be locked but not hidden, and there's nothing harmless to show someone instead.
+
+Quantum can open as a working calculator: type your passcode and press **=** to get in. It can also open as a notes, weather or unit-converter cover, with alternate Home Screen icons to match; see the [calculator vault](/features/calculator-vault/). A second passcode opens a harmless [decoy vault](/features/decoy-vault/) instead of your real one, and because the vault file always holds eight fixed key slots, it doesn't reveal how many vaults exist.
+
+<Shot name="decoy" alt="A Quantum decoy vault holding a Recipes folder, a shopping list, a workout plan and ordinary landscape photos">A second passcode opens a decoy vault like this one.</Shot>
+
+<CtaCard angle="decoy" type="compare" />
+
+## Documents and notes
+
+The Hidden album only covers what's in Photos; Quantum also holds documents and notes.
+
+Photos, videos and screenshots can go in the Hidden album, but a PDF of your passport or a note of door codes can't. For those you'd need other tools, such as locking the Files or Notes app with Face ID the same way as Photos. Photos you take with the Camera app also land in your library first, so hiding them is a step you take afterwards.
+
+Quantum keeps photos, videos, documents and notes in one encrypted vault. Its private camera and document scanner save straight into the vault, so new captures never enter your library, and videos stream from their encrypted files inside the vault, with scrubbing and speed control. If ID photos are your main worry, see [how to keep passport and ID photos private](/guides/hide-passport-and-id-photos-on-iphone/).
+
+## Cost
+
+The Hidden album is free; Quantum costs $4.99 a month after a 7-day free trial, or $19.99 once.
+
+Those are US prices, and they vary by country. There's no free version of Quantum, so the trial is the way to try it; the details are on the [pricing page](/pricing/). If the Hidden album covers your situation, keep your money. It does its job well.
+
+## Recovery and moving phones
+
+The Hidden album is the more forgiving of the two: with iCloud Photos, hidden photos come back with your Apple Account, while Quantum can't reset a forgotten passcode and moves to a new phone only by export.
+
+With iCloud Photos on, hidden photos are stored in iCloud with the rest of your library, so they appear on a new iPhone once you sign in and turn iCloud Photos on there. If you've turned on Advanced Data Protection, Apple can't recover that data for you; you'd need a device passcode, a recovery contact or a recovery key. Deleted photos wait in **Recently Deleted** for 30 days before they're removed from all your devices.
+
+Quantum has no passcode reset and no backdoor. If you forget the passcode, no one can open the vault, including us; here's [what to do if you forget a vault passcode](/guides/forgot-photo-vault-password/). A vault also can't be restored onto another device, because part of its key is a 256-bit secret held in that device's Keychain. To switch phones, export your originals and import them into Quantum on the new one, as our guide to [moving a photo vault to a new iPhone](/guides/move-photo-vault-to-new-iphone/) explains.
+
+## Who should pick which
+
+Match the tool to the person you're worried about.
+
+| Your situation | Better fit | Why |
+|---|---|---|
+| You want a few photos out of the main grid | **Hidden album** | Free, built in and locked by default |
+| No one else knows your iPhone passcode | **Hidden album** | Its Face ID lock already keeps people out |
+| You rely on iCloud to back up everything | **Hidden album**, with Advanced Data Protection on | It comes back with your Apple Account |
+| Someone close to you knows your iPhone passcode | **Quantum** | It has a passcode of its own |
+| You share a Shared Library, or an iPad or Mac on your Apple Account | **Quantum** | Nothing syncs to iCloud Photos or your other devices |
+| You might be asked to open it | **Quantum** with a decoy | A second passcode opens a harmless vault |
+| You also keep IDs, documents or notes | **Quantum** | It holds files and notes, with a scanner |
+| You won't pay, or might forget a second code | **Hidden album** | Quantum has no free version and no reset |
+
+Comparing vault apps rather than built-in tools? Use our [checklist for choosing a photo vault app](/compare/how-to-choose-a-photo-vault-app/).

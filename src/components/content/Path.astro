@@ -1,0 +1,20 @@
+---
+/** An iOS settings path, e.g. <Path to="Settings > Apps > Photos" />, shown as tappable-looking crumbs. */
+interface Props { to: string }
+const parts = Astro.props.to.split('>').map((p) => p.trim()).filter(Boolean);
+---
+
+<span class="ios-path" aria-label={parts.join(', then ')}>
+  {parts.map((p, i) => (
+    <>
+      <span class="seg">{p}</span>
+      {i < parts.length - 1 && <span class="sep" aria-hidden="true">›</span>}
+    </>
+  ))}
+</span>
+
+<style>
+  .ios-path { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0.2rem 0.3rem; vertical-align: baseline; }
+  .seg { display: inline-block; padding: 0.06em 0.5em; border-radius: 7px; background: var(--bg-2); border: 1px solid var(--line); font-weight: 620; font-size: 0.93em; line-height: 1.5; white-space: nowrap; }
+  .sep { color: var(--ink-3); font-weight: 700; }
+</style>

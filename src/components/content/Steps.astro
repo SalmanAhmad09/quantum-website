@@ -1,0 +1,12 @@
+---
+/** Wrap a Markdown ordered list: <Steps> 1. … 2. … </Steps>. Big numbered steps, easy to follow on a phone. */
+---
+
+<div class="steps-list"><slot /></div>
+
+<style>
+  .steps-list :global(ol) { list-style: none; counter-reset: step; padding: 0; margin: 1.5rem 0; display: grid; gap: 0.9rem; }
+  .steps-list :global(ol > li) { counter-increment: step; position: relative; padding: 0.15rem 0 0 2.9rem; min-height: 2.1rem; }
+  .steps-list :global(ol > li::before) { content: counter(step); position: absolute; left: 0; top: 0; width: 2rem; height: 2rem; display: grid; place-items: center; border-radius: 50%; font-weight: 800; font-size: 0.92rem; color: #fff; background: var(--q-grad); box-shadow: 0 6px 16px -6px rgb(124 58 237 / 0.6); }
+  .steps-list :global(ol > li + li) { margin-top: 0; }
+</style>

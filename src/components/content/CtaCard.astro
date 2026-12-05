@@ -1,0 +1,79 @@
+---
+/**
+ * In-article app card, matched to the reader's problem. Never more than two per article
+ * (one mid-article, one at the end); the native or free fix always comes first in the text.
+ */
+import { Image } from 'astro:assets';
+import icon from '../../assets/brand/app-icon.png';
+import GetAppButton from '../cta/GetAppButton.astro';
+import { APP } from '../../config/site';
+import { CPP_FOR_ANGLE } from '../../lib/appstore';
+
+export type CtaAngle = 'hide' | 'calculator' | 'decoy' | 'breakins' | 'documents' | 'encryption' | 'switch';
+
+interface Props { angle?: CtaAngle; type?: string; placement?: 'inline' | 'end'; cpp?: string }
+const { angle = 'hide', type = 'guide', placement = 'inline', cpp: cppProp } = Astro.props;
+const cpp = cppProp ?? CPP_FOR_ANGLE[angle];
+
+const copy: Record<CtaAngle, { h: string; p: string; label: string }> = {
+  hide: {
+    h: 'Want them hidden for real?',
+    p: 'Quantum keeps photos and videos behind a passcode of their own, encrypted with AES-256, inside an app that looks like a calculator. Nothing syncs to iCloud.',
+    label: 'Get Quantum',
+  },
+  calculator: {
+    h: 'A calculator vault that’s actually encrypted',
+    p: 'Quantum opens as a working calculator. Type your code and press = to open an AES-256 encrypted vault for photos, videos, files and notes.',
+    label: 'Get Quantum',
+  },
+  decoy: {
+    h: 'A vault with a decoy built in',
+    p: 'In Quantum, a second passcode opens a harmless decoy vault, so you can “unlock it” for someone without showing what’s really there.',
+    label: 'Get Quantum',
+  },
+  breakins: {
+    h: 'Catch whoever tries to get in',
+    p: 'From the second wrong passcode in a row, Quantum can log each attempt with its time and a front-camera photo of whoever is trying.',
+    label: 'Get Quantum',
+  },
+  documents: {
+    h: 'Keep IDs out of your camera roll',
+    p: 'Scan passports, cards and documents straight into Quantum’s encrypted vault. They never touch your photo library, iCloud Photos or search.',
+    label: 'Get Quantum',
+  },
+  encryption: {
+    h: 'AES-256 for your photos, on your iPhone',
+    p: 'Quantum gives every file its own 256-bit key, wraps it five layers deep and never sends anything to a server.',
+    label: 'Get Quantum',
+  },
+  switch: {
+    h: 'Looking for a vault you can trust?',
+    p: 'Quantum has no account and no cloud to lose your files in, and you can export every original at any time.',
+    label: 'Get Quantum',
+  },
+};
+const c = copy[angle];
+---
+
+<aside class:list={['cta-card', `cta-${placement}`]} aria-label="About Quantum">
+  <Image src={icon} alt="" width={64} height={64} class="cta-icon" />
+  <div class="cta-body">
+    <p class="cta-h">{c.h}</p>
+    <p class="cta-p">{c.p}</p>
+    <div class="cta-row">
+      <GetAppButton type={type} placement={placement} cpp={cpp} label={c.label} size="small" />
+      <span class="cta-price">{APP.price.trialDays}-day free trial · then {APP.price.monthlyLabel}/mo or {APP.price.lifetimeLabel} once</span>
+    </div>
+  </div>
+</aside>
+
+<style>
+  .cta-card { display: flex; gap: 1.1rem; align-items: flex-start; margin: 2.25rem 0; padding: 1.25rem 1.35rem; border-radius: var(--r-l); background: linear-gradient(150deg, color-mix(in srgb, var(--q-violet) 10%, var(--surface)), color-mix(in srgb, var(--q-cyan) 6%, var(--surface))); border: 1px solid color-mix(in srgb, var(--q-violet) 22%, var(--line)); box-shadow: var(--shadow-1); }
+  .cta-card :global(.cta-icon) { width: 56px; height: 56px; border-radius: 13px; flex: none; box-shadow: var(--shadow-1); }
+  .cta-body { display: grid; gap: 0.35rem; min-width: 0; }
+  .cta-h { font-weight: 750; font-size: var(--step-1); letter-spacing: -0.015em; line-height: 1.25; margin: 0 !important; }
+  .cta-p { color: var(--ink-2); margin: 0 !important; font-size: var(--step-0); }
+  .cta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.9rem; margin-top: 0.5rem; }
+  .cta-price { font-size: var(--step--1); color: var(--ink-3); }
+  @media (max-width: 520px) { .cta-card { flex-direction: column; } }
+</style>

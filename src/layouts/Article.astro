@@ -1,0 +1,210 @@
+---
+/**
+ * Guides, explainers and comparisons. Answer first, steps you can follow on a phone, an honest
+ * app card where Quantum genuinely helps, FAQ, sources, dates and a note on how the page was made.
+ */
+import type { MarkdownHeading } from 'astro';
+import Base from './Base.astro';
+import Breadcrumbs from '../components/content/Breadcrumbs.astro';
+import CtaCard from '../components/content/CtaCard.astro';
+import Faq from '../components/sections/Faq.astro';
+import Screen from '../components/ui/Screen.astro';
+import { KINDS, allEntries, urlOf, readingMinutes, formatDate, type Kind, type AnyEntry } from '../lib/content';
+import { SITE } from '../config/site';
+import { CPP_FOR_ANGLE } from '../lib/appstore';
+import { graph, organization, website, author, webPage, article, breadcrumbs, faq } from '../lib/schema';
+
+interface Props { entry: AnyEntry; kind: Kind; headings: MarkdownHeading[] }
+const { entry, kind, headings } = Astro.props;
+const d = entry.data;
+const meta = KINDS[kind];
+const path = urlOf(kind, entry.id);
+const toc = headings.filter((h) => h.depth === 2);
+const minutes = readingMinutes(entry.body);
+
+const all = await allEntries();
+const related = d.related
+  .map((slug) => all.find((x) => `${x.kind}/${x.entry.id}` === slug))
+  .filter((x): x is { kind: Kind; entry: AnyEntry } => Boolean(x))
+  .slice(0, 4);
+
+const crumbs = [
+  { name: 'Home', path: '/' },
+  { name: meta.name, path: `/${kind}/` },
+  { name: d.title, path },
+];
+
+const jsonLd = graph(
+  organization(),
+  website(),
+  author(),
+  webPage({ path, title: d.title, description: d.description, modified: d.updated }),
+  article({ path, title: d.title, description: d.description, published: d.published, modified: d.updated, section: meta.name, type: kind === 'guides' ? 'TechArticle' : 'Article', image: `/og${path.replace(/\/$/, '')}.png` }),
+  breadcrumbs(crumbs),
+  ...(d.faq.length ? [faq(d.faq, path)] : []),
+);
+// The custom product page for the sticky bar and end card: front matter `cpp`, else the one matching the end card.
+const pageCpp = d.cpp ?? (d.cta !== 'none' ? CPP_FOR_ANGLE[d.cta] : undefined);
+---
+
+<Base title={d.seoTitle ?? d.title} description={d.description} type="article" published={d.published} modified={d.updated} section={meta.name} pageType={meta.pageType} cpp={pageCpp} jsonLd={jsonLd}>
+  <article class="article">
+    <header class="a-head">
+      <div class="container a-head-grid">
+        <div class="a-head-copy">
+          <Breadcrumbs items={crumbs} />
+          <p class="eyebrow mt-3"><span class="dot"></span>{meta.singular}</p>
+          <h1>{d.title}</h1>
+          <p class="a-meta">
+            <span>By <a href="/about/">{SITE.developer.name}</a></span>
+            <span>Updated <time datetime={d.updated}>{formatDate(d.updated)}</time></span>
+            {d.checkedOn && <span>Checked on iOS {d.checkedOn}</span>}
+            <span>{minutes} min read</span>
+          </p>
+        </div>
+        {d.shot && (
+          <div class="a-shot hide-sm">
+            <Screen name={d.shot} alt={d.shotAlt ?? ''} priority sizes="220px" widths={[220, 330, 440]} />
+          </div>
+        )}
+      </div>
+    </header>
+
+    <div class="container a-grid">
+      <div class="a-main">
+        <section class="answer" aria-label="Short answer">
+          <p class="answer-label">Short answer</p>
+          <p class="answer-text">{d.answer}</p>
+          {d.takeaways && (
+            <ul class="takeaways">
+              {d.takeaways.map((t) => <li>{t}</li>)}
+            </ul>
+          )}
+        </section>
+
+        {toc.length > 2 && (
+          <details class="toc-mobile">
+            <summary>On this page</summary>
+            <ol>{toc.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol>
+          </details>
+        )}
+
+        <div class="prose">
+          <slot />
+        </div>
+
+        {d.cta !== 'none' && <CtaCard angle={d.cta} type={meta.pageType} placement="end" cpp={pageCpp} />}
+
+        {d.faq.length > 0 && (
+          <section class="a-faq" aria-labelledby="faq">
+            <h2 id="faq">Frequently asked questions</h2>
+            <Faq items={d.faq.map((f) => ({ q: f.q, a: `<p>${f.a}</p>` }))} group={`faq-${entry.id}`} />
+          </section>
+        )}
+
+        <section class="a-sources" aria-labelledby="sources">
+          <h2 id="sources">Sources</h2>
+          <ol>
+            {d.sources.map((s) => (
+              <li><a href={s.url} rel="noopener" target="_blank">{s.title}</a>{s.publisher && <span class="faint"> — {s.publisher}</span>}</li>
+            ))}
+          </ol>
+        </section>
+
+        <section class="a-made" aria-label="How this page was made">
+          <p>
+            <strong>How this page was made.</strong>
+            {d.assisted ? ' Researched and drafted with AI assistance, then checked against the sources above' : ' Written and checked against the sources above'}
+            {d.checkedOn ? ` and Apple’s documentation for iOS ${d.checkedOn}` : ''}
+            {d.reviewedBy ? `, and reviewed by ${d.reviewedBy} before publishing.` : '.'}
+            {' '}Spotted something wrong or out of date? <a href={`mailto:${SITE.email}?subject=${encodeURIComponent('Correction: ' + d.title)}`}>Tell us</a> and we’ll fix it.
+          </p>
+          {d.changelog.length > 0 && (
+            <details class="changelog">
+              <summary>Changelog</summary>
+              <ul>{d.changelog.map((c) => <li><time datetime={c.date}>{formatDate(c.date)}</time>: {c.note}</li>)}</ul>
+            </details>
+          )}
+          <p class="faint">First published <time datetime={d.published}>{formatDate(d.published)}</time>.</p>
+        </section>
+
+        {related.length > 0 && (
+          <nav class="a-related" aria-labelledby="related">
+            <h2 id="related">Keep reading</h2>
+            <div class="rel-grid">
+              {related.map((r) => (
+                <a class="card rel" href={urlOf(r.kind, r.entry.id)}>
+                  <span class="rel-kind">{KINDS[r.kind].singular}</span>
+                  <strong>{r.entry.data.title}</strong>
+                </a>
+              ))}
+            </div>
+          </nav>
+        )}
+      </div>
+
+      {toc.length > 2 && (
+        <aside class="toc" aria-label="On this page">
+          <p class="toc-title">On this page</p>
+          <ol>{toc.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol>
+        </aside>
+      )}
+    </div>
+  </article>
+</Base>
+
+<style>
+  .a-head { padding: clamp(1.5rem, 1rem + 2vw, 2.75rem) 0 clamp(1.5rem, 1rem + 2vw, 2.5rem); background: radial-gradient(120% 140% at 0% 0%, color-mix(in srgb, var(--q-violet) 12%, transparent), transparent 60%), radial-gradient(100% 120% at 100% 0%, color-mix(in srgb, var(--q-cyan) 10%, transparent), transparent 55%); border-bottom: 1px solid var(--line); }
+  .a-head-grid { display: grid; gap: 2rem; align-items: center; max-width: calc(68rem + var(--gutter) * 2); }
+  @media (min-width: 720px) { .a-head-grid:has(.a-shot) { grid-template-columns: 1fr 200px; } }
+  .a-shot { width: 200px; transform: rotate(3deg); }
+  h1 { font-size: clamp(2rem, 1.5rem + 2.4vw, 3.25rem); letter-spacing: -0.035em; line-height: 1.06; margin-top: 0.75rem; max-width: 22ch; }
+  .a-meta { display: flex; flex-wrap: wrap; gap: 0.35rem 1.1rem; margin-top: 1.1rem; font-size: var(--step--1); color: var(--ink-3); }
+  .a-meta a { color: var(--ink-2); }
+
+  .a-grid { display: grid; gap: 3rem; padding-block: clamp(2rem, 1.5rem + 2vw, 3rem) var(--section); max-width: calc(68rem + var(--gutter) * 2); }
+  @media (min-width: 1100px) { .a-grid { grid-template-columns: minmax(0, 44rem) 16rem; justify-content: space-between; } }
+  .a-main { min-width: 0; max-width: 44rem; }
+
+  .answer { padding: 1.3rem 1.4rem; border-radius: var(--r-l); background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow-1); border-left: 4px solid var(--q-violet); }
+  .answer-label { font-size: var(--step--2); font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: var(--link); }
+  .answer-text { font-size: var(--step-1); line-height: 1.5; margin-top: 0.35rem; font-weight: 520; }
+  .takeaways { margin: 0.9rem 0 0; padding-left: 1.2rem; display: grid; gap: 0.35rem; color: var(--ink-2); }
+
+  .toc-mobile { margin-top: 1.25rem; border: 1px solid var(--line); border-radius: var(--r-m); padding: 0.8rem 1rem; }
+  .toc-mobile summary { font-weight: 650; cursor: pointer; }
+  .toc-mobile ol { margin: 0.6rem 0 0; padding-left: 1.2rem; display: grid; gap: 0.35rem; }
+  @media (min-width: 1100px) { .toc-mobile { display: none; } }
+  .toc { display: none; }
+  @media (min-width: 1100px) { .toc { display: block; position: sticky; top: calc(var(--header-h) + 1.5rem); align-self: start; font-size: var(--step--1); } }
+  .toc-title { font-weight: 750; font-size: var(--step--2); letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-3); margin-bottom: 0.6rem; }
+  .toc ol { list-style: none; padding: 0; display: grid; gap: 0.15rem; border-left: 1px solid var(--line); }
+  .toc a { display: block; padding: 0.3rem 0 0.3rem 0.9rem; margin-left: -1px; border-left: 2px solid transparent; color: var(--ink-2); text-decoration: none; line-height: 1.35; }
+  .toc a:hover { color: var(--ink); border-left-color: var(--q-violet); }
+
+  /* Long-form typography */
+  .prose { margin-top: 2rem; font-size: 1.075rem; line-height: 1.72; }
+  .prose :global(h2) { font-size: var(--step-3); letter-spacing: -0.028em; line-height: 1.15; margin: 2.75rem 0 0.9rem; scroll-margin-top: calc(var(--header-h) + 1rem); }
+  .prose :global(h3) { font-size: var(--step-1); letter-spacing: -0.015em; margin: 2rem 0 0.6rem; scroll-margin-top: calc(var(--header-h) + 1rem); }
+  .prose :global(p), .prose :global(ul), .prose :global(ol) { margin: 0 0 1.1rem; }
+  .prose :global(ul), .prose :global(ol) { padding-left: 1.3rem; }
+  .prose :global(li + li) { margin-top: 0.4rem; }
+  .prose :global(strong) { font-weight: 680; }
+  .prose :global(table) { width: 100%; margin: 1.5rem 0; font-size: var(--step--1); border: 1px solid var(--line); border-radius: var(--r-m); overflow: hidden; display: block; overflow-x: auto; }
+  .prose :global(th), .prose :global(td) { padding: 0.7rem 0.9rem; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+  .prose :global(th) { background: var(--bg-2); font-weight: 700; }
+  .prose :global(blockquote) { margin: 1.5rem 0; padding-left: 1.1rem; border-left: 3px solid var(--q-violet); color: var(--ink-2); }
+  .prose :global(code) { font-family: var(--font-mono); font-size: 0.9em; padding: 0.1em 0.35em; border-radius: 6px; background: var(--bg-2); }
+  .prose :global(hr) { border: 0; border-top: 1px solid var(--line); margin: 2.5rem 0; }
+
+  .a-faq, .a-sources, .a-made, .a-related { margin-top: 3rem; }
+  .a-faq h2, .a-sources h2, .a-related h2 { font-size: var(--step-2); letter-spacing: -0.02em; margin-bottom: 1rem; }
+  .a-sources ol { padding-left: 1.3rem; display: grid; gap: 0.4rem; font-size: var(--step--1); }
+  .a-sources a { word-break: break-word; }
+  .a-made { padding: 1.1rem 1.2rem; border-radius: var(--r-m); background: var(--bg-2); font-size: var(--step--1); color: var(--ink-2); display: grid; gap: 0.6rem; }
+  .changelog summary { cursor: pointer; font-weight: 650; }
+  .changelog ul { margin: 0.5rem 0 0; padding-left: 1.2rem; }
+  .rel-grid { display: grid; gap: 0.9rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); }
+  .rel { display: grid; gap: 0.3rem; }
+  .rel-kind { font-size: var(--step--2); font-weight: 750; letter-spacing: 0.1em; text-transform: uppercase; color: var(--link); }
+</style>

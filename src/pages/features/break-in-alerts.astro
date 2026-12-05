@@ -1,0 +1,130 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/sections/PageHero.astro';
+import Steps from '../../components/content/Steps.astro';
+import Path from '../../components/content/Path.astro';
+import Callout from '../../components/content/Callout.astro';
+import Faq from '../../components/sections/Faq.astro';
+import FinalCta from '../../components/sections/FinalCta.astro';
+import { APP } from '../../config/site';
+import { graph, organization, website, mobileApp, webPage, breadcrumbs, faq } from '../../lib/schema';
+
+const path = '/features/break-in-alerts/';
+const title = 'Break-in Photos: See Who Tried to Open Your Vault';
+const description = 'From the second wrong passcode in a row, Quantum can log each attempt with its time and a front-camera photo. How break-in alerts work, and their limits.';
+const crumbs = [{ name: 'Home', path: '/' }, { name: 'Features', path: '/features/' }, { name: 'Break-in alerts', path }];
+const P = APP.price;
+
+const ladder = [
+  { n: '1st', what: 'Counted, but not logged, so your own typo doesn’t fill the log.' },
+  { n: '2nd', what: 'Logged with its date, time and attempt number, plus a photo if Take a photo is on. Every wrong attempt after this is logged the same way.' },
+  { n: '3rd and 4th', what: 'The lock screen shows how many tries are left before Quantum makes you wait.' },
+  { n: '5th', what: '“Too many attempts.” Quantum makes you wait 30 seconds before the next try.' },
+  { n: '6th, 7th, 8th', what: 'The wait grows: 1 minute, then 5 minutes, then 15 minutes.' },
+  { n: '9th and on', what: 'One hour between each try.' },
+  { n: '10th', what: 'If Erase after 10 failed attempts is on, every vault on the device is erased.' },
+];
+
+const faqs = [
+  { q: 'Does Quantum send me an alert when someone tries to get in?', a: '<p>No. Quantum has no server and never goes online, so nothing is sent anywhere. You’ll see each logged attempt, with its photo, the next time you open your vault.</p>' },
+  { q: 'Will the person know their photo was taken?', a: '<p>Yes. When Quantum takes a photo, the lock screen says “Photo taken”. iOS also shows its usual camera indicator while the camera is in use.</p>' },
+  { q: 'Can Quantum photograph someone who tries to unlock my iPhone?', a: '<p>No. Break-in alerts cover attempts to open Quantum, not your iPhone’s Lock Screen. For your iPhone itself, see <a href="/guides/see-who-tried-to-unlock-iphone/">how to tell if someone tried to unlock your iPhone</a>.</p>' },
+  { q: 'Do wrong codes typed into the calculator count?', a: '<p>Yes. A 4-digit number entered on its own and followed by = is checked as a passcode, and so is a code typed into a cover’s search box. A wrong one counts exactly like a wrong passcode on the lock screen.</p>' },
+  { q: 'How many attempts does the log keep?', a: '<p>The 15 most recent. You can clear the log at any time from <b>Settings › Protection › Break-in alerts</b>.</p>' },
+];
+
+const jsonLd = graph(organization(), website(), mobileApp(), webPage({ path, title, description }), breadcrumbs(crumbs), faq(faqs, path));
+---
+
+<Base title={title} description={description} pageType="feature" cpp="breakins" overHero themeColor="#120b2e" jsonLd={jsonLd}>
+  <PageHero crumbs={crumbs} eyebrow="Break-in alerts" cpp="breakins" palette="ocean" shot="breakins" shotAlt="Quantum's Break-in alerts screen with Take a photo switched on and three logged attempts, each with a snapshot, the date and time, and the attempt number" lede="Turn on break-in alerts and, from the second wrong passcode in a row, Quantum logs each attempt with its time and a front-camera photo of whoever is holding your phone.">
+    <Fragment slot="title">See who tried <span class="tint on-color">to get in</span>.</Fragment>
+  </PageHero>
+
+  <section class="section" aria-labelledby="on-h">
+    <div class="container prose-width">
+      <p class="eyebrow"><span class="dot"></span>Turn it on</p>
+      <h2 id="on-h" class="h-mid">Set up break-in photos</h2>
+      <Steps>
+        <ol>
+          <li>Open your vault and go to <Path to="Settings > Protection > Break-in alerts" />.</li>
+          <li>Turn on <b>Take a photo</b>.</li>
+          <li>When iOS asks, allow Quantum to use the camera. Without it, attempts are still logged, just without photos.</li>
+          <li>Optional: under <b>Erase</b> in Settings, turn on <b>Erase after 10 failed attempts</b>.</li>
+        </ol>
+      </Steps>
+      <p class="muted">Failed attempts are logged even with Take a photo off. The switch only decides whether there’s a picture.</p>
+    </div>
+  </section>
+
+  <section class="section alt" id="guessing" aria-labelledby="ladder-h">
+    <div class="container">
+      <header class="section-head center">
+        <p class="eyebrow"><span class="dot"></span>Wrong guesses</p>
+        <h2 id="ladder-h">What happens when someone <span class="tint">keeps guessing</span></h2>
+        <p>Counted from the first wrong passcode in a row. A correct passcode resets the count.</p>
+      </header>
+      <ol class="ladder">
+        {ladder.map((r, i) => (
+          <li class="reveal" style={`--d:${i * 60}ms`}>
+            <span class="rung">{r.n}</span>
+            <p>{r.what}</p>
+          </li>
+        ))}
+      </ol>
+      <p class="ladder-note">There are 10,000 possible 4-digit codes. At one guess an hour, trying half of them would take about seven months of nonstop guessing, and with Erase after 10 failed attempts on, a guesser gets ten tries in all. See <a href="/security/#passcode">why a 4-digit passcode works here</a>.</p>
+      <div class="erase-note">
+        <Callout type="warning" title="Before you turn on erase">
+          <p>The count covers every way in. A wrong 4-digit code typed into the calculator and followed by =, or into a cover’s search box, counts too, and only your correct passcode resets it. If other people use the calculator on your phone, leave erase off, or open your vault now and then so the count starts again.</p>
+        </Callout>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="sealed-h">
+    <div class="container wide split">
+      <div class="copy-col">
+        <p class="eyebrow"><span class="dot"></span>Private by design</p>
+        <h2 id="sealed-h">Sealed so <span class="tint">only you</span> can see them.</h2>
+        <p>A break-in happens while your vault is locked, so Quantum doesn’t have your keys at that moment. Instead it seals each record to your vault’s public key using X-Wing, a post-quantum key exchange that combines ML-KEM-768 with X25519. Only your passcode can open it again.</p>
+        <p>Each record is sealed separately for every vault on the device, decoy included, and each vault can open only its own copy. The photos never go into your photo library.</p>
+        <a class="btn btn-quiet" href="/security/#post-quantum">How the post-quantum sealing works</a>
+      </div>
+      <div class="copy-col">
+        <div class="limits">
+          <h3>What break-in alerts can’t do</h3>
+          <ul class="ticks minus">
+            <li><strong>They only cover Quantum.</strong> They don’t watch your iPhone’s Lock Screen or other apps.</li>
+            <li><strong>No live alert.</strong> With no server, nothing reaches you until you open your vault.</li>
+            <li><strong>Not secret.</strong> The lock screen says “Photo taken”, and iOS shows its camera indicator.</li>
+            <li><strong>One device.</strong> The log lives on this iPhone, inside the vault.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section tight" aria-labelledby="faq-h">
+    <div class="container faq-wrap">
+      <h2 id="faq-h" class="faq-title">Break-in alert questions</h2>
+      <Faq items={faqs} />
+      <p class="fine">Use break-in photos to protect your own vault on your own device. Rules on photographing people differ by place, so check yours. Break-in alerts are included with Quantum Pro: {P.monthlyLabel} a month after a {P.trialDays}-day free trial, or {P.lifetimeLabel} once (US prices).</p>
+    </div>
+  </section>
+
+  <FinalCta type="feature" cpp="breakins" heading="Caught in the act." />
+</Base>
+
+<style>
+  .h-mid { font-size: var(--step-3); margin-top: 0.8rem; }
+  .ladder { list-style: none; padding: 0; max-width: 46rem; margin: 0 auto; display: grid; gap: 0.7rem; }
+  .ladder li { display: grid; grid-template-columns: 8.5rem 1fr; gap: 1rem; align-items: start; padding: 1rem 1.2rem; border-radius: var(--r-m); background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow-1); }
+  @media (max-width: 560px) { .ladder li { grid-template-columns: 1fr; gap: 0.35rem; } }
+  .rung { font-weight: 800; font-size: var(--step--1); letter-spacing: 0.02em; background: var(--q-grad); -webkit-background-clip: text; background-clip: text; color: transparent; text-transform: uppercase; padding-top: 0.15rem; }
+  .ladder p { color: var(--ink-2); }
+  .erase-note { max-width: 46rem; margin: 0 auto; }
+  .ladder-note { text-align: center; color: var(--ink-2); max-width: 40rem; margin: 1.6rem auto 0; font-size: var(--step--1); }
+  .faq-wrap { max-width: 50rem; }
+  .faq-title { font-size: var(--step-3); margin-bottom: 1.5rem; }
+  .fine { margin-top: 1.5rem; font-size: var(--step--1); color: var(--ink-3); }
+</style>

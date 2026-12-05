@@ -1,0 +1,146 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/sections/PageHero.astro';
+import Screen from '../../components/ui/Screen.astro';
+import Icon, { type IconName } from '../../components/ui/Icon.astro';
+import Faq from '../../components/sections/Faq.astro';
+import FinalCta from '../../components/sections/FinalCta.astro';
+import { APP } from '../../config/site';
+import { graph, organization, website, mobileApp, webPage, breadcrumbs, faq } from '../../lib/schema';
+
+const path = '/features/';
+const title = 'Photo Vault Features: Disguise, Decoy, Break-ins';
+const description = 'Everything Quantum does: a working calculator disguise, a decoy vault, break-in photos, AES-256 encryption on your iPhone, a private camera and scanner, and export.';
+const crumbs = [{ name: 'Home', path: '/' }, { name: 'Features', path }];
+const P = APP.price;
+
+type Item = { icon: IconName; t: string; d: string; href?: string; more?: string };
+const groups: { id: string; h: string; tint: string; p: string; items: Item[] }[] = [
+  {
+    id: 'hide', h: 'Hide that it', tint: 'exists', p: 'Nothing on your Home Screen has to say “vault”.',
+    items: [
+      { icon: 'calculator', t: 'A working calculator cover', d: 'Quantum opens as a calculator that really calculates. Type your passcode and press = to open the vault.', href: '/features/calculator-vault/', more: 'See the calculator' },
+      { icon: 'note', t: 'Or a notebook, weather or unit converter', d: 'Each cover is a small working app. Type your passcode in its search box to get in.', href: '/features/calculator-vault/#covers', more: 'See all four covers' },
+      { icon: 'grid', t: 'Matching icons and a custom name', d: 'Pick an alternate Home Screen icon and give it your own name with Shortcuts, or hide the app with iOS’s own Hide and Require Face ID.' },
+    ],
+  },
+  {
+    id: 'protect', h: 'Ready for', tint: 'nosy people', p: 'For the moment someone picks up your phone, or asks you to open it.',
+    items: [
+      { icon: 'layers', t: 'A decoy vault', d: 'A second passcode opens a separate, harmless vault. Your real one stays out of sight, and the vault file never shows how many vaults it holds.', href: '/features/decoy-vault/', more: 'How the decoy works' },
+      { icon: 'camera', t: 'Break-in photos', d: 'Turn it on and, from the second wrong passcode in a row, Quantum logs each attempt with its time and a front-camera photo.', href: '/features/break-in-alerts/', more: 'About break-in alerts' },
+      { icon: 'timer', t: 'Waits after wrong guesses', d: 'From the fifth wrong passcode in a row, Quantum makes you wait before the next try: 30 seconds, then longer, up to an hour.', href: '/features/break-in-alerts/#guessing', more: 'The full schedule' },
+      { icon: 'flame', t: 'Erase after 10 failed attempts', d: 'Optional. After the tenth wrong passcode in a row, every vault on the device is erased.' },
+      { icon: 'flip', t: 'Auto-lock and flip to lock', d: 'Lock the moment you leave the app, or after 15 seconds, 1 minute or 5 minutes. Or turn your iPhone face down to lock it at once.' },
+    ],
+  },
+  {
+    id: 'encrypt', h: 'Encrypted on', tint: 'your iPhone', p: 'Your files are sealed before they’re saved, and nothing is ever uploaded.',
+    items: [
+      { icon: 'key', t: 'A key for every file', d: 'Each photo, video, document and note is encrypted with AES-256-GCM under a key made for that file alone.', href: '/security/', more: 'The security design' },
+      { icon: 'eyeoff', t: 'Names and thumbnails too', d: 'File names, folders, thumbnails and notes are encrypted as well, not just the pictures.' },
+      { icon: 'atom', t: 'Post-quantum break-in records', d: 'Break-in records are written while the vault is locked, so they’re sealed with X-Wing (ML-KEM-768 + X25519), a post-quantum key exchange.' },
+      { icon: 'noaccount', t: 'No account, no cloud, no ads', d: 'Nothing to sign up for and no server to send anything to. Quantum works offline, and its App Store privacy label is “Data Not Collected”.' },
+    ],
+  },
+  {
+    id: 'everyday', h: 'Easy to', tint: 'live with', p: 'A vault you’ll actually use, not just a locked drawer.',
+    items: [
+      { icon: 'camera', t: 'Private camera', d: 'Take photos and videos straight into the vault, so they never land in your camera roll.' },
+      { icon: 'scan', t: 'Document scanner', d: 'Scan passports, cards and paperwork directly into an encrypted folder.' },
+      { icon: 'video', t: 'Encrypted video playback', d: 'Videos play straight from the encrypted file, decrypted in memory, with scrubbing and speed control.' },
+      { icon: 'folder', t: 'Folders, favourites, search and sort', d: 'Organise photos, videos, documents and notes the way you would anywhere else.' },
+      { icon: 'image', t: 'Clean up your camera roll', d: 'After you move photos in, Quantum offers to delete the originals from Photos for you.' },
+      { icon: 'trash', t: 'Its own Recently Deleted', d: 'Deleted items wait 30 days inside the vault, so a slip of the finger isn’t final.' },
+    ],
+  },
+];
+
+const faqs = [
+  { q: 'Is Quantum free?', a: `<p>No. Every feature needs Quantum Pro: ${P.monthlyLabel} a month after a ${P.trialDays}-day free trial, or ${P.lifetimeLabel} once for lifetime access (US prices). There is no free version and no ads.</p>` },
+  { q: 'Does Quantum have Face ID?', a: '<p>No, on purpose. Your 4-digit passcode is part of the key that decrypts the vault, so a face or fingerprint can’t stand in for it, and no one can open the vault by holding your iPhone up to your face.</p>' },
+  { q: 'Can Quantum back up my vault to iCloud?', a: '<p>Not in a way you can rely on. Quantum has no cloud of its own. Your iPhone’s iCloud Backup does include the vault’s encrypted files, but they open only on the iPhone that made them, so a backup won’t carry your vault to a new phone. To keep a copy, or to move to a new iPhone, export your files from <b>Settings › Export</b> and import them into Quantum on the new device.</p>' },
+  { q: 'Does it work on iPad?', a: `<p>Yes. Quantum runs on iPhone and iPad with iOS or iPadOS ${APP.minOS} or later. Each device keeps its own vault.</p>` },
+];
+
+const jsonLd = graph(organization(), website(), mobileApp(), webPage({ path, title, description }), breadcrumbs(crumbs), faq(faqs, path));
+---
+
+<Base title={title} description={description} pageType="feature" overHero themeColor="#120b2e" jsonLd={jsonLd}>
+  <PageHero crumbs={crumbs} eyebrow="Features" lede="Quantum hides your private photos, videos, documents and notes behind a working calculator, encrypts every file on your iPhone, and shows you who tried to get in." shot="settings" shotAlt="Quantum's settings: vault colours and theme, then Lock (change passcode, auto-lock, flip face-down to lock) and Protection (decoy vault, break-in alerts, disguise)">
+    <Fragment slot="title">Everything it does, <span class="tint on-color">and why</span>.</Fragment>
+  </PageHero>
+
+  <nav class="jump container" aria-label="On this page">
+    <a href="#hide">Disguise</a><a href="#protect">Protection</a><a href="#encrypt">Encryption</a><a href="#everyday">Everyday</a><a href="#tradeoffs">Trade-offs</a>
+  </nav>
+
+  {groups.map((g, gi) => (
+    <section class:list={['section', { alt: gi % 2 === 1 }]} id={g.id} aria-labelledby={`${g.id}-h`}>
+      <div class="container wide">
+        <header class="section-head">
+          <h2 id={`${g.id}-h`}>{g.h} <span class="tint">{g.tint}</span>.</h2>
+          <p>{g.p}</p>
+        </header>
+        <ul class="grid-cards">
+          {g.items.map((it, i) => (
+            <li class="reveal" style={`--d:${Math.min(i, 5) * 60}ms`}>
+              <article class="card">
+                <span class="card-ico"><Icon name={it.icon} /></span>
+                <h3>{it.t}</h3>
+                <p>{it.d}</p>
+                {it.href && <a class="more" href={it.href}>{it.more}</a>}
+              </article>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  ))}
+
+  <section class="section" aria-labelledby="export-h">
+    <div class="container wide split">
+      <div class="copy-col">
+        <p class="eyebrow"><span class="dot"></span>Never locked in</p>
+        <h2 id="export-h">Your originals come back out, <span class="tint">any time</span>.</h2>
+        <p>Export everything, or just what you pick, to Files, Photos or any app that accepts files. What comes out is exactly what went in. It’s also how you move to a new iPhone, and the purchase screen keeps an “Export my files” link even if you stop paying.</p>
+        <a class="btn btn-quiet" href="/guides/move-photo-vault-to-new-iphone/">How to move to a new iPhone</a>
+      </div>
+      <div class="shot-col reveal-scale">
+        <Screen name="export-done" alt="Quantum's Never locked in screen: export everything, or only the photos, videos or files you pick, to Files, Photos or Share" sizes="(min-width: 900px) 280px, 62vw" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section tight" id="tradeoffs" aria-labelledby="trade-h">
+    <div class="container">
+      <div class="limits">
+        <h2 id="trade-h">The trade-offs, on purpose</h2>
+        <p>Quantum makes a few choices that put your privacy ahead of convenience. Know them before you install:</p>
+        <ul class="ticks minus">
+          <li><strong>No Face ID.</strong> Your 4-digit passcode is part of the encryption key, so nothing else can open the vault.</li>
+          <li><strong>No passcode reset.</strong> There’s no backdoor and no copy of your key anywhere, so a forgotten passcode can’t be recovered by anyone, including us. <a href="/guides/forgot-photo-vault-password/">What to do if you forget it</a>.</li>
+          <li><strong>One vault per device.</strong> A vault opens only on the iPhone or iPad that made it. To switch devices, export and import.</li>
+          <li><strong>No free version.</strong> {P.monthlyLabel} a month after a {P.trialDays}-day free trial, or {P.lifetimeLabel} once. <a href="/pricing/">Pricing details</a>.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section tight" aria-labelledby="faq-h">
+    <div class="container faq-wrap">
+      <h2 id="faq-h" class="faq-title">Questions about features</h2>
+      <Faq items={faqs} />
+    </div>
+  </section>
+
+  <FinalCta type="feature" />
+</Base>
+
+<style>
+  .jump { display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: center; margin-top: 1.5rem; }
+  .jump a { padding: 0.45em 1em; border-radius: var(--r-full); background: var(--surface); border: 1px solid var(--line); font-weight: 620; font-size: var(--step--1); text-decoration: none; color: var(--ink-2); }
+  .jump a:hover { color: var(--ink); border-color: var(--line-strong); }
+  .faq-wrap { max-width: 50rem; }
+  .faq-title { font-size: var(--step-3); margin-bottom: 1.5rem; }
+</style>

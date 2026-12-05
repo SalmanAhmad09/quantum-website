@@ -1,0 +1,36 @@
+---
+/** A real capture of the app, by name (src/assets/app/iphone/<name>.webp), in a frameless screen. */
+import { Picture } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import PhoneScreen from '../demo/PhoneScreen.astro';
+
+const shots = import.meta.glob<{ default: ImageMetadata }>('../../assets/app/iphone/*.webp', { eager: true });
+
+interface Props {
+  name: string;
+  alt: string;
+  sizes?: string;
+  widths?: number[];
+  priority?: boolean;
+  tilt?: number;
+  glow?: boolean;
+  class?: string;
+}
+const { name, alt, sizes = '(min-width: 900px) 300px, 62vw', widths = [300, 450, 600, 900], priority = false, tilt, glow, class: cls } = Astro.props;
+const mod = shots[`../../assets/app/iphone/${name}.webp`];
+if (!mod) throw new Error(`Unknown app capture "${name}". See src/assets/app/iphone/.`);
+---
+
+<PhoneScreen tilt={tilt} glow={glow} class={cls}>
+  <Picture
+    src={mod.default}
+    alt={alt}
+    formats={['avif']}
+    fallbackFormat="webp"
+    widths={widths}
+    sizes={sizes}
+    loading={priority ? 'eager' : 'lazy'}
+    fetchpriority={priority ? 'high' : 'auto'}
+    decoding="async"
+  />
+</PhoneScreen>

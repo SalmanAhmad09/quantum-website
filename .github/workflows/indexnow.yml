@@ -1,0 +1,45 @@
+# After a change to pages reaches main, wait for Cloudflare to deploy it, then tell IndexNow search
+# engines (Bing, Yandex, Seznam, Naver…) which URLs changed. Does nothing until the site is live.
+name: Notify search engines
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'src/content/**'
+      - 'src/pages/**'
+  workflow_dispatch:
+    inputs:
+      all:
+        description: Submit every URL in the sitemap (use once at launch)
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  indexnow:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .node-version
+
+      - name: Notify IndexNow
+        env:
+          BEFORE: ${{ github.event.before }}
+          AFTER: ${{ github.sha }}
+          ALL: ${{ inputs.all }}
+        run: |
+          if [ "$ALL" = "true" ] || [ -z "$BEFORE" ] || [ "$BEFORE" = "0000000000000000000000000000000000000000" ]; then
+            node scripts/engine/indexnow.mjs --all
+          else
+            node scripts/engine/indexnow.mjs --wait $(git diff --name-only "$BEFORE" "$AFTER")
+          fi

@@ -1,0 +1,35 @@
+# Seed phrases for Google autocomplete. discover.mjs expands a rotating handful each day
+# (each seed plus " how", " can", " is", " without", " vs", " for"), so the whole list is covered every few days.
+# One phrase per line; keep them to the clusters in docs/CONTENT-STYLE.md §2. Lines starting with # are ignored.
+hide photos on iphone
+lock photos on iphone
+hidden album iphone
+hidden photos iphone
+photo vault app
+private photo vault
+secret photo vault
+calculator vault
+calculator photo vault
+vault app iphone
+hide apps on iphone
+lock apps on iphone
+encrypt photos on iphone
+are iphone photos encrypted
+intruder photo iphone
+wrong passcode photo iphone
+decoy password app
+decoy vault
+passport photo iphone
+id photos iphone
+hide photos shared library
+icloud shared library hide
+photo vault recovery
+photo vault new phone
+forgot photo vault password
+photo vault not working
+keepsafe
+is photo vault safe
+private photos iphone
+secure photos iphone
+hide photos ipad
+recently deleted hidden photos

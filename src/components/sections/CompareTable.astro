@@ -1,0 +1,59 @@
+---
+/**
+ * Fair, factual comparison table. A value is true (yes), false (no) or a short string.
+ * Column 0 is the row label; `highlight` marks Quantum's column.
+ */
+interface Row { label: string; values: (boolean | string)[]; note?: string }
+interface Props { caption: string; columns: string[]; rows: Row[]; highlight?: number; source?: string }
+const { caption, columns, rows, highlight = 0, source } = Astro.props;
+---
+
+<div class="compare-wrap">
+  <table class="compare">
+    <caption class="sr-only">{caption}</caption>
+    <thead>
+      <tr>
+        <td></td>
+        {columns.map((c, i) => <th scope="col" class:list={{ hl: i === highlight }}>{c}</th>)}
+      </tr>
+    </thead>
+    <tbody>
+      {rows.map((r) => (
+        <tr>
+          <th scope="row">{r.label}{r.note && <span class="note">{r.note}</span>}</th>
+          {r.values.map((v, i) => (
+            <td class:list={{ hl: i === highlight }}>
+              {v === true ? (
+                <span class="yes"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5 8.2 14 15.5 6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /></svg><span class="sr-only">Yes</span></span>
+              ) : v === false ? (
+                <span class="no"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 6l8 8M14 6l-8 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg><span class="sr-only">No</span></span>
+              ) : (
+                <span class="txt">{v}</span>
+              )}
+            </td>
+          ))}
+        </tr>
+      ))}
+    </tbody>
+  </table>
+  {source && <p class="source">{source}</p>}
+</div>
+
+<style>
+  .compare-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; border-radius: var(--r-l); border: 1px solid var(--line); background: var(--surface); box-shadow: var(--shadow-2); }
+  .compare { width: 100%; min-width: 520px; font-size: var(--step--1); }
+  th, td { padding: 0.95rem 1.1rem; text-align: center; vertical-align: middle; border-bottom: 1px solid var(--line); }
+  tbody tr:last-child > * { border-bottom: 0; }
+  thead th { font-size: var(--step-0); font-weight: 750; padding-block: 1.2rem; }
+  tbody th { text-align: left; font-weight: 600; color: var(--ink); width: 44%; }
+  .note { display: block; font-weight: 450; color: var(--ink-3); font-size: 0.92em; margin-top: 0.15rem; }
+  .hl { background: color-mix(in srgb, var(--q-violet) 7%, transparent); }
+  thead .hl { color: var(--link); }
+  .yes, .no { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; }
+  .yes { background: color-mix(in srgb, var(--q-cyan) 18%, transparent); color: #0e7490; }
+  .no { background: color-mix(in srgb, var(--ink) 6%, transparent); color: var(--ink-3); }
+  .yes svg, .no svg { width: 18px; height: 18px; }
+  .txt { color: var(--ink-2); }
+  @media (prefers-color-scheme: dark) { .yes { color: #67e8f9; } }
+  .source { padding: 0.8rem 1.1rem; border-top: 1px solid var(--line); font-size: var(--step--2); color: var(--ink-3); text-align: left; }
+</style>

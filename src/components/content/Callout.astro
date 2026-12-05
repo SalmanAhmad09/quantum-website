@@ -1,0 +1,22 @@
+---
+/** Tip / note / warning / privacy box for articles. */
+interface Props { type?: 'tip' | 'note' | 'warning' | 'privacy'; title?: string }
+const { type = 'note', title } = Astro.props;
+const icons = { tip: '💡', note: 'ℹ️', warning: '⚠️', privacy: '🔒' } as const;
+const labels = { tip: 'Tip', note: 'Note', warning: 'Watch out', privacy: 'Privacy' } as const;
+---
+
+<div class:list={['callout', `callout-${type}`]} role="note">
+  <p class="callout-title"><span aria-hidden="true">{icons[type]}</span> {title ?? labels[type]}</p>
+  <div class="callout-body"><slot /></div>
+</div>
+
+<style>
+  .callout { margin: 1.75rem 0; padding: 1rem 1.2rem; border-radius: var(--r-m); border: 1px solid var(--line); background: var(--bg-2); }
+  .callout-tip { background: color-mix(in srgb, #14b8a6 9%, var(--surface)); border-color: color-mix(in srgb, #14b8a6 30%, var(--line)); }
+  .callout-warning { background: color-mix(in srgb, #f59e0b 10%, var(--surface)); border-color: color-mix(in srgb, #f59e0b 35%, var(--line)); }
+  .callout-privacy { background: color-mix(in srgb, var(--q-violet) 8%, var(--surface)); border-color: color-mix(in srgb, var(--q-violet) 28%, var(--line)); }
+  .callout-title { font-weight: 720; margin: 0 0 0.35rem !important; }
+  .callout-body :global(> :first-child) { margin-top: 0; }
+  .callout-body :global(> :last-child) { margin-bottom: 0; }
+</style>

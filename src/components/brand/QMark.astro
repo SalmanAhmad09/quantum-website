@@ -1,0 +1,70 @@
+---
+/**
+ * The Q: ring, tail, orbit and electron — redrawn from the app's icon generator
+ * (QVault/tools/make_icons.swift, `mark()`): centre (512,496), r 232, stroke 92,
+ * tail at 45°, orbit 3.12r × 1.12r tilted −24°, gradient #8B5CF6 → #22D3EE.
+ */
+interface Props {
+  size?: number | string;
+  orbit?: boolean;
+  animate?: boolean;
+  glow?: boolean;
+  class?: string;
+  title?: string;
+  /** Stroke colour of the orbit line (defaults to white at 22%, as in the icon). */
+  orbitColor?: string;
+}
+const { size = 32, orbit = true, animate = false, glow = false, class: cls = '', title, orbitColor = 'rgba(255,255,255,.22)' } = Astro.props;
+const id = `q${Math.random().toString(36).slice(2, 8)}`;
+const ellipse = 'M150.08 496 a361.92 129.92 0 1 0 723.84 0 a361.92 129.92 0 1 0 -723.84 0';
+---
+
+<svg
+  class:list={['qmark', cls, { 'qmark-animate': animate, 'qmark-glow': glow }]}
+  viewBox="160 200 704 600"
+  width={size}
+  height={size}
+  role={title ? 'img' : undefined}
+  aria-label={title}
+  aria-hidden={title ? undefined : 'true'}
+  focusable="false"
+>
+  {title && <title>{title}</title>}
+  <defs>
+    <linearGradient id={`${id}g`} x1="280" y1="264" x2="813.6" y2="797.6" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#8B5CF6" />
+      <stop offset="1" stop-color="#22D3EE" />
+    </linearGradient>
+    {glow && (
+      <filter id={`${id}f`} x="-30%" y="-30%" width="160%" height="160%">
+        <feGaussianBlur stdDeviation="26" result="b" />
+        <feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
+      </filter>
+    )}
+  </defs>
+  {orbit && <ellipse cx="512" cy="496" rx="361.92" ry="129.92" transform="rotate(-24 512 496)" fill="none" stroke={orbitColor} stroke-width="9" />}
+  <g filter={glow ? `url(#${id}f)` : undefined}>
+    <circle cx="512" cy="496" r="232" fill="none" stroke={`url(#${id}g)`} stroke-width="92" />
+    <line x1="613.71" y1="597.71" x2="751.51" y2="735.51" stroke={`url(#${id}g)`} stroke-width="92" stroke-linecap="round" />
+  </g>
+  {orbit && !animate && <circle cx="278.8" cy="684.9" r="30" fill="#fff" />}
+  {orbit && animate && (
+    <g transform="rotate(-24 512 496)" class="qmark-electron">
+      <circle r="30" fill="#fff">
+        <animateMotion dur="7s" repeatCount="indefinite" path={ellipse} />
+      </circle>
+    </g>
+  )}
+  {orbit && animate && <circle class="qmark-electron-static" cx="278.8" cy="684.9" r="30" fill="#fff" />}
+</svg>
+
+<style>
+  .qmark { flex: none; overflow: visible; }
+  .qmark-glow { filter: drop-shadow(0 0 18px rgb(139 92 246 / 0.45)); }
+  .qmark-electron-static { display: none; }
+  .qmark-electron circle { filter: drop-shadow(0 0 10px #22d3ee); }
+  @media (prefers-reduced-motion: reduce) {
+    .qmark-electron { display: none; }
+    .qmark-electron-static { display: inline; }
+  }
+</style>

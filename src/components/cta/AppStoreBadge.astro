@@ -1,0 +1,40 @@
+---
+/**
+ * Apple's official "Download on the App Store" badge (artwork from Apple's marketing tools,
+ * unmodified). Guidelines: never alter or animate it, clear space ¼ of its height, min 40 px
+ * tall, black preferred, ONE per page, secondary to the main message. Elsewhere use GetAppButton.
+ */
+import { appStoreUrl, type Placement } from '../../lib/appstore';
+
+interface Props {
+  /** Page template, for the App Store campaign token. */
+  type?: string;
+  placement: Placement;
+  /** Custom product page key (see APP.customProductPages). */
+  cpp?: string;
+  height?: number;
+  theme?: 'black' | 'white';
+  class?: string;
+}
+const { type = 'page', placement, cpp, height = 52, theme = 'black', class: cls = '' } = Astro.props;
+const width = Math.round((119.66407 / 40) * height);
+const href = appStoreUrl({ type, placement, cpp });
+---
+
+<a
+  class:list={['appstore-badge', cls]}
+  href={href}
+  data-track="appstore"
+  data-placement={placement}
+  rel="noopener"
+  aria-label="Download Quantum on the App Store"
+  style={`--h:${height}px`}
+>
+  <img src={`/badges/app-store-${theme}.svg`} alt="Download on the App Store" width={width} height={height} loading="eager" decoding="async" />
+</a>
+
+<style>
+  .appstore-badge { display: inline-flex; margin: calc(var(--h) / 4) 0; border-radius: 10px; -webkit-tap-highlight-color: transparent; }
+  .appstore-badge img { height: var(--h); width: auto; }
+  .appstore-badge:focus-visible { outline-offset: 4px; }
+</style>

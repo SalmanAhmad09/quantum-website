@@ -1,0 +1,142 @@
+---
+title: "How to See Who Tried to Unlock Your iPhone (and Your Private Apps)"
+seoTitle: "How to See Who Tried to Unlock Your iPhone"
+description: "Apple doesn't document a way to see who tried your iPhone passcode. Here's what to turn on instead, and what vault break-in photos can and can't catch."
+query: "see who tried to unlock my iphone"
+published: 2026-12-05
+updated: 2026-12-05
+checkedOn: "27.2"
+answer: "Apple doesn't document any way to see who tried to unlock your iPhone, such as a log of failed passcode attempts or a photo of the person. Instead, turn on Stolen Device Protection and lock private apps with Face ID, and for a record of attempts use a vault app with break-in photos, which catch wrong guesses at that app but not at your iPhone's Lock Screen."
+takeaways:
+  - "Apple doesn't document a log of failed iPhone passcode attempts, or any photo of the person who made them."
+  - "Stolen Device Protection (iOS 17.3 and later) makes sensitive actions, including opening a locked app, need Face ID or Touch ID away from familiar places like home and work."
+  - "Choose Always under Require Security Delay and those protections apply at home too, which matters if someone close to you knows your passcode."
+  - "Locking an app with Require Face ID keeps what's inside out of notification previews, search and Siri suggestions."
+  - "Vault apps' intruder photos only catch wrong passcodes typed into that app. Quantum's break-in alerts cover Quantum, not your iPhone's Lock Screen."
+cta: breakins
+faq:
+  - q: "Can my iPhone take a photo of someone who enters the wrong passcode?"
+    a: "Apple doesn't document any feature that does this. Vault apps with intruder photos, including Quantum, photograph people who keep entering wrong passcodes into that app, not into your iPhone's Lock Screen. Be wary of any app that promises more."
+  - q: "Does my iPhone keep a log of failed unlock attempts?"
+    a: "Apple doesn't document a log of failed passcode attempts that you can view. Vault apps such as Quantum keep their own log of wrong passcodes, but only for attempts to open the app itself."
+  - q: "What should I do if I think someone knows my iPhone passcode?"
+    a: "Change your passcode, then turn on Stolen Device Protection and choose Always under Require Security Delay, so sensitive actions need Face ID or Touch ID even at home. Lock the apps that hold private things with Require Face ID, and use a vault passcode they don't know."
+  - q: "Does Stolen Device Protection work at home?"
+    a: "Not by default. Its extra checks apply only away from familiar places, such as your home and work. If you choose Always under Require Security Delay, Apple applies the Face ID or Touch ID requirement and the security delay everywhere."
+  - q: "Will a break-in photo catch someone who knows my vault passcode?"
+    a: "No. Break-in photos are taken after a wrong passcode, so anyone who knows the right one gets in without triggering one. Use a vault passcode that's different from your iPhone passcode, and don't share it."
+sources:
+  - title: "About Stolen Device Protection for iPhone"
+    url: "https://support.apple.com/en-us/120340"
+    publisher: "Apple Support"
+  - title: "Lock or hide an app on iPhone"
+    url: "https://support.apple.com/guide/iphone/lock-or-hide-an-app-iph00f208d05/ios"
+    publisher: "Apple iPhone User Guide"
+  - title: "Use Guided Access on iPhone or iPad"
+    url: "https://support.apple.com/en-us/111795"
+    publisher: "Apple Support"
+related:
+  - "learn/calculator-vault-apps"
+  - "guides/forgot-photo-vault-password"
+  - "guides/hide-photos-on-iphone"
+  - "learn/is-the-hidden-album-safe"
+shot: lock
+shotAlt: "Quantum's own passcode screen: the Q logo, Enter passcode, four dots and a number pad"
+changelog:
+  - date: 2026-12-05
+    note: "First published."
+---
+
+If you think someone has been trying your passcode, you'll want to know who. Your best tools are protections that make a known passcode far less useful, plus a vault that records wrong guesses at your most private files. Here's how each one works on iOS 27, and what each one can't do.
+
+## Can you see who tried to unlock your iPhone?
+
+Not with any feature Apple documents. Apple describes no log of failed passcode attempts and no photo of whoever made them, and it documents no way for an App Store app to take photos at your Lock Screen.
+
+What Apple does document are protections that make a guessed or overheard passcode much less useful. They won't tell you who tried. They help make sure that, whoever it was, they don't get far:
+
+- **Stolen Device Protection** puts Face ID or Touch ID in front of your most sensitive settings and data, away from familiar places or everywhere if you choose.
+- **App locking** puts Face ID in front of individual apps, such as Photos.
+- **Guided Access** keeps a borrowed iPhone inside one app.
+
+For your most private files, a vault app with intruder photos can record wrong guesses at the vault itself. Each option is covered below.
+
+## Make a known passcode less useful with Stolen Device Protection
+
+Stolen Device Protection, in iOS 17.3 and later, is built to protect you from someone who has your iPhone and knows your passcode. With it on, your passcode alone isn't enough for the most sensitive actions when your iPhone is away from familiar places, which Apple describes as places like your home and work where you regularly use it:
+
+- **Face ID or Touch ID is required, with no passcode fallback,** to use saved passwords and passkeys, erase your iPhone, turn off Lost Mode or open a locked app.
+- **A one-hour Security Delay** applies before you can change your passcode or Apple Account password, add or remove Face ID or Touch ID, or turn the feature off. You authenticate, wait an hour, then authenticate again.
+
+The catch is that phrase, away from familiar places. By default, someone at home who knows your passcode isn't slowed down at all. To change that, choose **Always** under **Require Security Delay**: Apple then applies the Face ID or Touch ID requirement and the security delay everywhere.
+
+<Steps>
+1. Open <Path to="Settings > Face ID & Passcode" /> (or **Touch ID & Passcode**) and enter your passcode.
+2. Tap **Stolen Device Protection** and turn it on.
+3. Under **Require Security Delay**, choose **Always** if people at home might know your passcode.
+</Steps>
+
+It needs two-factor authentication on your Apple Account, a passcode, Face ID or Touch ID, Significant Locations and Find My, and it has to be on before your iPhone is lost or stolen. If you think someone has learned your passcode, change it too. With **Always** chosen, even you will face the security delay when you change it. That's the protection working.
+
+## Lock private apps with Face ID
+
+Since iOS 18, you can make most apps ask for Face ID, Touch ID or your passcode before they open, so a borrowed phone doesn't mean an open photo library or inbox.
+
+<Steps>
+1. On the Home Screen, touch and hold the app until the Quick Actions menu opens.
+2. Tap **Require Face ID** (or **Require Touch ID** / **Require Passcode**), then confirm.
+3. The app now asks every time it opens, and locks again automatically when you quit it.
+</Steps>
+
+Information inside a locked app also stays out of notification previews, search, Siri suggestions and call history. Two limits are worth knowing: the lock is set on each device and doesn't sync through iCloud, and children under 13 in a Family Sharing group can't lock or hide apps.
+
+On its own, a locked app still opens with your iPhone passcode, so it won't stop someone who knows it. That's where the two features work together. Apple lists opening a locked app among the actions Stolen Device Protection reserves for Face ID or Touch ID, and with **Always** chosen, that applies at home too.
+
+To keep an app out of sight as well, choose **Hide and Require Face ID** instead. Hidden apps leave the Home Screen for a locked **Hidden** folder at the bottom of the App Library, and they don't show up in search. You can see the list in <Path to="Settings > Apps > Hidden Apps" />. Apps that come with your iPhone can't be hidden.
+
+<Callout type="tip" title="Handing your iPhone to someone?">
+**Guided Access** keeps your iPhone in a single app until you end it. Turn it on in <Path to="Settings > Accessibility > Guided Access" />. Then open the app you want to share, triple-click the side button (or the Home button), tap **Guided Access** if a menu appears, and tap **Start**. The first time, you'll be asked to set a Guided Access passcode. To finish, triple-click again, authenticate and tap **End**.
+</Callout>
+
+## How intruder photos in vault apps work, and their limits
+
+An intruder photo, sometimes called an intruder selfie, is a picture a vault app takes with the front camera when someone enters a wrong passcode into that app. Because the app runs its own passcode screen, it can tell a wrong guess from the right one, take a photo and note the time.
+
+It's a useful record, as long as you know what it can't do:
+
+- **It covers the app, not your iPhone.** A vault app photographs wrong guesses at its own passcode screen. Apple doesn't document any way for an app to do the same at your iPhone's Lock Screen.
+- **It only catches wrong guesses.** Someone who knows your vault passcode gets in without a photo, so use a vault passcode that's different from your iPhone passcode.
+- **It only sees what the camera sees.** A dark room, a covered camera or a face turned away makes for a useless picture.
+- **It's a record, not a lock.** What keeps your files safe is the vault's encryption. Read [what makes a vault app safe](/learn/calculator-vault-apps/) before you pick one.
+
+<CtaCard angle="breakins" type="guide" />
+
+## Record wrong guesses at your vault with Quantum's break-in alerts
+
+Quantum, the vault we make, can log wrong passcodes typed into it, from the second in a row, with the time of each attempt and a front-camera photo of whoever is trying. The photo is optional. To be plain about the limit: break-in alerts cover attempts to open Quantum, not your iPhone's own Lock Screen.
+
+<Steps>
+1. In Quantum, open **Settings** and tap **Break-in alerts**.
+2. Turn on **Take a photo**, and allow camera access when your iPhone asks.
+3. If you also want Quantum to erase everything after 10 wrong tries, turn on **Erase after 10 failed attempts**, also in **Settings**. There's no undo, so only use it if you're sure you'll remember your passcode.
+</Steps>
+
+<Shot name="breakins" alt="Quantum's Break-in alerts screen with Take a photo switched on and three logged attempts, each with a face photo, a date and a time">Quantum's break-in log: a front-camera photo and the time of each attempt.</Shot>
+
+Wrong guesses at Quantum's covers count too. In the calculator, a wrong 4-digit code followed by **=** counts as a failed attempt, exactly as on the lock screen. In the notebook, weather or unit converter cover, so does a wrong passcode typed into the search box, and the cover simply shows no results.
+
+Break-in records are sealed with post-quantum key encapsulation (ML-KEM), and every file in the vault is encrypted on your device with AES-256, with no account and no cloud. Read [how the encryption works](/security/) or [more about break-in alerts](/features/break-in-alerts/).
+
+Weigh the trade-offs before you move anything in. Quantum costs $4.99 a month after a 7-day free trial, or $19.99 once (US prices), and there's no free version; see [pricing](/pricing/). It uses a 4-digit passcode rather than Face ID, and it can't reset a forgotten passcode, because there's no backdoor. If that worries you, read [what happens if you forget a vault password](/guides/forgot-photo-vault-password/) first.
+
+## Which protection fits your situation
+
+Match the fix to what you're worried about.
+
+| Your situation | Best fit |
+|---|---|
+| You want to know who tried your iPhone passcode | Apple doesn't document a way, so focus on the protections above |
+| Someone at home may know your passcode | Change it, turn on **Stolen Device Protection** with **Always**, and **lock private apps** |
+| You lend your phone to family or friends | **Lock the apps that matter**, or use **Guided Access** |
+| Your iPhone could be stolen | **Stolen Device Protection** |
+| You want a record of wrong guesses at your private files | A **vault app with break-in photos**, such as Quantum |

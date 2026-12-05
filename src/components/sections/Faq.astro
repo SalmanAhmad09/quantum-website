@@ -1,0 +1,37 @@
+---
+/**
+ * Visible FAQ (exclusive accordion). Answers are short HTML strings; the page passes the same
+ * items to faq() in lib/schema.ts for JSON-LD. Google dropped FAQ rich results in May 2026, but
+ * clear question-and-answer text is still what people (and AI answers) quote.
+ */
+interface Props { items: { q: string; a: string }[]; group?: string }
+const { items, group = 'faq' } = Astro.props;
+---
+
+<div class="faq">
+  {items.map((it) => (
+    <details class="faq-item" name={group}>
+      <summary>
+        <span>{it.q}</span>
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5 10 12.5 15 7.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+      </summary>
+      <div class="answer" set:html={it.a} />
+    </details>
+  ))}
+</div>
+
+<style>
+  .faq { display: grid; gap: 0.75rem; }
+  .faq-item { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-m); box-shadow: var(--shadow-1); transition: border-color var(--dur-2); }
+  .faq-item[open] { border-color: color-mix(in srgb, var(--q-violet) 35%, var(--line)); }
+  summary { list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.1rem 1.25rem; cursor: pointer; font-weight: 650; font-size: var(--step-0); }
+  summary::-webkit-details-marker { display: none; }
+  summary svg { width: 20px; height: 20px; flex: none; color: var(--ink-3); transition: transform var(--dur-2) var(--ease-out); }
+  .faq-item[open] summary svg { transform: rotate(180deg); }
+  .answer { padding: 0 1.25rem 1.2rem; color: var(--ink-2); }
+  .answer :global(p + p) { margin-top: 0.6rem; }
+  .faq-item::details-content { block-size: 0; overflow: clip; transition: block-size var(--dur-2) var(--ease-out), content-visibility var(--dur-2) allow-discrete; }
+  .faq-item[open]::details-content { block-size: auto; }
+  @supports (interpolate-size: allow-keywords) { .faq { interpolate-size: allow-keywords; } }
+  @media (prefers-reduced-motion: reduce) { .faq-item::details-content { transition: none; } }
+</style>

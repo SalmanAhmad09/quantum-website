@@ -1,0 +1,38 @@
+{
+  "name": "quantum-website",
+  "private": true,
+  "type": "module",
+  "version": "0.1.0",
+  "description": "Marketing, content and free-tools website for Secret Photo Vault: Quantum (iOS).",
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "lint:seo": "node scripts/seo-lint.mjs",
+    "verify": "node scripts/check-content.mjs && astro build && node scripts/seo-lint.mjs",
+    "assets:import": "node scripts/import-app-assets.mjs",
+    "astro": "astro",
+    "check:content": "node scripts/check-content.mjs",
+    "engine:discover": "node scripts/engine/discover.mjs",
+    "engine:suggest": "node scripts/engine/suggest.mjs"
+  },
+  "dependencies": {
+    "@astrojs/mdx": "^8.1.6",
+    "@astrojs/rss": "^4.0.20",
+    "astro": "^7.4.14",
+    "exifreader": "^4.57.0",
+    "sharp": "^0.35.6"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@fontsource/inter": "^5.3.0",
+    "@resvg/resvg-js": "^2.6.2",
+    "qrcode": "^1.5.4",
+    "satori": "^0.64.3",
+    "typescript": "^6.0.3"
+  }
+}

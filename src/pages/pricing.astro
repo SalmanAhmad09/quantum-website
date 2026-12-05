@@ -1,0 +1,110 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/sections/PageHero.astro';
+import Pricing from '../components/sections/Pricing.astro';
+import Faq from '../components/sections/Faq.astro';
+import FinalCta from '../components/sections/FinalCta.astro';
+import { APP } from '../config/site';
+import { graph, organization, website, mobileApp, webPage, breadcrumbs, faq } from '../lib/schema';
+
+const P = APP.price;
+const path = '/pricing/';
+const title = `Quantum Pricing: ${P.monthlyLabel}/Month or ${P.lifetimeLabel} Lifetime`;
+const description = `Quantum costs ${P.monthlyLabel} a month after a ${P.trialDays}-day free trial, or ${P.lifetimeLabel} once for life (US prices). Every feature included. No ads, no free tier.`;
+const crumbs = [{ name: 'Home', path: '/' }, { name: 'Pricing', path }];
+
+const included = [
+  'Calculator, notebook, weather and unit-converter covers',
+  'Alternate Home Screen icons',
+  'Decoy vault with its own passcode',
+  'Break-in photos and attempt log',
+  'AES-256 encryption with a key for every file',
+  'Private camera and document scanner',
+  'Encrypted video playback',
+  'Folders, favourites, search and sort for photos, videos, documents and notes',
+  'Export your originals at any time',
+];
+
+const faqs = [
+  { q: 'Is there a free version of Quantum?', a: '<p>No. Quantum needs Quantum Pro to use. We’d rather tell you that here than have you find out after installing. You can try every feature free for 7 days with the monthly plan.</p>' },
+  { q: 'How does the free trial work?', a: `<p>Start the monthly plan in the app and the first ${P.trialDays} days are free. If you don’t want to continue, cancel at least 24 hours before the trial ends and you won’t be charged. Apple handles the subscription and the billing.</p>` },
+  { q: 'How do I cancel?', a: '<p>Open the <b>Settings</b> app on your iPhone, tap your name, then <b>Subscriptions</b>, and choose Quantum. Cancelling stops future charges; nothing in your vault is deleted.</p>' },
+  { q: 'What happens to my files if I stop paying?', a: '<p>Nothing is deleted. Your files stay encrypted on your device, and the purchase screen has an “Export my files” link that saves the originals to Files, Photos or anywhere you like. Subscribe again, or buy Lifetime, and the vault opens as before.</p>' },
+  { q: 'Is Lifetime really a one-time payment?', a: `<p>Yes. ${P.lifetimeLabel} once (US price) unlocks everything, with no subscription. It costs about the same as four months of the monthly plan.</p>` },
+  { q: 'I got a new iPhone. Do I have to pay again?', a: '<p>No. Quantum Pro belongs to your Apple Account. On the new device, open Quantum, enter your passcode and tap <b>Restore</b> at the bottom of the purchase screen. Your vault itself moves separately: <a href="/guides/move-photo-vault-to-new-iphone/">export and import your files</a>.</p>' },
+  { q: 'How do I get a refund?', a: '<p>Apple handles all App Store payments, so refunds are requested from Apple at <a href="https://reportaproblem.apple.com" rel="noopener">reportaproblem.apple.com</a>. We never see your payment details.</p>' },
+];
+
+const jsonLd = graph(organization(), website(), mobileApp(), webPage({ path, title, description }), breadcrumbs(crumbs), faq(faqs, path));
+---
+
+<Base title={title} description={description} pageType="page" overHero themeColor="#120b2e" jsonLd={jsonLd}>
+  <PageHero crumbs={crumbs} eyebrow="Pricing" type="page" cta={false} lede={`Try every feature free for ${P.trialDays} days. Then keep it monthly, or pay once and own it for good. No ads, no data sold, no free tier with strings attached.`}>
+    <Fragment slot="title">One price. <span class="tint on-color">Every feature.</span></Fragment>
+  </PageHero>
+
+  <section class="section" aria-label="Plans">
+    <div class="container">
+      <Pricing type="page" />
+    </div>
+  </section>
+
+  <section class="section alt" aria-labelledby="inc-h">
+    <div class="container wide split">
+      <div class="copy-col">
+        <p class="eyebrow"><span class="dot"></span>Included in both plans</p>
+        <h2 id="inc-h">Everything, <span class="tint">on both plans</span>.</h2>
+        <p>There are no tiers and no add-ons. Monthly and Lifetime unlock exactly the same app.</p>
+        <a class="btn btn-quiet" href="/features/">See every feature</a>
+      </div>
+      <ul class="ticks inc">
+        {included.map((i) => <li>{i}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="which-h">
+    <div class="container">
+      <header class="section-head center">
+        <h2 id="which-h">Monthly or Lifetime?</h2>
+      </header>
+      <div class="grid-cards which">
+        <article class="card">
+          <h3>Choose Monthly if…</h3>
+          <ul class="ticks mt-2">
+            <li>You want the {P.trialDays}-day free trial first.</li>
+            <li>You only need a vault for a while.</li>
+            <li>You’d rather spread the cost: {P.monthlyLabel} a month.</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>Choose Lifetime if…</h3>
+          <ul class="ticks mt-2">
+            <li>You know you’ll keep a vault for more than four months.</li>
+            <li>You don’t want another subscription.</li>
+            <li>You want it settled: {P.lifetimeLabel}, once.</li>
+          </ul>
+        </article>
+      </div>
+      <p class="note">Prices shown are US prices. The App Store shows the price in your country before you pay, and Apple handles every payment.</p>
+    </div>
+  </section>
+
+  <section class="section tight" aria-labelledby="faq-h">
+    <div class="container faq-wrap">
+      <h2 id="faq-h" class="faq-title">Pricing questions</h2>
+      <Faq items={faqs} />
+    </div>
+  </section>
+
+  <FinalCta type="page" />
+</Base>
+
+<style>
+  .inc { gap: 0.65rem; }
+  @media (min-width: 900px) { .inc { columns: 1; } }
+  .which { max-width: 52rem; margin: 0 auto; }
+  .note { text-align: center; color: var(--ink-3); font-size: var(--step--1); margin-top: 1.5rem; }
+  .faq-wrap { max-width: 50rem; }
+  .faq-title { font-size: var(--step-3); margin-bottom: 1.5rem; }
+</style>

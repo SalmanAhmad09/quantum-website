@@ -1,0 +1,90 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/sections/PageHero.astro';
+import { APP, SITE, FACTS } from '../config/site';
+import { graph, organization, website, mobileApp, webPage, breadcrumbs } from '../lib/schema';
+
+const path = '/press/';
+const title = 'Quantum Press Kit: Facts, Icons and Screenshots';
+const description = 'Everything you need to write about Quantum, the encrypted iPhone photo vault that hides as a calculator: key facts, the app icon, screenshots and contact details.';
+const crumbs = [{ name: 'Home', path: '/' }, { name: 'Press kit', path }];
+const P = APP.price;
+
+const facts: [string, string][] = [
+  ['App Store name', APP.name],
+  ['Short name', 'Quantum'],
+  ['Developer', SITE.developer.name],
+  ['Released', 'November 21, 2026'],
+  ['Platforms', `iPhone and iPad, iOS and iPadOS ${APP.minOS} or later`],
+  ['Category', `${APP.category}, ${APP.secondaryCategory}`],
+  ['Price', `${P.monthlyLabel}/month with a ${P.trialDays}-day free trial, or ${P.lifetimeLabel} lifetime (US). No free version.`],
+  ['Privacy label', 'Data Not Collected'],
+  ['Encryption', `${FACTS.cipher}, a separate key for every file; PBKDF2-SHA256 (${FACTS.pbkdf2Rounds} rounds); break-in records sealed with ${FACTS.pq}`],
+  ['App Store', APP.storeUrl],
+];
+
+const shots = [
+  { f: '01-photo-vault.jpg', t: 'The vault' },
+  { f: '02-calculator-disguise.jpg', t: 'Calculator disguise' },
+  { f: '03-break-in-photos.jpg', t: 'Break-in photos' },
+  { f: '04-decoy-vault.jpg', t: 'Decoy vault' },
+  { f: '05-encryption.jpg', t: 'Encryption' },
+  { f: '06-covers.jpg', t: 'Covers' },
+  { f: '07-photos-videos-documents.jpg', t: 'Photos, videos, documents' },
+  { f: '08-export-anytime.jpg', t: 'Export any time' },
+];
+
+const jsonLd = graph(organization(), website(), mobileApp(), webPage({ path, title, description }), breadcrumbs(crumbs));
+---
+
+<Base title={title} description={description} pageType="page" overHero themeColor="#120b2e" jsonLd={jsonLd}>
+  <PageHero crumbs={crumbs} eyebrow="Press kit" type="page" cta={false} lede="Writing about Quantum? Here are the facts, the icon and the screenshots. Everything on this page is free to use in coverage of the app.">
+    <Fragment slot="title">Quantum, <span class="tint on-color">for the press</span>.</Fragment>
+  </PageHero>
+
+  <section class="section">
+    <div class="container prose-width doc">
+      <h2 id="about">In one paragraph</h2>
+      <p>Quantum (“Secret Photo Vault: Quantum” on the App Store) is an encrypted vault for photos, videos, documents and notes on iPhone and iPad. It can open as a working calculator, notebook, weather app or unit converter; a second passcode opens a decoy vault; and it can take a front-camera photo of anyone who keeps guessing the passcode. Every file is encrypted on the device with AES-256 under its own key. There is no account, no cloud and no ads, and the app’s privacy label is “Data Not Collected”. It’s made by independent iOS developer {SITE.developer.name}.</p>
+
+      <h2 id="facts">Key facts</h2>
+      <table>
+        <tbody>
+          {facts.map(([k, v]) => <tr><th scope="row">{k}</th><td>{v.startsWith('http') ? <a href={v} rel="noopener">{v}</a> : v}</td></tr>)}
+        </tbody>
+      </table>
+
+      <h2 id="wording">A note on wording</h2>
+      <p>Please don’t describe Quantum as “unbreakable”, “unhackable”, “military-grade” or “quantum-proof”. It uses AES-256 and a post-quantum key exchange (ML-KEM) for break-in records, and its trade-offs are real: no Face ID, no passcode reset, and a vault stays on the device that made it. The <a href="/security/">security page</a> has the full design and its limits.</p>
+
+      <h2 id="icon">App icon</h2>
+      <div class="icons">
+        <a class="asset" href="/brand/quantum-icon-1024.png" download><img src="/brand/quantum-icon-512.png" alt="The Quantum app icon: a glowing violet-to-cyan Q on a deep purple background" width="160" height="160" loading="lazy" /><span>PNG, 1024 × 1024</span></a>
+      </div>
+
+      <h2 id="screenshots">Screenshots</h2>
+      <p class="faint">App Store screenshots, 1320 × 2868 JPEG. Click one to download the full-size file.</p>
+    </div>
+    <div class="container wide">
+      <ul class="shots">
+        {shots.map((s) => (
+          <li><a href={`/press/screenshots/${s.f}`} download><img src={`/press/thumbs/${s.f.replace('.jpg', '.webp')}`} alt={`Quantum App Store screenshot: ${s.t}`} loading="lazy" decoding="async" width="330" height="717" /><span>{s.t}</span></a></li>
+        ))}
+      </ul>
+    </div>
+    <div class="container prose-width doc">
+      <h2 id="contact">Contact</h2>
+      <p>Questions, interviews or a review copy: <a href={`mailto:${SITE.email}?subject=Press`}>{SITE.email}</a>.</p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .doc th { width: 34%; }
+  .icons { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .asset { display: grid; gap: 0.5rem; justify-items: center; text-decoration: none; font-size: var(--step--1); color: var(--ink-2); }
+  .asset img { border-radius: 22.5%; box-shadow: var(--shadow-2); }
+  .shots { list-style: none; padding: 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); margin: 1rem 0 1.5rem; }
+  .shots a { display: grid; gap: 0.45rem; text-decoration: none; font-size: var(--step--1); color: var(--ink-2); text-align: center; }
+  .shots img { width: 100%; height: auto; border-radius: 14px; box-shadow: var(--shadow-1); border: 1px solid var(--line); }
+</style>

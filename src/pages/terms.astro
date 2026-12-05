@@ -1,0 +1,54 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/sections/PageHero.astro';
+import { SITE } from '../config/site';
+import { graph, organization, website, webPage, breadcrumbs } from '../lib/schema';
+
+const path = '/terms/';
+const title = 'Terms of Use';
+const description = 'The terms for using the Quantum website, its guides and its free tools, and where to find the terms for the Quantum app itself.';
+const crumbs = [{ name: 'Home', path: '/' }, { name: 'Terms', path }];
+const updated = 'December 5, 2026';
+const appTerms = `${SITE.developer.site}terms.html`;
+const jsonLd = graph(organization(), website(), webPage({ path, title: `${title} · ${SITE.name}`, description }), breadcrumbs(crumbs));
+---
+
+<Base title={title} description={description} pageType="page" overHero sticky={false} themeColor="#120b2e" jsonLd={jsonLd}>
+  <PageHero crumbs={crumbs} eyebrow="Terms" type="page" cta={false} lede="The ground rules for this website, its guides and its free tools. The app has its own terms, linked below.">
+    <Fragment slot="title">Terms of <span class="tint on-color">use</span>.</Fragment>
+  </PageHero>
+
+  <section class="section">
+    <div class="container prose-width doc">
+      <p class="updated">Last updated {updated}</p>
+
+      <h2 id="site">Using this website</h2>
+      <p>By using this website you agree to these terms. If you don’t agree, please don’t use the site.</p>
+
+      <h2 id="guides">Our guides are information, not advice</h2>
+      <p>We work hard to keep our guides accurate, check iPhone steps against Apple’s documentation and list our sources. But Apple changes iOS often, and every situation is different. Our content is general information, not legal, security or professional advice for your circumstances. Check anything important against the original source.</p>
+
+      <h2 id="tools">Free tools</h2>
+      <p>Our free tools are provided “as is”, without warranties of any kind. They run in your browser, and we can’t guarantee that their results are complete or error-free. Don’t rely on a single tool as your only protection, and keep your own copies of anything important.</p>
+
+      <h2 id="app">The Quantum app</h2>
+      <p>Your use of the Quantum app is governed by Apple’s <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" rel="noopener">Licensed Application End User License Agreement</a> and by our <a href={appTerms} rel="noopener">app terms</a>. In short: your passcode is the only key, so if you forget it, the contents of your vault can’t be recovered by anyone, including us.</p>
+
+      <h2 id="ip">Content and trademarks</h2>
+      <p>The text, design and graphics of this site belong to {SITE.developer.name}. You’re welcome to quote short passages with a link back to the page. The <a href="/press/">press kit</a> materials may be used in coverage of Quantum.</p>
+      <p>Apple, iPhone, iPad, iOS, iPadOS, iCloud, Face ID and Touch ID are trademarks of Apple Inc., registered in the U.S. and other countries. App Store is a service mark of Apple Inc. Other product and company names mentioned on this site are the property of their owners. Mentioning them doesn’t mean they endorse us, or that we endorse them.</p>
+
+      <h2 id="links">Links to other sites</h2>
+      <p>We link to other websites, such as Apple’s documentation and research papers, because they’re useful. We aren’t responsible for their content or their privacy practices.</p>
+
+      <h2 id="liability">Limitation of liability</h2>
+      <p>To the fullest extent the law allows, we aren’t liable for any indirect or consequential loss arising from your use of this website, its content or its tools. Nothing in these terms limits any rights you have that can’t be limited by law.</p>
+
+      <h2 id="changes">Changes</h2>
+      <p>We may update these terms. The date at the top shows when they last changed.</p>
+
+      <h2 id="contact">Contact</h2>
+      <p>Questions about these terms: <a href={`mailto:${SITE.email}?subject=Terms`}>{SITE.email}</a>.</p>
+    </div>
+  </section>
+</Base>

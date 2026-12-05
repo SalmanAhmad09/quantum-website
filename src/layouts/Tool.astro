@@ -1,0 +1,97 @@
+---
+/**
+ * Free-tool page shell. The tool sits above the fold; the explainer, FAQ and sources follow.
+ * Tools run entirely in the browser: no uploads, no third-party requests, no analytics events
+ * that carry anything the visitor entered. The Smart App Banner is off so it never covers the tool.
+ *
+ * Slots: "title" (H1 content), "tool" (the interactive part), default (explainer prose, rendered in .doc).
+ */
+import Base from './Base.astro';
+import Breadcrumbs from '../components/content/Breadcrumbs.astro';
+import CtaCard, { type CtaAngle } from '../components/content/CtaCard.astro';
+import Faq from '../components/sections/Faq.astro';
+import { formatDate } from '../lib/content';
+import { graph, organization, website, webPage, breadcrumbs, faq as faqLd, softwareTool } from '../lib/schema';
+
+interface Props {
+  /** <title> without the suffix (≤ 51 characters). */
+  title: string;
+  description: string;
+  path: string;
+  /** Short tool name for breadcrumbs and structured data. */
+  name: string;
+  lede: string;
+  updated: string;
+  faqs?: { q: string; a: string }[];
+  sources?: { title: string; url: string; publisher?: string }[];
+  cta?: CtaAngle;
+  /** Shown in the privacy badge; defaults to the standard promise. */
+  privacy?: string;
+}
+const { title, description, path, name, lede, updated, faqs = [], sources = [], cta = 'encryption', privacy = 'Runs in your browser. Nothing you enter is uploaded.' } = Astro.props;
+const crumbs = [{ name: 'Home', path: '/' }, { name: 'Free tools', path: '/tools/' }, { name, path }];
+const jsonLd = graph(
+  organization(),
+  website(),
+  webPage({ path, title, description, modified: updated }),
+  softwareTool({ path, name, description }),
+  breadcrumbs(crumbs),
+  ...(faqs.length ? [faqLd(faqs, path)] : []),
+);
+---
+
+<Base title={title} description={description} pageType="tool" noSmartBanner jsonLd={jsonLd} modified={updated}>
+  <header class="tool-head">
+    <div class="container">
+      <Breadcrumbs items={crumbs} />
+      <p class="eyebrow mt-3"><span class="dot"></span>Free tool</p>
+      <h1><slot name="title" /></h1>
+      <p class="lede">{lede}</p>
+      <p class="privacy-badge"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg>{privacy}</p>
+    </div>
+  </header>
+
+  <section class="tool-body" aria-label={name}>
+    <div class="container">
+      <slot name="tool" />
+    </div>
+  </section>
+
+  <section class="section tight">
+    <div class="container prose-width">
+      <div class="doc">
+        <slot />
+      </div>
+      <div class="cta-wrap"><CtaCard angle={cta} type="tool" placement="end" /></div>
+      {faqs.length > 0 && (
+        <div class="faq-block">
+          <h2 id="faq">Questions</h2>
+          <Faq items={faqs} />
+        </div>
+      )}
+      {sources.length > 0 && (
+        <div class="sources-block">
+          <h2 id="sources">Sources</h2>
+          <ol>
+            {sources.map((s) => <li><a href={s.url} rel="noopener">{s.title}</a>{s.publisher && <span class="faint"> · {s.publisher}</span>}</li>)}
+          </ol>
+        </div>
+      )}
+      <p class="faint updated">Updated {formatDate(updated)}. Found a mistake? <a href="mailto:support@quantumphotovault.com?subject=Tool%20correction">Tell us</a>.</p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .tool-head { padding: clamp(1.75rem, 1.2rem + 2.5vw, 3.25rem) 0 clamp(1.25rem, 1rem + 1vw, 2rem); background: radial-gradient(120% 140% at 0% 0%, color-mix(in srgb, var(--q-violet) 13%, transparent), transparent 60%), radial-gradient(100% 120% at 100% 0%, color-mix(in srgb, var(--q-cyan) 11%, transparent), transparent 55%); }
+  h1 { font-size: clamp(2.1rem, 1.5rem + 2.8vw, 3.6rem); letter-spacing: -0.04em; line-height: 1.02; margin-top: 0.8rem; max-width: 20ch; text-wrap: balance; }
+  .lede { font-size: var(--step-1); color: var(--ink-2); margin-top: 0.9rem; max-width: 42rem; }
+  .privacy-badge { display: inline-flex; align-items: center; gap: 0.5rem; margin-top: 1.1rem; padding: 0.45em 0.95em; border-radius: var(--r-full); font-size: var(--step--1); font-weight: 650; color: #0b6b4f; background: color-mix(in srgb, #10b981 13%, var(--surface)); border: 1px solid color-mix(in srgb, #10b981 30%, transparent); }
+  @media (prefers-color-scheme: dark) { .privacy-badge { color: #6ee7b7; } }
+  .tool-body { padding-bottom: clamp(2rem, 1.5rem + 2vw, 3.5rem); }
+  .cta-wrap { margin-top: 2.5rem; }
+  .faq-block, .sources-block { margin-top: 3rem; }
+  .faq-block h2, .sources-block h2 { font-size: var(--step-2); margin-bottom: 1rem; }
+  .sources-block ol { padding-left: 1.3rem; display: grid; gap: 0.45rem; font-size: var(--step--1); }
+  .updated { margin-top: 2rem; font-size: var(--step--1); }
+</style>

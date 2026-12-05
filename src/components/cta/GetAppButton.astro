@@ -1,0 +1,26 @@
+---
+/** Our own CTA button (no Apple logo, per Apple's marketing guidelines). */
+import { appStoreUrl, type Placement } from '../../lib/appstore';
+
+interface Props {
+  type?: string;
+  placement: Placement;
+  cpp?: string;
+  variant?: 'primary' | 'glass' | 'quiet';
+  size?: 'small' | 'normal';
+  label?: string;
+  class?: string;
+}
+const { type = 'page', placement, cpp, variant = 'primary', size = 'normal', label = 'Get Quantum', class: cls = '' } = Astro.props;
+---
+
+<a
+  class:list={['btn', `btn-${variant}`, { 'btn-small': size === 'small' }, cls]}
+  href={appStoreUrl({ type, placement, cpp })}
+  data-track="appstore"
+  data-placement={placement}
+  rel="noopener"
+>
+  <span>{label}</span>
+  <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M7.5 4.5 13 10l-5.5 5.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+</a>

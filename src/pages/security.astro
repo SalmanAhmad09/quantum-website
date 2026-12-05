@@ -1,0 +1,269 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/sections/PageHero.astro';
+import Screen from '../components/ui/Screen.astro';
+import Faq from '../components/sections/Faq.astro';
+import FinalCta from '../components/sections/FinalCta.astro';
+import { APP, FACTS } from '../config/site';
+import { graph, organization, website, mobileApp, webPage, breadcrumbs, faq, article } from '../lib/schema';
+
+const path = '/security/';
+const title = 'How Quantum Encrypts Your Photos (AES-256 + ML-KEM)';
+const description = 'Every file in Quantum is sealed with AES-256-GCM under its own key, five layers deep, on your iPhone. The full design, the numbers, and the honest limits.';
+const crumbs = [{ name: 'Home', path: '/' }, { name: 'Security', path }];
+const updated = '2026-12-05';
+
+const story = [
+  { shot: 'seal-arrive', cap: 'Your file arrives. Quantum never uploads it anywhere.', alt: 'Quantum’s sealing animation, step one: a photo named IMG_4102.HEIC arrives' },
+  { shot: 'seal-scan', cap: 'AES-256 turns it into noise. Even its name.', alt: 'Step two: the photo is scrambled into a grid of hexadecimal bytes' },
+  { shot: 'seal-chest3', cap: 'Chest 3: your passcode, stretched 600,000 times.', alt: 'Step three: the scrambled file sits inside three nested glowing chests' },
+  { shot: 'seal-vault', cap: 'Sealed five chests deep.', alt: 'Step five: the file locked inside five nested chests, with all five locks lit' },
+];
+
+const layers = [
+  { n: 1, t: 'Its own key', d: 'Each photo, video, document and note is encrypted with AES-256-GCM under a fresh 256-bit key made for that file alone. GCM also detects tampering: a file that has been altered won’t open.' },
+  { n: 2, t: 'Your vault key', d: 'Every file key is sealed by your vault’s master key, which also encrypts file names, folders, thumbnails and notes.' },
+  { n: 3, t: 'Your passcode', d: 'The vault key is locked under your passcode, stretched with PBKDF2-SHA256 for 600,000 rounds, the work factor OWASP recommends, to make every guess slow.' },
+  { n: 4, t: 'This iPhone', d: 'Your passcode is combined with a 256-bit secret kept in this iPhone’s Keychain, marked “this device only”: never synced by iCloud Keychain and never restored onto another device.' },
+  { n: 5, t: 'The iPhone itself', d: 'Around it all sits iOS Data Protection, the hardware-backed encryption that protects everything on an iPhone with a passcode.' },
+];
+
+const threats = [
+  { who: 'Someone who picks up your unlocked iPhone', ok: 'Protected', how: 'The vault has its own passcode, can look like a calculator and locks when you leave it.' },
+  { who: 'Someone who knows your iPhone passcode', ok: 'Protected', how: 'Quantum’s passcode is separate. Knowing your iPhone’s doesn’t help.' },
+  { who: 'Someone who makes you open the app', ok: 'Protected', how: 'A decoy passcode opens a separate, harmless vault.' },
+  { who: 'Someone who copies the vault’s files, for example from a backup', ok: 'Protected', how: 'The files are encrypted, and the key also needs the device secret, which can’t be restored onto another device.' },
+  { who: 'A data breach at the developer', ok: 'Nothing to breach', how: 'There’s no account, server or copy. We never see your files or your key.' },
+  { who: 'Specialist forensic tools with your unlocked iPhone in hand', ok: 'Not the goal', how: 'A 4-digit passcode isn’t built to stop a lab that can extract your iPhone’s Keychain. There, your iPhone’s own passcode is the defence, so make it a long one.' },
+];
+
+const sources = [
+  { t: 'FIPS 197: Advanced Encryption Standard (AES)', p: 'NIST', u: 'https://csrc.nist.gov/pubs/fips/197/final' },
+  { t: 'FIPS 203: Module-Lattice-Based Key-Encapsulation Mechanism Standard (ML-KEM)', p: 'NIST', u: 'https://csrc.nist.gov/pubs/fips/203/final' },
+  { t: 'Post-Quantum Cryptography FAQs', p: 'NIST', u: 'https://csrc.nist.gov/projects/post-quantum-cryptography/faqs' },
+  { t: 'Biclique Cryptanalysis of the Full AES', p: 'Bogdanov, Khovratovich and Rechberger, 2011', u: 'https://eprint.iacr.org/2011/449' },
+  { t: 'X-Wing: general-purpose hybrid post-quantum KEM (Internet-Draft)', p: 'IETF', u: 'https://datatracker.ietf.org/doc/draft-connolly-cfrg-xwing-kem/' },
+  { t: 'Password Storage Cheat Sheet', p: 'OWASP', u: 'https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html' },
+  { t: 'Apple Platform Security', p: 'Apple', u: 'https://support.apple.com/guide/security/welcome/web' },
+  { t: 'Apple CryptoKit', p: 'Apple Developer', u: 'https://developer.apple.com/documentation/cryptokit' },
+];
+
+const faqs = [
+  { q: 'Can Quantum’s developer see my photos?', a: '<p>No. Quantum has no account, no server and no analytics, and it never uploads anything from your vault. We never have your passcode or your keys, which is also why we can’t reset a forgotten passcode.</p>' },
+  { q: 'Is Quantum “quantum-proof”?', a: '<p>No one can honestly promise that. Your files use AES-256, which NIST expects to stay safe against quantum computers, and break-in records use X-Wing, which pairs the post-quantum ML-KEM-768 with X25519, so an attacker would have to break both.</p>' },
+  { q: 'Why is there no Face ID?', a: '<p>Your passcode is part of the key that decrypts the vault. Face ID can only unlock something that’s stored on the device, so offering it would mean storing a key that opens without your passcode. Quantum doesn’t.</p>' },
+  { q: 'Is a 4-digit passcode really enough?', a: '<p>Against the people most likely to try, yes. The passcode never works alone: it also needs a secret that never leaves your iPhone, every guess costs 600,000 rounds of PBKDF2, and Quantum makes you wait longer after each wrong try. It isn’t built to stop forensic labs.</p>' },
+  { q: 'Does my vault end up in iCloud?', a: '<p>Not in iCloud Photos or iCloud Drive: Quantum never syncs or uploads your files. Your iPhone’s own backup is different. If iCloud Backup is on, iOS includes the vault’s encrypted files in it, as it does for most apps. They can’t be opened on any other device, by us, by Apple or by someone who restores your backup, because the device secret they need never leaves this iPhone.</p>' },
+  { q: 'Has AES-256 ever been cracked?', a: '<p>No. The best published attack on full AES-256, from 2011, needs 2<sup>254.4</sup> operations instead of 2<sup>256</sup>: about a third of the work of trying every key, which is still far beyond any computer. Real attacks go after the password, the device or the person instead.</p>' },
+];
+
+const jsonLd = graph(
+  organization(),
+  website(),
+  mobileApp(),
+  webPage({ path, title, description, modified: updated }),
+  article({ path, title: 'How Quantum encrypts your photos', description, published: '2026-12-05', modified: updated, type: 'TechArticle', about: ['AES-256', 'ML-KEM', 'PBKDF2', 'Photo vault security'] }),
+  breadcrumbs(crumbs),
+  faq(faqs, path),
+);
+---
+
+<Base title={title} description={description} pageType="feature" cpp="encryption" overHero themeColor="#07051a" jsonLd={jsonLd}>
+  <PageHero crumbs={crumbs} eyebrow="Security" cpp="encryption" palette="night" shot="explainer" shotAlt="Quantum's in-app Security page listing the passcode, file, name, post-quantum, decoy, viewing and network protections, with a link to watch a file get sealed" lede="Quantum encrypts every photo, video, document and note on your iPhone before it’s saved. There’s no account, no server and no copy anywhere else. Here’s exactly how it works, and what it can’t do.">
+    <Fragment slot="title">Sealed five chests deep. <span class="tint on-color">On your iPhone.</span></Fragment>
+  </PageHero>
+
+  <nav class="jump container" aria-label="On this page">
+    <a href="#layers">The five layers</a><a href="#the-numbers">The numbers</a><a href="#passcode">The passcode</a><a href="#post-quantum">Post-quantum</a><a href="#threats">Who it stops</a><a href="#limits">Limits</a>
+  </nav>
+
+  <section class="section" id="layers" aria-labelledby="layers-h">
+    <div class="container wide">
+      <header class="section-head center">
+        <p class="eyebrow"><span class="dot"></span>The design</p>
+        <h2 id="layers-h">Five layers around <span class="tint">every file</span>.</h2>
+        <p>To read one photo, every layer has to be opened in turn, and only your passcode, on your iPhone, opens the first.</p>
+      </header>
+      <ul class="story" aria-label="How a file is sealed, in four steps">
+        {story.map((s, i) => (
+          <li class="reveal" style={`--d:${i * 80}ms`}>
+            <Screen name={s.shot} alt={s.alt} sizes="(min-width: 1100px) 230px, (min-width: 700px) 30vw, 62vw" />
+            <p>{s.cap}</p>
+          </li>
+        ))}
+      </ul>
+      <ol class="layers">
+        {layers.map((l, i) => (
+          <li class="reveal" style={`--d:${i * 60}ms`}>
+            <span class="layer-n">{l.n}</span>
+            <div><h3>{l.t}</h3><p>{l.d}</p></div>
+          </li>
+        ))}
+      </ol>
+      <p class="built">Built on Apple’s CryptoKit. File contents, names, folders, thumbnails and notes are all encrypted. Photos are decrypted in memory when you view them, and videos stream straight from the encrypted file.</p>
+    </div>
+  </section>
+
+  <section class="section alt" id="the-numbers" aria-labelledby="numbers-h">
+    <div class="container">
+      <header class="section-head center">
+        <p class="eyebrow"><span class="dot"></span>The numbers</p>
+        <h2 id="numbers-h">What “world’s strongest encryption” <span class="tint">means</span>.</h2>
+        <p>AES-256 is the strongest form of the encryption standard that governments, banks and Apple itself rely on. Here’s the working behind the numbers we use.</p>
+      </header>
+      <div class="numbers">
+        <div class="number reveal"><span class="big">10<sup>77</sup></span><strong>possible keys</strong><p>A 256-bit key has 2<sup>256</sup> possible values: about 1.16 × 10<sup>77</sup>.</p></div>
+        <div class="number reveal" style="--d:70ms"><span class="big">10<sup>51</sup></span><strong>years to crack</strong><p>Checking half of them at a billion billion (10<sup>18</sup>) guesses a second takes about 1.8 × 10<sup>51</sup> years. The universe is about 1.4 × 10<sup>10</sup> years old.</p></div>
+        <div class="number reveal" style="--d:140ms"><span class="big">0</span><strong>times cracked</strong><p>The best published attack on full AES-256 (2011) still needs 2<sup>254.4</sup> operations, about a third of trying every key.</p></div>
+      </div>
+      <div class="limits mt-4">
+        <h3>What the numbers don’t mean</h3>
+        <p>They describe the cipher. Nobody attacks AES-256 head-on: in practice, attackers go after the passcode. That’s why Quantum’s passcode never works alone, and why the next section matters more than these three numbers. You can run the sums yourself with our <a href="/tools/encryption-crack-time/">encryption crack-time calculator</a>, or read <a href="/learn/aes-256-encryption/">AES-256, explained</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="passcode" aria-labelledby="pass-h">
+    <div class="container wide split">
+      <div class="copy-col">
+        <p class="eyebrow"><span class="dot"></span>The passcode</p>
+        <h2 id="pass-h">Why a 4-digit passcode <span class="tint">is enough here</span>.</h2>
+        <p>A 4-digit passcode has only 10,000 possibilities, so on its own it would be weak. In Quantum it’s never on its own.</p>
+        <ul class="ticks">
+          <li><strong>Off your iPhone, there’s nothing to guess against.</strong> The vault key needs the device secret as well, and that never leaves this iPhone’s Keychain. Copy the vault’s files somewhere else and they can’t be opened, even with the right passcode.</li>
+          <li><strong>On your iPhone, every guess goes through Quantum.</strong> After the fifth wrong passcode in a row it makes you wait, from 30 seconds up to an hour per try, and it can <a href="/features/break-in-alerts/">photograph the guesser</a> and erase everything after ten.</li>
+          <li><strong>Each guess is slow by design.</strong> Your passcode is stretched with 600,000 rounds of PBKDF2-SHA256 before it’s used.</li>
+        </ul>
+        <p>And because the passcode is part of the key, there’s no Face ID shortcut and no reset that could open the vault without it.</p>
+      </div>
+      <div class="shot-col reveal-scale">
+        <Screen name="lock" alt="Quantum's passcode screen with a number pad and a Forgot? link" sizes="(min-width: 900px) 280px, 62vw" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section night-band aurora night" id="post-quantum" aria-labelledby="pq-h">
+    <div class="container">
+      <p class="eyebrow on-dark"><span class="dot"></span>Post-quantum</p>
+      <h2 id="pq-h">Post-quantum, <span class="tint on-color">where it counts</span>.</h2>
+      <div class="pq-grid">
+        <div>
+          <h3>Break-in records: X-Wing</h3>
+          <p>A break-in happens while your vault is locked, when Quantum doesn’t have your keys. So each record is sealed to your vault’s public key with {FACTS.pq}, a hybrid key exchange: ML-KEM-768, standardised by NIST in FIPS 203, paired with the proven X25519. To read a record, an attacker would have to break both.</p>
+        </div>
+        <div>
+          <h3>Your files: AES-256</h3>
+          <p>Your files are protected with a symmetric cipher, AES-256. The best known quantum attack on ciphers like it, Grover’s algorithm, at most halves the effective key length, and NIST expects AES-256 to stay safe for a very long time.</p>
+        </div>
+      </div>
+      <p class="pq-note">We don’t call Quantum “quantum-proof”. No one can honestly promise that about the future. We use the strongest standardised tools available today.</p>
+    </div>
+  </section>
+
+  <section class="section" id="decoys" aria-labelledby="slots-h">
+    <div class="container prose-width">
+      <p class="eyebrow"><span class="dot"></span>Decoys</p>
+      <h2 id="slots-h" class="h-mid">Eight key slots, always</h2>
+      <p class="muted mt-2">The vault file always holds eight identical key slots. Unused slots are filled with random data and a throwaway key, and every vault’s index is padded to the same size steps, so the file looks the same whether it protects one vault or several. That’s what lets a <a href="/features/decoy-vault/">decoy vault</a> stay believable.</p>
+    </div>
+  </section>
+
+  <section class="section alt" id="threats" aria-labelledby="threats-h">
+    <div class="container">
+      <header class="section-head center">
+        <p class="eyebrow"><span class="dot"></span>Threat model</p>
+        <h2 id="threats-h">Who Quantum <span class="tint">keeps out</span>, and who it doesn’t.</h2>
+        <p>Quantum is built for the people around you, and for anyone who gets hold of your files.</p>
+      </header>
+      <div class="threats" role="table" aria-label="Who Quantum protects against">
+        <div class="t-row t-head" role="row"><span role="columnheader">Who</span><span role="columnheader">Result</span><span role="columnheader">Why</span></div>
+        {threats.map((t) => (
+          <div class="t-row reveal" role="row">
+            <span role="cell" class="t-who">{t.who}</span>
+            <span role="cell"><span class:list={['badge', { warn: t.ok === 'Not the goal' }]}>{t.ok}</span></span>
+            <span role="cell" class="t-how">{t.how}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section tight" id="limits" aria-labelledby="limits-h">
+    <div class="container">
+      <div class="limits">
+        <h2 id="limits-h">The limits, in plain words</h2>
+        <ul class="ticks minus">
+          <li><strong>No passcode, no vault.</strong> Without your passcode the vault can’t be opened by anyone, and there’s no reset. <a href="/guides/forgot-photo-vault-password/">What to do if you forget it</a>.</li>
+          <li><strong>One device.</strong> A vault opens only on the iPhone or iPad that made it. To change devices, export your files and import them on the new one. <a href="/guides/move-photo-vault-to-new-iphone/">How to move</a>.</li>
+          <li><strong>Deleting the app deletes the vault.</strong> Export anything you want to keep first.</li>
+          <li><strong>Anyone who learns your passcode can open the vault.</strong> Keep it to yourself, and use a <a href="/features/decoy-vault/">decoy</a> for moments when you’re pressed to open the app.</li>
+          <li><strong>Notes typed into the notebook cover aren’t encrypted.</strong> They’re part of the disguise. Notes you write inside the vault are.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section tight" aria-labelledby="faq-h">
+    <div class="container faq-wrap">
+      <h2 id="faq-h" class="faq-title">Security questions</h2>
+      <Faq items={faqs} />
+      <h2 class="src-title">Sources</h2>
+      <ol class="sources">
+        {sources.map((s) => <li><a href={s.u} rel="noopener">{s.t}</a> <span class="faint">· {s.p}</span></li>)}
+      </ol>
+      <p class="faint upd">Last reviewed against Quantum {APP.version} on December 5, 2026.</p>
+    </div>
+  </section>
+
+  <FinalCta type="feature" cpp="encryption" />
+</Base>
+
+<style>
+  .jump { display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: center; margin-top: 1.5rem; }
+  .jump a { padding: 0.45em 1em; border-radius: var(--r-full); background: var(--surface); border: 1px solid var(--line); font-weight: 620; font-size: var(--step--1); text-decoration: none; color: var(--ink-2); }
+  .jump a:hover { color: var(--ink); border-color: var(--line-strong); }
+
+  .story { list-style: none; padding: 0.5rem var(--gutter) 1.5rem; margin: 0 calc(var(--gutter) * -1) 2.5rem; display: grid; grid-auto-flow: column; grid-auto-columns: min(62vw, 230px); gap: clamp(1rem, 0.5rem + 2vw, 1.75rem); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+  .story::-webkit-scrollbar { display: none; }
+  @media (min-width: 1100px) { .story { grid-auto-flow: row; grid-template-columns: repeat(4, 1fr); overflow: visible; margin-inline: 0; padding-inline: 0; } }
+  .story li { scroll-snap-align: center; display: grid; gap: 0.9rem; align-content: start; }
+  .story p { font-size: var(--step--1); color: var(--ink-2); text-align: center; font-weight: 600; }
+
+  .layers { list-style: none; padding: 0; display: grid; gap: 0.75rem; max-width: 52rem; margin: 0 auto; }
+  .layers li { display: flex; gap: 1rem; align-items: flex-start; padding: 1.1rem 1.25rem; border-radius: var(--r-m); background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow-1); }
+  .layers h3 { font-size: var(--step-0); }
+  .layers p { color: var(--ink-2); font-size: var(--step--1); margin-top: 0.25rem; }
+  .layer-n { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; background: var(--q-grad); color: #fff; font-weight: 800; }
+  .built { max-width: 52rem; margin: 1.5rem auto 0; color: var(--ink-3); font-size: var(--step--1); text-align: center; }
+
+  .night-band { padding-block: var(--section); }
+  .night-band h2 { color: #fff; font-size: var(--step-4); letter-spacing: -0.04em; margin-top: 0.8rem; max-width: 18ch; }
+  .on-dark { color: rgb(255 255 255 / 0.8); }
+  .pq-grid { display: grid; gap: 1.25rem; margin-top: 2rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); }
+  .pq-grid > div { padding: 1.4rem 1.4rem 1.5rem; border-radius: var(--r-l); background: rgb(255 255 255 / 0.06); border: 1px solid rgb(255 255 255 / 0.13); }
+  .pq-grid h3 { color: #fff; font-size: var(--step-1); }
+  .pq-grid p { color: rgb(255 255 255 / 0.8); margin-top: 0.6rem; }
+  .pq-note { margin-top: 1.5rem; color: rgb(255 255 255 / 0.7); font-size: var(--step--1); max-width: 44rem; }
+
+  .h-mid { font-size: var(--step-3); margin-top: 0.8rem; }
+
+  .threats { max-width: 60rem; margin: 0 auto; border: 1px solid var(--line); border-radius: var(--r-l); overflow: hidden; background: var(--surface); }
+  .t-row { display: grid; grid-template-columns: 1.2fr 0.55fr 1.6fr; gap: 1rem; padding: 1rem 1.25rem; border-top: 1px solid var(--line); align-items: start; }
+  .t-head { border-top: 0; background: var(--bg-2); font-weight: 700; font-size: var(--step--1); color: var(--ink-2); }
+  .t-who { font-weight: 650; }
+  .t-how { color: var(--ink-2); font-size: var(--step--1); }
+  .badge { display: inline-block; padding: 0.2em 0.65em; border-radius: var(--r-full); font-size: var(--step--2); font-weight: 750; color: #0b6b4f; background: color-mix(in srgb, #10b981 16%, transparent); white-space: nowrap; }
+  .badge.warn { color: #9a5b00; background: color-mix(in srgb, #f59e0b 18%, transparent); }
+  @media (prefers-color-scheme: dark) { .badge { color: #6ee7b7; } .badge.warn { color: #fcd34d; } }
+  @media (max-width: 680px) {
+    .t-head { display: none; }
+    .t-row { grid-template-columns: 1fr auto; }
+    .t-how { grid-column: 1 / -1; }
+  }
+
+  .faq-wrap { max-width: 50rem; }
+  .faq-title { font-size: var(--step-3); margin-bottom: 1.5rem; }
+  .src-title { font-size: var(--step-2); margin: 2.5rem 0 0.8rem; }
+  .sources { padding-left: 1.3rem; display: grid; gap: 0.45rem; font-size: var(--step--1); }
+  .upd { margin-top: 1.2rem; font-size: var(--step--1); }
+</style>

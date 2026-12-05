@@ -1,0 +1,17 @@
+---
+/** The drifting gradient backdrop (put inside an element with class "aurora"). Purely decorative. */
+interface Props { threads?: boolean }
+const { threads = true } = Astro.props;
+---
+
+<div class="aurora-bg" aria-hidden="true">
+  <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span><span class="blob b4"></span><span class="blob b5"></span>
+</div>
+{threads && (
+  <svg class="threads" viewBox="0 0 1440 900" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+    <path vector-effect="non-scaling-stroke" d="M-40 720 C 260 560, 520 820, 820 600 S 1300 380, 1500 520" stroke="rgb(255 255 255 / 0.34)" />
+    <path vector-effect="non-scaling-stroke" d="M-60 300 C 240 420, 560 180, 900 300 S 1280 520, 1500 260" stroke="rgb(165 243 252 / 0.42)" />
+    <path vector-effect="non-scaling-stroke" d="M-20 860 C 380 700, 640 900, 980 760 S 1320 640, 1480 720" stroke="rgb(233 213 255 / 0.36)" />
+    <path vector-effect="non-scaling-stroke" d="M-30 120 C 300 40, 700 260, 1020 120 S 1340 60, 1480 140" stroke="rgb(255 255 255 / 0.22)" />
+  </svg>
+)}

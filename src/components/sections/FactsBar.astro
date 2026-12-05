@@ -1,0 +1,45 @@
+---
+/** The three numbers from the app's own hook screen, each with its working on /security/. */
+import { FACTS } from '../../config/site';
+
+interface Props { class?: string; link?: boolean }
+const { class: cls = '', link = true } = Astro.props;
+
+const SUP: Record<string, string> = { '⁰': '0', '¹': '1', '²': '2', '³': '3', '⁴': '4', '⁵': '5', '⁶': '6', '⁷': '7', '⁸': '8', '⁹': '9' };
+const split = (display: string) => {
+  const m = display.match(/^(\d+)([⁰¹²³⁴⁵⁶⁷⁸⁹]+)$/);
+  return m ? { base: m[1], exp: [...m[2]].map((c) => SUP[c]).join('') } : { base: display, exp: '' };
+};
+const facts = [FACTS.keys, FACTS.years, FACTS.cracked].map((f) => ({ ...f, ...split(f.display) }));
+---
+
+<div class:list={['facts', cls]}>
+  <p class="facts-kicker">World's strongest encryption</p>
+  <dl>
+    {facts.map((f) => (
+      <div class="fact">
+        <dt>{f.label}</dt>
+        <dd>
+          {f.exp ? (
+            <span class="num" aria-label={`${f.base} to the power of ${f.exp}`}>{f.base}<sup>{f.exp}</sup></span>
+          ) : (
+            <span class="num">{f.base}</span>
+          )}
+        </dd>
+      </div>
+    ))}
+  </dl>
+  {link && <a class="facts-link" href="/security/#the-numbers">How these numbers are worked out</a>}
+</div>
+
+<style>
+  .facts { display: grid; justify-items: center; gap: 0.9rem; text-align: center; }
+  .facts-kicker { font-size: var(--step--2); font-weight: 750; letter-spacing: 0.18em; text-transform: uppercase; opacity: 0.78; }
+  dl { display: flex; flex-wrap: wrap; justify-content: center; gap: clamp(1.5rem, 1rem + 4vw, 4.5rem); }
+  .fact { display: flex; flex-direction: column-reverse; align-items: center; gap: 0.1rem; }
+  .num { font-family: var(--font-display); font-size: clamp(2.4rem, 1.8rem + 2.6vw, 3.6rem); font-weight: 760; letter-spacing: -0.035em; line-height: 1; font-variant-numeric: tabular-nums; }
+  sup { font-size: 0.48em; vertical-align: 0.95em; margin-left: 0.04em; letter-spacing: -0.01em; }
+  dt { font-size: var(--step--1); opacity: 0.8; font-weight: 550; }
+  .facts-link { font-size: var(--step--1); color: inherit; opacity: 0.75; text-underline-offset: 3px; }
+  .facts-link:hover { opacity: 1; color: inherit; }
+</style>

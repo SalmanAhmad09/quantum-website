@@ -1,0 +1,85 @@
+---
+import Base from '../../layouts/Base.astro';
+import Breadcrumbs from '../../components/content/Breadcrumbs.astro';
+import CtaCard from '../../components/content/CtaCard.astro';
+import Icon from '../../components/ui/Icon.astro';
+import { TOOLS, toolPath } from '../../config/tools';
+import { graph, organization, website, webPage, breadcrumbs, abs } from '../../lib/schema';
+
+// Only list tools whose page exists.
+const pages = import.meta.glob('./*.astro');
+const tools = TOOLS.filter((t) => `./${t.slug}.astro` in pages);
+
+const path = '/tools/';
+const title = 'Free Privacy Tools That Run in Your Browser';
+const description = 'Free privacy and encryption tools from the makers of Quantum. Check a photo for hidden location data, or see how long a passcode takes to crack. Nothing is uploaded.';
+const crumbs = [{ name: 'Home', path: '/' }, { name: 'Free tools', path }];
+const jsonLd = graph(
+  organization(),
+  website(),
+  webPage({ path, title, description, type: 'CollectionPage' }),
+  breadcrumbs(crumbs),
+  {
+    '@type': 'ItemList',
+    '@id': `${abs(path)}#tools`,
+    itemListElement: tools.map((t, i) => ({ '@type': 'ListItem', position: i + 1, url: abs(toolPath(t.slug)), name: t.name })),
+  },
+);
+const icons = { scan: 'search', timer: 'timer', key: 'key', image: 'image' } as const;
+---
+
+<Base title={title} description={description} pageType="tool" jsonLd={jsonLd}>
+  <header class="tools-head">
+    <div class="container">
+      <Breadcrumbs items={crumbs} />
+      <p class="eyebrow mt-3"><span class="dot"></span>Free tools</p>
+      <h1>Privacy tools that <span class="tint">never see your files.</span></h1>
+      <p class="lede">Every tool here runs entirely in your browser. What you check stays on your device: no uploads, no sign-up, no limits.</p>
+    </div>
+  </header>
+
+  <section class="section tight">
+    <div class="container">
+      <ul class="tools-grid">
+        {tools.map((t, i) => (
+          <li class="reveal" style={`--d:${i * 70}ms`}>
+            <a class="card tool-card" href={toolPath(t.slug)}>
+              <span class="tool-ico" aria-hidden="true"><Icon name={icons[t.icon]} size={26} /></span>
+              <span class="tool-tag">{t.tag}</span>
+              <h2>{t.name}</h2>
+              <p>{t.blurb}</p>
+              <span class="more">Open the tool <span aria-hidden="true">→</span></span>
+            </a>
+          </li>
+        ))}
+      </ul>
+
+      <ul class="promises">
+        <li><Icon name="wifioff" size={22} /><div><strong>Runs on your device</strong><span>Photos and text you check are processed in your browser and never sent to us.</span></div></li>
+        <li><Icon name="noaccount" size={22} /><div><strong>No sign-up</strong><span>No account, no email, no daily limits. Use them as often as you like.</span></div></li>
+        <li><Icon name="list" size={22} /><div><strong>Shows its working</strong><span>Each tool explains how it works and links its sources, so you can check it.</span></div></li>
+      </ul>
+
+      <div class="cta-wrap"><CtaCard angle="hide" type="tool" placement="end" /></div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .tools-head { padding: clamp(2rem, 1.5rem + 3vw, 4rem) 0 clamp(1.5rem, 1rem + 2vw, 2.5rem); background: radial-gradient(120% 140% at 0% 0%, color-mix(in srgb, var(--q-violet) 13%, transparent), transparent 60%), radial-gradient(100% 120% at 100% 0%, color-mix(in srgb, var(--q-cyan) 11%, transparent), transparent 55%); border-bottom: 1px solid var(--line); }
+  h1 { font-size: var(--step-5); letter-spacing: -0.04em; line-height: 1.02; margin-top: 0.8rem; max-width: 16ch; text-wrap: balance; }
+  .lede { font-size: var(--step-1); color: var(--ink-2); margin-top: 1rem; max-width: 40rem; }
+  .tools-grid { list-style: none; padding: 0; display: grid; gap: 1.1rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); }
+  .tool-card { position: relative; height: 100%; display: flex; flex-direction: column; gap: 0.6rem; padding: clamp(1.3rem, 1rem + 1vw, 1.8rem); }
+  .tool-ico { width: 52px; height: 52px; border-radius: 15px; display: grid; place-items: center; color: #fff; background: var(--q-grad); box-shadow: 0 10px 24px -10px rgb(109 40 217 / 0.6); }
+  .tool-tag { position: absolute; top: 1.3rem; right: 1.3rem; font-size: var(--step--2); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); padding: 0.35em 0.7em; border-radius: var(--r-full); background: var(--bg-2); border: 1px solid var(--line); }
+  .tool-card h2 { font-size: var(--step-2); letter-spacing: -0.025em; line-height: 1.15; margin-top: 0.3rem; }
+  .tool-card p { color: var(--ink-2); flex: 1; }
+  .more { font-weight: 680; color: var(--link); }
+  .tool-card:hover .more span { display: inline-block; transform: translateX(3px); transition: transform var(--dur-2) var(--ease-out); }
+  .promises { list-style: none; padding: 0; margin-top: clamp(2.2rem, 1.5rem + 2vw, 3.5rem); display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); }
+  .promises li { display: flex; gap: 0.8rem; align-items: flex-start; color: var(--q-violet); }
+  .promises div { display: grid; gap: 0.2rem; color: var(--ink); }
+  .promises span { color: var(--ink-2); font-size: var(--step--1); }
+  .cta-wrap { margin-top: clamp(2rem, 1.5rem + 2vw, 3rem); max-width: var(--max-prose); }
+</style>

@@ -1,0 +1,36 @@
+/**
+ * The free tools, in the order the /tools/ hub shows them. A tool appears on the hub (and in the footer and
+ * sitemap-driven lists) only once its page exists at src/pages/tools/<slug>.astro.
+ */
+export interface ToolInfo {
+  slug: string;
+  name: string;
+  /** One sentence: what the visitor gets. */
+  blurb: string;
+  /** Short label for the card's chip. */
+  tag: string;
+  icon: 'scan' | 'timer' | 'key' | 'image';
+  /** Last meaningful change (YYYY-MM-DD), for the sitemap. */
+  updated: string;
+}
+
+export const TOOLS: ToolInfo[] = [
+  {
+    slug: 'photo-privacy-scanner',
+    name: 'Photo privacy scanner',
+    blurb: 'See the location, date and device details hidden in any photo, then download a clean copy with all of it removed.',
+    tag: 'Photos',
+    icon: 'scan',
+    updated: '2026-12-05',
+  },
+  {
+    slug: 'encryption-crack-time',
+    name: 'Encryption crack-time calculator',
+    blurb: 'How long would it take to guess a passcode, a password or an AES key? See the numbers, and what actually slows an attacker down.',
+    tag: 'Encryption',
+    icon: 'timer',
+    updated: '2026-12-05',
+  },
+];
+
+export const toolPath = (slug: string) => `/tools/${slug}/`;

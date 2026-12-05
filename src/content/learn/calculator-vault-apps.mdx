@@ -1,0 +1,140 @@
+---
+title: "What Is a Calculator Vault App, and Is It Safe?"
+seoTitle: "Calculator Vault Apps Explained: Are They Safe?"
+description: "A calculator vault hides photos behind a working calculator. How the disguise works, what studies found in badly built vaults, and a checklist to pick one."
+query: "calculator vault app"
+published: 2026-12-05
+updated: 2026-12-05
+checkedOn: "27.2"
+answer: "A calculator vault app is a private vault for photos and files disguised as a working calculator: typically, you type a secret code and press = to open it. It's only as safe as its encryption, because the disguise just keeps the app from being noticed, and research on older vault apps, mostly on Android, found many didn't encrypt files at all."
+takeaways:
+  - "A calculator vault opens as a real, working calculator. Typing your secret code and pressing = opens the hidden vault instead of a result."
+  - "The disguise is camouflage: it stops a casual look, not a determined search. Encryption is what actually protects the files."
+  - "In a 2022 study of 20 Android vault apps, researchers pulled files from 15 without rooting the phone, and only 5 tried to encrypt anything."
+  - "Look for a calculator that really works, AES-256 encryption with keys made from your passcode, no account or cloud upload, and a way to export your originals."
+  - "If you don't need a disguise, iOS can lock most apps with Face ID for free."
+cta: calculator
+faq:
+  - q: "Can someone tell that a calculator app is a vault?"
+    a: "Sometimes. In a 2022 study of 20 Android vault apps, most could be spotted without technical skill, for example by a name in the app list that didn't match the Home Screen, or an app far bigger than a calculator needs. Forensic tools can also find vault apps automatically, so encryption matters more than the disguise."
+  - q: "Are calculator vault apps safe?"
+    a: "Well-built ones are. Look for AES-256 encryption with keys made from your passcode, files kept on your device, no account, and a way to export originals. Studies of older apps, mostly on Android, found many only hid files without encrypting them, and some stored PINs in plain text."
+  - q: "How do you open a calculator vault?"
+    a: "Usually by typing your secret code into the calculator and pressing =. In Quantum, you type your passcode and press =. Pressing and holding the calculator's display for one second shows Quantum's normal passcode screen instead."
+  - q: "What happens if I forget my calculator vault code?"
+    a: "It depends on the app. Some let you recover access through an email address you set up beforehand, which means there's a way in besides your code. Quantum can't reset a forgotten passcode because it has no backdoor, so choose one you'll remember."
+  - q: "Do I need a calculator vault if my iPhone has a Hidden album?"
+    a: "Not always. The Hidden album and locked apps are free and open with Face ID, but also with your iPhone passcode. A vault adds a separate passcode, a disguise and, in the better apps, files that stay out of your photo library and iCloud."
+sources:
+  - title: "Casing the Vault: Security Analysis of Vault Applications"
+    url: "https://gangw.web.illinois.edu/vault.pdf"
+    publisher: "University of Illinois Urbana-Champaign, ACM WPES 2022"
+  - title: "Breaking into the vault: privacy, security and forensic analysis of Android vault applications"
+    url: "https://digitalcommons.newhaven.edu/electricalcomputerengineering-facpubs/73"
+    publisher: "Zhang, Baggili and Breitinger, Computers & Security, 2017"
+  - title: "Forensic Discoverability of iOS Vault Applications"
+    url: "https://commons.erau.edu/jdfsl/vol17/iss1/1"
+    publisher: "Journal of Digital Forensics, Security and Law, 2022"
+  - title: "Technical Advisory 2020-001: File Concealment Smartphone Apps"
+    url: "https://content.govdelivery.com/accounts/USDODDC3/bulletins/2e03b69"
+    publisher: "US Department of Defense Cyber Crime Center (DC3), 2021"
+  - title: "VIDE, a vault app identification and extraction system for iOS (Dorai et al.)"
+    url: "https://doi.org/10.1016/j.fsidi.2020.301007"
+    publisher: "Forensic Science International: Digital Investigation, 2020"
+  - title: "US 12,141,098 B2: Content hiding software identification and/or extraction system and method"
+    url: "https://patents.google.com/patent/US12141098"
+    publisher: "Florida State University Research Foundation, via Google Patents"
+  - title: "User Threat Models for Using Vault Applications"
+    url: "https://www.usenix.org/conference/soups2024/presentation/geeng"
+    publisher: "Geeng et al., USENIX SOUPS 2024"
+  - title: "Lock or hide an app on iPhone"
+    url: "https://support.apple.com/guide/iphone/lock-or-hide-an-app-iph00f208d05/ios"
+    publisher: "Apple iPhone User Guide"
+  - title: "Hide photos on your iPhone, iPad, Mac, or Apple Vision Pro with the Hidden album"
+    url: "https://support.apple.com/en-us/104987"
+    publisher: "Apple Support"
+related:
+  - "compare/how-to-choose-a-photo-vault-app"
+  - "guides/see-who-tried-to-unlock-iphone"
+  - "learn/is-the-hidden-album-safe"
+  - "guides/hide-photos-on-iphone"
+shot: calculator
+shotAlt: "Quantum's calculator cover with 2,486 on the display above a full keypad and a violet equals key"
+changelog:
+  - date: 2026-12-05
+    note: "First published."
+---
+
+A calculator vault app looks and works like an ordinary calculator, but the right code turns it into a locked vault for photos, videos and files. It hides in plain sight, which is why the calculator is one of the most common vault disguises. Whether it's safe comes down to something the disguise can't show you: whether the files behind it are really encrypted.
+
+## What a calculator vault is, and why people use one
+
+A calculator vault is a vault app disguised as a calculator, so nothing on your Home Screen hints that you keep anything private. Open it and you get a calculator that does sums. Type your secret code and press **=**, and the vault opens instead of a result.
+
+Research suggests the goal is usually everyday privacy, not fighting off hackers. In a 2024 study of 18 US vault-app users, participants mainly used vault apps to prevent accidental exposure from shoulder surfing (someone looking over your shoulder) or phone sharing, not to guard against a technically skilled attacker. A friend swiping past the photo you meant to show, a relative on a shared iPad, a colleague glancing at your screen: a calculator is a disguise nobody looks at twice.
+
+## How the disguise works
+
+A calculator vault's disguise has three parts: a calculator icon and name on your Home Screen, a calculator that really calculates, and a secret way in, usually your code followed by **=**. The researchers behind the 2022 "Casing the Vault" study recommend that kind of entry, because typing numbers into a calculator looks normal, while a pop-up asking for a PIN gives the game away.
+
+Try it: this calculator works, and typing 2486 then = opens a demo vault.
+
+<CalculatorDemo eager={false} class="in-article" />
+
+Not every disguise holds up. In the 2022 "Casing the Vault" study of 20 popular Android vault apps, 10 offered a disguise such as a calculator or clock, but only 7 of those worked as the app they imitated. Only 5 of the 20 turned the disguise on automatically, and just 3 kept it in Android's app list, where a mismatched name or icon could give the app away. Size was another tell: the smallest calculator-disguised vault took 35.17 MB before any files were added, against 6.10 MB for a real calculator. The researchers tested Android only, though they note that many of these apps have iPhone versions with similar traits.
+
+## Why the disguise isn't what protects your files
+
+A disguise decides whether someone notices the app; encryption decides whether they can read your files once they have. Think of the calculator as camouflage and the encryption as the lock.
+
+Camouflage has limits, on an iPhone too. In 2020, researchers at Florida State University described VIDE, a tool that finds vault apps on an iPhone and extracts their hidden data. In the team's patent, a keyword scan flagged 2,364 possible vault apps among 477,002 apps in the US App Store categories it scanned, and in the apps it was tested on, the tool pulled every image from a vault album whether or not the album had a passcode. A passcode screen with no encryption behind it is a curtain, not a lock.
+
+With real encryption, your files are scrambled with a key tied to your code, so finding the app, or even copying its files, isn't enough on its own.
+
+## What went wrong in badly built vaults
+
+Researchers who took vault apps apart kept finding the same problems: files hidden but not encrypted, codes stored in plain text, and data that slipped out through backups. Most of this work tested Android apps, and all of it tested versions that are now years old.
+
+- **Files hidden, not encrypted.** In "Casing the Vault," researchers pulled files out of 15 of the 20 Android apps without rooting the phone (gaining full administrator access to it), and only 5 of the 20 tried to encrypt anything. The others mostly relied on tricks such as hidden folders, changed file extensions or edited file headers. A 2017 study, "Breaking into the vault," looked at 18 Android vaults with nearly 220 million combined downloads. It found hidden data without rooting in 10 of them; 6 didn't encrypt photos and 8 didn't encrypt videos.
+- **Codes in plain text.** The 2022 study recovered PINs and recovery emails in plain text from 7 apps. The 2017 study found 7 of 18 storing passwords in cleartext. A US Defense Department advisory, sent out in 2021, says older vault apps stored passwords in plain text and content unencrypted, and describes an Android vault that stored its PIN as an MD5 hash, one of the mechanisms it calls easier to work around.
+- **On iPhone too.** A 2022 study of five iPhone photo vault apps found that every one left evidence and photos behind for forensic tools.
+- **Backups and cloud accounts.** Half the apps in the 2022 study (10 of 20) let their data be backed up in full over a USB debugging connection, without rooting. And a vault that uploads your files to its maker's servers asks you to trust more: the account, its password-reset route and the company's servers all become part of your security.
+
+Apps change. The Defense Department advisory itself notes that more recent versions had strengthened their security, though they could still be exploited for forensic purposes. Treat these studies as a guide to what to check, not as a verdict on any app today.
+
+## How to judge a calculator vault
+
+Before you trust one with private photos, check these six things.
+
+1. **The calculator really works.** Do a few sums. A calculator that can't calculate is an instant giveaway.
+2. **It names its encryption.** Look for [AES-256](/learn/aes-256-encryption/), keys made from your passcode, and file names and thumbnails encrypted too. A vague promise with no details is a warning sign.
+3. **Your files stay on your device.** No account and no upload means no server holding your photos. Check the privacy label on the app's App Store page.
+4. **You can export your originals.** Vault apps come and go: 178 of the 2,364 possible vault apps flagged in the VIDE research were gone from the App Store within three months. Make sure you can get your files out.
+5. **You know the forgotten-code policy.** A reset by email means there's a way in besides your code. No reset means you have to remember it. Either can be fine, as long as you know which you're getting.
+6. **It opens straight to the calculator.** If it opens to a vault or a passcode prompt, it isn't much of a disguise.
+
+For a fuller buying guide, see [how to choose a photo vault app](/compare/how-to-choose-a-photo-vault-app/).
+
+## What your iPhone can already do
+
+You may not need a vault app at all. Since iOS 18, you can lock most apps with Face ID, Touch ID or your passcode, or hide App Store apps in a locked Hidden folder: touch and hold an app's icon to see the options. The Photos app's Hidden album is locked the same way.
+
+The catch is that these also open with your iPhone's passcode, so anyone who knows it can usually get in ([Stolen Device Protection can close that gap for locked apps](/guides/see-who-tried-to-unlock-iphone/)), and hidden photos stay in your library and, with iCloud Photos on, in iCloud. A vault adds a passcode of its own and a disguise. See [how to hide photos on iPhone](/guides/hide-photos-on-iphone/) for the built-in options, and [is the Hidden album safe?](/learn/is-the-hidden-album-safe/) for their limits.
+
+<CtaCard angle="calculator" type="learn" />
+
+## How Quantum's calculator vault works
+
+Quantum, the vault we make, opens as a real, working calculator. Type your passcode and press **=**, and the vault opens. Press and hold the display for one second, and Quantum shows its normal passcode screen instead.
+
+If a calculator doesn't suit you, Quantum can open as a notes app, a weather app or a unit converter, and each one works. The weather cover shows believable weather without going online. The notebook really keeps notes; they live outside the vault, unencrypted on purpose, because they're part of the disguise. In these covers, you type your passcode into the search box and press **Search**. A wrong passcode there counts as a failed attempt, exactly as on the lock screen; the cover simply shows no results.
+
+You choose the cover in **Settings › Disguise**, which also offers alternate Home Screen icons and a custom Home Screen name.
+
+<Shot name="disguise" alt="Quantum's Disguise settings: four app icons, cover icons for Calc, Notebook, Forecast and Tools, Opens as switches for Calculator, Notes app, Weather app and Unit converter, and a Home Screen name option">Settings › Disguise: pick the cover, the icon and a Home Screen name.</Shot>
+
+Behind the disguise is the part that matters. Every file is sealed with AES-256-GCM under a key of its own. Keys come from your passcode (PBKDF2-SHA256, 600,000 rounds) combined with a secret held in your device's Keychain, and names, folders and thumbnails are encrypted too. There's no account and no cloud: the vault lives only on your device, works offline, and you can export your originals at any time. Our [security page](/security/) explains how it fits together.
+
+Quantum can also open a [decoy vault](/features/decoy-vault/) with a second passcode, and take [break-in photos](/features/break-in-alerts/) of anyone who keeps guessing its passcode.
+
+The trade-offs are deliberate: a 4-digit passcode instead of Face ID, no passcode reset and no backdoor, and no restoring a vault onto another device, so to [move to a new iPhone](/guides/move-photo-vault-to-new-iphone/) you export and re-import. Quantum costs $4.99 a month after a 7-day free trial, or $19.99 once (US prices), and there's no free version. See [pricing](/pricing/), or read more about [the calculator vault](/features/calculator-vault/).

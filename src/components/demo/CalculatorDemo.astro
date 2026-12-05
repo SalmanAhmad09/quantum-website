@@ -1,0 +1,269 @@
+---
+/**
+ * Live demo of Quantum's calculator disguise. A working calculator drawn to the app's exact
+ * measurements (from the 1320×2868 capture: 2.27% margins, 22.2% keys, 2.35% gaps, colours
+ * sampled). Type the demo passcode and "=" and the real vault capture opens, as in the app.
+ * Everything scales with container-query units, so it is crisp at any size.
+ */
+import { Picture } from 'astro:assets';
+import PhoneScreen from './PhoneScreen.astro';
+import vault from '../../assets/app/iphone/home.webp';
+
+interface Props { passcode?: string; class?: string; eager?: boolean }
+const { passcode = '2486', class: cls = '', eager = true } = Astro.props;
+
+const keys = [
+  { k: 'clear', label: 'AC', kind: 'fn', aria: 'All clear' },
+  { k: 'neg', label: '±', kind: 'fn', aria: 'Plus or minus' },
+  { k: 'pct', label: '%', kind: 'fn', aria: 'Percent' },
+  { k: '/', label: '÷', kind: 'op', aria: 'Divide' },
+  { k: '7', label: '7', kind: 'num' }, { k: '8', label: '8', kind: 'num' }, { k: '9', label: '9', kind: 'num' },
+  { k: '*', label: '×', kind: 'op', aria: 'Multiply' },
+  { k: '4', label: '4', kind: 'num' }, { k: '5', label: '5', kind: 'num' }, { k: '6', label: '6', kind: 'num' },
+  { k: '-', label: '−', kind: 'op', aria: 'Minus' },
+  { k: '1', label: '1', kind: 'num' }, { k: '2', label: '2', kind: 'num' }, { k: '3', label: '3', kind: 'num' },
+  { k: '+', label: '+', kind: 'op', aria: 'Plus' },
+  { k: 'fx', label: 'ƒ(x)', kind: 'fn fx', aria: 'Scientific functions' },
+  { k: '0', label: '0', kind: 'num' },
+  { k: '.', label: '.', kind: 'num', aria: 'Decimal point' },
+  { k: '=', label: '=', kind: 'eq', aria: 'Equals' },
+];
+---
+
+<div class:list={['calc-demo', cls]} data-calc data-passcode={passcode}>
+  <PhoneScreen glow>
+    <div class="status" aria-hidden="true">
+      <span class="time">9:41</span>
+      <span class="icons">
+        <svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>
+        <svg viewBox="0 0 16 12"><path d="M8 2.2c2.5 0 4.7 1 6.4 2.6l1.1-1.2A10.6 10.6 0 0 0 8 .5C5.1.5 2.5 1.6.5 3.6l1.1 1.2A9 9 0 0 1 8 2.2Zm0 3.4c1.6 0 3 .6 4.1 1.6l1.1-1.2A7.6 7.6 0 0 0 8 3.9c-2 0-3.8.8-5.2 2.1l1.1 1.2A6 6 0 0 1 8 5.6Zm0 3.4c.7 0 1.3.3 1.8.7L8 11.6 6.2 9.7c.5-.4 1.1-.7 1.8-.7Z"/></svg>
+        <svg viewBox="0 0 27 12"><rect x=".5" y=".5" width="23" height="11" rx="3.5" fill="none" stroke="currentColor" opacity=".45"/><rect x="2" y="2" width="20" height="8" rx="2"/><path d="M25 4v4c.8-.3 1.3-1.1 1.3-2S25.8 4.3 25 4Z" opacity=".45"/></svg>
+      </span>
+    </div>
+
+    <div class="calc" data-calc-ui>
+      <output class="display" data-display aria-live="polite" aria-label="Calculator display">0</output>
+      <div class="keys" role="group" aria-label="Calculator keys">
+        {keys.map((key) => (
+          <button type="button" class:list={['key', key.kind]} data-key={key.k} aria-label={key.aria ?? key.label}>
+            {key.k === 'clear' ? (
+              <span class="lbl" data-clear-label>AC</span>
+            ) : (
+              <span class="lbl">{key.label}</span>
+            )}
+          </button>
+        ))}
+      </div>
+    </div>
+
+    <div class="unlocking" aria-hidden="true">
+      <svg viewBox="0 0 100 100" class="ring"><defs><linearGradient id="calc-ring" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8B5CF6"/><stop offset="1" stop-color="#22D3EE"/></linearGradient></defs><circle cx="50" cy="50" r="38" fill="none" stroke="url(#calc-ring)" stroke-width="9" stroke-linecap="round" stroke-dasharray="180 60"/></svg>
+      <span>Unlocking…</span>
+    </div>
+
+    <div class="vault" data-vault aria-hidden="true">
+      <Picture src={vault} formats={['avif']} fallbackFormat="webp" widths={[320, 480, 660]} sizes="(min-width: 900px) 330px, 62vw" alt="The Quantum vault: folders for Travel, IDs & Cards and Private, with photos, videos, a lease PDF and a note of Wi-Fi and door codes" loading={eager ? 'eager' : 'lazy'} fetchpriority="low" />
+      <button type="button" class="lock-hit" data-lock aria-label="Lock the vault again" tabindex="-1"></button>
+    </div>
+  </PhoneScreen>
+
+  <p class="hint glass" data-hint aria-live="polite">
+    <span class="hint-dot" aria-hidden="true"></span>
+    <span data-hint-text>Try it: type <b>{passcode.split('').join(' ')}</b>, then <b>=</b></span>
+  </p>
+  <button type="button" class="relock btn btn-glass btn-small" data-relock hidden>Lock it again</button>
+</div>
+
+<style>
+  .calc-demo { position: relative; width: min(100%, 340px); margin-inline: auto; }
+  .calc-demo.in-article { margin-block: 2.25rem 3.75rem; }
+  .status { position: absolute; top: 0; left: 0; right: 0; height: 9.8cqw; display: flex; align-items: center; justify-content: space-between; padding: 1.4cqw 6.5cqw 0 8.5cqw; color: #fff; z-index: 3; font-weight: 600; font-size: 4.2cqw; letter-spacing: -0.01em; }
+  .status .icons { display: flex; gap: 1.4cqw; align-items: center; }
+  .status svg { height: 3.1cqw; width: auto; fill: currentColor; }
+
+  .calc { position: absolute; inset: 0; transition: opacity 420ms var(--ease-out), transform 520ms var(--ease-out), filter 420ms; }
+  .display {
+    position: absolute; top: 55.15cqw; left: 2.27cqw; right: 2.27cqw; height: 30cqw;
+    background: #181e27; border-radius: 6.2cqw; color: #f5f7fa;
+    display: flex; align-items: flex-end; justify-content: flex-end; padding: 0 4.6cqw 4.2cqw;
+    font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', system-ui, sans-serif; font-weight: 400;
+    font-size: 15.6cqw; line-height: 1; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden;
+  }
+  .display.long { font-size: 11.5cqw; }
+  .display.longer { font-size: 8.6cqw; }
+  .keys { position: absolute; top: 87.42cqw; left: 2.27cqw; right: 2.27cqw; display: grid; grid-template-columns: repeat(4, 1fr); gap: 2.35cqw; }
+  .key {
+    height: 22.13cqw; border-radius: 7.1cqw; display: grid; place-items: center;
+    background: linear-gradient(180deg, #303844, #28303b); color: #f4f6f8;
+    font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', system-ui, sans-serif; font-size: 8.8cqw; font-weight: 500; line-height: 1;
+    transition: transform 140ms var(--ease-out), filter 140ms, background 140ms; -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+  }
+  .key:focus-visible { outline: 0.9cqw solid #a78bfa; outline-offset: 0.6cqw; }
+  .key:active, .key.pressed { transform: scale(0.93); filter: brightness(1.35); }
+  .key.fn { background: linear-gradient(180deg, #1d242e, #1a212b); color: #8fe3d6; }
+  .key.fx .lbl { font-style: italic; font-family: Georgia, 'Times New Roman', serif; font-size: 0.82em; }
+  .key.op { background: linear-gradient(180deg, #12a191, #0f9488); color: #fff; font-size: 9.6cqw; }
+  .key.op.active { background: #f4f6f8; color: #0f9488; }
+  .key.eq { background: linear-gradient(180deg, #6d70f3, #6366f1); color: #fff; font-size: 9.6cqw; }
+  .key[data-key='clear'] .lbl { font-size: 0.82em; }
+
+  .unlocking { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 3cqw; background: #f5ecdb; color: #3a281c; font-weight: 650; font-size: 5cqw; opacity: 0; pointer-events: none; transition: opacity 260ms var(--ease-out); z-index: 2; }
+  .unlocking .ring { width: 22cqw; height: 22cqw; animation: spin 0.9s linear infinite; }
+  .vault { position: absolute; inset: 0; opacity: 0; transform: scale(1.06); transition: opacity 520ms var(--ease-out), transform 700ms var(--spring); pointer-events: none; z-index: 2; }
+  .vault :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .lock-hit { position: absolute; left: 3.5%; top: 4.6%; width: 11%; height: 5.4%; border-radius: 50%; }
+
+  .calc-demo.is-unlocking .calc { opacity: 0; transform: scale(0.94); filter: blur(2px); }
+  .calc-demo.is-unlocking .unlocking { opacity: 1; }
+  .calc-demo.is-unlocked .calc { opacity: 0; }
+  .calc-demo.is-unlocked .vault { opacity: 1; transform: none; pointer-events: auto; }
+  .status { transition: opacity 260ms var(--ease-out); }
+  .calc-demo.is-unlocking .status, .calc-demo.is-unlocked .status { opacity: 0; } /* the capture has its own status bar */
+
+  .hint { position: absolute; left: 50%; bottom: -1.2rem; transform: translateX(-50%); display: inline-flex; align-items: center; gap: 0.55rem; padding: 0.6rem 1rem; font-size: 0.92rem; font-weight: 550; white-space: nowrap; z-index: 6; border-radius: var(--r-full); }
+  .hint b { font-weight: 750; letter-spacing: 0.04em; }
+  .hint-dot { width: 8px; height: 8px; border-radius: 50%; background: #22d3ee; box-shadow: 0 0 0 0 rgb(34 211 238 / 0.7); animation: pulse 1.8s var(--ease-out) infinite; }
+  .relock { position: absolute; left: 50%; bottom: -1.2rem; transform: translateX(-50%); z-index: 7; }
+  .relock[hidden] { display: none; }
+  .calc-demo.is-unlocked .hint { opacity: 0; pointer-events: none; }
+
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgb(34 211 238 / 0.7); } 70% { box-shadow: 0 0 0 10px rgb(34 211 238 / 0); } 100% { box-shadow: 0 0 0 0 rgb(34 211 238 / 0); } }
+  @media (prefers-reduced-motion: reduce) {
+    .calc, .vault, .unlocking { transition-duration: 1ms; }
+    .unlocking .ring, .hint-dot { animation: none; }
+    .vault { transform: none; }
+  }
+</style>
+
+<script>
+  type State = { entry: string; acc: number | null; op: string | null; fresh: boolean };
+  const fmt = new Intl.NumberFormat('en-US', { maximumFractionDigits: 8 });
+
+  function track(event: string) {
+    (window as any).qtrack?.(event, { placement: 'calculator-demo' });
+  }
+
+  function format(entry: string): string {
+    if (entry === 'Error') return entry;
+    if (/e/i.test(entry)) return Number(entry).toExponential(3);
+    const neg = entry.startsWith('-');
+    const raw = neg ? entry.slice(1) : entry;
+    const [int, dec] = raw.split('.');
+    const n = Number(int || '0');
+    if (!Number.isFinite(n)) return 'Error';
+    if (Math.abs(n) >= 1e12) return Number(entry).toExponential(4);
+    const intFmt = fmt.format(n);
+    return (neg ? '-' : '') + intFmt + (dec !== undefined ? '.' + dec : '');
+  }
+
+  function compute(a: number, op: string, b: number): number {
+    const r = op === '+' ? a + b : op === '-' ? a - b : op === '*' ? a * b : op === '/' ? (b === 0 ? NaN : a / b) : b;
+    return Number(r.toPrecision(12));
+  }
+
+  document.querySelectorAll<HTMLElement>('[data-calc]').forEach((root) => {
+    const passcode = root.dataset.passcode ?? '2486';
+    const display = root.querySelector<HTMLOutputElement>('[data-display]')!;
+    const clearLabel = root.querySelector<HTMLElement>('[data-clear-label]')!;
+    const hintText = root.querySelector<HTMLElement>('[data-hint-text]')!;
+    const relock = root.querySelector<HTMLButtonElement>('[data-relock]')!;
+    const vault = root.querySelector<HTMLElement>('[data-vault]')!;
+    const hintDefault = hintText.innerHTML;
+    let s: State = { entry: '0', acc: null, op: null, fresh: true };
+    let started = false;
+
+    const render = () => {
+      const text = format(s.entry);
+      display.textContent = text;
+      display.classList.toggle('long', text.length > 9 && text.length <= 12);
+      display.classList.toggle('longer', text.length > 12);
+      clearLabel.textContent = !s.fresh && s.entry !== '0' ? '⌫' : 'AC';
+      root.querySelectorAll('.key.op').forEach((k) => k.classList.toggle('active', !!s.op && s.fresh && (k as HTMLElement).dataset.key === s.op));
+      const typed = s.fresh ? '' : s.entry.replace(/[^0-9]/g, '');
+      if (!s.op && typed && passcode.startsWith(typed)) hintText.innerHTML = typed.length === passcode.length ? 'Now tap <b>=</b>' : 'Keep going…';
+      else if (typed) hintText.innerHTML = `Psst: the demo passcode is <b>${passcode}</b>`;
+      else hintText.innerHTML = hintDefault;
+    };
+
+    const unlock = () => {
+      root.classList.add('is-unlocking');
+      track('demo_unlock');
+      setTimeout(() => {
+        root.classList.remove('is-unlocking');
+        root.classList.add('is-unlocked');
+        vault.setAttribute('aria-hidden', 'false');
+        relock.hidden = false;
+        relock.focus({ preventScroll: true });
+      }, window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 50 : 700);
+    };
+
+    const lock = () => {
+      root.classList.remove('is-unlocked');
+      vault.setAttribute('aria-hidden', 'true');
+      relock.hidden = true;
+      s = { entry: '0', acc: null, op: null, fresh: true };
+      render();
+    };
+
+    const press = (k: string) => {
+      if (!started) { started = true; track('demo_start'); }
+      if (/^[0-9]$/.test(k)) {
+        if (s.fresh) { s.entry = k; s.fresh = false; }
+        else if (s.entry.replace(/[^0-9]/g, '').length < 12) s.entry = s.entry === '0' ? k : s.entry + k;
+      } else if (k === '.') {
+        if (s.fresh) { s.entry = '0.'; s.fresh = false; }
+        else if (!s.entry.includes('.')) s.entry += '.';
+      } else if (k === 'clear') {
+        if (!s.fresh && s.entry !== '0') { s.entry = s.entry.length > 1 ? s.entry.slice(0, -1) : '0'; if (s.entry === '-') s.entry = '0'; }
+        else s = { entry: '0', acc: null, op: null, fresh: true };
+      } else if (k === 'neg') {
+        s.entry = s.entry.startsWith('-') ? s.entry.slice(1) : s.entry === '0' ? '0' : '-' + s.entry;
+      } else if (k === 'pct') {
+        s.entry = String(Number((Number(s.entry) / 100).toPrecision(12)));
+      } else if (['+', '-', '*', '/'].includes(k)) {
+        if (s.acc !== null && s.op && !s.fresh) {
+          const r = compute(s.acc, s.op, Number(s.entry));
+          s.entry = Number.isFinite(r) ? String(r) : 'Error';
+          s.acc = Number.isFinite(r) ? r : null;
+        } else s.acc = Number(s.entry);
+        s.op = k; s.fresh = true;
+      } else if (k === '=') {
+        if (!s.op && s.entry === passcode) { render(); unlock(); return; }
+        if (s.acc !== null && s.op) {
+          const r = compute(s.acc, s.op, Number(s.entry));
+          s.entry = Number.isFinite(r) ? String(r) : 'Error';
+        }
+        s.acc = null; s.op = null; s.fresh = true;
+      } else if (k === 'fx') {
+        hintText.innerHTML = 'The app has a full scientific mode too';
+        return;
+      }
+      render();
+    };
+
+    root.addEventListener('click', (e) => {
+      const key = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-key]');
+      if (key && !root.classList.contains('is-unlocked')) {
+        key.classList.add('pressed');
+        setTimeout(() => key.classList.remove('pressed'), 120);
+        press(key.dataset.key!);
+      }
+      if ((e.target as HTMLElement).closest('[data-relock], [data-lock]')) lock();
+    });
+
+    root.addEventListener('keydown', (e) => {
+      if (root.classList.contains('is-unlocked')) return;
+      const map: Record<string, string> = { Enter: '=', '=': '=', Backspace: 'clear', Escape: 'clear', '%': 'pct' };
+      const k = map[e.key] ?? (/^[0-9.+\-*/]$/.test(e.key) ? e.key : '');
+      if (!k) return;
+      e.preventDefault();
+      const btn = root.querySelector<HTMLElement>(`[data-key="${CSS.escape(k)}"]`);
+      btn?.classList.add('pressed');
+      setTimeout(() => btn?.classList.remove('pressed'), 120);
+      press(k);
+    });
+
+    render();
+  });
+</script>

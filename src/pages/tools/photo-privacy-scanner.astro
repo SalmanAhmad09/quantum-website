@@ -1,0 +1,97 @@
+---
+import Tool from '../../layouts/Tool.astro';
+import PhotoScanner from '../../components/tools/PhotoScanner.astro';
+import Path from '../../components/content/Path.astro';
+
+const path = '/tools/photo-privacy-scanner/';
+const title = 'Photo Metadata Checker: See and Remove Location';
+const description = 'Check any photo for its hidden location, date and device details, then download a clean copy. Free, and it runs in your browser: your photo is never uploaded.';
+const updated = '2026-12-05';
+
+const faqs = [
+  {
+    q: 'Is my photo uploaded anywhere?',
+    a: '<p>No. The scanner reads and cleans your photo inside your browser, so it never leaves your device. The only thing this page downloads when you choose a photo is its own code. If you tap <b>Open in Apple Maps</b>, Apple Maps receives the coordinates, and only then.</p>',
+  },
+  {
+    q: 'Why doesn’t my iPhone photo show a location here?',
+    a: '<p>Your iPhone may have left it out. Since iOS 17, the photo picker has an <b>Options</b> menu that decides whether a photo’s location is shared with a website, and photos taken with the camera from a web page can lose their location. To check a photo on the iPhone itself, open it in Photos and swipe up: if it has a location, you’ll see a map.</p>',
+  },
+  {
+    q: 'Does removing metadata lower the quality?',
+    a: '<p>Not for JPEG, PNG or WebP. The scanner cuts the metadata out and copies the image data byte for byte, so every pixel stays the same. HEIC, AVIF and other formats are saved as a new high-quality JPEG, which compresses the image again. Extras stored after the main image, such as an iPhone photo’s HDR brightness map, are left out.</p>',
+  },
+  {
+    q: 'How do I stop my iPhone adding location to photos?',
+    a: '<p>Go to Settings › Privacy & Security › Location Services › Camera and choose <b>Never</b>. New photos won’t record where they were taken. Photos you’ve already taken keep their location until you remove it.</p>',
+  },
+  {
+    q: 'How do I remove the location from a photo on my iPhone?',
+    a: '<p>Open the photo in Photos, tap the More button, then tap <b>Adjust Info</b>, <b>Adjust Location</b> and <b>No Location</b>. To share a photo without its location, tap Share, then <b>Options</b>, and turn off <b>Location</b>.</p>',
+  },
+];
+
+const sources = [
+  { title: 'Manage location metadata in Photos', url: 'https://support.apple.com/guide/personal-safety/manage-location-metadata-in-photos-ips0d7a5df82/web', publisher: 'Apple Personal Safety User Guide' },
+  { title: 'Embed the Photos Picker in your app (WWDC23, the Options menu at 11:28)', url: 'https://developer.apple.com/videos/play/wwdc2023/10107/?time=688', publisher: 'Apple Developer' },
+  { title: 'Bug 257534: Uploading photos on iOS strips Exif GPS location data', url: 'https://bugs.webkit.org/show_bug.cgi?id=257534', publisher: 'WebKit Bugzilla' },
+  { title: 'Bug 263192: Uploading from camera on iOS strips EXIF GPS location data', url: 'https://bugs.webkit.org/show_bug.cgi?id=263192', publisher: 'WebKit Bugzilla' },
+  { title: 'ExifReader, the open-source library that reads the metadata', url: 'https://github.com/mattiasw/ExifReader', publisher: 'GitHub' },
+];
+---
+
+<Tool
+  title={title}
+  description={description}
+  path={path}
+  name="Photo privacy scanner"
+  lede="Every photo carries a hidden record of where, when and on what it was taken. Check yours, see exactly what it reveals, and download a copy with all of it removed."
+  updated={updated}
+  faqs={faqs}
+  sources={sources}
+  cta="hide"
+  privacy="Runs in your browser. Your photo never leaves your device."
+>
+  <Fragment slot="title">See what your photo gives away. <span class="tint">Then remove it.</span></Fragment>
+  <PhotoScanner slot="tool" />
+
+  <h2 id="what-photos-carry">What a photo can carry</h2>
+  <p>A photo file holds two things: the picture, and a block of details about it called metadata, usually stored in a format called EXIF. When Location Services is on for the Camera app, your iPhone embeds the coordinates where each photo was taken. Apple warns that people you share a photo with “may be able to access the location metadata and learn where it was taken.”</p>
+  <ul>
+    <li><strong>Location:</strong> latitude and longitude, often the altitude, and sometimes which way the camera was facing.</li>
+    <li><strong>Time:</strong> the date and time the photo was taken, and the time zone.</li>
+    <li><strong>Device:</strong> the phone or camera model, its lens and its software version.</li>
+    <li><strong>Names and IDs:</strong> some cameras and apps add the owner’s name, a serial number or a unique photo ID.</li>
+    <li><strong>Captions and keywords:</strong> anything you or an app wrote into the file.</li>
+    <li><strong>A hidden preview:</strong> some files carry a small copy of the picture, which some editors don’t update after a crop.</li>
+  </ul>
+
+  <h2 id="when-it-matters">When it matters</h2>
+  <p>Location data is useful in your own library: it’s how Photos can show your pictures on a map. It becomes a problem when the original file reaches someone else. A photo taken at home and attached to a marketplace listing, sent to someone you’ve just met, or uploaded to a forum can point to your address. Some services remove location when you post, but many ways of sending a file don’t. If you can’t be sure, check the photo first.</p>
+
+  <h2 id="check-on-iphone">Check a photo on your iPhone</h2>
+  <ol>
+    <li>Open the photo in <strong>Photos</strong> and swipe up, or tap the Info button. If the photo has a location, you’ll see a map.</li>
+    <li>To see every photo that has a location, tap <strong>Collections</strong>, then <strong>Map</strong> (below Pinned).</li>
+  </ol>
+
+  <h2 id="remove-on-iphone">Remove location on your iPhone</h2>
+  <ul>
+    <li><strong>From one photo:</strong> open it, tap the More button, then tap <strong>Adjust Info</strong>, <strong>Adjust Location</strong> and <strong>No Location</strong>.</li>
+    <li><strong>Each time you share:</strong> tap Share, then <strong>Options</strong>, and turn off <strong>Location</strong>. “Location Not Included” appears above the Options button.</li>
+    <li><strong>For every new photo:</strong> go to <Path to="Settings > Privacy & Security > Location Services > Camera" /> and choose <strong>Never</strong>.</li>
+  </ul>
+  <p>On a Mac, select the photos in Photos and choose Image › Location › Hide Location.</p>
+
+  <h2 id="iphone-uploads">Why a photo picked on an iPhone may show no location here</h2>
+  <p>Your iPhone decides what a website receives. Since iOS 17, the photo picker has an <strong>Options</strong> menu that controls whether a photo’s location is shared, and Apple’s WebKit engineers point to it as the way people choose. Photos you take with the camera from inside a web page can lose their location as they’re converted. So if the scanner shows no location for a photo you picked on your iPhone, the picker may have removed it before the file reached this page. That’s good for your privacy, but it means a website check can miss what your Photos library still holds. To check the photo itself, look at its map in Photos, as above.</p>
+  <p>Apps are different. Apple says the Options menu isn’t offered to apps that have full access to your photo library, so those apps can read every photo’s location.</p>
+
+  <h2 id="how-it-works">How this scanner works</h2>
+  <ul>
+    <li><strong>It runs on your device.</strong> Your photo is read in your browser by <a href="https://github.com/mattiasw/ExifReader" rel="noopener">ExifReader</a>, an open-source library served from this site. Nothing you choose is sent anywhere.</li>
+    <li><strong>JPEG, PNG and WebP are cleaned without re-compressing.</strong> The scanner cuts out the metadata and copies the image data byte for byte. It keeps the colour profile, so colours look the same, and a tiny note of the photo’s rotation, so it isn’t shown sideways.</li>
+    <li><strong>Other formats are redrawn.</strong> HEIC, AVIF and TIFF files are saved as a new high-quality JPEG, which carries no metadata at all.</li>
+    <li><strong>The clean copy is checked.</strong> Before you download it, the scanner reads the new file again and tells you what, if anything, is left.</li>
+  </ul>
+</Tool>

@@ -1,0 +1,120 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/sections/PageHero.astro';
+import Screen from '../../components/ui/Screen.astro';
+import Steps from '../../components/content/Steps.astro';
+import Path from '../../components/content/Path.astro';
+import Faq from '../../components/sections/Faq.astro';
+import FinalCta from '../../components/sections/FinalCta.astro';
+import { APP } from '../../config/site';
+import { graph, organization, website, mobileApp, webPage, breadcrumbs, faq } from '../../lib/schema';
+
+const path = '/features/decoy-vault/';
+const title = 'Decoy Photo Vault for iPhone: A Second Passcode';
+const description = 'In Quantum, a second passcode opens a harmless decoy vault. Your real vault stays out of sight, and the vault file never shows how many vaults it holds.';
+const crumbs = [{ name: 'Home', path: '/' }, { name: 'Features', path: '/features/' }, { name: 'Decoy vault', path }];
+const P = APP.price;
+
+const faqs = [
+  { q: 'What is a decoy vault?', a: '<p>A second, separate vault opened by a different passcode. You fill it with ordinary things. If someone insists on seeing inside the app, you can open the decoy, and your real vault stays out of sight.</p>' },
+  { q: 'Can someone tell that I have a decoy vault?', a: '<p>Not from the vault file. Quantum always keeps eight identical key slots, and unused ones are filled with random data, so the file looks the same with one vault or several. Someone who knows Quantum offers decoys could still suspect one, which is why a decoy works best when it looks lived-in.</p>' },
+  { q: 'Is the decoy vault encrypted too?', a: '<p>Yes. A decoy is a full vault in its own key slot, encrypted exactly like your main one and opened only by its own passcode.</p>' },
+  { q: 'What if I forget the decoy passcode?', a: '<p>Open your main vault and go to <b>Settings › Protection › Decoy vault</b>. From there you can change the decoy’s passcode, or remove the decoy.</p>' },
+  { q: 'Does the decoy vault cost extra?', a: `<p>No. It’s part of Quantum Pro, which costs ${P.monthlyLabel} a month after a ${P.trialDays}-day free trial, or ${P.lifetimeLabel} once (US prices).</p>` },
+];
+
+const jsonLd = graph(organization(), website(), mobileApp(), webPage({ path, title, description }), breadcrumbs(crumbs), faq(faqs, path));
+---
+
+<Base title={title} description={description} pageType="feature" cpp="decoy" overHero themeColor="#120b2e" jsonLd={jsonLd}>
+  <PageHero crumbs={crumbs} eyebrow="Decoy vault" cpp="decoy" palette="sunset" shot="decoy" shotAlt="A decoy vault holding recipes, a workout plan and ordinary photos" lede="If someone pushes you to open your vault, type your decoy passcode instead. They see a believable vault you’ve filled with ordinary things. Your real one stays out of sight.">
+    <Fragment slot="title">One app. <span class="tint on-color">Two passcodes.</span></Fragment>
+  </PageHero>
+
+  <section class="section" aria-labelledby="setup-h">
+    <div class="container wide split">
+      <div class="copy-col">
+        <p class="eyebrow"><span class="dot"></span>Set it up</p>
+        <h2 id="setup-h">A decoy in <span class="tint">under a minute</span>.</h2>
+        <Steps>
+          <ol>
+            <li>In your main vault, open <Path to="Settings > Protection > Decoy vault" />.</li>
+            <li>Tap <b>Create decoy vault</b> and choose a passcode. It has to be different from your main one.</li>
+            <li>Lock Quantum, then unlock it with the decoy passcode. You’re now in the decoy.</li>
+            <li>Add a few ordinary photos, notes or documents so it looks used.</li>
+          </ol>
+        </Steps>
+        <p>From then on, both passcodes work everywhere your main one does: on the lock screen, in the calculator and in a cover’s search box.</p>
+      </div>
+      <div class="shot-col reveal-scale">
+        <Screen name="decoy-settings" alt="Quantum's Decoy vault screen: a second passcode opens a separate vault, with steps to set a different passcode and add a few items, and a Create decoy vault button" sizes="(min-width: 900px) 280px, 62vw" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt" aria-labelledby="slots-h">
+    <div class="container">
+      <header class="section-head center">
+        <p class="eyebrow"><span class="dot"></span>Why it holds up</p>
+        <h2 id="slots-h">Eight slots, <span class="tint">always</span>.</h2>
+        <p>A decoy only helps if nothing gives it away. So Quantum’s vault file never changes shape.</p>
+      </header>
+      <div class="slots reveal" aria-hidden="true">
+        {Array.from({ length: 8 }, () => <span class="slot"><i></i></span>)}
+      </div>
+      <ul class="grid-cards">
+        <li class="reveal"><article class="card"><h3>Every slot looks alike</h3><p>The file always holds eight key slots. Slots with no vault in them are filled with random data and a throwaway key, so they look just like slots in use.</p></article></li>
+        <li class="reveal" style="--d:60ms"><article class="card"><h3>Same size on disk</h3><p>Each vault’s index is padded to fixed 16 KB steps, so a small decoy looks no different from an empty slot.</p></article></li>
+        <li class="reveal" style="--d:120ms"><article class="card"><h3>Each passcode opens one vault</h3><p>A passcode opens only its own vault and the files in it. Your main vault’s files stay sealed while the decoy is open.</p></article></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="believe-h">
+    <div class="container prose-width">
+      <h2 id="believe-h" class="h-mid">Make the decoy believable</h2>
+      <ul class="ticks mt-3">
+        <li><strong>Fill it with what a vault would plausibly hold:</strong> screenshots, receipts, a few personal photos, saved recipes, a scanned document or two.</li>
+        <li><strong>Make it look used.</strong> An empty vault invites a second question. Add something new now and then.</li>
+        <li><strong>Pick a code you’ll remember under pressure,</strong> but one that’s different from your iPhone’s passcode.</li>
+        <li><strong>Practise once.</strong> Lock Quantum and open the decoy from the calculator, so it feels natural when it matters.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section tight" aria-labelledby="know-h">
+    <div class="container">
+      <div class="limits">
+        <h2 id="know-h">Good to know</h2>
+        <ul class="ticks minus">
+          <li><strong>Removing the decoy deletes what’s in it.</strong> Quantum asks you to confirm first.</li>
+          <li><strong>Erase after 10 failed attempts erases every vault,</strong> decoy included, if you’ve turned it on.</li>
+          <li><strong>A decoy isn’t a backup.</strong> Both vaults live on the same device. To keep copies, <a href="/guides/move-photo-vault-to-new-iphone/">export your files</a>.</li>
+          <li><strong>It’s one layer of several.</strong> The decoy pairs well with the <a href="/features/calculator-vault/">calculator disguise</a> and <a href="/features/break-in-alerts/">break-in photos</a>.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section tight" aria-labelledby="faq-h">
+    <div class="container faq-wrap">
+      <h2 id="faq-h" class="faq-title">Decoy vault questions</h2>
+      <Faq items={faqs} />
+    </div>
+  </section>
+
+  <FinalCta type="feature" cpp="decoy" heading="Show them a vault." />
+</Base>
+
+<style>
+  .slots { display: grid; grid-template-columns: repeat(8, 1fr); gap: clamp(0.35rem, 0.2rem + 0.6vw, 0.75rem); max-width: 40rem; margin: 0 auto 2.5rem; }
+  .slot { aspect-ratio: 3 / 4; border-radius: 12px; background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow-1); display: grid; place-items: center; position: relative; overflow: hidden; }
+  .slot i { width: 46%; aspect-ratio: 1; border-radius: 50%; background: repeating-conic-gradient(from 20deg, var(--line-strong) 0 12deg, transparent 12deg 30deg); opacity: 0.9; }
+  .slot::after { content: ""; position: absolute; inset: 0; background: linear-gradient(115deg, transparent 30%, rgb(255 255 255 / 0.5) 48%, transparent 62%); transform: translateX(-120%); animation: shimmer 5.5s var(--ease-in-out) infinite; }
+  .slot:nth-child(2n)::after { animation-delay: 1.1s; } .slot:nth-child(3n)::after { animation-delay: 2.2s; }
+  @keyframes shimmer { 0%, 55% { transform: translateX(-120%); } 85%, 100% { transform: translateX(120%); } }
+  @media (prefers-reduced-motion: reduce) { .slot::after { animation: none; } }
+  .h-mid { font-size: var(--step-3); }
+  .faq-wrap { max-width: 50rem; }
+  .faq-title { font-size: var(--step-3); margin-bottom: 1.5rem; }
+</style>

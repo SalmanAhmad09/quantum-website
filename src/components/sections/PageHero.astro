@@ -1,0 +1,74 @@
+---
+/**
+ * Hero for product and company pages: dark aurora, breadcrumbs, H1 (slot "title"), lede, an App Store
+ * call to action with the price stated up front, and an optional app capture or custom visual (slot "visual").
+ */
+import AuroraBg from '../ui/AuroraBg.astro';
+import Screen from '../ui/Screen.astro';
+import Breadcrumbs from '../content/Breadcrumbs.astro';
+import AppStoreBadge from '../cta/AppStoreBadge.astro';
+import QrCode from '../cta/QrCode.astro';
+import { APP } from '../../config/site';
+
+interface Props {
+  crumbs: { name: string; path: string }[];
+  eyebrow: string;
+  lede: string;
+  /** Page template for App Store campaign tokens. */
+  type?: string;
+  cpp?: string;
+  /** App capture shown beside the copy. */
+  shot?: string;
+  shotAlt?: string;
+  /** Show the App Store badge and price line (off for legal and support pages). */
+  cta?: boolean;
+  palette?: 'night' | 'ocean' | 'sunset' | '';
+}
+const { crumbs, eyebrow, lede, type = 'feature', cpp, shot, shotAlt = '', cta = true, palette = '' } = Astro.props;
+const hasVisual = Boolean(shot) || Astro.slots.has('visual');
+const P = APP.price;
+---
+
+<section class:list={['page-hero', 'aurora', palette, { 'has-visual': hasVisual }]} data-hide-sticky>
+  <AuroraBg threads={false} />
+  <div class="container wide grid">
+    <div class="copy">
+      <div class="crumb-wrap"><Breadcrumbs items={crumbs} /></div>
+      <p class="eyebrow on-dark"><span class="dot"></span>{eyebrow}</p>
+      <h1><slot name="title" /></h1>
+      <p class="lede">{lede}</p>
+      <slot />
+      {cta && (
+        <div class="cta-row">
+          <AppStoreBadge type={type} placement="hero" cpp={cpp} height={50} />
+          <p class="meta">Free for {P.trialDays} days, then {P.monthlyLabel}/month or {P.lifetimeLabel} once. iPhone and iPad.</p>
+        </div>
+      )}
+      {cta && <QrCode type={type} class="hero-qr" />}
+    </div>
+    {hasVisual && (
+      <div class="visual reveal-scale">
+        {shot ? <Screen name={shot} alt={shotAlt} priority glow sizes="(min-width: 960px) 300px, 64vw" /> : <slot name="visual" />}
+      </div>
+    )}
+  </div>
+</section>
+
+<style>
+  .page-hero { padding-top: calc(var(--header-h) + clamp(1.75rem, 1rem + 3vw, 3.5rem)); padding-bottom: clamp(3rem, 2rem + 4vw, 5.5rem); }
+  .grid { display: grid; gap: clamp(2.75rem, 2rem + 4vw, 4.5rem); align-items: center; }
+  @media (min-width: 960px) { .has-visual .grid { grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); } }
+  .crumb-wrap { margin-bottom: 1.4rem; }
+  .crumb-wrap :global(.crumbs ol), .crumb-wrap :global(.crumbs li + li::before) { color: rgb(255 255 255 / 0.62); }
+  .crumb-wrap :global(.crumbs a) { color: rgb(255 255 255 / 0.8); }
+  .crumb-wrap :global(.crumbs a:hover) { color: #fff; }
+  .on-dark { color: rgb(255 255 255 / 0.84); }
+  h1 { color: #fff; font-size: clamp(2.35rem, 1.5rem + 3.6vw, 4.4rem); font-weight: 820; letter-spacing: -0.042em; line-height: 1; margin-top: 1rem; max-width: 15ch; text-wrap: balance; }
+  .page-hero:not(.has-visual) h1 { max-width: 20ch; }
+  .lede { font-size: clamp(1.06rem, 1rem + 0.4vw, 1.27rem); line-height: 1.55; margin-top: 1.3rem; max-width: 36rem; color: rgb(255 255 255 / 0.88); }
+  .cta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 1.25rem; margin-top: 1.8rem; }
+  .cta-row :global(.appstore-badge) { margin: 0; }
+  .meta { font-size: var(--step--1); color: rgb(255 255 255 / 0.78); max-width: 22rem; }
+  .copy :global(.hero-qr) { margin-top: 1.4rem; }
+  .visual { justify-self: center; width: min(64vw, 300px); }
+</style>

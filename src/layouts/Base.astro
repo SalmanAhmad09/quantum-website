@@ -1,0 +1,159 @@
+---
+/**
+ * Every page uses this shell: head tags, header, footer, mobile sticky CTA and the tiny
+ * client script that powers scroll reveals, the sticky bar and outbound-click analytics.
+ */
+import '../styles/global.css';
+import Seo, { type SeoProps } from '../components/seo/Seo.astro';
+import Header from '../components/layout/Header.astro';
+import Footer from '../components/layout/Footer.astro';
+import StickyCta from '../components/cta/StickyCta.astro';
+import { ANALYTICS } from '../config/analytics';
+
+interface Props extends SeoProps {
+  /** Transparent white header over a dark hero. */
+  overHero?: boolean;
+  /** Mobile sticky "Get" bar. */
+  sticky?: boolean;
+  /** Custom product page key for this page's App Store links. */
+  cpp?: string;
+  /** Browser UI colour; defaults to the page background. */
+  themeColor?: string;
+  bodyClass?: string;
+}
+const { overHero = false, sticky = true, cpp, themeColor, bodyClass, ...seo } = Astro.props;
+const pageType = seo.pageType ?? 'page';
+---
+
+<!doctype html>
+<html lang="en" data-page-type={pageType}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <script is:inline>
+      (function (d, n, w) {
+        var c = d.documentElement.classList, u = n.userAgent;
+        c.add('js');
+        if (/Android/i.test(u)) c.add('is-android');
+        else if (/iPhone|iPad|iPod/.test(u) || (/Macintosh/.test(u) && n.maxTouchPoints > 1)) c.add('is-ios');
+        else if (!/Mobi/i.test(u)) c.add('is-desktop');
+        // If the main script never runs, show everything rather than leave reveal-animated content hidden.
+        w.addEventListener('load', function () { setTimeout(function () { if (!w.__q) c.remove('js'); }, 1200); });
+      })(document, navigator, window);
+    </script>
+    <Seo {...seo} />
+    {themeColor ? (
+      <meta name="theme-color" content={themeColor} />
+    ) : (
+      <>
+        <meta name="theme-color" media="(prefers-color-scheme: light)" content="#fcfbff" />
+        <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0a0914" />
+      </>
+    )}
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="alternate" type="application/rss+xml" title="Quantum: guides and explainers" href="/rss.xml" />
+    <meta name="format-detection" content="telephone=no" />
+    {ANALYTICS.provider === 'plausible' && <script is:inline defer data-domain={ANALYTICS.plausibleDomain} src={ANALYTICS.plausibleSrc}></script>}
+    {ANALYTICS.provider === 'umami' && ANALYTICS.umamiWebsiteId && <script is:inline defer src={ANALYTICS.umamiSrc} data-website-id={ANALYTICS.umamiWebsiteId}></script>}
+    {ANALYTICS.cloudflareToken && <script is:inline defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token: ANALYTICS.cloudflareToken })}></script>}
+    <slot name="head" />
+  </head>
+  <body class={bodyClass}>
+    <a class="skip" href="#main">Skip to content</a>
+    <Header overHero={overHero} pageType={pageType} />
+    <main id="main" tabindex="-1"><slot /></main>
+    <Footer />
+    {sticky && <StickyCta type={pageType} cpp={cpp} />}
+  </body>
+</html>
+
+<script>
+  import { ANALYTICS } from '../config/analytics';
+
+  type Props = Record<string, string | number>;
+  type Track = (event: string, props?: Props) => void;
+  const w = window as unknown as {
+    __q?: boolean;
+    qtrack: Track;
+    plausible?: ((event: string, opts?: { props?: Props }) => void) & { q?: unknown[] };
+    umami?: { track: (event: string, data?: Props) => void };
+  };
+  const root = document.documentElement;
+  const pageType = root.dataset.pageType ?? 'page';
+
+  // ---- Analytics: one function for the whole site; provider chosen in src/config/analytics.ts
+  w.qtrack = (event, props = {}) => {
+    const data: Props = { page_type: pageType, path: location.pathname, ...props };
+    try {
+      if (ANALYTICS.provider === 'plausible') {
+        w.plausible ??= Object.assign((...args: unknown[]) => { (w.plausible!.q ??= []).push(args); }, {}) as NonNullable<(typeof w)['plausible']>;
+        w.plausible!(event, { props: data });
+      } else if (ANALYTICS.provider === 'umami') {
+        w.umami?.track(event, data);
+      } else if (import.meta.env.DEV) {
+        console.debug('[qtrack]', event, data);
+      }
+    } catch { /* analytics must never break the page */ }
+  };
+
+  document.addEventListener('click', (e) => {
+    const a = (e.target as Element | null)?.closest<HTMLAnchorElement>('a[data-track]');
+    if (!a) return;
+    const kind = a.dataset.track!;
+    w.qtrack(kind === 'appstore' ? 'appstore_click' : kind, { placement: a.dataset.placement ?? '' });
+  }, { capture: true });
+
+  // ---- Header state
+  let scrolled = false;
+  const onScroll = () => {
+    const s = window.scrollY > 12;
+    if (s !== scrolled) { scrolled = s; root.classList.toggle('is-scrolled', s); }
+  };
+  addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  // ---- Scroll reveals
+  const revealables = document.querySelectorAll('.reveal, .reveal-scale');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      for (const en of entries) if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); }
+    }, { rootMargin: '0px 0px -6% 0px', threshold: 0.06 });
+    revealables.forEach((el) => io.observe(el));
+  } else revealables.forEach((el) => el.classList.add('is-in'));
+
+  // ---- Mobile sticky CTA: after the first screen, never near the footer or an on-screen CTA block
+  const sticky = document.querySelector<HTMLElement>('[data-sticky-cta]');
+  let dismissed = false;
+  try { dismissed = sessionStorage.getItem('q-sticky-closed') === '1'; } catch { /* storage blocked */ }
+  if (sticky && !dismissed) {
+    let past = false, blocked = 0, shown = false;
+    sticky.inert = true;
+    const sync = () => {
+      const v = past && blocked === 0;
+      if (v === shown) return;
+      shown = v;
+      if (v) { sticky.hidden = false; requestAnimationFrame(() => sticky.classList.add('is-shown')); }
+      else sticky.classList.remove('is-shown');
+      sticky.inert = !v;
+    };
+    addEventListener('scroll', () => { const p = window.scrollY > window.innerHeight * 0.85; if (p !== past) { past = p; sync(); } }, { passive: true });
+    const blockers = document.querySelectorAll('footer, [data-hide-sticky]');
+    const seen = new Set<Element>();
+    const bio = new IntersectionObserver((entries) => {
+      for (const en of entries) { if (en.isIntersecting) seen.add(en.target); else seen.delete(en.target); }
+      blocked = seen.size;
+      sync();
+    });
+    blockers.forEach((el) => bio.observe(el));
+    sticky.querySelector('[data-sticky-close]')?.addEventListener('click', () => {
+      try { sessionStorage.setItem('q-sticky-closed', '1'); } catch { /* ignore */ }
+      past = false; sync();
+      sticky.remove();
+    });
+  }
+
+  w.__q = true;
+</script>

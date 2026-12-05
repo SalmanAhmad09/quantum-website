@@ -1,0 +1,56 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/sections/PageHero.astro';
+import FinalCta from '../components/sections/FinalCta.astro';
+import { APP, SITE, IOS } from '../config/site';
+import { graph, organization, website, author, mobileApp, webPage, breadcrumbs } from '../lib/schema';
+
+const path = '/about/';
+const title = 'About Quantum and How We Write Our Guides';
+const description = 'Who makes Quantum, an independent iPhone photo vault with no account, no cloud and no ads, how it earns money, and how our guides are researched and checked.';
+const crumbs = [{ name: 'Home', path: '/' }, { name: 'About', path }];
+const jsonLd = graph(organization(), website(), author(), mobileApp(), webPage({ path, title, description, type: 'AboutPage' }), breadcrumbs(crumbs));
+---
+
+<Base title={title} description={description} pageType="page" overHero themeColor="#120b2e" jsonLd={jsonLd}>
+  <PageHero crumbs={crumbs} eyebrow="About" type="page" cta={false} lede="Quantum is a small, independent app with one job: keeping your private photos, videos and files yours. It earns money one way, from the people who choose to pay for it.">
+    <Fragment slot="title">Private by default. <span class="tint on-color">Paid for by you.</span></Fragment>
+  </PageHero>
+
+  <section class="section">
+    <div class="container prose-width doc">
+      <h2 id="maker">Who makes Quantum</h2>
+      <p>Quantum is designed and built by <strong>{SITE.developer.name}</strong>, an independent iOS developer. There’s no investor, no ad network and no data business behind it, just an app and the people who use it. You can see the developer’s other apps on the <a href={SITE.developer.appStoreUrl} rel="noopener">App Store</a>.</p>
+      <p>{APP.name} was released on the App Store on November 21, 2026, for iPhone and iPad.</p>
+
+      <h2 id="principles">What we believe</h2>
+      <ul>
+        <li><strong>Your files are none of our business.</strong> Quantum has no account, no server, no analytics and no ads. Its App Store privacy label is “Data Not Collected”, and that’s by design, not by accident.</li>
+        <li><strong>Say the price up front.</strong> Quantum costs {APP.price.monthlyLabel} a month after a {APP.price.trialDays}-day free trial, or {APP.price.lifetimeLabel} once (US prices). There’s no free version, and we say so before you install, not after.</li>
+        <li><strong>Explain the trade-offs.</strong> No Face ID, no passcode reset, one vault per device. Each one is the price of real encryption, and we’d rather you know before you choose.</li>
+        <li><strong>Never lock anyone in.</strong> You can export every original, at any time, even if you stop paying.</li>
+        <li><strong>No overclaiming.</strong> You won’t see “unbreakable”, “unhackable” or “military-grade” here. We show the working behind every number on our <a href="/security/">security page</a>.</li>
+      </ul>
+
+      <h2 id="editorial">How we write our guides</h2>
+      <p>Our <a href="/guides/">guides</a>, <a href="/learn/">explainers</a> and <a href="/compare/">comparisons</a> exist to solve your problem, whether or not you ever install Quantum. That shapes how we write them:</p>
+      <ul>
+        <li><strong>The free fix comes first.</strong> If the iPhone can already do what you need, we show you how before we mention an app.</li>
+        <li><strong>Apple’s documentation is the source of truth.</strong> Every iPhone step is checked against Apple Support and the iPhone User Guide for the current iOS release (now iOS {IOS.current}), and each page says which version it was checked on.</li>
+        <li><strong>Every fact has a source,</strong> listed at the end of the page. We quote primary sources, such as Apple, NIST or the research paper itself, over articles about them.</li>
+        <li><strong>Other apps are described fairly.</strong> We state only facts we can check, such as an app’s own help pages, App Store listing and privacy label, with dates. Security research on vault apps is described as what it is: mostly older apps, often on Android.</li>
+        <li><strong>We say how each page was made.</strong> We use AI tools to help research and draft. Every page says so, lists its sources, and says whether a person has reviewed it. When a page changes in a meaningful way, its changelog says what changed and when.</li>
+        <li><strong>We don’t write for every keyword.</strong> One page per question, kept up to date, rather than a hundred thin ones.</li>
+        <li><strong>Nothing that helps anyone spy.</strong> We don’t publish guides to getting into someone else’s phone or vault, or to tracking a person.</li>
+      </ul>
+
+      <h2 id="corrections">Corrections</h2>
+      <p>If something on this site is wrong or out of date, please tell us at <a href={`mailto:${SITE.email}?subject=Correction`}>{SITE.email}</a> with the page address. We check it against the source, fix it, and note the change on the page.</p>
+
+      <h2 id="contact">Contact</h2>
+      <p>Help with the app: <a href="/support/">support</a>. Everything else, including press: <a href={`mailto:${SITE.email}`}>{SITE.email}</a>. Writing about Quantum? The <a href="/press/">press kit</a> has facts, icons and screenshots.</p>
+    </div>
+  </section>
+
+  <FinalCta type="page" />
+</Base>

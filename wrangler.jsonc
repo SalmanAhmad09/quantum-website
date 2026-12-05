@@ -1,0 +1,13 @@
+// Cloudflare Workers static-assets deployment. Workers Builds runs `npm run build` and serves ./dist.
+// No Worker script: every page is static. See docs/OWNER-TASKS.md for connecting the GitHub repo.
+{
+  "name": "quantum-website",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    // Pages live at /path/ (index.html in a folder); /path is redirected to /path/.
+    "html_handling": "auto-trailing-slash",
+    // Serve dist/404.html with a 404 status for unknown URLs.
+    "not_found_handling": "404-page"
+  }
+}

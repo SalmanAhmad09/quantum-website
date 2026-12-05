@@ -1,0 +1,83 @@
+#!/usr/bin/env node
+/**
+ * Copies real app captures and brand art from the sibling QVault (app) project into
+ * src/assets/, resized to web-friendly sources. Astro's image pipeline makes the
+ * final AVIF/WebP sizes at build time, so these only need to be sharp enough for 2x
+ * retina at the largest size we ever show them.
+ *
+ * Run after the app's store media is re-captured:
+ *   npm run assets:import
+ *
+ * Source of truth for captures: ../QVault/build/store-media/raw-{iphone,ipad}/
+ * (made by `Marketing/AppStore/make.sh capture` in the app repo).
+ */
+import { existsSync, mkdirSync, readdirSync, copyFileSync } from 'node:fs';
+import { join, basename, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import sharp from 'sharp';
+
+const root = join(dirname(fileURLToPath(import.meta.url)), '..');
+const app = join(root, '..', 'QVault');
+
+const jobs = [
+  { from: join(app, 'build/store-media/raw-iphone'), to: join(root, 'src/assets/app/iphone'), width: 900 },
+  { from: join(app, 'build/store-media/raw-ipad'), to: join(root, 'src/assets/app/ipad'), width: 1400 },
+];
+
+if (!existsSync(app)) {
+  console.error(`App project not found at ${app}. Nothing imported.`);
+  process.exit(1);
+}
+
+let count = 0;
+for (const job of jobs) {
+  if (!existsSync(job.from)) {
+    console.warn(`skip: ${job.from} does not exist`);
+    continue;
+  }
+  mkdirSync(job.to, { recursive: true });
+  for (const file of readdirSync(job.from).filter((f) => f.endsWith('.png'))) {
+    const out = join(job.to, basename(file, '.png') + '.webp');
+    await sharp(join(job.from, file))
+      .resize({ width: job.width, withoutEnlargement: true })
+      .webp({ quality: 92, effort: 6 })
+      .toFile(out);
+    count++;
+  }
+}
+
+// Brand: the primary app icon (1024 px) and the alternate cover icons.
+const brand = join(root, 'src/assets/brand');
+mkdirSync(brand, { recursive: true });
+const icons = {
+  'app-icon.png': 'QVault/Assets.xcassets/AppIcon.appiconset/icon.png',
+  'icon-light.png': 'QVault/Assets.xcassets/IconLight.appiconset/icon.png',
+  'icon-calculator.png': 'QVault/Assets.xcassets/IconCalc.appiconset/icon.png',
+  'icon-notebook.png': 'QVault/Assets.xcassets/IconNotebook.appiconset/icon.png',
+  'icon-forecast.png': 'QVault/Assets.xcassets/IconForecast.appiconset/icon.png',
+  'icon-converter.png': 'QVault/Assets.xcassets/IconTools.appiconset/icon.png',
+  'icon-neon.png': 'QVault/Assets.xcassets/IconNeon.appiconset/icon.png',
+  'icon-stealth.png': 'QVault/Assets.xcassets/IconStealth.appiconset/icon.png',
+};
+for (const [name, rel] of Object.entries(icons)) {
+  const src = join(app, rel);
+  if (existsSync(src)) {
+    copyFileSync(src, join(brand, name));
+    count++;
+  } else {
+    console.warn(`skip: ${rel} not found`);
+  }
+}
+
+// Final App Store screenshots (composed marketing images) for the press kit.
+const shots = join(app, 'Marketing/AppStore/screenshots/iphone-6.9');
+const press = join(root, 'public/press/screenshots');
+if (existsSync(shots)) {
+  mkdirSync(press, { recursive: true });
+  for (const file of readdirSync(shots).filter((f) => f.endsWith('.png'))) {
+    await sharp(join(shots, file)).resize({ width: 1320 }).jpeg({ quality: 88, mozjpeg: true }).toFile(join(press, basename(file, '.png') + '.jpg'));
+    count++;
+  }
+}
+
+console.log(`Imported ${count} files.`);

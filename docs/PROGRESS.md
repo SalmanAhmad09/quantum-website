@@ -1,0 +1,118 @@
+# Progress
+
+The living checklist and log. **New session? Read this file first**, then `CLAUDE.md`. Keep "Next up" current, tick items as they land, and add a dated line to the log at the end of every working session.
+
+## Where things stand (2026-12-05)
+
+- **Built and passing:**
+  - 31 pages: 30 routes plus the 404.
+  - 11 articles.
+  - 3 free tools.
+  - The daily engine.
+  - `npm run check` and `npm run verify` are clean: 0 type errors, 0 SEO-lint errors or warnings.
+- **Not live yet.** The site goes live once the owner buys `quantumphotovault.com` and connects Cloudflare: [OWNER-TASKS](OWNER-TASKS.md) 1–2.
+- **The engine is ready but off.** It starts when the `CLAUDE_CODE_OAUTH_TOKEN` secret is added: OWNER-TASKS 7.
+
+## Checklist (BRIEF §7 order)
+
+### 1. Foundation
+- [x] Research: competitors, keywords, SEO/GEO, tools, stack, conversion. See [reports/](reports/) and [STRATEGY.md](STRATEGY.md).
+- [x] Domain chosen: quantumphotovault.com. Not registered as of 2026-12-05; the owner buys it.
+- [x] Astro 7 + MDX static site with Cloudflare Workers config, security headers and the `/tools/*` CSP.
+- [x] Design system:
+  - violet→cyan brand;
+  - aurora backgrounds and glass;
+  - device frames with real app captures;
+  - motion that respects reduced-motion;
+  - system fonts (SF Pro on Apple devices), so no web-font downloads.
+- [x] Conversion parts:
+  - Smart App Banner;
+  - App Store badge and buttons with campaign tokens;
+  - sticky bar;
+  - CTA cards by angle;
+  - desktop QR code;
+  - device-aware download page;
+  - the price beside every main CTA.
+- [x] Attribution plumbing:
+  - `pt`/`ct`/`mt` links (waiting on the provider token);
+  - custom product page slots mapped by angle (waiting on the IDs);
+  - `appstore_click` events (waiting on the analytics choice).
+- [x] SEO/GEO plumbing:
+  - canonicals;
+  - OG images rendered at build time;
+  - JSON-LD (Organization, WebSite, MobileApplication with real offers, Article with a Person author, Breadcrumbs, FAQ, WebApplication);
+  - sitemap, RSS, `robots.txt` open to all crawlers, `llms.txt`;
+  - IndexNow key and workflow;
+  - SEO lint.
+- [ ] First-party analytics proxy ([DECISIONS D8](DECISIONS.md)). Then the owner picks Umami or Plausible.
+
+### 2. Money pages
+- [x] Home, with the calculator demo.
+- [x] Features hub, plus calculator vault, decoy vault and break-in alerts pages.
+- [x] Security, pricing, download.
+- [x] Comparisons: Quantum vs Hidden album, how to choose a photo vault app.
+- [x] About, press kit, support/FAQ, privacy, terms, 404.
+- [ ] Keepsafe and Private Photo Vault alternative pages. In the engine backlog; need dated, sourced competitor facts.
+
+### 3. Free tools
+- [x] Calculator-disguise demo (home page).
+- [x] Photo Privacy Scanner: view and remove EXIF/GPS, in the browser.
+- [x] Encryption crack-time table.
+- [ ] iPhone Privacy Checkup (next tool; see STRATEGY).
+
+### 4. Cornerstone articles (11, all fact-checked against Apple docs for iOS 27.2)
+- [x] Guides:
+  - hide photos on iPhone;
+  - hide photos from a Shared Library;
+  - passports and IDs;
+  - forgot vault password;
+  - move a vault to a new iPhone;
+  - see who tried to unlock my iPhone.
+- [x] Learn: AES-256 explained; calculator vault apps; is the Hidden album safe.
+- [x] Compare: Quantum vs Hidden album; how to choose a photo vault app.
+- [ ] Next from the backlog:
+  - photo vault recovery;
+  - lock photos (iOS 27);
+  - is a photo vault app safe;
+  - Hidden album passcode;
+  - decoy vaults explained.
+
+### 5. Daily engine
+- [x] Discovery from Search Console, Bing, autocomplete, staleness and the backlog (`scripts/engine/discover.mjs`).
+- [x] Skill with research, writing and checking rules (`.claude/skills/content-engine/SKILL.md`).
+- [x] Workflow with separate draft and publish jobs, gate, MDX guard and weekly cap. Gate tested end to end: 24 cases, including tampered patches.
+- [x] IndexNow on every publish; Check workflow on every PR and push.
+- [ ] First live run. Needs the repo secret (OWNER-TASKS 7).
+
+### 6. Owner launch tasks
+- [ ] See [OWNER-TASKS.md](OWNER-TASKS.md): domain, Cloudflare, crawlers, email, Search Console, Bing, engine token, analytics, provider token, custom product pages.
+
+### 7. Off-site growth and iteration
+- [ ] AlternativeTo, YouTube Shorts, Reddit, Product Hunt, list outreach (OWNER-TASKS 12).
+- [ ] Monthly review loop: Search Console, Bing AI performance, App Store campaigns → backlog.
+
+## Next up
+
+1. **Owner:** OWNER-TASKS 1–7. Domain, Cloudflare, Search Console, Bing and the engine token make the site live and start the daily loop.
+2. **Claude:** the first-party analytics proxy (D8), so the owner can switch analytics on without third-party requests.
+3. **Claude:** polish pass:
+   - the header menu button at 320 px;
+   - SVG icons instead of emoji in the feature grid;
+   - smaller mobile answer text;
+   - a Lighthouse run on mobile and desktop.
+4. **Claude:** the iPhone Privacy Checkup tool.
+5. **After launch:**
+   - Verify the Smart App Banner and campaign tokens on a real iPhone.
+   - Run "Notify search engines" with *all*.
+   - Watch the first week's indexing.
+6. **Mid-December:** iOS 27.3 refresh. Update `IOS.current`; the engine flags pages to re-check.
+
+## Log
+
+- **2026-12-05, session 1.**
+  - Rewrote the brief.
+  - Ran deep research: competitors, keywords from 5,921 autocomplete suggestions, 2026 SEO/GEO, tools, stack, conversion.
+  - Built the site, 3 tools and 11 fact-checked articles.
+  - Corrected iCloud overclaims sitewide after reading the app's source (D6).
+  - Built and tested the daily engine.
+  - Wrote STRATEGY, DECISIONS, OWNER-TASKS and this file.

@@ -1,0 +1,86 @@
+---
+import QMark from '../brand/QMark.astro';
+import GetAppButton from '../cta/GetAppButton.astro';
+import { SITE, APP } from '../../config/site';
+
+interface Props { pageType?: string }
+const { pageType = 'page' } = Astro.props;
+const year = new Date().getFullYear();
+
+const cols = [
+  {
+    title: 'Product',
+    links: [
+      { href: '/features/', label: 'All features' },
+      { href: '/features/calculator-vault/', label: 'Calculator disguise' },
+      { href: '/features/decoy-vault/', label: 'Decoy vault' },
+      { href: '/features/break-in-alerts/', label: 'Break-in photos' },
+      { href: '/security/', label: 'How it’s encrypted' },
+      { href: '/pricing/', label: 'Pricing' },
+    ],
+  },
+  {
+    title: 'Learn',
+    links: [
+      { href: '/guides/', label: 'iPhone privacy guides' },
+      { href: '/learn/', label: 'Encryption explained' },
+      { href: '/compare/', label: 'Compare vault apps' },
+      { href: '/tools/', label: 'Free privacy tools' },
+    ],
+  },
+  {
+    title: 'Company',
+    links: [
+      { href: '/about/', label: 'About' },
+      { href: '/support/', label: 'Support & FAQ' },
+      { href: '/press/', label: 'Press kit' },
+      { href: '/privacy/', label: 'Privacy' },
+      { href: '/terms/', label: 'Terms' },
+    ],
+  },
+];
+---
+
+<footer class="site-footer">
+  <div class="container wide">
+    <div class="top">
+      <div class="brand-col">
+        <a href="/" class="brand"><QMark size={34} orbitColor="currentColor" /><span>Quantum</span></a>
+        <p class="pitch">{SITE.tagline} An encrypted vault for your private photos, videos and files, hidden behind a working calculator.</p>
+        <GetAppButton placement="footer" type={pageType} label="Get Quantum on the App Store" />
+        <p class="meta">iPhone & iPad · iOS {APP.minOS} or later · {APP.price.trialDays}-day free trial</p>
+      </div>
+      {cols.map((col) => (
+        <nav class="col" aria-label={col.title}>
+          <h2>{col.title}</h2>
+          <ul>{col.links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
+        </nav>
+      ))}
+    </div>
+    <div class="bottom">
+      <p>© {year} {SITE.developer.name}. {SITE.fullName} is an independent app.</p>
+      <p class="privacy-note">
+        <svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M10 2 3.5 4.6v4.6c0 4 2.7 7.4 6.5 8.8 3.8-1.4 6.5-4.8 6.5-8.8V4.6L10 2Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+        This site sets no cookies and runs no ad trackers.
+      </p>
+      <p class="legal">Apple, the Apple logo, iPhone and iPad are trademarks of Apple Inc., registered in the U.S. and other countries. App Store is a service mark of Apple Inc.</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer { background: var(--bg-2); border-top: 1px solid var(--line); padding: clamp(3.5rem, 2.5rem + 4vw, 5.5rem) 0 2rem; font-size: var(--step--1); color: var(--ink-2); }
+  .top { display: grid; gap: 2.5rem; grid-template-columns: 1fr; }
+  @media (min-width: 720px) { .top { grid-template-columns: 1.6fr repeat(3, 1fr); } }
+  .brand { display: inline-flex; align-items: center; gap: 0.6rem; color: var(--ink); font-weight: 760; font-size: 1.25rem; letter-spacing: -0.02em; text-decoration: none; }
+  .brand :global(svg) { color: color-mix(in srgb, var(--ink) 30%, transparent); }
+  .pitch { margin: 1rem 0 1.25rem; max-width: 34ch; font-size: var(--step-0); line-height: 1.55; }
+  .meta { margin-top: 0.4rem; color: var(--ink-3); }
+  h2 { font-size: var(--step--2); letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-3); font-weight: 700; margin-bottom: 0.9rem; }
+  ul { list-style: none; padding: 0; display: grid; gap: 0.55rem; }
+  .col a { color: var(--ink-2); text-decoration: none; }
+  .col a:hover { color: var(--ink); }
+  .bottom { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--line); display: grid; gap: 0.5rem; color: var(--ink-3); }
+  .privacy-note { display: inline-flex; align-items: center; gap: 0.45rem; }
+  .legal { font-size: var(--step--2); }
+</style>

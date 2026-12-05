@@ -1,0 +1,50 @@
+---
+/**
+ * Slim bottom bar on phones: appears once the reader has scrolled past the first screen,
+ * hides near the footer and when dismissed. Never covers content (the page gets padding).
+ * Not an interstitial: it takes < 15% of the screen and can be closed (Google page-experience safe).
+ */
+import { Image } from 'astro:assets';
+import icon from '../../assets/brand/app-icon.png';
+import { appStoreUrl } from '../../lib/appstore';
+import { APP } from '../../config/site';
+
+interface Props { type?: string; cpp?: string }
+const { type = 'page', cpp } = Astro.props;
+---
+
+<aside class="sticky-cta" data-sticky-cta aria-label="Get the app" hidden>
+  <Image src={icon} alt="" width={44} height={44} class="icon" loading="lazy" />
+  <div class="text">
+    <strong>Quantum</strong>
+    <span>{APP.price.trialDays}-day free trial</span>
+  </div>
+  <a class="btn btn-primary btn-small get" href={appStoreUrl({ type, placement: 'sticky', cpp })} data-track="appstore" data-placement="sticky" rel="noopener">Get</a>
+  <button class="close" type="button" aria-label="Dismiss" data-sticky-close>
+    <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M5 5l10 10M15 5 5 15" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
+  </button>
+</aside>
+
+<style>
+  .sticky-cta {
+    position: fixed; z-index: 40; left: 10px; right: 10px; bottom: calc(10px + env(safe-area-inset-bottom));
+    display: flex; align-items: center; gap: 0.7rem; padding: 0.55rem 0.6rem 0.55rem 0.6rem;
+    border-radius: 20px; background: color-mix(in srgb, var(--surface) 86%, transparent);
+    backdrop-filter: blur(20px) saturate(1.6); -webkit-backdrop-filter: blur(20px) saturate(1.6);
+    border: 1px solid var(--line-strong); box-shadow: var(--shadow-3);
+    transform: translateY(140%); transition: transform 520ms var(--spring);
+  }
+  .sticky-cta[hidden] { display: flex; visibility: hidden; }
+  .sticky-cta.is-shown { transform: none; visibility: visible; }
+  .icon { width: 44px; height: 44px; border-radius: 11px; flex: none; }
+  .text { display: grid; line-height: 1.2; min-width: 0; }
+  .text strong { font-size: 0.98rem; }
+  .text span { font-size: 0.78rem; color: var(--ink-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .get { margin-left: auto; min-width: 72px; }
+  .close { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; color: var(--ink-3); flex: none; }
+  .close:hover { background: var(--bg-2); color: var(--ink); }
+  @media (min-width: 900px) { .sticky-cta { display: none !important; } }
+  /* Quantum is iPhone and iPad only: an install bar on Android would only waste a tap. */
+  :global(html.is-android) .sticky-cta { display: none !important; }
+  @media (prefers-reduced-motion: reduce) { .sticky-cta { transition: none; } }
+</style>

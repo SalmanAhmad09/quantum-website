@@ -1,0 +1,38 @@
+# build output
+dist/
+.astro/
+
+# dependencies
+node_modules/
+
+# logs
+npm-debug.log*
+*.log
+
+# environment variables and secrets
+.env
+.env.*
+!.env.example
+*.pem
+service-account*.json
+gsc-credentials*.json
+
+
+# macOS
+.DS_Store
+
+# editors
+.idea/
+
+# Python caches from research scripts
+__pycache__/
+*.pyc
+
+# Claude Code local settings (may hold personal permissions)
+.claude/settings.local.json
+
+# Wrangler local state
+.wrangler/
+
+# content engine scratch output (opportunities, PR text, patches)
+.engine/

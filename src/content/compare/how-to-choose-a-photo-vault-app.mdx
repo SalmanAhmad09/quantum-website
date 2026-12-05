@@ -1,0 +1,194 @@
+---
+title: "How to Choose a Photo Vault App for iPhone: 9 Things to Check"
+seoTitle: "How to Choose a Photo Vault App for iPhone"
+description: "Nine things to check before you trust a photo vault app on iPhone: real encryption, its own passcode, accounts, export, recovery, privacy label and price."
+query: "best photo vault app for iphone"
+published: 2026-12-05
+updated: 2026-12-05
+checkedOn: "27.2"
+answer: "No vault app is best for everyone, but a good one encrypts your files on the iPhone under a passcode of its own, works without an account, and lets you export every original whenever you like. Before you trust one, read its security page and App Store privacy label, and check what happens if you forget the passcode, switch phones or stop paying."
+takeaways:
+  - "Hidden is not the same as encrypted: in a 2022 study of 20 Android vault apps, researchers pulled files from 15 without rooting the phone, and only 5 tried to encrypt them."
+  - "A trustworthy app names its cipher and explains how its keys are made. Adjectives without details tell you nothing."
+  - "Pick a vault with a passcode of its own. If its lock falls back to your iPhone passcode, anyone who knows that code can get in."
+  - "Easy recovery and strong encryption pull in opposite directions: if a company can reset your passcode, your passcode isn't the only key."
+  - "The App Store listing shows the privacy label and every in-app purchase price before you install."
+cta: switch
+faq:
+  - q: "What is the most secure photo vault app for iPhone?"
+    a: "We know of no recent independent audit of current iPhone vault apps, so be wary of any most-secure ranking, especially one published by a vault maker. Judge each app on what it publishes: its cipher and key design, whether it needs an account, whether it exports everything, and what its privacy label says."
+  - q: "Are photo vault apps safe?"
+    a: "Some are and some aren't. Studies of Android vault apps found many only hid files instead of encrypting them, and a 2022 study of five iOS vaults found all of them left evidence behind. Those tested older versions, so check the app in front of you: published encryption details, its own passcode and no unneeded account."
+  - q: "Is a free photo vault app worth it?"
+    a: "It can be, if you know how it's paid for. Check the privacy label for tracking and the In-App Purchases list for limits and upgrades. And if the iPhone's built-in Hidden album covers your needs, it costs nothing and shows no ads."
+  - q: "Should a vault app be able to reset a forgotten passcode?"
+    a: "It's a trade-off. A reset is convenient, but it means something other than your passcode can open the vault. An app with no reset can't help if you forget, so store the passcode somewhere safe and keep an export of anything you can't replace."
+  - q: "What does Data Not Collected mean on the App Store?"
+    a: "It means the developer says the app collects no data from you. App Store listings note that this information has not been verified by Apple, so check that the app behaves that way: no sign-up, no upload to its own cloud and no ads."
+sources:
+  - title: "Casing the Vault: Security Analysis of Vault Applications (Ruffin, Lopez-Toledo, Levchenko and Wang, WPES '22)"
+    url: "https://gangw.web.illinois.edu/vault.pdf"
+    publisher: "University of Illinois Urbana-Champaign / ACM"
+  - title: "Breaking Into the Vault: Privacy, Security and Forensic Analysis of Android Vault Applications (Computers & Security, vol. 70, 2017)"
+    url: "https://digitalcommons.newhaven.edu/electricalcomputerengineering-facpubs/73"
+    publisher: "University of New Haven"
+  - title: "Forensic Discoverability of iOS Vault Applications (Journal of Digital Forensics, Security and Law, vol. 17, 2022)"
+    url: "https://commons.erau.edu/jdfsl/vol17/iss1/1"
+    publisher: "Embry-Riddle Aeronautical University Scholarly Commons"
+  - title: "DC3 Technical Advisory: File Concealment Smartphone Apps (May 26, 2021)"
+    url: "https://content.govdelivery.com/accounts/USDODDC3/bulletins/2e03b69"
+    publisher: "US Department of Defense Cyber Crime Center"
+  - title: "User Threat Models for Using Vault Applications (SOUPS 2024)"
+    url: "https://www.usenix.org/conference/soups2024/presentation/geeng"
+    publisher: "USENIX"
+  - title: "iCloud data security overview"
+    url: "https://support.apple.com/en-us/102651"
+    publisher: "Apple Support"
+  - title: "Hide photos on your iPhone, iPad, Mac, or Apple Vision Pro with the Hidden album"
+    url: "https://support.apple.com/en-us/104987"
+    publisher: "Apple Support"
+  - title: "How to move private photos to a new phone (updated September 22, 2026)"
+    url: "https://privatephotovault.com/guides/move-private-photos-to-new-phone/"
+    publisher: "Private Photo Vault"
+  - title: "Secret Photo Vault: Quantum"
+    url: "https://apps.apple.com/us/app/secret-photo-vault-quantum/id6837414279"
+    publisher: "App Store"
+related:
+  - "compare/quantum-vs-hidden-album"
+  - "learn/aes-256-encryption"
+  - "guides/move-photo-vault-to-new-iphone"
+  - "guides/forgot-photo-vault-password"
+shot: explainer
+shotAlt: "Quantum's Security screen listing how it protects the passcode, files, names, decoys, viewing and network"
+changelog:
+  - date: 2026-12-05
+    note: "First published."
+---
+
+Search the App Store for "photo vault" and dozens of apps look alike. Underneath they differ a lot, and researchers have repeatedly found vault apps that hide files without really encrypting them. Here are nine checks you can run on any app before you trust it with your photos. We make Quantum, a paid vault app, so the checks apply to ours too, and we don't rank apps here.
+
+## Start with who you're hiding from
+
+For many people, a vault is about the people nearby, not hackers. In a 2024 interview study of 18 US adults who use vault apps (SOUPS 2024), participants mainly wanted to prevent accidental exposure from shoulder surfing or phone sharing, not to stop technically skilled attackers. So match the tool to the person you're worried about:
+
+- **You want photos out of the main grid, and nobody else knows your iPhone passcode:** the free, built-in Hidden album may be all you need. See [how to hide photos on iPhone](/guides/hide-photos-on-iphone/), and [how it compares with Quantum](/compare/quantum-vs-hidden-album/).
+- **Someone close to you knows your iPhone passcode:** a vault with a passcode of its own and published encryption details (checks 1 and 2).
+- **You can't risk losing the photos:** an end-to-end encrypted backup, or an on-device vault plus regular exports you keep somewhere safe (checks 3, 4 and 7).
+- **You might be asked to unlock it:** a vault with a decoy that holds up when you test it (check 8).
+- **You want no accounts and no tracking:** an on-device vault whose privacy label says Data Not Collected (checks 3 and 6).
+
+## The 9 checks at a glance
+
+| Check | Good sign | Ask more if |
+|---|---|---|
+| 1. Encryption | Names the cipher and how keys are made | There are only adjectives |
+| 2. Its own passcode | Separate from your iPhone's | Face ID falls back to your iPhone passcode |
+| 3. Account and cloud | Optional, or end-to-end encrypted | Required, with no word on who holds the keys |
+| 4. Export | Every original, any time, to Files or Photos | One at a time, or only to its own cloud |
+| 5. Recovery | A deliberate, explained choice | A reset that's never explained |
+| 6. Privacy label | Data Not Collected, or little and unlinked | Anything under Data Used to Track You |
+| 7. New iPhone | A documented way to move | No answer until you need one |
+| 8. Break-ins and decoy | They work when you test them | A disguise that doesn't function |
+| 9. Price | Every price shown before you install | Weekly plans, or "free" that isn't |
+
+## 1. Real on-device encryption, and how to tell
+
+A vault should encrypt every file on your iPhone with a key tied to your passcode, not just move files into a folder you can't see.
+
+### What researchers have found
+
+- **Casing the Vault** (University of Illinois, ACM WPES 2022) tested 20 popular Android vault apps from Google Play. Researchers pulled stored files from 15 without rooting the phone, and only 5 attempted any encryption.
+- **Breaking Into the Vault** (*Computers & Security*, 2017) examined 18 Android vault apps with nearly 220 million combined downloads. Hidden data turned up without rooting in 10, 6 didn't encrypt photos, and 7 stored the password in cleartext.
+- **Forensic Discoverability of iOS Vault Applications** (Purdue University, *Journal of Digital Forensics, Security and Law*, 2022) compared five iOS photo vaults. Every one left evidence and photos behind for forensic tools, which the authors traced to "basic obfuscation techniques in place of security controls."
+- A **2021 technical advisory** from the US Department of Defense Cyber Crime Center, covering iOS and Android apps, said earlier vault apps stored passwords in plaintext and content unencrypted, and that newer, stronger versions could still be examined forensically.
+
+These studies tested Android apps and older versions of iOS apps, and many apps have changed since, so they aren't verdicts on any app you can download today. They show that "it's in a vault" and "it's encrypted" are different claims, and only the second protects files once someone gets past the lock.
+
+### How to tell
+
+You can't read an app's code, but you can read what its developer publishes. Look for:
+
+- **The cipher**, for example AES-256, applied to every file.
+- **Where the key comes from.** A good answer is a key derived from your passcode with a deliberately slow function such as PBKDF2, possibly combined with a secret kept on the device.
+- **What else is encrypted.** File names, folder names and thumbnails can give a lot away on their own.
+- **Specifics, not adjectives.** "Bank-level" security with no details behind it tells you nothing you can check.
+
+To see how long guessing a 256-bit key would take, try our [encryption crack-time tool](/tools/encryption-crack-time/), or read [what AES-256 encryption means](/learn/aes-256-encryption/).
+
+## 2. A passcode of its own
+
+The vault needs its own passcode, different from your iPhone's, because the people closest to you may already know your iPhone passcode.
+
+That's the main gap in the built-in Hidden album, which opens with your iPhone's Face ID, Touch ID or passcode. If a vault app offers Face ID, check what happens when Face ID fails: if it falls back to your iPhone passcode, anyone who knows that code can open the vault. Whatever you choose, use a code you don't use anywhere else.
+
+## 3. Accounts and cloud, and what they imply
+
+An account or cloud backup isn't bad in itself, but it means your files, or at least the fact that you keep a vault, exist somewhere besides your phone.
+
+Some vault apps offer their own cloud backup, sometimes as a paid extra with an account. If one does, ask whether the account is required to use the app at all, what the company stores (your email, your files, your keys), and whether cloud copies are end-to-end encrypted so only your devices can read them, as iCloud Photos is once you turn on Apple's Advanced Data Protection.
+
+A cloud copy survives a lost phone, but it adds a password and a company to trust. A vault with no account and no cloud makes the opposite trade: nothing to breach remotely, and nothing to restore from.
+
+## 4. Export: never locked in
+
+You should be able to get every original back out, at full quality, whenever you like.
+
+Before you import anything, check that the app exports everything at once rather than one photo at a time, that videos come out as the originals, and that you can save to Files or Photos, not only to the app's own cloud. Check that export still works if you stop paying, too. Otherwise your photos are tied to the app's price, its updates and its future.
+
+## 5. Recovery or security: choose on purpose
+
+The easier it is for someone else to get you back into a forgotten vault, the less your passcode alone protects it.
+
+If a reset email or a support ticket can reopen your vault, then something other than your passcode can unlock your files. That's convenient, and for some people it's the right choice. Without a reset, a forgotten passcode means the files can't be opened. Apple makes the same trade with Advanced Data Protection: it no longer has the keys to help you recover your data, so you'd need your device passcode, a recovery contact or a recovery key.
+
+If you pick a no-reset vault, keep the passcode somewhere safe and an export of anything you can't replace. Here's [what to do if you forget a vault passcode](/guides/forgot-photo-vault-password/).
+
+## 6. Ads and tracking: read the privacy label
+
+An app's App Store listing has an **App Privacy** section, filled in by the developer, that shows what data the app collects and whether it's used to track you.
+
+### How to read an App Store privacy label
+
+<Steps>
+1. Open the app's page in the App Store and scroll to **App Privacy**.
+2. Check **Data Used to Track You** first: data that may be used to track you across other companies' apps and websites. A vault app has little reason to list anything here.
+3. Read **Data Linked to You** (collected and tied to your identity) and **Data Not Linked to You** (collected without your identity attached).
+4. Look at the purposes, such as **Third-Party Advertising** (data used for other companies' ads), **Analytics** or **App Functionality**.
+5. The strongest possible label is **Data Not Collected**: the developer says the app collects nothing at all.
+</Steps>
+
+The label is the developer's own statement, and listings say plainly that "This information has not been verified by Apple." So check it against what the app does: if the app asks for your email, uploads to its own cloud or shows ads, the label should say so.
+
+## 7. Moving to a new iPhone
+
+Find out how an app moves a vault before you need to, because a vault that lives only on your iPhone doesn't move by itself.
+
+A cloud vault can come back when you sign in on the new phone; an on-device vault needs an export, or a transfer tool built into the app. Private Photo Vault's guide to new phones (updated September 22, 2026) warns that uninstalling the app or resetting the phone "can remove files that exist only on that device." That's true of any on-device vault, Quantum included, so don't erase or hand over your old iPhone until everything opens on the new one. Our guide covers [moving a photo vault to a new iPhone](/guides/move-photo-vault-to-new-iphone/).
+
+## 8. Break-in alerts and a decoy, if they actually work
+
+Intruder photos, disguises and decoy vaults are only worth having if they hold up when someone tries them.
+
+In the Casing the Vault study, 10 of the 20 Android apps offered a disguise such as a fake calculator, but only 7 of those worked, and 17 of the 20 gave themselves away in the phone's app list. So test the features during the free trial: a calculator cover should calculate, a few wrong passcodes in a row should leave a photo and a time, and a decoy should look like a real vault with ordinary content.
+
+Check what an alert covers, too. Quantum's, for example, cover wrong passcodes typed into Quantum, not your iPhone's Lock Screen; for that, see [how to see who tried to unlock your iPhone](/guides/see-who-tried-to-unlock-iphone/). There's more on disguises in our explainer on [calculator vault apps](/learn/calculator-vault-apps/).
+
+## 9. Price and paywall honesty
+
+Know the full price before you install: whether there's a free version, what the trial turns into, and what each upgrade costs.
+
+An app's App Store listing shows its purchases in the **Information** section, under **In-App Purchases**, with names and prices. Look for weekly plans, separate lifetime options and upgrades for features you'd assume are included. A free trial becomes a paid subscription when it ends unless you cancel, so note the date.
+
+## Where Quantum fits, and where it doesn't
+
+Quantum is our app, so here's how it measures up on this list, trade-offs included.
+
+- **Encryption:** every file is sealed with AES-256-GCM under a key of its own. Keys come from your passcode (PBKDF2-SHA256, 600,000 rounds) combined with a 256-bit secret in the device's Keychain, and names, folders and thumbnails are encrypted too. The [security page](/security/) has the full design.
+- **Passcode and privacy:** a 4-digit passcode of its own, with no Face ID by design. No account, no cloud and no ads, an App Store label of Data Not Collected, and it works offline.
+- **Export:** originals come back out at any time, to Files, Photos or anywhere else.
+- **Extras:** calculator, notes, weather and unit-converter covers, a [decoy vault](/features/decoy-vault/), and [break-in alerts](/features/break-in-alerts/) with an optional erase after 10 wrong tries.
+- **Trade-offs:** no passcode reset and no cloud backup, and a vault can't be restored onto another device, so you move by exporting and re-importing. There's no free version: it's $4.99 a month after a 7-day free trial, or $19.99 once (US prices; see [pricing](/pricing/)).
+
+If you need a passcode reset or automatic cloud backup, another app will suit you better.
+
+<Shot name="export-done" alt="Quantum's Never locked in screen, offering to export everything or only chosen photos, videos or files to Files, Photos or Share">Every original can come back out, whenever you like.</Shot>
