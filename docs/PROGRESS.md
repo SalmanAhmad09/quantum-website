@@ -10,6 +10,7 @@ The living checklist and log. **New session? Read this file first**, then `CLAUD
   - 3 free tools.
   - The daily engine.
   - `npm run check` and `npm run verify` are clean: 0 type errors, 0 SEO-lint errors or warnings.
+  - Lighthouse (mobile, in CI): 100 for performance, accessibility, best practices and SEO on the home, feature, guide, tool and pricing pages.
 - **Not live yet.** The site goes live once the owner buys `quantumphotovault.com` and connects Cloudflare: [OWNER-TASKS](OWNER-TASKS.md) 1–2.
 - **The engine is ready but off.** It starts when the `CLAUDE_CODE_OAUTH_TOKEN` secret is added: OWNER-TASKS 7.
 
@@ -114,3 +115,8 @@ The living checklist and log. **New session? Read this file first**, then `CLAUD
   - Pushed to the private repo `SalmanAhmad09/quantum-website`. Actions may open pull requests, and merged branches are deleted.
   - Added the first-party analytics proxy (`worker/index.js`) and a Lighthouse workflow.
   - Mobile polish: the header at 320 px, the answer text size, SVG icons, the demo's lock target.
+  - Home page Lighthouse performance 80 → 100 (blocking time 850 ms → 0):
+    - the demo's hint pulse is GPU-only;
+    - the hero threads start after load and pause off screen;
+    - Lighthouse does a warm-up run first.
+  - All five key pages now score 100 in every Lighthouse category.
