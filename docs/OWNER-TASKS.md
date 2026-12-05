@@ -7,7 +7,7 @@ These steps need your accounts, money or judgment. Everything else is in the rep
 | 1 | [Buy the domain](#1-buy-the-domain) | 10 min | about $14/year | ☑ |
 | 2 | [Deploy on Cloudflare](#2-deploy-on-cloudflare) | 15 min | free | ☑ |
 | 3 | [Keep AI crawlers allowed](#3-keep-ai-crawlers-allowed) | 2 min | free | ☑ |
-| 4 | [Forward support@ email](#4-forward-support-email) | 5 min | free | ☐ |
+| 4 | [Forward support@ email](#4-forward-support-email) | 5 min | free | ☑ |
 | 5 | [Google Search Console](#5-google-search-console) | 20 min | free | ☐ |
 | 6 | [Bing Webmaster Tools and IndexNow](#6-bing-webmaster-tools-and-indexnow) | 10 min | free | ☐ |
 | 7 | [Turn on the content engine](#7-turn-on-the-content-engine) | 5 min | your Claude plan | ☐ |
@@ -69,6 +69,8 @@ Being readable by ChatGPT, Claude, Perplexity, Copilot and Google's AI is part o
 5. Open `https://quantumlock.app/robots.txt`. It should start with `# Quantum: everyone may read this site`.
 
 ## 4. Forward support@ email
+
+**Done on 2026-12-06,** and tested. The catch-all rule stays disabled. The destination is a school address; switch it to a long-lived personal one before you lose access.
 
 1. Open your domain's **Email › Email Routing** and choose **Get started**.
 2. Create the custom address `support@quantumlock.app` and set its destination to your personal inbox.
