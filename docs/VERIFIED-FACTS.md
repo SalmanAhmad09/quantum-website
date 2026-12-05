@@ -37,6 +37,89 @@ https://support.apple.com/guide/personal-safety/manage-location-metadata-in-phot
 - **Stop tagging new photos:** Settings › Privacy & Security › Location Services › Camera › Never.
 - **Share without location:** in the share sheet tap Options and turn off Location. "Location Not Included" shows above the Options button.
 
+## iPhone privacy settings (iOS 27)
+
+Checked 2026-12-05 for the iPhone Privacy Checkup (`src/lib/tools/privacy-checkup.ts`), which cites each page below. Re-check them, and the checkup, at every iOS release.
+
+### Passcode
+
+Source: iPhone User Guide, "Set a passcode on iPhone", https://support.apple.com/guide/iphone/set-a-passcode-iph14a867ae/ios.
+
+- **Set or change it:** Settings › Face ID & Passcode (Touch ID & Passcode on iPhones with Touch ID) › Turn Passcode On or Change Passcode. Passcode Options lists the formats; Apple says "the most secure options are Custom Alphanumeric Code and Custom Numeric Code."
+- Setting a passcode turns on data protection, which encrypts iPhone data with 256-bit AES.
+- **Auto-Lock:** Settings › Display & Brightness › Auto-Lock.
+- **Erase Data:** at the bottom of the Face ID & Passcode screen. It erases the iPhone after 10 failed passcode attempts in a row.
+
+### Stolen Device Protection
+
+Source: Apple Support, "About Stolen Device Protection for iPhone" (published December 1, 2026), https://support.apple.com/en-us/120340.
+
+- **Turn it on:** Settings › Face ID & Passcode (or Touch ID & Passcode) › enter the passcode › Stolen Device Protection › on. Apple says it "might be turned on by default."
+- **Needs:** iOS 17.3 or later, two-factor authentication, a passcode, Face ID or Touch ID, Significant Locations (Settings › Privacy & Security › Location Services › System Services › Significant Locations & Routes) and Find My, which can't be turned off while it's on. It must be on before the iPhone is lost or stolen.
+- **Away from familiar locations** such as home or work, Face ID or Touch ID, with no passcode alternative, is needed to use passwords and passkeys saved in Keychain, use payment methods saved in Safari, turn off Lost Mode, open a locked app, erase all content and settings, and a few more actions.
+- **Security Delay:** an hour's wait, then a second Face ID or Touch ID check, before changing the Apple Account password or the passcode, adding or removing Face ID or Touch ID, turning off Stolen Device Protection, and more.
+- **Always:** Stolen Device Protection › Require Security Delay › Always applies the delay, and the Face ID or Touch ID requirement, even in familiar locations.
+
+### Lock Screen notification previews
+
+Source: iPhone User Guide, "Change notification settings on iPhone", https://support.apple.com/guide/iphone/change-notification-settings-iph7c3d96bab/ios.
+
+- **All apps:** Settings › Notifications › Show Previews › Always, When Unlocked or Never.
+- **One app:** tap the app below Notification Style, then Show Previews, where the app offers it.
+- Previews can include text from Messages and Mail, and the details of Calendar invitations.
+
+### Advanced Data Protection for iCloud
+
+Source: Apple Support, "How to turn on Advanced Data Protection for iCloud" (published April 17, 2026), https://support.apple.com/en-us/108756.
+
+- **Turn it on:** Settings › your name › iCloud › scroll down › Advanced Data Protection › Turn on Advanced Data Protection, then follow the onscreen steps to review recovery methods.
+- **Needs:** two-factor authentication, a device passcode, iOS 16.2 or later on iPhone (and matching versions on the account's other devices), and a recovery contact or a 28-character recovery key. Managed Apple Accounts and child accounts can't turn it on.
+- Apple can't help recover end-to-end encrypted data. iCloud Backup, Photos and Notes are among the data it end-to-end encrypts. Web access to the data at iCloud.com is turned off, and can be allowed for a short time.
+- **Sharing:** a Shared Library stays end-to-end encrypted only if every participant has Advanced Data Protection on. Shared Albums and "anyone with the link" sharing aren't covered.
+
+### App Privacy Report
+
+Sources:
+- Apple Support, "About App Privacy Report" (published December 19, 2025), https://support.apple.com/en-us/102188;
+- iPhone User Guide, "Control access to information in apps on iPhone", https://support.apple.com/guide/iphone/control-access-to-information-in-apps-iph251e92810/ios.
+
+- **Turn it on:** Settings › Privacy & Security › scroll down › App Privacy Report › Turn on App Privacy Report. Needs iOS 15.2 or later.
+- It gathers data only once it's on. The data is encrypted and stored only on the device, and turning the report off clears it.
+- **Data & Sensor Access** shows which apps accessed Location, Photos, Camera, Microphone, Contacts and more in the past 7 days.
+- **Change an app's access:** Settings › Privacy & Security › a category, such as Photos › the app.
+
+### Safety Check
+
+Sources:
+- iPhone User Guide, "Manage information sharing with Safety Check on iPhone", https://support.apple.com/guide/iphone/manage-information-sharing-with-safety-check-iph42f0b2d53/ios;
+- Apple Personal Safety User Guide, "Safety Check for an iPhone with iOS 16 or later" (September 2026), https://support.apple.com/guide/personal-safety/safety-check-iphone-ios-16-ips2aad835e1/web.
+
+- **Review sharing:** Settings › Privacy & Security › Safety Check › Manage Sharing & Access › Continue.
+- **Stop all sharing at once:** Safety Check › Emergency Reset › Start Emergency Reset.
+- It can stop Find My location sharing, remove access to shared Photos, Notes and Calendar, reset app privacy permissions and limit Messages and FaceTime to the iPhone in hand.
+- It can't review accounts and passwords, what's shared on social media, or what's shared from another device.
+- Needs iOS 16 or later and two-factor authentication. Quick Exit sits at the top right of every Safety Check screen. Apple advises planning for your safety and considering the possible impact before you change what you share.
+
+### Guided Access
+
+Sources:
+- Apple Support, "Use Guided Access on iPhone or iPad" (July 24, 2026), https://support.apple.com/en-us/111795;
+- iPhone User Guide, "Lock iPhone to one app with Guided Access", https://support.apple.com/guide/iphone/lock-iphone-to-one-app-iph7fad0d10/ios.
+
+- **Set up:** Settings › Accessibility › Guided Access › on. Passcode Settings sets a Guided Access passcode, or turns on Face ID or Touch ID for ending a session.
+- **Start:** open the app and triple-click the side button (the Home button on iPhones that have one). If the Accessibility Shortcuts menu appears, tap Guided Access. Circle parts of the screen to disable them, or turn off Touch in Options, then tap Start.
+- **End:** triple-click the side button (or Home button), enter the Guided Access passcode or use Face ID or Touch ID, then tap End.
+- Crash Detection and Emergency Services aren't available during a session.
+
+### iCloud Shared Photo Library and the Camera
+
+Source: iPhone User Guide, "Add content to an iCloud Shared Photo Library on iPhone", https://support.apple.com/guide/iphone/add-content-to-an-icloud-shared-photo-library-iphc6c5d25ce/ios.
+
+- **Stop the Camera sharing:** Settings › Apps › Photos › Shared Library › Sharing from Camera › off.
+- With it on, a Shared Library button at the top of the Camera switches where new photos go. Share Automatically and Share When At Home are in Photos › Collections › your account (top right) › Shared Library › Sharing from Camera.
+- **Take back a photo you added:** open it › More › Move to Personal Library.
+- Everything in a Shared Library is visible to every participant.
+
 ## Mac Photos
 
 Source: Apple Personal Safety User Guide, "Hide photos and videos on Apple devices",

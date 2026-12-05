@@ -9,7 +9,7 @@ export interface ToolInfo {
   blurb: string;
   /** Short label for the card's chip. */
   tag: string;
-  icon: 'scan' | 'timer' | 'key' | 'image';
+  icon: 'scan' | 'timer' | 'key' | 'image' | 'shield';
   /** Last meaningful change (YYYY-MM-DD), for the sitemap. */
   updated: string;
 }
@@ -21,6 +21,14 @@ export const TOOLS: ToolInfo[] = [
     blurb: 'See the location, date and device details hidden in any photo, then download a clean copy with all of it removed.',
     tag: 'Photos',
     icon: 'scan',
+    updated: '2026-12-05',
+  },
+  {
+    slug: 'iphone-privacy-checkup',
+    name: 'iPhone privacy checkup',
+    blurb: 'Go through the iPhone privacy settings that matter, with Apple’s steps for iOS 27, and tick them off as you go.',
+    tag: 'iPhone',
+    icon: 'shield',
     updated: '2026-12-05',
   },
   {

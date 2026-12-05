@@ -5,9 +5,9 @@ The living checklist and log. **New session? Read this file first**, then `CLAUD
 ## Where things stand (2026-12-05)
 
 - **Built and passing:**
-  - 31 pages: 30 routes plus the 404.
+  - 32 pages: 31 routes plus the 404.
   - 11 articles.
-  - 3 free tools.
+  - 4 free tools.
   - The daily engine.
   - `npm run check` and `npm run verify` are clean: 0 type errors, 0 SEO-lint errors or warnings.
   - Lighthouse (mobile, in CI): 100 for performance, accessibility, best practices and SEO on the home, feature, guide, tool and pricing pages.
@@ -60,7 +60,7 @@ The living checklist and log. **New session? Read this file first**, then `CLAUD
 - [x] Calculator-disguise demo (home page).
 - [x] Photo Privacy Scanner: view and remove EXIF/GPS, in the browser.
 - [x] Encryption crack-time table.
-- [ ] iPhone Privacy Checkup (next tool; see STRATEGY).
+- [x] iPhone Privacy Checkup: 11 built-in settings with Apple's steps for iOS 27.2, each marked done or not for me, saved in the browser only.
 
 ### 4. Cornerstone articles (11, all fact-checked against Apple docs for iOS 27.2)
 - [x] Guides:
@@ -96,12 +96,11 @@ The living checklist and log. **New session? Read this file first**, then `CLAUD
 ## Next up
 
 1. **Owner:** OWNER-TASKS 1–7. Domain, Cloudflare, Search Console, Bing and the engine token make the site live and start the daily loop.
-2. **Claude:** the iPhone Privacy Checkup tool.
-3. **After launch:**
+2. **After launch:**
    - Verify the Smart App Banner and campaign tokens on a real iPhone.
    - Run "Notify search engines" with *all*.
    - Watch the first week's indexing.
-4. **Mid-December:** iOS 27.3 refresh. Update `IOS.current`; the engine flags pages to re-check.
+3. **Mid-December:** iOS 27.3 refresh. Update `IOS.current`; the engine flags pages to re-check. The engine doesn't track tools, so also re-check the privacy checkup's steps in `src/lib/tools/privacy-checkup.ts` against the Apple pages it links, then update `CHECKED_ON` and `CHECKED_DATE`.
 
 ## Log
 
@@ -120,3 +119,8 @@ The living checklist and log. **New session? Read this file first**, then `CLAUD
     - the hero threads start after load and pause off screen;
     - Lighthouse does a warm-up run first.
   - All five key pages now score 100 in every Lighthouse category.
+- **2026-12-05, iPhone Privacy Checkup.**
+  - Built `/tools/iphone-privacy-checkup/`: 11 built-in settings in three groups (the iPhone, photos, accounts). Each has what it protects against, Apple's steps and a Done / Not for me answer saved only in `localStorage`. A summary maps what's covered, then one line on where built-in settings stop and the "hide" CTA card.
+  - Checked every step against Apple's docs for iOS 27.2 and logged the new facts in VERIFIED-FACTS ("iPhone privacy settings").
+  - Linked it from the tools hub, `llms.txt` (automatic), the hide-photos guide and the Hidden album explainer. `softwareTool()` and `Tool.astro` take an optional `requirements`; `CtaCard` takes `placement="tool"`.
+  - Tested at 320 px and desktop, in light and dark: answers persist and sync across tabs, the controls work from the keyboard and have full accessible names, there's no console error, and no request leaves the site.

@@ -12,7 +12,7 @@ const tools = TOOLS.filter((t) => `./${t.slug}.astro` in pages);
 
 const path = '/tools/';
 const title = 'Free Privacy Tools That Run in Your Browser';
-const description = 'Free privacy and encryption tools from the makers of Quantum. Check a photo for hidden location data, or see how long a passcode takes to crack. Nothing is uploaded.';
+const description = 'Free privacy tools from the makers of Quantum: check a photo for hidden location data, your iPhone’s privacy settings, or a passcode’s crack time.';
 const crumbs = [{ name: 'Home', path: '/' }, { name: 'Free tools', path }];
 const jsonLd = graph(
   organization(),
@@ -25,7 +25,7 @@ const jsonLd = graph(
     itemListElement: tools.map((t, i) => ({ '@type': 'ListItem', position: i + 1, url: abs(toolPath(t.slug)), name: t.name })),
   },
 );
-const icons = { scan: 'search', timer: 'timer', key: 'key', image: 'image' } as const;
+const icons = { scan: 'search', timer: 'timer', key: 'key', image: 'image', shield: 'shield' } as const;
 ---
 
 <Base title={title} description={description} pageType="tool" jsonLd={jsonLd}>

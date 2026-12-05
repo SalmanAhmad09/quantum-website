@@ -27,14 +27,16 @@ interface Props {
   cta?: CtaAngle;
   /** Shown in the privacy badge; defaults to the standard promise. */
   privacy?: string;
+  /** The WebApplication's browserRequirements, when the tool needs something other than the default. */
+  requirements?: string;
 }
-const { title, description, path, name, lede, updated, faqs = [], sources = [], cta = 'encryption', privacy = 'Runs in your browser. Nothing you enter is uploaded.' } = Astro.props;
+const { title, description, path, name, lede, updated, faqs = [], sources = [], cta = 'encryption', privacy = 'Runs in your browser. Nothing you enter is uploaded.', requirements } = Astro.props;
 const crumbs = [{ name: 'Home', path: '/' }, { name: 'Free tools', path: '/tools/' }, { name, path }];
 const jsonLd = graph(
   organization(),
   website(),
   webPage({ path, title, description, modified: updated }),
-  softwareTool({ path, name, description }),
+  softwareTool({ path, name, description, requirements }),
   breadcrumbs(crumbs),
   ...(faqs.length ? [faqLd(faqs, path)] : []),
 );

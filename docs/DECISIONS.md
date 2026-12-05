@@ -184,7 +184,7 @@ Settled choices and the reasons for them, so later sessions don't re-argue them.
   - the calculator-disguise demo;
   - the Photo Privacy Scanner;
   - the encryption crack-time table;
-  - next, the iPhone Privacy Checkup.
+  - the iPhone Privacy Checkup.
 
   Skip crypto toys (text encryption, hashes, steganography).
 - **Why:** Generic tool demand belongs to sites with thousands of links and doesn't install a photo vault. Tools that end where iOS's built-in protection stops make the app the natural next step.

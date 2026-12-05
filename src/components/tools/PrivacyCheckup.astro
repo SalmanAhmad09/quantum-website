@@ -1,0 +1,490 @@
+---
+/**
+ * iPhone Privacy Checkup: built-in iPhone privacy settings, each with what it protects against, Apple's steps,
+ * and a "Done" / "Not for me" answer.
+ *
+ * - The whole checklist, steps included, is rendered on the server, so it reads (and is indexed) without JavaScript.
+ * - "Done" is a checkbox and "Not for me" a toggle button; picking one clears the other.
+ * - Answers are saved in localStorage only (STORAGE_KEY), never sent anywhere, and kept in step across tabs.
+ * - Analytics: one `tool_use` event on the first interaction. It never carries the answers.
+ *
+ * The checklist itself lives in src/lib/tools/privacy-checkup.ts.
+ */
+import CtaCard from '../content/CtaCard.astro';
+import CheckupText from './CheckupText.astro';
+import { GROUPS, checksIn, CHECKED_ON, CHECKED_DATE, STORAGE_KEY } from '../../lib/tools/privacy-checkup';
+import { formatDate } from '../../lib/content';
+
+const groups = GROUPS.map((g) => ({ ...g, checks: checksIn(g.id) }));
+const order = groups.flatMap((g) => g.checks.map((c) => c.id));
+const total = order.length;
+const numberOf = (id: string) => order.indexOf(id) + 1;
+const RING_R = 34;
+const ringC = (2 * Math.PI * RING_R).toFixed(2);
+---
+
+<div class="pc edge" data-checkup data-storage-key={STORAGE_KEY} data-hide-sticky>
+  <div class="pc-grid">
+    <div class="pc-side">
+      <h2 class="pc-side-label">Your progress</h2>
+      <div class="pc-meter">
+        <div class="pc-ring" aria-hidden="true">
+          <svg viewBox="0 0 80 80">
+            <defs>
+              <linearGradient id="pc-ring-grad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#8b5cf6" />
+                <stop offset="1" stop-color="#22d3ee" />
+              </linearGradient>
+            </defs>
+            <circle class="pc-ring-track" cx="40" cy="40" r={RING_R} />
+            <circle class="pc-ring-fill" cx="40" cy="40" r={RING_R} stroke-dasharray={ringC} stroke-dashoffset={ringC} data-ring data-c={ringC} />
+          </svg>
+          <span class="pc-ring-n"><span><span data-count>0</span><span class="pc-ring-of">/{total}</span></span></span>
+        </div>
+        <p class="pc-headline" data-headline tabindex="-1">Not started</p>
+      </div>
+      <p class="pc-tally"><span data-n="done">0</span> done · <span data-n="skip">0</span> not for me · <span data-n="left">{total}</span> to go</p>
+      <ul class="pc-meta" role="list">
+        <li>
+          <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.6" fill="none" stroke="currentColor" stroke-width="1.6" /><path d="m6.8 10.2 2.2 2.2 4.2-4.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" /></svg>
+          <span>Steps checked against Apple’s guides for iOS {CHECKED_ON} on {formatDate(CHECKED_DATE)}.</span>
+        </li>
+        <li>
+          <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="4.5" y="9" width="11" height="8" rx="2" fill="none" stroke="currentColor" stroke-width="1.6" /><path d="M7 9V6.8a3 3 0 0 1 6 0V9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" /></svg>
+          <span data-saved-note>Your answers are saved in this browser only.</span>
+        </li>
+      </ul>
+      <button type="button" class="btn btn-quiet btn-small pc-reset" data-reset hidden>Clear my answers</button>
+      <noscript><p class="pc-nojs">Ticking settings off needs JavaScript. All the steps work without it.</p></noscript>
+    </div>
+
+    <div class="pc-main">
+      {groups.map((g) => (
+        <div class="pc-group">
+          <h2 class="pc-group-h" id={`pc-g-${g.id}`}>{g.title}</h2>
+          <p class="pc-group-p">{g.blurb}</p>
+          <ol class="pc-list" role="list" aria-labelledby={`pc-g-${g.id}`}>
+            {g.checks.map((c) => (
+              <li class="pc-item" id={`check-${c.id}`} data-check={c.id} data-group={g.id}>
+                <span class="pc-n" aria-hidden="true">
+                  <span class="pc-n-num">{numberOf(c.id)}</span>
+                  <svg class="pc-n-done" viewBox="0 0 20 20"><path d="M4.5 10.5 8 14l7.5-8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                  <svg class="pc-n-skip" viewBox="0 0 20 20"><path d="M5.5 10h9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" /></svg>
+                </span>
+                <div class="pc-head">
+                  <h3 class="pc-item-h">{c.title}</h3>
+                  <p class="pc-protects"><span class="pc-protects-label">Protects against</span> {c.protects}</p>
+                </div>
+                <details class="pc-how">
+                  <summary>
+                    <span>How to do it</span>
+                    <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 4.5 13 10l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                  </summary>
+                  <div class="pc-how-body">
+                    <ol class="pc-steps">
+                      {c.steps.map((s) => <li><CheckupText text={s} /></li>)}
+                    </ol>
+                    {c.note && <p class="pc-note"><CheckupText text={c.note} /></p>}
+                    <p class="pc-src">
+                      {c.sources.length > 1 ? 'Sources: ' : 'Source: '}
+                      {c.sources.map((s, i) => (
+                        <>{i > 0 && ' · '}<a href={s.url} rel="noopener">{s.title}</a></>
+                      ))}
+                    </p>
+                  </div>
+                </details>
+                <div class="pc-actions">
+                  <label class="pc-done">
+                    <input type="checkbox" data-done autocomplete="off" />
+                    <span>Done<span class="sr-only">: {c.title}</span></span>
+                  </label>
+                  <button type="button" class="pc-skip" aria-pressed="false" data-skip>
+                    <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="1.7" /><path d="m5.2 14.8 9.6-9.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" /></svg>
+                    <span>Not for me<span class="sr-only">: {c.title}</span></span>
+                  </button>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+      ))}
+    </div>
+
+    <div class="pc-result">
+      <h2 class="pc-result-h">Your checkup</h2>
+      <p class="pc-summary" data-summary>Nothing ticked yet. Work through the settings above, and this summary fills in as you go.</p>
+      <div class="pc-map">
+        {groups.map((g) => (
+          <div class="pc-map-g">
+            <p class="pc-map-h" id={`pc-map-${g.id}`}>{g.title}<span class="pc-map-n"> · <span data-group-count={g.id} data-size={g.checks.length}>0 of {g.checks.length}</span></span></p>
+            <ul class="pc-chips" role="list" aria-labelledby={`pc-map-${g.id}`}>
+              {g.checks.map((c) => (
+                <li>
+                  <a class="pc-chip" href={`#check-${c.id}`} data-chip={c.id} data-state="todo">
+                    <span class="pc-chip-ico" aria-hidden="true">
+                      <svg class="pc-chip-done" viewBox="0 0 20 20"><path d="M5 10.5 8.3 13.8 15 6.6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                      <svg class="pc-chip-skip" viewBox="0 0 20 20"><path d="M6 10h8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" /></svg>
+                    </span>
+                    <span>{c.short}</span><span class="sr-only" data-chip-say>, to do</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+
+      <div class="pc-limit">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.25" fill="none" stroke="currentColor" stroke-width="1.6" /><path d="M10 9v5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" /><circle cx="10" cy="6.3" r="1.05" fill="currentColor" /></svg>
+        <p><strong>Where built-in settings stop:</strong> the Hidden album has no password of its own. Anyone who knows your iPhone passcode can still open Photos and the Hidden album, unless Photos is locked and Stolen Device Protection is set to Always.</p>
+      </div>
+      <CtaCard angle="hide" type="tool" placement="tool" />
+    </div>
+  </div>
+  <p class="sr-only" aria-live="polite" data-announce></p>
+</div>
+
+<style>
+  .pc {
+    --done: var(--ok);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--r-xl);
+    box-shadow: var(--shadow-2);
+    padding: clamp(0.9rem, 0.4rem + 2.2vw, 2rem);
+  }
+  .pc [hidden] { display: none !important; }
+
+  .pc-grid { display: grid; gap: clamp(1.5rem, 1rem + 2vw, 2.5rem); grid-template-columns: minmax(0, 1fr); grid-template-areas: 'side' 'main' 'result'; }
+  .pc-side { grid-area: side; }
+  .pc-main { grid-area: main; }
+  .pc-result { grid-area: result; }
+  @media (min-width: 920px) {
+    .pc-grid { grid-template-columns: minmax(0, 1fr) 19rem; grid-template-areas: 'main side' 'result side'; align-items: start; }
+  }
+  @media (min-width: 920px) and (min-height: 640px) {
+    .pc-side { position: sticky; top: calc(var(--header-h) + 1rem); }
+  }
+
+  /* ---- Progress ---- */
+  .pc-side { display: grid; gap: 0.9rem; min-width: 0; padding: clamp(1rem, 0.85rem + 0.8vw, 1.3rem); border-radius: var(--r-l); border: 1px solid var(--line); background: radial-gradient(120% 90% at 0% 0%, color-mix(in srgb, var(--q-violet) 12%, transparent), transparent 62%), radial-gradient(110% 90% at 100% 100%, color-mix(in srgb, var(--q-cyan) 10%, transparent), transparent 60%), var(--surface-2); }
+  .pc-side-label { font-size: var(--step--2); font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-3); }
+  .pc-meter { display: flex; align-items: center; gap: 1rem; }
+  .pc-ring { position: relative; flex: none; width: 76px; height: 76px; }
+  .pc-ring svg { display: block; width: 100%; height: 100%; transform: rotate(-90deg); }
+  .pc-ring circle { fill: none; stroke-width: 7; }
+  .pc-ring-track { stroke: color-mix(in srgb, var(--ink) 9%, transparent); }
+  .pc-ring-fill { stroke: url(#pc-ring-grad); stroke-linecap: round; opacity: 0; transition: stroke-dashoffset 520ms var(--ease-out), opacity var(--dur-1); }
+  .pc.is-started .pc-ring-fill { opacity: 1; }
+  .pc.is-complete .pc-ring-fill { stroke: var(--done); }
+  .pc-ring-n { position: absolute; inset: 0; display: grid; place-items: center; font-weight: 800; font-size: 1.3rem; letter-spacing: -0.03em; line-height: 1; font-variant-numeric: tabular-nums; }
+  .pc-ring-of { font-size: 0.62em; font-weight: 700; color: var(--ink-3); }
+  .pc-headline { min-width: 0; font-weight: 760; font-size: var(--step-1); letter-spacing: -0.02em; line-height: 1.2; }
+  .pc-tally { font-size: var(--step--1); color: var(--ink-2); line-height: 1.4; font-variant-numeric: tabular-nums; }
+  .pc-meta { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.45rem; }
+  .pc-meta li { display: flex; gap: 0.5rem; align-items: flex-start; font-size: 0.82rem; line-height: 1.45; color: var(--ink-3); }
+  .pc-meta svg { flex: none; width: 16px; height: 16px; margin-top: 0.1rem; color: var(--q-violet); }
+  .pc-reset { justify-self: start; }
+  .pc-nojs { font-size: var(--step--1); color: var(--ink-2); }
+
+  /* ---- Checklist ---- */
+  .pc-main { display: grid; gap: clamp(1.75rem, 1.3rem + 1.5vw, 2.5rem); min-width: 0; }
+  .pc-group-h { font-size: var(--step-1); letter-spacing: -0.02em; line-height: 1.2; }
+  .pc-group-p { margin-top: 0.25rem; font-size: var(--step--1); color: var(--ink-3); }
+  .pc-list { list-style: none; padding: 0; margin: 0.9rem 0 0; display: grid; gap: 0.7rem; }
+
+  .pc-item {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-areas: 'n head' 'how how' 'act act';
+    gap: 0.55rem 0.8rem;
+    padding: clamp(0.85rem, 0.7rem + 0.6vw, 1.1rem);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: var(--surface);
+    scroll-margin-top: calc(var(--header-h) + 1rem);
+    transition: border-color var(--dur-2), background-color var(--dur-2);
+  }
+  @media (min-width: 560px) {
+    .pc-item { grid-template-areas: 'n head' '. how' '. act'; }
+  }
+  .pc-item:target { border-color: color-mix(in srgb, var(--q-violet) 55%, var(--line)); }
+  .pc-item[data-state='done'] { border-color: color-mix(in srgb, var(--done) 42%, var(--line)); background: color-mix(in srgb, var(--done) 5%, var(--surface)); }
+  .pc-item[data-state='skip'] { background: color-mix(in srgb, var(--ink) 3%, var(--surface)); }
+  .pc-item[data-state='skip'] .pc-item-h, .pc-item[data-state='skip'] .pc-protects { color: var(--ink-3); }
+
+  .pc-n { grid-area: n; position: relative; display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 10px; background: var(--q-grad); color: #fff; font-size: 0.85rem; font-weight: 800; box-shadow: 0 6px 14px -8px rgb(124 58 237 / 0.8); }
+  .pc-n svg { position: absolute; width: 1.05rem; height: 1.05rem; opacity: 0; }
+  .pc-item[data-state] .pc-n { box-shadow: none; }
+  .pc-item[data-state] .pc-n-num { opacity: 0; }
+  .pc-item[data-state='done'] .pc-n { background: var(--done); }
+  .pc-item[data-state='done'] .pc-n-done { opacity: 1; }
+  .pc-item[data-state='skip'] .pc-n { background: color-mix(in srgb, var(--ink) 13%, var(--surface)); color: var(--ink-2); }
+  .pc-item[data-state='skip'] .pc-n-skip { opacity: 1; }
+
+  .pc-head { grid-area: head; min-width: 0; padding-top: 0.2rem; }
+  .pc-item-h { font-size: var(--step-0); font-weight: 720; letter-spacing: -0.012em; line-height: 1.3; }
+  .pc-protects { margin-top: 0.3rem; font-size: var(--step--1); line-height: 1.5; color: var(--ink-2); }
+  .pc-protects-label { font-weight: 680; color: var(--ink); }
+  .pc-item[data-state='skip'] .pc-protects-label { color: var(--ink-3); }
+
+  .pc-how { grid-area: how; min-width: 0; }
+  .pc-how summary { list-style: none; display: inline-flex; align-items: center; gap: 0.3rem; min-height: 40px; padding-right: 0.25rem; font-size: var(--step--1); font-weight: 680; color: var(--link); cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .pc-how summary::-webkit-details-marker { display: none; }
+  .pc-how summary:hover { color: var(--link-hover); }
+  .pc-how summary svg { width: 15px; height: 15px; flex: none; transition: transform var(--dur-2) var(--ease-out); }
+  .pc-how[open] summary svg { transform: rotate(90deg); }
+  .pc-how::details-content { block-size: 0; overflow: clip; transition: block-size var(--dur-2) var(--ease-out), content-visibility var(--dur-2) allow-discrete; }
+  .pc-how[open]::details-content { block-size: auto; }
+  @supports (interpolate-size: allow-keywords) { .pc-how { interpolate-size: allow-keywords; } }
+  .pc-how-body { padding: 0.15rem 0 0.35rem; font-size: 0.95rem; line-height: 1.6; }
+  .pc-steps { margin: 0; padding-left: 1.3rem; display: grid; gap: 0.5rem; }
+  .pc-steps li::marker { font-weight: 750; color: var(--ink-3); }
+  .pc-steps li { padding-left: 0.15rem; }
+  .pc-note { margin-top: 0.8rem; padding: 0.7rem 0.85rem; border-radius: 12px; background: color-mix(in srgb, var(--ink) 4%, var(--surface)); font-size: 0.88rem; line-height: 1.55; color: var(--ink-2); }
+  .pc-note a, .pc-steps a { font-weight: 650; }
+  .pc-src { margin-top: 0.6rem; font-size: 0.8rem; line-height: 1.5; color: var(--ink-3); }
+  .pc-src a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+  .pc-src a:hover { color: var(--ink-2); }
+
+  .pc-actions { grid-area: act; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .pc-done, .pc-skip { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 44px; padding: 0.45rem 0.95rem 0.45rem 0.8rem; border-radius: var(--r-full); border: 1px solid var(--line-strong); background: var(--surface); font-size: var(--step--1); font-weight: 680; line-height: 1.2; color: var(--ink); cursor: pointer; transition: border-color var(--dur-1), background-color var(--dur-1), color var(--dur-1); -webkit-tap-highlight-color: transparent; }
+  .pc-done:hover, .pc-skip:hover { border-color: color-mix(in srgb, var(--q-violet) 40%, var(--line-strong)); }
+  .pc-done input { flex: none; width: 1.15rem; height: 1.15rem; margin: 0; accent-color: var(--done); cursor: pointer; }
+  .pc-done input:focus-visible { outline: none; }
+  .pc-done:has(input:focus-visible) { outline: 2.5px solid var(--q-violet); outline-offset: 2px; }
+  .pc-done:has(input:checked) { border-color: color-mix(in srgb, var(--done) 60%, var(--line-strong)); background: color-mix(in srgb, var(--done) 11%, var(--surface)); }
+  .pc-skip svg { flex: none; width: 1.1rem; height: 1.1rem; color: var(--ink-3); }
+  .pc-skip:focus-visible { outline-offset: 2px; border-radius: var(--r-full); }
+  .pc-skip[aria-pressed='true'] { border-color: color-mix(in srgb, var(--ink) 55%, var(--line-strong)); background: color-mix(in srgb, var(--ink) 14%, var(--surface)); }
+  .pc-skip[aria-pressed='true'] svg { color: var(--ink); }
+
+  /* ---- Summary ---- */
+  .pc-result { min-width: 0; padding-top: clamp(1.25rem, 1rem + 1vw, 1.75rem); border-top: 1px solid var(--line); }
+  .pc-result-h { font-size: var(--step-2); letter-spacing: -0.025em; line-height: 1.15; }
+  .pc-summary { margin-top: 0.55rem; color: var(--ink-2); }
+  .pc-map { display: grid; gap: 1.1rem; margin-top: 1.2rem; }
+  .pc-map-g { display: grid; gap: 0.5rem; }
+  .pc-map-h { font-size: var(--step--2); font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-3); }
+  .pc-map-n { letter-spacing: 0.06em; }
+  .pc-chips { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.45rem; }
+  .pc-chip { display: inline-flex; align-items: center; gap: 0.45rem; min-height: 40px; padding: 0.35rem 0.85rem 0.35rem 0.5rem; border-radius: var(--r-full); border: 1px solid var(--line); background: var(--surface); font-size: 0.86rem; font-weight: 640; line-height: 1.2; color: var(--ink); text-decoration: none; transition: border-color var(--dur-1), background-color var(--dur-1); }
+  .pc-chip:hover { border-color: color-mix(in srgb, var(--q-violet) 40%, var(--line-strong)); color: var(--ink); }
+  .pc-chip:focus-visible { outline-offset: 2px; border-radius: var(--r-full); }
+  .pc-chip-ico { position: relative; display: grid; place-items: center; flex: none; width: 1.3rem; height: 1.3rem; border-radius: 50%; border: 1.6px solid color-mix(in srgb, var(--ink) 28%, transparent); color: #fff; }
+  .pc-chip-ico svg { position: absolute; width: 0.85rem; height: 0.85rem; opacity: 0; }
+  .pc-chip[data-state='done'] { border-color: color-mix(in srgb, var(--done) 40%, var(--line)); background: color-mix(in srgb, var(--done) 8%, var(--surface)); }
+  .pc-chip[data-state='done'] .pc-chip-ico { border-color: var(--done); background: var(--done); }
+  .pc-chip[data-state='done'] .pc-chip-done { opacity: 1; }
+  .pc-chip[data-state='skip'] { color: var(--ink-2); background: color-mix(in srgb, var(--ink) 4%, var(--surface)); }
+  .pc-chip[data-state='skip'] .pc-chip-ico { border-color: transparent; background: color-mix(in srgb, var(--ink) 16%, var(--surface)); color: var(--ink-2); }
+  .pc-chip[data-state='skip'] .pc-chip-skip { opacity: 1; }
+
+  .pc-limit { display: flex; gap: 0.75rem; margin-top: 1.5rem; padding: 1rem 1.1rem; border-radius: var(--r-m); border: 1px solid var(--line); background: var(--surface-2); font-size: var(--step--1); line-height: 1.55; color: var(--ink-2); }
+  .pc-limit svg { flex: none; width: 20px; height: 20px; margin-top: 0.1rem; color: var(--q-violet); }
+  .pc-limit strong { color: var(--ink); }
+  .pc-result :global(.cta-card) { margin: 1.25rem 0 0; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pc-ring-fill, .pc-item, .pc-how summary svg, .pc-done, .pc-skip, .pc-chip { transition: none; }
+    .pc-how::details-content { transition: none; }
+  }
+</style>
+
+<script>
+  type Answer = 'done' | 'skip';
+  type Answers = Record<string, Answer>;
+  type Track = (event: string, props?: Record<string, string>) => void;
+
+  const root = document.querySelector<HTMLElement>('[data-checkup]');
+  if (root) init(root);
+
+  function init(root: HTMLElement) {
+    const KEY = root.dataset.storageKey ?? 'quantum-privacy-checkup';
+    const $ = <T extends Element = HTMLElement>(sel: string) => root.querySelector<T>(sel)!;
+    const $$ = <T extends Element = HTMLElement>(sel: string) => [...root.querySelectorAll<T>(sel)];
+
+    const items = $$('[data-check]');
+    const ids = items.map((li) => li.dataset.check!);
+    const total = ids.length;
+    const ring = $<SVGCircleElement>('[data-ring]');
+    const ringC = Number(ring.dataset.c);
+    const count = $('[data-count]');
+    const headline = $('[data-headline]');
+    const tally = { done: $('[data-n="done"]'), skip: $('[data-n="skip"]'), left: $('[data-n="left"]') };
+    const summary = $('[data-summary]');
+    const reset = $<HTMLButtonElement>('[data-reset]');
+    const savedNote = $('[data-saved-note]');
+    const announcer = $('[data-announce]');
+    const chips = $$<HTMLAnchorElement>('[data-chip]');
+    const groupCounts = $$('[data-group-count]');
+
+    const storageWorks = (() => {
+      try {
+        const probe = `${KEY}:probe`;
+        localStorage.setItem(probe, '1');
+        localStorage.removeItem(probe);
+        return true;
+      } catch {
+        return false;
+      }
+    })();
+    let canSave = storageWorks;
+    let answers = load();
+
+    // One analytics event per page view, on first use. It never carries the answers.
+    let used = false;
+    const touched = () => {
+      if (used) return;
+      used = true;
+      (window as unknown as { qtrack?: Track }).qtrack?.('tool_use', { tool: 'iphone-privacy-checkup' });
+    };
+
+    /** Reads saved answers, keeping only known settings and known values. */
+    function load(): Answers {
+      const out: Answers = {};
+      try {
+        const raw = localStorage.getItem(KEY);
+        if (!raw) return out;
+        const saved = JSON.parse(raw) as { v?: unknown; answers?: unknown } | null;
+        if (!saved || saved.v !== 1 || typeof saved.answers !== 'object' || saved.answers === null) return out;
+        const stored = saved.answers as Record<string, unknown>;
+        for (const id of ids) {
+          const a = stored[id];
+          if (a === 'done' || a === 'skip') out[id] = a;
+        }
+      } catch {
+        /* unreadable or blocked storage: start fresh */
+      }
+      return out;
+    }
+
+    function save() {
+      try {
+        if (Object.keys(answers).length) localStorage.setItem(KEY, JSON.stringify({ v: 1, answers }));
+        else localStorage.removeItem(KEY);
+        canSave = true;
+      } catch {
+        canSave = false;
+      }
+    }
+
+    let sayTimer = 0;
+    function say(message: string) {
+      window.clearTimeout(sayTimer);
+      announcer.textContent = '';
+      sayTimer = window.setTimeout(() => { announcer.textContent = message; }, 120);
+    }
+
+    const progress = (covered: number) => (covered === total ? `All ${total} settings covered.` : `${covered} of ${total} covered.`);
+
+    function summarize(done: number, skip: number) {
+      const covered = done + skip;
+      if (covered === 0) return 'Nothing ticked yet. Work through the settings above, and this summary fills in as you go.';
+      const parts = [done ? `${done} done` : '', skip ? `${skip} not for you` : ''].filter(Boolean).join(' and ');
+      if (covered === total) return `You’ve covered all ${total} settings: ${parts}.`;
+      return `You’ve covered ${covered} of ${total} settings: ${parts}. ${total - covered} to go.`;
+    }
+
+    function render() {
+      let done = 0;
+      let skip = 0;
+      const coveredIn: Record<string, number> = {};
+      for (const li of items) {
+        const id = li.dataset.check!;
+        const a = answers[id];
+        if (a === 'done') done++;
+        else if (a === 'skip') skip++;
+        if (a) {
+          li.dataset.state = a;
+          const g = li.dataset.group!;
+          coveredIn[g] = (coveredIn[g] ?? 0) + 1;
+        } else delete li.dataset.state;
+        li.querySelector<HTMLInputElement>('[data-done]')!.checked = a === 'done';
+        li.querySelector('[data-skip]')!.setAttribute('aria-pressed', String(a === 'skip'));
+      }
+      const covered = done + skip;
+
+      count.textContent = String(covered);
+      ring.style.strokeDashoffset = `${(ringC * (1 - covered / total)).toFixed(2)}px`;
+      root.classList.toggle('is-started', covered > 0);
+      root.classList.toggle('is-complete', covered === total);
+      headline.textContent = covered === 0 ? 'Not started' : covered === total ? `All ${total} covered` : `${covered} of ${total} covered`;
+      tally.done.textContent = String(done);
+      tally.skip.textContent = String(skip);
+      tally.left.textContent = String(total - covered);
+      reset.hidden = covered === 0;
+      summary.textContent = summarize(done, skip);
+      savedNote.textContent = canSave
+        ? 'Your answers are saved in this browser only.'
+        : 'This browser isn’t letting the page save, so your answers will clear when you leave.';
+
+      for (const chip of chips) {
+        const a = answers[chip.dataset.chip!];
+        chip.dataset.state = a ?? 'todo';
+        chip.querySelector('[data-chip-say]')!.textContent = a === 'done' ? ', done' : a === 'skip' ? ', not for me' : ', to do';
+      }
+      for (const el of groupCounts) el.textContent = `${coveredIn[el.dataset.groupCount!] ?? 0} of ${el.dataset.size}`;
+    }
+
+    function answer(id: string, a: Answer | null) {
+      touched();
+      if (a) answers[id] = a;
+      else delete answers[id];
+      save();
+      render();
+      say(progress(Object.keys(answers).length));
+    }
+
+    for (const li of items) {
+      const id = li.dataset.check!;
+      const box = li.querySelector<HTMLInputElement>('[data-done]')!;
+      const skip = li.querySelector<HTMLButtonElement>('[data-skip]')!;
+      box.addEventListener('change', () => answer(id, box.checked ? 'done' : null));
+      skip.addEventListener('click', () => answer(id, skip.getAttribute('aria-pressed') === 'true' ? null : 'skip'));
+      li.querySelector('summary')?.addEventListener('click', touched);
+    }
+
+    reset.addEventListener('click', () => {
+      touched();
+      if (!window.confirm('Clear all your answers? This can’t be undone.')) return;
+      answers = {};
+      save();
+      render();
+      headline.focus(); // the button hides itself, so move focus somewhere useful
+      say('Answers cleared.');
+    });
+
+    /** Opens a setting's steps, for links to #check-<id>. */
+    const openSteps = (id: string) => {
+      const how = document.getElementById(id)?.querySelector('details');
+      if (how && root.contains(how)) how.open = true;
+    };
+    const fromHash = () => {
+      const id = decodeURIComponent(location.hash.slice(1));
+      if (id.startsWith('check-')) openSteps(id);
+    };
+    for (const chip of chips) {
+      chip.addEventListener('click', () => {
+        touched();
+        openSteps(`check-${chip.dataset.chip}`);
+      });
+    }
+    window.addEventListener('hashchange', fromHash);
+    fromHash();
+
+    // Keep tabs in step, and catch changes made in another tab while this page sat in the back/forward cache.
+    window.addEventListener('storage', (e) => {
+      if (e.key !== KEY && e.key !== null) return;
+      answers = load();
+      render();
+    });
+    window.addEventListener('pageshow', (e) => {
+      if (!e.persisted) return;
+      answers = load();
+      render();
+    });
+
+    render();
+  }
+</script>

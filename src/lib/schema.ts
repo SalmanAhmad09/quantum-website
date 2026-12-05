@@ -178,7 +178,7 @@ export function howTo(opts: { path: string; name: string; description?: string; 
   };
 }
 
-export function softwareTool(opts: { path: string; name: string; description: string }) {
+export function softwareTool(opts: { path: string; name: string; description: string; requirements?: string }) {
   return {
     '@type': 'WebApplication',
     '@id': `${abs(opts.path)}#tool`,
@@ -187,7 +187,7 @@ export function softwareTool(opts: { path: string; name: string; description: st
     url: abs(opts.path),
     applicationCategory: 'SecurityApplication',
     operatingSystem: 'Any (runs in your browser)',
-    browserRequirements: 'Requires JavaScript and the Web Crypto API',
+    browserRequirements: opts.requirements ?? 'Requires JavaScript and the Web Crypto API',
     isAccessibleForFree: true,
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
     publisher: { '@id': ids.org },

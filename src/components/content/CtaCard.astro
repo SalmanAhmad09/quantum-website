@@ -11,7 +11,7 @@ import { CPP_FOR_ANGLE } from '../../lib/appstore';
 
 export type CtaAngle = 'hide' | 'calculator' | 'decoy' | 'breakins' | 'documents' | 'encryption' | 'switch';
 
-interface Props { angle?: CtaAngle; type?: string; placement?: 'inline' | 'end'; cpp?: string }
+interface Props { angle?: CtaAngle; type?: string; placement?: 'inline' | 'end' | 'tool'; cpp?: string }
 const { angle = 'hide', type = 'guide', placement = 'inline', cpp: cppProp } = Astro.props;
 const cpp = cppProp ?? CPP_FOR_ANGLE[angle];
 
