@@ -301,6 +301,9 @@
   @keyframes drift2 { from { transform: translate3d(0, 0, 0) scale(1.05); } to { transform: translate3d(-7vw, 8vh, 0) scale(0.92); } }
   @keyframes drift3 { from { transform: translate3d(0, 0, 0) scale(0.95); } to { transform: translate3d(6vw, -7vh, 0) scale(1.1); } }
   @keyframes thread { to { stroke-dashoffset: -240; } }
+  /* The threads repaint on the main thread each frame, so they start once the page has loaded and pause
+     while their section is off screen (Base.astro sets .motion-on and .is-offscreen). */
+  html:not(.motion-on) .aurora .threads path, .aurora.is-offscreen .threads path { animation-play-state: paused; }
 
   /* ---------- Reveal on scroll ---------- */
   .reveal { opacity: 0; transform: translateY(22px); transition: opacity 900ms var(--ease-out), transform 900ms var(--ease-out); transition-delay: var(--d, 0ms); }

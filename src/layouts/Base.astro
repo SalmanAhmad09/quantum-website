@@ -106,6 +106,16 @@ const pageType = seo.pageType ?? 'page';
     w.qtrack(kind === 'appstore' ? 'appstore_click' : kind, { placement: a.dataset.placement ?? '' });
   }, { capture: true });
 
+  // ---- Ambient motion: start the main-thread animations after load, pause them while off screen
+  const startMotion = () => root.classList.add('motion-on');
+  const whenIdle = () => ('requestIdleCallback' in window ? window.requestIdleCallback(startMotion, { timeout: 2000 }) : setTimeout(startMotion, 300));
+  if (document.readyState === 'complete') whenIdle(); else addEventListener('load', whenIdle, { once: true });
+  const auroras = document.querySelectorAll('.aurora');
+  if (auroras.length && 'IntersectionObserver' in window) {
+    const aio = new IntersectionObserver((entries) => { for (const e of entries) e.target.classList.toggle('is-offscreen', !e.isIntersecting); });
+    auroras.forEach((el) => aio.observe(el));
+  }
+
   // ---- Header state
   let scrolled = false;
   const onScroll = () => {

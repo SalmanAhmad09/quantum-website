@@ -24,6 +24,12 @@ const TARGET = { performance: 95, accessibility: 100, 'best-practices': 95, seo:
 const OUT = path.join(ROOT, '.lighthouse');
 fs.mkdirSync(OUT, { recursive: true });
 
+// One throwaway run first: Chrome's cold start otherwise lands on whichever page is measured first.
+try {
+  execFileSync('npx', ['--yes', 'lighthouse@13', `${BASE}/about/`, '--quiet', '--output=json', `--output-path=${path.join(OUT, 'warmup.json')}`,
+    '--only-categories=performance', '--chrome-flags=--headless=new --no-sandbox'], { stdio: 'inherit' });
+} catch { /* the measured runs report their own failures */ }
+
 const rows = [];
 for (const [name, p] of PAGES) {
   const base = path.join(OUT, name);
