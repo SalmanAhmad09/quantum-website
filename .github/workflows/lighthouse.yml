@@ -43,4 +43,5 @@ jobs:
         with:
           name: lighthouse
           path: .lighthouse/
+          include-hidden-files: true
           retention-days: 14

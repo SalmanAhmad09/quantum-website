@@ -111,3 +111,6 @@ The living checklist and log. **New session? Read this file first**, then `CLAUD
   - Corrected iCloud overclaims sitewide after reading the app's source (D6).
   - Built and tested the daily engine.
   - Wrote STRATEGY, DECISIONS, OWNER-TASKS and this file.
+  - Pushed to the private repo `SalmanAhmad09/quantum-website`. Actions may open pull requests, and merged branches are deleted.
+  - Added the first-party analytics proxy (`worker/index.js`) and a Lighthouse workflow.
+  - Mobile polish: the header at 320 px, the answer text size, SVG icons, the demo's lock target.

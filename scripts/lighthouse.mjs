@@ -33,8 +33,20 @@ for (const [name, p] of PAGES) {
     const r = JSON.parse(fs.readFileSync(`${base}.report.json`, 'utf8'));
     const score = (k) => Math.round((r.categories[k]?.score ?? 0) * 100);
     const audit = (k) => r.audits[k]?.displayValue ?? '–';
+    // Name what costs points in any category below target, so the summary says what to fix.
+    const misses = [];
+    for (const [cat, target] of Object.entries(TARGET)) {
+      if (score(cat) >= target) continue;
+      for (const ref of r.categories[cat]?.auditRefs ?? []) {
+        const a = r.audits[ref.id];
+        if (ref.weight > 0 && a && a.score !== null && a.score < 1) {
+          const where = (a.details?.items ?? []).slice(0, 2).map((it) => it.node?.snippet).filter(Boolean).join(' ');
+          misses.push(`${cat}: ${a.title}${where ? ` (${where.slice(0, 160)})` : ''}`);
+        }
+      }
+    }
     rows.push({ name, p, perf: score('performance'), a11y: score('accessibility'), bp: score('best-practices'), seo: score('seo'),
-      lcp: audit('largest-contentful-paint'), cls: audit('cumulative-layout-shift'), tbt: audit('total-blocking-time') });
+      lcp: audit('largest-contentful-paint'), cls: audit('cumulative-layout-shift'), tbt: audit('total-blocking-time'), misses });
   } catch (e) {
     rows.push({ name, p, error: String(e.message ?? e).split('\n')[0] });
   }
@@ -47,5 +59,7 @@ const table = [
   ...rows.map((r) => r.error ? `| ${r.p} | failed: ${r.error} |||||||`
     : `| ${r.p} | ${mark(r.perf, TARGET.performance)} | ${mark(r.a11y, TARGET.accessibility)} | ${mark(r.bp, TARGET['best-practices'])} | ${mark(r.seo, TARGET.seo)} | ${r.lcp} | ${r.cls} | ${r.tbt} |`),
 ].join('\n');
-console.log(`\n${table}\n`);
-summary(`### Lighthouse (mobile)\n\n${table}\n\nTargets: performance ≥ ${TARGET.performance}, accessibility ${TARGET.accessibility}, best practices ≥ ${TARGET['best-practices']}, SEO ${TARGET.seo}. Full reports are in the \`lighthouse\` artifact.`);
+const missLines = rows.flatMap((r) => (r.misses ?? []).map((m) => `- \`${r.p}\` ${m.replace(/\|/g, '\\|')}`));
+const misses = missLines.length ? `\n\n**Below target because of:**\n\n${missLines.join('\n')}` : '';
+console.log(`\n${table}${misses}\n`);
+summary(`### Lighthouse (mobile)\n\n${table}${misses}\n\nTargets: performance ≥ ${TARGET.performance}, accessibility ${TARGET.accessibility}, best practices ≥ ${TARGET['best-practices']}, SEO ${TARGET.seo}. Full reports are in the \`lighthouse\` artifact.`);
