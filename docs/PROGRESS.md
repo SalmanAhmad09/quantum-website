@@ -11,14 +11,14 @@ The living checklist and log. **New session? Read this file first**, then `CLAUD
   - The daily engine.
   - `npm run check` and `npm run verify` are clean: 0 type errors, 0 SEO-lint errors or warnings.
   - Lighthouse (mobile, in CI): 100 for performance, accessibility, best practices and SEO on the home, feature, guide, tool and pricing pages.
-- **Not live yet.** The site goes live once the owner buys `quantumphotovault.com` and connects Cloudflare: [OWNER-TASKS](OWNER-TASKS.md) 1–2.
+- **Not live yet.** The owner bought `quantumlock.app` on 2026-12-06. The site goes live once it's deployed on Cloudflare: [OWNER-TASKS](OWNER-TASKS.md) 2.
 - **The engine is ready but off.** It starts when the `CLAUDE_CODE_OAUTH_TOKEN` secret is added: OWNER-TASKS 7.
 
 ## Checklist (BRIEF §7 order)
 
 ### 1. Foundation
 - [x] Research: competitors, keywords, SEO/GEO, tools, stack, conversion. See [reports/](reports/) and [STRATEGY.md](STRATEGY.md).
-- [x] Domain chosen: quantumphotovault.com. Not registered as of 2026-12-05; the owner buys it.
+- [x] Domain: quantumlock.app, bought by the owner on 2026-12-06 ([DECISIONS D1](DECISIONS.md)).
 - [x] Astro 7 + MDX static site with Cloudflare Workers config, security headers and the `/tools/*` CSP.
 - [x] Design system:
   - violet→cyan brand;
@@ -95,7 +95,7 @@ The living checklist and log. **New session? Read this file first**, then `CLAUD
 
 ## Next up
 
-1. **Owner:** OWNER-TASKS 1–7. Domain, Cloudflare, Search Console, Bing and the engine token make the site live and start the daily loop.
+1. **Owner:** OWNER-TASKS 2–7. Domain, Cloudflare, Search Console, Bing and the engine token make the site live and start the daily loop.
 2. **Claude:** the iPhone Privacy Checkup tool.
 3. **After launch:**
    - Verify the Smart App Banner and campaign tokens on a real iPhone.
@@ -120,3 +120,5 @@ The living checklist and log. **New session? Read this file first**, then `CLAUD
     - the hero threads start after load and pause off screen;
     - Lighthouse does a warm-up run first.
   - All five key pages now score 100 in every Lighthouse category.
+- **2026-12-06.**
+  - Moved the site from quantumphotovault.com to `quantumlock.app`, which the owner bought: config, support@ address, SEO lint, engine and docs. Alternatives checked are in DECISIONS D1.

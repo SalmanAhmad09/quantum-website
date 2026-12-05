@@ -123,7 +123,7 @@ Every day the engine finds the most valuable missing or weak page, researches it
 | Item | Choice | Monthly |
 |---|---|---|
 | Hosting, builds, DNS, email forwarding | Cloudflare free plan | $0 |
-| Domain | quantumphotovault.com, at cost via Cloudflare | about $1 |
+| Domain | quantumlock.app, at cost via Cloudflare | about $1.20 |
 | Daily engine | Claude subscription the owner already has; GitHub Actions free minutes | $0 extra |
 | Analytics | Umami Cloud Hobby (free) or Plausible ($9) | $0–9 |
 | Keyword volumes (optional, later) | DataForSEO pay-as-you-go, $50 minimum deposit | $5–15 |

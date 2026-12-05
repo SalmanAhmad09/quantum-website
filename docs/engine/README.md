@@ -35,7 +35,7 @@ Until the secret exists, the daily run skips itself without failing.
 | What | Where it goes | Name |
 |---|---|---|
 | Search Console service-account key (JSON) | Secret | `GSC_SERVICE_ACCOUNT_JSON` |
-| Search Console property | Variable | `GSC_PROPERTY`, e.g. `sc-domain:quantumphotovault.com` |
+| Search Console property | Variable | `GSC_PROPERTY`, e.g. `sc-domain:quantumlock.app` |
 | Bing Webmaster Tools API key | Secret | `BING_WEBMASTER_API_KEY` |
 
 ## Settings (repository variables, all optional)

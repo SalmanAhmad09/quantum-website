@@ -17,7 +17,7 @@ export const GET: APIRoute = async (context) => {
   return rss({
     title: `${SITE.name}: iPhone privacy guides and explainers`,
     description: 'Step-by-step iPhone privacy guides, plain-English encryption explainers and fair photo vault comparisons, from the makers of Quantum.',
-    site: context.site ?? 'https://quantumphotovault.com',
+    site: context.site ?? 'https://quantumlock.app',
     items,
     customData: '<language>en-us</language>',
   });

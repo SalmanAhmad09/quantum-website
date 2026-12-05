@@ -4,15 +4,20 @@ Settled choices and the reasons for them, so later sessions don't re-argue them.
 
 ---
 
-### D1. Domain: quantumphotovault.com (2026-12-05)
+### D1. Domain: quantumlock.app (2026-12-06)
 
-- **Decision:** Brand plus category words. It matches the support address the site already uses.
+- **Decision:** `quantumlock.app`. The owner bought it at Cloudflare on 2026-12-06. It replaces the first choice, quantumphotovault.com (2026-12-05), which was never bought.
 - **Why:**
-  - It stays clear of "quantum" computing and crypto collisions better than `quantum.app`-style names.
-  - It reads well spoken aloud in TikTok explainers.
-  - The .com registry had no record of it on 2026-12-05, so it was available.
-- **Owner action:** buy it ([OWNER-TASKS](OWNER-TASKS.md)).
-- **If it's gone:** change `site` in `astro.config.mjs` and `SITE.email` in `src/config/site.ts`, then search the repo for the old domain.
+  - The owner wanted at most two words and a name that's easy to remember.
+  - "Quantum" comes first, so search results, AI assistants and the App Store listing line up. "Lock" says what the app does; ".app" says what it is.
+  - Keywords in a domain give no ranking boost (Google), so memorability and brand match decided it.
+  - It's discreet: it doesn't say "secret photos" in someone's browser history.
+- **Alternatives checked on 2026-12-06** with the registries and the Wayback Machine:
+  - Taken: every strong two-word .com (quantumvault, quantumphotos, photovault, secretvault, hidephotos, calcvault), quantumvault.app (someone's "Launching Soon" page), and qvault.com, .app and .ca.
+  - Rejected: quantumvault.us and .ca. Google treats .us and .ca as aimed at one country, both have eligibility rules, and .us bans WHOIS privacy. hidepics.com is free but used to host adult content and gambling spam.
+- **Trade-off:** someone else has owned quantumlock.com since 2009; it shows a blank page. Say "dot app" clearly in videos.
+- **HTTPS only.** Every .app domain is on browsers' HSTS preload list, so the site only works over HTTPS. Cloudflare handles this.
+- **If it ever changes:** change `SITE_URL` in `astro.config.mjs` and `SITE.email` in `src/config/site.ts`, then search the repo for the old domain.
 
 ### D2. Stack: Astro static site on Cloudflare Workers static assets (2026-12-05)
 

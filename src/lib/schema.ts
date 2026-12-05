@@ -4,7 +4,7 @@
  */
 import { APP, SITE } from '../config/site';
 
-const site = (import.meta.env.SITE ?? 'https://quantumphotovault.com').replace(/\/$/, '');
+const site = (import.meta.env.SITE ?? 'https://quantumlock.app').replace(/\/$/, '');
 export const abs = (path: string) => (path.startsWith('http') ? path : `${site}${path.startsWith('/') ? '' : '/'}${path}`);
 
 /** HTML answer → plain text for JSON-LD. */

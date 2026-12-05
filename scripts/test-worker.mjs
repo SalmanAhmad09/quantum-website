@@ -6,7 +6,7 @@
 import assert from 'node:assert/strict';
 import worker, { coarseIp } from '../worker/index.js';
 
-const SITE = 'https://quantumphotovault.com';
+const SITE = 'https://quantumlock.app';
 const calls = [];
 globalThis.fetch = async (url, init = {}) => {
   calls.push({ url: String(url), init });

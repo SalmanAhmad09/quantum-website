@@ -3,7 +3,7 @@ import { defineConfig } from 'astro/config';
 import mdx from '@astrojs/mdx';
 
 // The production domain. Change it here (and in src/config/site.ts) if the domain changes.
-export const SITE_URL = 'https://quantumphotovault.com';
+export const SITE_URL = 'https://quantumlock.app';
 
 export default defineConfig({
   site: SITE_URL,
