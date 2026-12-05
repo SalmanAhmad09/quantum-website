@@ -19,7 +19,6 @@
   Cache-Control: public, max-age=604800
 
 # Free tools: the browser may only talk to this site, so a visitor's photos and text cannot be sent anywhere.
-# If analytics is switched on without a first-party proxy, add the provider's domain to script-src and
-# connect-src here (see docs/DECISIONS.md).
+# Analytics loads and reports through this site's own /a/ proxy (worker/index.js), so it needs no exception here.
 /tools/*
   Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; media-src 'self' blob:; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests

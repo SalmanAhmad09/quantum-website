@@ -77,8 +77,10 @@ const isCurrent = (href: string) => (href === '/' ? path === '/' : path.startsWi
   @media (min-width: 720px) { .actions { margin-left: 0; } }
   .menu-btn { display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; color: inherit; }
   .menu-btn:hover { background: color-mix(in srgb, currentColor 9%, transparent); }
-  @media (max-width: 719px) { .header-cta { padding-inline: 0.9em; } }
-  @media (max-width: 380px) { .header-cta { display: none; } }
+  /* .header-cta is GetAppButton's root, so it needs :global() to be reached from this component's styles. */
+  @media (max-width: 719px) { .actions :global(.header-cta) { padding-inline: 0.9em; } .bar { gap: 1rem; } }
+  /* Under 360px (iPhone SE with Display Zoom, small Androids) the sticky bar and Smart App Banner carry the ask. */
+  @media (max-width: 359px) { .actions :global(.header-cta) { display: none; } }
 
   .mobile-nav { inset: 0; width: 100%; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0 var(--gutter) 2rem; border: 0; background: var(--bg); color: var(--ink); overflow-y: auto; }
   .mobile-nav:popover-open { display: flex; flex-direction: column; animation: sheet-in 320ms var(--ease-out); }

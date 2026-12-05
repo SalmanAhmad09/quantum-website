@@ -1,6 +1,9 @@
 /**
- * Privacy-friendly, cookieless analytics. Off until a provider is chosen (see docs/DECISIONS.md).
- * The site always calls window.qtrack(event, props); this file decides where events go.
+ * Privacy-friendly, cookieless analytics. Off until the owner picks a provider (docs/OWNER-TASKS.md §8).
+ *
+ * Visitors' browsers never contact the provider. The script loads from /a/ and events go to /a/, where a
+ * small Worker (worker/index.js) passes them on with the IP address cut down to its network
+ * (docs/DECISIONS.md D8). The site always calls window.qtrack(event, props); this file picks the provider.
  *
  * Events the site sends:
  *   appstore_click  {placement, page_type, path}   every App Store link (the conversion we optimise)
@@ -9,14 +12,10 @@
  *   qr_view                                          the desktop QR code was shown
  */
 export const ANALYTICS = {
-  /** '' (off) | 'plausible' | 'umami' */
+  /** '' (off) | 'umami' (Umami Cloud, free Hobby plan) | 'plausible' ($9/month) */
   provider: '' as '' | 'plausible' | 'umami',
+  /** Umami: the Website ID from the Umami dashboard. */
+  umamiWebsiteId: '',
   /** Plausible: the site's domain as registered in Plausible. */
   plausibleDomain: 'quantumphotovault.com',
-  plausibleSrc: 'https://plausible.io/js/script.outbound-links.tagged-events.js',
-  /** Umami Cloud: the website ID from the Umami dashboard. */
-  umamiWebsiteId: '',
-  umamiSrc: 'https://cloud.umami.is/script.js',
-  /** Cloudflare Web Analytics beacon token (page views only; can run alongside the above). */
-  cloudflareToken: '',
 } as const;

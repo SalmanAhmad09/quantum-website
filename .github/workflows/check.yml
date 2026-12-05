@@ -33,5 +33,8 @@ jobs:
       - name: Type check
         run: npm run check
 
+      - name: Analytics proxy tests
+        run: npm run test:worker
+
       - name: Content guard, build and SEO lint
         run: npm run verify

@@ -1,0 +1,46 @@
+# Lighthouse (mobile) for the key pages of a fresh build: performance, accessibility, best practices, SEO.
+# Weekly and on demand. Scores go to the run summary; full reports to the "lighthouse" artifact.
+# Informational: it flags pages below target but doesn't fail.
+name: Lighthouse
+
+on:
+  schedule:
+    - cron: '41 6 * * 1' # Mondays, 06:41 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  lighthouse:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .node-version
+          cache: npm
+
+      - run: npm ci --no-audit --no-fund
+
+      - run: npm run build
+
+      - name: Serve the build
+        run: |
+          npx astro preview --host 127.0.0.1 --port 4321 > "$RUNNER_TEMP/preview.log" 2>&1 &
+          for i in $(seq 1 30); do curl -sf http://127.0.0.1:4321/ > /dev/null && exit 0; sleep 1; done
+          cat "$RUNNER_TEMP/preview.log"; exit 1
+
+      - name: Run Lighthouse
+        run: node scripts/lighthouse.mjs http://127.0.0.1:4321
+
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: lighthouse
+          path: .lighthouse/
+          retention-days: 14

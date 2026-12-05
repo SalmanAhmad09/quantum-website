@@ -56,9 +56,9 @@ const pageType = seo.pageType ?? 'page';
     <link rel="manifest" href="/site.webmanifest" />
     <link rel="alternate" type="application/rss+xml" title="Quantum: guides and explainers" href="/rss.xml" />
     <meta name="format-detection" content="telephone=no" />
-    {ANALYTICS.provider === 'plausible' && <script is:inline defer data-domain={ANALYTICS.plausibleDomain} src={ANALYTICS.plausibleSrc}></script>}
-    {ANALYTICS.provider === 'umami' && ANALYTICS.umamiWebsiteId && <script is:inline defer src={ANALYTICS.umamiSrc} data-website-id={ANALYTICS.umamiWebsiteId}></script>}
-    {ANALYTICS.cloudflareToken && <script is:inline defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token: ANALYTICS.cloudflareToken })}></script>}
+    {/* Analytics loads from this site's own /a/ proxy (worker/index.js), never from the provider's domain. */}
+    {ANALYTICS.provider === 'plausible' && <script is:inline defer data-domain={ANALYTICS.plausibleDomain} data-api="/a/api/event" src="/a/p.js"></script>}
+    {ANALYTICS.provider === 'umami' && ANALYTICS.umamiWebsiteId && <script is:inline defer src="/a/u.js" data-host-url="/a" data-website-id={ANALYTICS.umamiWebsiteId}></script>}
     <slot name="head" />
   </head>
   <body class={bodyClass}>

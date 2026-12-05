@@ -44,7 +44,8 @@ The living checklist and log. **New session? Read this file first**, then `CLAUD
   - sitemap, RSS, `robots.txt` open to all crawlers, `llms.txt`;
   - IndexNow key and workflow;
   - SEO lint.
-- [ ] First-party analytics proxy ([DECISIONS D8](DECISIONS.md)). Then the owner picks Umami or Plausible.
+- [x] First-party analytics proxy (`worker/index.js`, [DECISIONS D8](DECISIONS.md)): visitors' browsers never contact the provider, and the provider gets a shortened IP.
+- [ ] Analytics switched on: the owner picks Umami or Plausible (OWNER-TASKS 8).
 
 ### 2. Money pages
 - [x] Home, with the calculator demo.
@@ -94,18 +95,12 @@ The living checklist and log. **New session? Read this file first**, then `CLAUD
 ## Next up
 
 1. **Owner:** OWNER-TASKS 1–7. Domain, Cloudflare, Search Console, Bing and the engine token make the site live and start the daily loop.
-2. **Claude:** the first-party analytics proxy (D8), so the owner can switch analytics on without third-party requests.
-3. **Claude:** polish pass:
-   - the header menu button at 320 px;
-   - SVG icons instead of emoji in the feature grid;
-   - smaller mobile answer text;
-   - a Lighthouse run on mobile and desktop.
-4. **Claude:** the iPhone Privacy Checkup tool.
-5. **After launch:**
+2. **Claude:** the iPhone Privacy Checkup tool.
+3. **After launch:**
    - Verify the Smart App Banner and campaign tokens on a real iPhone.
    - Run "Notify search engines" with *all*.
    - Watch the first week's indexing.
-6. **Mid-December:** iOS 27.3 refresh. Update `IOS.current`; the engine flags pages to re-check.
+4. **Mid-December:** iOS 27.3 refresh. Update `IOS.current`; the engine flags pages to re-check.
 
 ## Log
 

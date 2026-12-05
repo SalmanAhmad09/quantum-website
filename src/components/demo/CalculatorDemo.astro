@@ -112,6 +112,8 @@ const keys = [
   .vault { position: absolute; inset: 0; opacity: 0; transform: scale(1.06); transition: opacity 520ms var(--ease-out), transform 700ms var(--spring); pointer-events: none; z-index: 2; }
   .vault :global(img) { width: 100%; height: 100%; object-fit: cover; }
   .lock-hit { position: absolute; left: 3.5%; top: 4.6%; width: 11%; height: 5.4%; border-radius: 50%; }
+  /* Sits over the lock icon in the screenshot; the halo makes the tap target at least 44 px on small phones. */
+  .lock-hit::after { content: ''; position: absolute; inset: -7px; border-radius: inherit; }
 
   .calc-demo.is-unlocking .calc { opacity: 0; transform: scale(0.94); filter: blur(2px); }
   .calc-demo.is-unlocking .unlocking { opacity: 1; }

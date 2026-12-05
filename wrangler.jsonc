@@ -1,13 +1,18 @@
-// Cloudflare Workers static-assets deployment. Workers Builds runs `npm run build` and serves ./dist.
-// No Worker script: every page is static. See docs/OWNER-TASKS.md for connecting the GitHub repo.
+// Cloudflare Workers deployment. Workers Builds runs the build command (npm run verify) and then
+// `npx wrangler deploy`, which uploads ./dist as static assets plus the tiny Worker in worker/index.js.
+// Only /a/* (the first-party analytics proxy, docs/DECISIONS.md D8) runs the Worker. Every page and
+// file is served as a static asset. Setup: docs/OWNER-TASKS.md.
 {
   "name": "quantum-website",
+  "main": "worker/index.js",
   "compatibility_date": "2026-12-01",
   "assets": {
     "directory": "./dist",
     // Pages live at /path/ (index.html in a folder); /path is redirected to /path/.
     "html_handling": "auto-trailing-slash",
     // Serve dist/404.html with a 404 status for unknown URLs.
-    "not_found_handling": "404-page"
+    "not_found_handling": "404-page",
+    // The analytics proxy. Nothing else reaches the Worker.
+    "run_worker_first": ["/a/*"]
   }
 }

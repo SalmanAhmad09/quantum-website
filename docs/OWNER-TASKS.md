@@ -120,7 +120,9 @@ The site measures App Store taps (`appstore_click`) by page and placement. That'
   3. Copy its **Website ID** and give it to Claude.
 - **Alternative:** Plausible, $9 a month after a trial. It has a nicer dashboard and automatic outbound-link tracking.
 
-Before analytics goes on, Claude adds a small first-party proxy, so visitors' browsers only ever talk to quantumphotovault.com ([DECISIONS D8](DECISIONS.md)). Also free and worth turning on: **Cloudflare Web Analytics**, which counts page views only. Then update the analytics section of the Privacy page; Claude can draft it.
+Claude then sets the provider in `src/config/analytics.ts`. The script and events go through the site's own `/a/` proxy, so visitors' browsers only ever talk to quantumphotovault.com, and the provider sees a shortened IP address, never the full one ([DECISIONS D8](DECISIONS.md)). The Privacy page updates itself to name the provider.
+
+You don't need Cloudflare Web Analytics: the Cloudflare dashboard already shows traffic without any script.
 
 ## 9. App Store campaign links
 

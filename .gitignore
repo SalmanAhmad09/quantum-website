@@ -36,3 +36,6 @@ __pycache__/
 
 # content engine scratch output (opportunities, PR text, patches)
 .engine/
+
+# Lighthouse reports (scripts/lighthouse.mjs)
+.lighthouse/

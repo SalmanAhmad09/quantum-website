@@ -18,7 +18,7 @@ Settled choices and the reasons for them, so later sessions don't re-argue them.
 
 - **Decision:**
   - Astro 7 with MDX content collections, pure static output.
-  - No Worker script yet (`wrangler.jsonc` serves `./dist`).
+  - Everything is served as static assets from `./dist`. The only Worker code is the analytics proxy, which runs for `/a/*` alone (D8).
   - Workers Builds runs `npm run verify` on every push to `main`.
 - **Why:**
   - Static-asset requests on Workers are free and unlimited, and builds are free up to 3,000 minutes a month.
@@ -86,10 +86,13 @@ Settled choices and the reasons for them, so later sessions don't re-argue them.
 - **Why:**
   - BRIEF §4 bans cookies, ad pixels and third-party scripts that leak IP addresses.
   - The cleanest compliant setup is a cookieless tool served through our own domain.
-- **Next step:**
-  - Add a tiny first-party proxy, e.g. `/a/script.js` and `/a/event`, as a Worker with `run_worker_first` for `/a/*` only, so static assets stay free.
-  - Then `/tools/*` can be measured without loosening the CSP.
-  - Until then, if a provider is switched on directly, tool pages simply go unmeasured. Don't add the provider to the tools' CSP.
+- **The proxy (built 2026-12-05):** `worker/index.js`, tested by `npm run test:worker`.
+  - It serves the provider's script at `/a/u.js` (Umami) or `/a/p.js` (Plausible) and forwards events from `/a/api/send` or `/a/api/event`.
+  - It accepts events only from this site's own origin.
+  - It forwards no cookies, and passes only the visitor's **network**: IPv4 /24, IPv6 /48. That's enough for country and visitor counts, not enough to identify anyone. The Privacy page says so.
+  - `assets.run_worker_first: ["/a/*"]` keeps every other request on free static assets.
+  - So `/tools/*` are measured too, without loosening their CSP.
+- **Rejected:** Cloudflare's Web Analytics beacon. It's a third-party script, and the Cloudflare dashboard already shows traffic without one.
 
 ### D9. Attribution: coarse campaign tokens, matched product pages (2026-12-05)
 

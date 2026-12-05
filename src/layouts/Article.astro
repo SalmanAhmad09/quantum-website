@@ -169,6 +169,11 @@ const pageCpp = d.cpp ?? (d.cta !== 'none' ? CPP_FOR_ANGLE[d.cta] : undefined);
   .answer { padding: 1.3rem 1.4rem; border-radius: var(--r-l); background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow-1); border-left: 4px solid var(--q-violet); }
   .answer-label { font-size: var(--step--2); font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: var(--link); }
   .answer-text { font-size: var(--step-1); line-height: 1.5; margin-top: 0.35rem; font-weight: 520; }
+  /* On phones the answer runs long, so keep it at reading size and let the coloured box do the emphasis. */
+  @media (max-width: 719px) {
+    .answer { padding: 1.05rem 1.1rem; }
+    .answer-text { font-size: 1.04rem; line-height: 1.55; font-weight: 480; }
+  }
   .takeaways { margin: 0.9rem 0 0; padding-left: 1.2rem; display: grid; gap: 0.35rem; color: var(--ink-2); }
 
   .toc-mobile { margin-top: 1.25rem; border: 1px solid var(--line); border-radius: var(--r-m); padding: 0.8rem 1rem; }

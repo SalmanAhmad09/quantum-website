@@ -24,6 +24,8 @@
       "Edit(package.json)",
       "Edit(package-lock.json)",
       "Edit(astro.config.mjs)",
+      "Edit(wrangler.jsonc)",
+      "Edit(worker/**)",
       "Edit(src/content.config.ts)",
       "Bash(curl *)",
       "Bash(wget *)",

@@ -17,6 +17,7 @@
     "assets:import": "node scripts/import-app-assets.mjs",
     "astro": "astro",
     "check:content": "node scripts/check-content.mjs",
+    "test:worker": "node scripts/test-worker.mjs",
     "engine:discover": "node scripts/engine/discover.mjs",
     "engine:suggest": "node scripts/engine/suggest.mjs"
   },

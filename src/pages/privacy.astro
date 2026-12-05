@@ -25,14 +25,14 @@ const jsonLd = graph(organization(), website(), webPage({ path, title: `${title}
       <p class="updated">Last updated {updated}</p>
 
       <h2 id="app">The Quantum app</h2>
-      <p>Quantum has no account, no server, no analytics and no advertising. The photos, videos, documents and notes you put in it are encrypted on your device and stay there. We can’t see, copy, recover or reset them. The app’s full privacy policy, including how purchases through Apple work, is <a href={appPolicy} rel="noopener">here</a>.</p>
+      <p>Quantum has no account, no server, no analytics and no advertising. The photos, videos, documents and notes you put in it are encrypted on your device, and Quantum never uploads them anywhere. We can’t see, copy, recover or reset them. The app’s full privacy policy, including how purchases through Apple work, is <a href={appPolicy} rel="noopener">here</a>.</p>
 
       <h2 id="site">This website</h2>
       <p>This policy covers {SITE.name}’s website. We built it to work without knowing who you are.</p>
       <ul>
         <li><strong>No tracking cookies, no ads, no data sales.</strong> We don’t use advertising or social-media trackers, and we don’t sell or share information about visitors.</li>
         {analyticsName ? (
-          <li><strong>Privacy-friendly analytics.</strong> We use {analyticsName} to count page views and clicks on our App Store buttons, so we know which pages help people. It sets no cookies, doesn’t build a profile of you, and reports only totals, such as how many people read a guide. It records the page you came from, your country and your device type in aggregate.</li>
+          <li><strong>Privacy-friendly analytics.</strong> We use {analyticsName} to count page views and clicks on our App Store buttons, so we know which pages help people. It sets no cookies, doesn’t build a profile of you, and reports only totals, such as how many people read a guide. It records the page you came from, your country and your device type in aggregate. Your browser never contacts {analyticsName} directly: the counts go through this site first, and we shorten your IP address to its network (for example, 203.0.113.0 instead of 203.0.113.57) before passing them on, so {analyticsName} never receives your full address.</li>
         ) : (
           <li><strong>No analytics right now.</strong> The site doesn’t currently measure visits. If we add analytics, it will be a cookieless, privacy-friendly service that reports only totals, and we’ll update this page first.</li>
         )}

@@ -3,6 +3,7 @@ import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import AuroraBg from '../components/ui/AuroraBg.astro';
 import Screen from '../components/ui/Screen.astro';
+import Icon from '../components/ui/Icon.astro';
 import CalculatorDemo from '../components/demo/CalculatorDemo.astro';
 import AppStoreBadge from '../components/cta/AppStoreBadge.astro';
 import QrCode from '../components/cta/QrCode.astro';
@@ -81,7 +82,7 @@ const jsonLd = graph(
 
       <div class="hero-visual">
         <CalculatorDemo />
-        <p class="float f1 glass" aria-hidden="true"><span class="ico">🔒</span> Wrong code? Just a calculator.</p>
+        <p class="float f1 glass" aria-hidden="true"><span class="ico"><Icon name="lock" size={15} strokeWidth={2.2} /></span> Wrong code? Just a calculator.</p>
         <p class="float f2 glass" aria-hidden="true"><b>AES-256</b> · on your iPhone</p>
       </div>
     </div>
@@ -178,25 +179,25 @@ const jsonLd = graph(
         </article>
 
         <article class="tile small reveal">
-          <span class="tile-ico" aria-hidden="true">📷</span>
+          <span class="tile-ico" aria-hidden="true"><Icon name="camera" /></span>
           <h3>Private camera and scanner</h3>
           <p>Take photos and scan documents straight into the vault, not your camera roll.</p>
         </article>
 
         <article class="tile small reveal" style="--d: 60ms">
-          <span class="tile-ico" aria-hidden="true">🎞️</span>
+          <span class="tile-ico" aria-hidden="true"><Icon name="video" /></span>
           <h3>Videos that stay encrypted</h3>
           <p>Videos stream from the encrypted file, decrypted in memory, with scrubbing and speed control.</p>
         </article>
 
         <article class="tile small reveal" style="--d: 120ms">
-          <span class="tile-ico" aria-hidden="true">🔤</span>
+          <span class="tile-ico" aria-hidden="true"><Icon name="eyeoff" /></span>
           <h3>Even the names are hidden</h3>
           <p>File names, folders, thumbnails and notes are encrypted too, not just the pictures.</p>
         </article>
 
         <article class="tile small reveal" style="--d: 180ms">
-          <span class="tile-ico" aria-hidden="true">🙃</span>
+          <span class="tile-ico" aria-hidden="true"><Icon name="flip" /></span>
           <h3>Flip face-down to lock</h3>
           <p>Auto-lock the moment you leave, or turn your iPhone over to lock it instantly.</p>
         </article>
@@ -212,7 +213,7 @@ const jsonLd = graph(
         <article class="tile tile-private reveal" style="--d: 80ms">
           <div class="tile-text">
             <h3>No account. No cloud. No ads.</h3>
-            <p>Nothing to sign up for and nothing sent anywhere. Quantum works offline, and its App Store privacy label says it plainly: <strong>Data Not Collected</strong>.</p>
+            <p>Nothing to sign up for, and Quantum never uploads a thing. It works offline, and its App Store privacy label says it plainly: <strong>Data Not Collected</strong>.</p>
           </div>
           <div class="label-card" aria-hidden="true">
             <span class="label-ico">✓</span>
@@ -332,7 +333,7 @@ const jsonLd = graph(
   .float { position: absolute; z-index: 8; display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.6rem 0.95rem; font-size: 0.86rem; font-weight: 600; white-space: nowrap; border-radius: var(--r-full); animation: bob 7s var(--ease-in-out) infinite alternate; }
   .f1 { top: 14%; left: -32%; }
   .f2 { bottom: 22%; right: -26%; animation-delay: -3s; }
-  .ico { font-size: 0.95em; }
+  .ico { display: inline-flex; color: var(--q-violet); }
   .hero-visual:has(.is-unlocked) .float { opacity: 0; transition: opacity 300ms; }
   @media (max-width: 700px) { .f1 { left: -8%; top: -4%; } .f2 { right: -6%; bottom: 13%; } }
   @keyframes bob { from { transform: translateY(-5px); } to { transform: translateY(6px); } }
@@ -382,7 +383,7 @@ const jsonLd = graph(
   }
   .more { font-weight: 650; text-decoration: none; margin-top: 0.3rem; }
   .more::after { content: " →"; }
-  .tile-ico { font-size: 1.7rem; line-height: 1; }
+  .tile-ico { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 13px; background: var(--q-grad); color: #fff; box-shadow: 0 10px 24px -12px rgb(124 58 237 / 0.7); }
   .label-card { justify-self: center; display: grid; justify-items: center; gap: 0.3rem; text-align: center; padding: 1.5rem 1.3rem; border-radius: var(--r-l); background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow-2); max-width: 15rem; }
   .label-ico { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; color: #fff; background: #0a84ff; font-weight: 800; font-size: 1.3rem; }
   .label-card small { color: var(--ink-3); font-size: var(--step--2); }
