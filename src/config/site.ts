@@ -22,7 +22,7 @@ export const SITE = {
   lang: 'en',
   locale: 'en_US',
   /** Contact address shown on the site. Set up with Cloudflare Email Routing (docs/OWNER-TASKS.md). */
-  email: 'support@quantumphotovault.com',
+  email: 'support@quantumlock.app',
   /** Publisher / developer, used in structured data and the About page. */
   developer: {
     name: 'Salman Ahmad',

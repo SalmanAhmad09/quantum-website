@@ -4,7 +4,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-export const SITE = 'https://quantumphotovault.com';
+export const SITE = 'https://quantumlock.app';
 export const ROOT = process.cwd();
 export const COLLECTIONS = ['guides', 'learn', 'compare'];
 

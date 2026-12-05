@@ -17,5 +17,5 @@ export const ANALYTICS = {
   /** Umami: the Website ID from the Umami dashboard. */
   umamiWebsiteId: '',
   /** Plausible: the site's domain as registered in Plausible. */
-  plausibleDomain: 'quantumphotovault.com',
+  plausibleDomain: 'quantumlock.app',
 } as const;

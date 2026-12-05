@@ -2,7 +2,7 @@
 
 The website for [Secret Photo Vault: Quantum](https://apps.apple.com/app/id6837414279), an encrypted iPhone photo vault that looks like a calculator. It exists to turn Google and AI-search traffic into App Store installs. It does that with guides that solve the reader's problem first, free privacy tools that run in the browser, and fast, honest product pages.
 
-It goes live at **quantumphotovault.com** once the domain is connected ([docs/OWNER-TASKS.md](docs/OWNER-TASKS.md)).
+It goes live at **quantumlock.app** once the domain is connected ([docs/OWNER-TASKS.md](docs/OWNER-TASKS.md)).
 
 ## Run it
 

@@ -78,7 +78,7 @@ export const GET: APIRoute = async ({ props }) => {
     el('div', { display: 'flex', fontSize: titleSize(title), fontWeight: 800, letterSpacing: -2.4, lineHeight: 1.06, maxWidth: 1020, textWrap: 'balance' }, title),
     el('div', { display: 'flex', alignItems: 'center', justifyContent: 'space-between', width: 1056, fontSize: 24, fontWeight: 500, color: 'rgba(255,255,255,0.74)' }, [
       el('div', { display: 'flex' }, footer),
-      el('div', { display: 'flex', fontWeight: 600, color: 'rgba(255,255,255,0.6)' }, 'quantumphotovault.com'),
+      el('div', { display: 'flex', fontWeight: 600, color: 'rgba(255,255,255,0.6)' }, 'quantumlock.app'),
     ]),
     el('div', { display: 'flex', position: 'absolute', left: 0, top: 622, width: 1200, height: 8, backgroundImage: 'linear-gradient(90deg, #8b5cf6, #22d3ee)' }),
   ]);

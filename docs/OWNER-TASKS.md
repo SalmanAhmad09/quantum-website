@@ -4,7 +4,7 @@ These steps need your accounts, money or judgment. Everything else is in the rep
 
 | # | Task | Time | Cost | Status |
 |---|---|---|---|---|
-| 1 | [Buy the domain](#1-buy-the-domain) | 10 min | about $11/year | ☐ |
+| 1 | [Buy the domain](#1-buy-the-domain) | 10 min | about $14/year | ☑ |
 | 2 | [Deploy on Cloudflare](#2-deploy-on-cloudflare) | 15 min | free | ☐ |
 | 3 | [Keep AI crawlers allowed](#3-keep-ai-crawlers-allowed) | 2 min | free | ☐ |
 | 4 | [Forward support@ email](#4-forward-support-email) | 5 min | free | ☐ |
@@ -23,13 +23,7 @@ Then keep up the [routine](#routine). Separately, two [app suggestions](#app-sug
 
 ## 1. Buy the domain
 
-`quantumphotovault.com` was unregistered on 2026-12-05. The site, email address and engine all assume it ([DECISIONS D1](DECISIONS.md)).
-
-1. Create a free account at **dash.cloudflare.com** (you need one for hosting anyway).
-2. Open **Domain Registration › Register Domains**, search `quantumphotovault.com` and buy it. Cloudflare sells at cost: about $11 a year, with WHOIS privacy included.
-3. Turn on **auto-renew**.
-
-If you buy elsewhere (Porkbun is about $11.81), add the domain to Cloudflare and change the nameservers at your registrar to the two Cloudflare gives you. Workers custom domains need Cloudflare DNS.
+**Done on 2026-12-06.** You bought `quantumlock.app` at Cloudflare ([DECISIONS D1](DECISIONS.md)). The site, email address and engine all use it. Make sure **auto-renew** is on under **Domain Registration › Manage Domains**.
 
 ## 2. Deploy on Cloudflare
 
@@ -40,11 +34,17 @@ If you buy elsewhere (Porkbun is about $11.81), add the domain to Cloudflare and
    - **Build command:** `npm run verify` (content guard, build and SEO lint; a broken page fails the build instead of going live)
    - **Deploy command:** `npx wrangler deploy` (the default)
    - **Non-production branch builds:** on, if offered. Every engine pull request then gets a preview link, so you can read the page as visitors will.
-3. After the first deploy, open the Worker's **Settings › Domains & Routes › Add › Custom domain** and add `quantumphotovault.com`.
+3. After the first deploy, open the Worker's **Settings › Domains & Routes › Add › Custom domain** and add `quantumlock.app`.
 4. Send `www` to the main domain:
    1. In **DNS**, add a record: type `AAAA`, name `www`, content `100::`, **Proxied**.
    2. In **Rules**, create a redirect rule from the **"Redirect from WWW to root"** template.
-5. Check that `https://quantumphotovault.com/` loads and that `https://www.quantumphotovault.com/guides/` redirects to `https://quantumphotovault.com/guides/`.
+5. Check that `https://quantumlock.app/` loads and that `https://www.quantumlock.app/guides/` redirects to `https://quantumlock.app/guides/`.
+6. Once it loads, open the app in **App Store Connect** and set the links on its listing:
+   - **Marketing URL:** `https://quantumlock.app/`
+   - **Support URL:** `https://quantumlock.app/support/`
+   - **Privacy Policy URL** (under App Privacy): `https://quantumlock.app/privacy/`
+
+   The App Store then links back to the site, which helps people and search engines tie the two together.
 
 ## 3. Keep AI crawlers allowed
 
@@ -54,12 +54,12 @@ Being readable by ChatGPT, Claude, Perplexity, Copilot and Google's AI is part o
 2. Make sure **Managed robots.txt** is **off**.
 3. Leave **Bot Fight Mode** off.
 4. In **AI Crawl Control**, confirm that no crawler is set to block or charge.
-5. Open `https://quantumphotovault.com/robots.txt`. It should start with `# Quantum: everyone may read this site`.
+5. Open `https://quantumlock.app/robots.txt`. It should start with `# Quantum: everyone may read this site`.
 
 ## 4. Forward support@ email
 
 1. Open your domain's **Email › Email Routing** and choose **Get started**.
-2. Create the custom address `support@quantumphotovault.com` and set its destination to your personal inbox.
+2. Create the custom address `support@quantumlock.app` and set its destination to your personal inbox.
 3. Confirm the verification email. Cloudflare adds the DNS records itself.
 
 Replies go out from your personal address unless you also set up "Send mail as" in your mail app.
@@ -68,11 +68,11 @@ Replies go out from your personal address unless you also set up "Send mail as" 
 
 **The property**
 
-1. Open **search.google.com/search-console › Add property › Domain** and enter `quantumphotovault.com`.
+1. Open **search.google.com/search-console › Add property › Domain** and enter `quantumlock.app`.
 2. Copy the TXT record it shows.
 3. In Cloudflare **DNS**, add the record: type `TXT`, name `@`.
 4. Back in Search Console, choose **Verify**.
-5. In **Sitemaps**, submit `https://quantumphotovault.com/sitemap.xml`.
+5. In **Sitemaps**, submit `https://quantumlock.app/sitemap.xml`.
 6. Use **URL Inspection** on the home page, `/features/calculator-vault/` and `/guides/hide-photos-on-iphone/`, and choose **Request indexing** for each.
 
 **Read access for the engine.** The engine uses this to find searches the site shows up for but doesn't answer yet. Use a personal Google account. School and work accounts often block key creation.
@@ -84,7 +84,7 @@ Replies go out from your personal address unless you also set up "Send mail as" 
 5. In Search Console, open **Settings › Users and permissions › Add user**. Paste the service account's email (it ends in `iam.gserviceaccount.com`) and choose **Restricted**.
 6. On GitHub, open the repository's **Settings › Secrets and variables › Actions**:
    1. On the **Secrets** tab, choose **New repository secret**. Name it `GSC_SERVICE_ACCOUNT_JSON` and paste the whole file.
-   2. On the **Variables** tab, choose **New repository variable**. Name it `GSC_PROPERTY` with the value `sc-domain:quantumphotovault.com`.
+   2. On the **Variables** tab, choose **New repository variable**. Name it `GSC_PROPERTY` with the value `sc-domain:quantumlock.app`.
 7. Delete the downloaded key file.
 
 ## 6. Bing Webmaster Tools and IndexNow
@@ -92,7 +92,7 @@ Replies go out from your personal address unless you also set up "Send mail as" 
 Bing feeds Microsoft Copilot and is ChatGPT's best-known search partner, so this is the cheapest AI-search work there is.
 
 1. Open **bing.com/webmasters** and sign in. Choose **Import from Google Search Console**; it's the fastest way, so do step 5 first.
-2. In **Sitemaps**, submit `https://quantumphotovault.com/sitemap.xml`.
+2. In **Sitemaps**, submit `https://quantumlock.app/sitemap.xml`.
 3. Open **Settings (gear) › API access › API key** and choose **Generate**. Add the key as the repository secret `BING_WEBMASTER_API_KEY`.
 4. On GitHub, open **Actions › Notify search engines › Run workflow**. Tick **Submit every URL in the sitemap** and run it. You only do this once, at launch; after that every published change is submitted on its own.
 
@@ -116,11 +116,11 @@ The site measures App Store taps (`appstore_click`) by page and placement. That'
 
 - **Recommended:** Umami Cloud's free Hobby plan (100,000 events a month).
   1. Sign up at **umami.is**.
-  2. Add the website `quantumphotovault.com`.
+  2. Add the website `quantumlock.app`.
   3. Copy its **Website ID** and give it to Claude.
 - **Alternative:** Plausible, $9 a month after a trial. It has a nicer dashboard and automatic outbound-link tracking.
 
-Claude then sets the provider in `src/config/analytics.ts`. The script and events go through the site's own `/a/` proxy, so visitors' browsers only ever talk to quantumphotovault.com, and the provider sees a shortened IP address, never the full one ([DECISIONS D8](DECISIONS.md)). The Privacy page updates itself to name the provider.
+Claude then sets the provider in `src/config/analytics.ts`. The script and events go through the site's own `/a/` proxy, so visitors' browsers only ever talk to quantumlock.app, and the provider sees a shortened IP address, never the full one ([DECISIONS D8](DECISIONS.md)). The Privacy page updates itself to name the provider.
 
 You don't need Cloudflare Web Analytics: the Cloudflare dashboard already shows traffic without any script.
 

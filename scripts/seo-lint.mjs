@@ -10,7 +10,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-const SITE = 'https://quantumphotovault.com';
+const SITE = 'https://quantumlock.app';
 const DIST = path.resolve(process.argv[2] ?? 'dist');
 const BANNED = /\b(unbreakable|unhackable|military[- ]grade|quantum[- ]proof|100% secure|hack-?proof)\b/gi;
 const INTERNAL_NAME = /qvault/i;
@@ -96,7 +96,7 @@ for (const file of htmlFiles) {
     if (!resolvePath(href)) err(name, `broken internal link: ${href}`);
     else if (!href.split(/[?#]/)[0].endsWith('/') && !path.extname(href.split(/[?#]/)[0])) warn(name, `internal link without trailing slash: ${href}`);
   }
-  for (const m of html.matchAll(/\shref="(https:\/\/quantumphotovault\.com[^"]*)"/g)) {
+  for (const m of html.matchAll(/\shref="(https:\/\/quantumlock\.app[^"]*)"/g)) {
     if (!resolvePath(decode(m[1]).slice(SITE.length) || '/')) err(name, `broken absolute link to this site: ${m[1]}`);
   }
 

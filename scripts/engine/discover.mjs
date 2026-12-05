@@ -5,7 +5,7 @@
  * engine reads before it picks today's job (see .claude/skills/content-engine/SKILL.md).
  *
  * Every source is optional; a missing credential just skips that source:
- *   Google Search Console  GSC_SERVICE_ACCOUNT_JSON (service-account key JSON) + GSC_PROPERTY (e.g. sc-domain:quantumphotovault.com)
+ *   Google Search Console  GSC_SERVICE_ACCOUNT_JSON (service-account key JSON) + GSC_PROPERTY (e.g. sc-domain:quantumlock.app)
  *   Bing Webmaster Tools   BING_WEBMASTER_API_KEY
  *   Google autocomplete    on by default for a rotating handful of docs/engine/seeds.txt; ENGINE_SUGGEST=off skips it
  * Other settings: ENGINE_NEW_PER_WEEK (default 4), ENGINE_OPEN_PRS (set by the workflow), ENGINE_SUGGEST_SEEDS (default 8).
