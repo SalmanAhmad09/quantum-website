@@ -5,7 +5,7 @@ These steps need your accounts, money or judgment. Everything else is in the rep
 | # | Task | Time | Cost | Status |
 |---|---|---|---|---|
 | 1 | [Buy the domain](#1-buy-the-domain) | 10 min | about $14/year | ☑ |
-| 2 | [Deploy on Cloudflare](#2-deploy-on-cloudflare) | 15 min | free | ☐ |
+| 2 | [Deploy on Cloudflare](#2-deploy-on-cloudflare) | 15 min | free | ☑ |
 | 3 | [Keep AI crawlers allowed](#3-keep-ai-crawlers-allowed) | 2 min | free | ☐ |
 | 4 | [Forward support@ email](#4-forward-support-email) | 5 min | free | ☐ |
 | 5 | [Google Search Console](#5-google-search-console) | 20 min | free | ☐ |
@@ -26,6 +26,8 @@ Then keep up the [routine](#routine). Separately, two [app suggestions](#app-sug
 **Done on 2026-12-06.** You bought `quantumlock.app` at Cloudflare ([DECISIONS D1](DECISIONS.md)). The site, email address and engine all use it. Make sure **auto-renew** is on under **Domain Registration › Manage Domains**.
 
 ## 2. Deploy on Cloudflare
+
+**Done on 2026-12-06.** The site is live at https://quantumlock.app/, and `www` redirects to it. Only sub-step 8, the App Store listing links, is left.
 
 GitHub deploys the site: the [Deploy workflow](../.github/workflows/deploy.yml) checks, builds and uploads it to Cloudflare on every change to `main`. Cloudflare's own GitHub app isn't used, because its connect step loops ([DECISIONS D2](DECISIONS.md)).
 
