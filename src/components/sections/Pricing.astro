@@ -3,14 +3,16 @@
 import GetAppButton from '../cta/GetAppButton.astro';
 import { APP } from '../../config/site';
 
-interface Props { type?: string }
-const { type = 'page' } = Astro.props;
+/** `level`: the plan names' heading level. 3 under a section heading (home page), 2 right under the page's H1. */
+interface Props { type?: string; level?: 2 | 3 }
+const { type = 'page', level = 3 } = Astro.props;
+const H = level === 2 ? 'h2' : 'h3';
 const p = APP.price;
 ---
 
 <div class="pricing" data-hide-sticky>
   <article class="plan">
-    <h3>Monthly</h3>
+    <H class="plan-name">Monthly</H>
     <p class="price"><span class="amt">{p.monthlyLabel}</span><span class="per">/ month</span></p>
     <p class="lead">Starts with a {p.trialDays}-day free trial.</p>
     <ul>
@@ -22,7 +24,7 @@ const p = APP.price;
   </article>
   <article class="plan best edge">
     <p class="tag">Best value</p>
-    <h3>Lifetime</h3>
+    <H class="plan-name">Lifetime</H>
     <p class="price"><span class="amt">{p.lifetimeLabel}</span><span class="per">once</span></p>
     <p class="lead">Pay once. Yours for good.</p>
     <ul>
@@ -40,7 +42,7 @@ const p = APP.price;
   .plan { position: relative; display: flex; flex-direction: column; gap: 0.35rem; padding: clamp(1.5rem, 1.2rem + 1.5vw, 2.25rem); border-radius: var(--r-xl); background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow-2); }
   .plan.best { background: linear-gradient(170deg, color-mix(in srgb, var(--q-violet) 9%, var(--surface)), var(--surface) 60%); border-color: transparent; }
   .tag { position: absolute; top: 1.1rem; right: 1.1rem; font-size: var(--step--2); font-weight: 750; letter-spacing: 0.06em; text-transform: uppercase; padding: 0.35em 0.75em; border-radius: var(--r-full); color: #fff; background: var(--q-grad); }
-  h3 { font-size: var(--step-1); }
+  .plan-name { font-size: var(--step-1); letter-spacing: -0.012em; line-height: 1.25; }
   .price { display: flex; align-items: baseline; gap: 0.4rem; margin-top: 0.4rem; }
   .amt { font-family: var(--font-display); font-size: clamp(2.4rem, 2rem + 1.6vw, 3.1rem); font-weight: 780; letter-spacing: -0.04em; line-height: 1; }
   .per { color: var(--ink-3); font-weight: 600; }
