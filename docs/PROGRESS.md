@@ -95,7 +95,7 @@ The living checklist and log. **New session? Read this file first**, then `CLAUD
 
 ## Next up
 
-1. **Owner:** the App Store listing links (OWNER-TASKS 2, sub-step 8), then OWNER-TASKS 3–7. Domain, Cloudflare, Search Console, Bing and the engine token make the site live and start the daily loop.
+1. **Owner:** OWNER-TASKS 3–7. The App Store listing links are set on the next app version, which goes out with the owner's next code changes. Domain, Cloudflare, Search Console, Bing and the engine token make the site live and start the daily loop.
 2. **Claude:** the iPhone Privacy Checkup tool.
 3. **After launch:**
    - Verify the Smart App Banner and campaign tokens on a real iPhone.

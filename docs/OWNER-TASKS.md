@@ -27,7 +27,7 @@ Then keep up the [routine](#routine). Separately, two [app suggestions](#app-sug
 
 ## 2. Deploy on Cloudflare
 
-**Done on 2026-12-06.** The site is live at https://quantumlock.app/, and `www` redirects to it. Only sub-step 8, the App Store listing links, is left.
+**Done on 2026-12-06.** The site is live at https://quantumlock.app/, and `www` redirects to it. The App Store listing links (sub-step 8) are set on the next app version and go live when you submit it; Support and Marketing URLs can only change with a new version.
 
 GitHub deploys the site: the [Deploy workflow](../.github/workflows/deploy.yml) checks, builds and uploads it to Cloudflare on every change to `main`. Cloudflare's own GitHub app isn't used, because its connect step loops ([DECISIONS D2](DECISIONS.md)).
 
