@@ -8,7 +8,7 @@ These steps need your accounts, money or judgment. Everything else is in the rep
 | 2 | [Deploy on Cloudflare](#2-deploy-on-cloudflare) | 15 min | free | ☑ |
 | 3 | [Keep AI crawlers allowed](#3-keep-ai-crawlers-allowed) | 2 min | free | ☑ |
 | 4 | [Forward support@ email](#4-forward-support-email) | 5 min | free | ☑ |
-| 5 | [Google Search Console](#5-google-search-console) | 20 min | free | ☐ |
+| 5 | [Google Search Console](#5-google-search-console) | 20 min | free | ☑ |
 | 6 | [Bing Webmaster Tools and IndexNow](#6-bing-webmaster-tools-and-indexnow) | 10 min | free | ☐ |
 | 7 | [Turn on the content engine](#7-turn-on-the-content-engine) | 5 min | your Claude plan | ☐ |
 | 8 | [Choose analytics](#8-choose-analytics) | 10 min | free (Umami) or $9/mo (Plausible) | ☐ |
@@ -80,18 +80,20 @@ Replies go out from your personal address unless you also set up "Send mail as" 
 
 ## 5. Google Search Console
 
+**Done on 2026-12-06.** The `quantumlock.app` Domain property is verified by a TXT record in Cloudflare DNS, the sitemap is submitted, and indexing was requested for the three pages below. The engine's service account (`engine` in the Google Cloud project `quantum-engine`, on a personal Google account) has Restricted access, and the `GSC_SERVICE_ACCOUNT_JSON` secret and `GSC_PROPERTY` variable are set. Search data starts appearing two to three days after verification; the first engine run (step 7) shows whether discovery reads it.
+
 **The property**
 
 1. Open **search.google.com/search-console › Add property › Domain** and enter `quantumlock.app`.
 2. Copy the TXT record it shows.
 3. In Cloudflare **DNS**, add the record: type `TXT`, name `@`.
 4. Back in Search Console, choose **Verify**.
-5. In **Sitemaps**, submit `https://quantumlock.app/sitemap.xml`.
+5. In **Sitemaps**, submit the full address, `https://quantumlock.app/sitemap.xml`. A Domain property rejects a bare `sitemap.xml`.
 6. Use **URL Inspection** on the home page, `/features/calculator-vault/` and `/guides/hide-photos-on-iphone/`, and choose **Request indexing** for each.
 
 **Read access for the engine.** The engine uses this to find searches the site shows up for but doesn't answer yet. Use a personal Google account. School and work accounts often block key creation.
 
-1. Open **console.cloud.google.com** and create a project, e.g. `quantum-seo`.
+1. Open **console.cloud.google.com** and create a project, e.g. `quantum-engine`. If it doesn't appear in the project picker, check the notifications bell, or create it from **Manage resources**.
 2. In **APIs & Services › Library**, enable **Google Search Console API**.
 3. In **IAM & Admin › Service Accounts**, choose **Create service account**. Name it `engine`, skip the roles and choose **Done**.
 4. Open the account, then **Keys › Add key › Create new key › JSON**. A file downloads.
@@ -106,7 +108,7 @@ Replies go out from your personal address unless you also set up "Send mail as" 
 Bing feeds Microsoft Copilot and is ChatGPT's best-known search partner, so this is the cheapest AI-search work there is.
 
 1. Open **bing.com/webmasters** and sign in. Choose **Import from Google Search Console**; it's the fastest way, so do step 5 first.
-2. In **Sitemaps**, submit `https://quantumlock.app/sitemap.xml`.
+2. In **Sitemaps**, submit the full address, `https://quantumlock.app/sitemap.xml`. A Domain property rejects a bare `sitemap.xml`.
 3. Open **Settings (gear) › API access › API key** and choose **Generate**. Add the key as the repository secret `BING_WEBMASTER_API_KEY`.
 4. On GitHub, open **Actions › Notify search engines › Run workflow**. Tick **Submit every URL in the sitemap** and run it. You only do this once, at launch; after that every published change is submitted on its own.
 
