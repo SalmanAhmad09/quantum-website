@@ -77,6 +77,22 @@ Source: Apple Support, "About Stolen Device Protection for iPhone" (published De
 - **Security Delay:** an hour's wait, then a second Face ID or Touch ID check, before changing the Apple Account password or the passcode, adding or removing Face ID or Touch ID, turning off Stolen Device Protection, and more.
 - **Always:** Stolen Device Protection › Require Security Delay › Always applies the delay, and the Face ID or Touch ID requirement, even in familiar locations.
 
+### Locked apps with Stolen Device Protection
+
+Sources, checked 2026-12-06:
+- Apple Support, "Use locked apps with Stolen Device Protection" (published June 11, 2026), https://support.apple.com/en-us/125690;
+- Apple Support, "About Stolen Device Protection for iPhone" (published December 1, 2026), https://support.apple.com/en-us/120340.
+
+- With Stolen Device Protection on, opening a locked app needs Face ID or Touch ID, with no passcode fallback, when the iPhone is away from familiar locations such as home and work. Apple's example: locking Mail keeps a thief who knows the passcode from reading two-factor codes.
+- With **Always** chosen under Require Security Delay, "actions that require biometric authentication always require Face ID or Touch ID (with no passcode alternative)", familiar locations included. "Open a locked app" is on that list.
+- Neither page mentions the Photos Hidden album. Don't claim the Hidden album's own unlock prompt changes under Stolen Device Protection.
+
+### The Hidden album has no separate passcode
+
+Source: Apple Support, "Hide photos on your iPhone, iPad, Mac, or Apple Vision Pro with the Hidden album" (published March 16, 2026), https://support.apple.com/en-us/104987, checked 2026-12-06.
+
+- iPhone and iPad: "use Face ID or Touch ID to unlock your Hidden album" (locked by default in iOS 16, iPadOS 16.1 and later). Mac: Touch ID or the login password. Vision Pro: Optic ID or the passcode. No page offers a password of the album's own.
+
 ### Lock Screen notification previews
 
 Source: iPhone User Guide, "Change notification settings on iPhone", https://support.apple.com/guide/iphone/change-notification-settings-iph7c3d96bab/ios.
