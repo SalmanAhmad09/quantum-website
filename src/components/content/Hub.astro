@@ -2,6 +2,7 @@
 /** Index page for a content collection (/guides/, /learn/, /compare/). */
 import Base from '../../layouts/Base.astro';
 import Breadcrumbs from './Breadcrumbs.astro';
+import FinalCta from '../sections/FinalCta.astro';
 import { KINDS, entries, urlOf, formatDate, type Kind } from '../../lib/content';
 import { graph, organization, website, webPage, breadcrumbs } from '../../lib/schema';
 
@@ -20,7 +21,7 @@ const crumbs = [{ name: 'Home', path: '/' }, { name: meta.name, path }];
 const jsonLd = graph(organization(), website(), webPage({ path, title: h.title, description: meta.blurb, type: 'CollectionPage' }), breadcrumbs(crumbs));
 ---
 
-<Base title={h.title} description={meta.blurb} pageType={meta.pageType} jsonLd={jsonLd}>
+<Base title={h.title} description={meta.blurb} pageType={meta.pageType} overHero jsonLd={jsonLd}>
   <header class="hub-head page-wash">
     <div class="container">
       <Breadcrumbs items={crumbs} />
@@ -47,13 +48,15 @@ const jsonLd = graph(organization(), website(), webPage({ path, title: h.title, 
       )}
     </div>
   </section>
+
+  <FinalCta type={meta.pageType} />
 </Base>
 
 <style>
-  .hub-head { padding: clamp(2rem, 1.5rem + 3vw, 4rem) 0 clamp(1.5rem, 1rem + 2vw, 2.5rem); border-bottom: 1px solid var(--line); }
-  h1 { font-size: var(--step-5); letter-spacing: -0.04em; line-height: 1.02; margin-top: 1rem; max-width: 18ch; }
+  .hub-head { padding: calc(var(--header-h) + clamp(1.75rem, 1.25rem + 2.5vw, 3.5rem)) 0 clamp(0.5rem, 0.25rem + 1vw, 1.25rem); }
+  h1 { font-size: clamp(2.4rem, 1.5rem + 3.8vw, 4.6rem); font-weight: 790; letter-spacing: -0.045em; line-height: 1; margin-top: 1rem; max-width: 18ch; }
   .lede { font-size: var(--step-1); color: var(--ink-2); margin-top: 1rem; max-width: 38rem; }
-  .hub-grid { list-style: none; padding: 0; display: grid; gap: 1.1rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); }
+  .hub-grid { list-style: none; padding: 0; display: grid; gap: 1.1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); }
   .hub-card { height: 100%; display: flex; flex-direction: column; gap: 0.55rem; }
   .hub-card h2 { font-size: var(--step-1); letter-spacing: -0.015em; line-height: 1.25; }
   .hub-card p { color: var(--ink-2); font-size: var(--step--1); flex: 1; }

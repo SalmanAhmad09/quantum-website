@@ -1,10 +1,12 @@
 ---
 /**
  * Hero for product and company pages: a light colour wash, breadcrumbs, H1 (slot "title"), lede, an App Store
- * call to action with the price stated up front, and an optional app capture or custom visual (slot "visual").
+ * call to action with the price stated up front, and an optional visual: App Store art (store), an app
+ * capture (shot) or anything else (slot "visual").
  */
 import AuroraBg from '../ui/AuroraBg.astro';
 import Screen from '../ui/Screen.astro';
+import StoreShot, { type StoreArt } from '../ui/StoreShot.astro';
 import Breadcrumbs from '../content/Breadcrumbs.astro';
 import AppStoreBadge from '../cta/AppStoreBadge.astro';
 import QrCode from '../cta/QrCode.astro';
@@ -20,16 +22,21 @@ interface Props {
   /** App capture shown beside the copy. */
   shot?: string;
   shotAlt?: string;
+  /** App Store art shown beside the copy instead (cut below its own headline). */
+  store?: StoreArt;
+  storeAlt?: string;
   /** Show the App Store badge and price line (off for legal and support pages). */
   cta?: boolean;
+  /** Centred copy with no visual, for a page whose first section is the point (pricing). */
+  center?: boolean;
   palette?: 'night' | 'prism' | 'ocean' | 'sunset' | 'mint' | 'lilac' | 'sun' | '';
 }
-const { crumbs, eyebrow, lede, type = 'feature', cpp, shot, shotAlt = '', cta = true, palette = '' } = Astro.props;
-const hasVisual = Boolean(shot) || Astro.slots.has('visual');
+const { crumbs, eyebrow, lede, type = 'feature', cpp, shot, shotAlt = '', store, storeAlt = '', cta = true, palette = '', center = false } = Astro.props;
+const hasVisual = Boolean(shot || store) || Astro.slots.has('visual');
 const P = APP.price;
 ---
 
-<section class:list={['page-hero', 'aurora', palette, { 'has-visual': hasVisual }]} data-hide-sticky>
+<section class:list={['page-hero', 'aurora', palette, { 'has-visual': hasVisual, centered: center }]} data-hide-sticky>
   <AuroraBg threads={false} ribbons={hasVisual} />
   <div class="container wide grid">
     <div class="copy">
@@ -47,8 +54,8 @@ const P = APP.price;
       {cta && <QrCode type={type} class="hero-qr" />}
     </div>
     {hasVisual && (
-      <div class="visual reveal-scale">
-        {shot ? <Screen name={shot} alt={shotAlt} priority glow sizes="(min-width: 960px) 300px, 64vw" /> : <slot name="visual" />}
+      <div class:list={['visual', 'reveal-scale', { 'is-store': store }]}>
+        {store ? <StoreShot name={store} alt={storeAlt} priority sizes="(min-width: 960px) 340px, 72vw" /> : shot ? <Screen name={shot} alt={shotAlt} priority glow sizes="(min-width: 960px) 300px, 64vw" /> : <slot name="visual" />}
       </div>
     )}
   </div>
@@ -75,4 +82,9 @@ const P = APP.price;
   .meta { font-size: var(--step--1); color: var(--ink-2); max-width: 22rem; }
   .copy :global(.hero-qr) { margin-top: 1.4rem; }
   .visual { justify-self: center; width: min(64vw, 300px); }
+  .visual.is-store { width: min(76vw, 350px); }
+  .centered { padding-bottom: clamp(1rem, 0.5rem + 1.5vw, 2rem); text-align: center; }
+  .centered .copy { display: grid; justify-items: center; }
+  .centered .crumb-wrap :global(.crumbs ol) { justify-content: center; }
+  .centered h1, .centered .lede { margin-inline: auto; }
 </style>

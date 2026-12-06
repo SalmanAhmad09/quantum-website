@@ -47,8 +47,9 @@ const jsonLd = graph(
 const pageCpp = d.cpp ?? (d.cta !== 'none' ? CPP_FOR_ANGLE[d.cta] : undefined);
 ---
 
-<Base title={d.seoTitle ?? d.title} description={d.description} type="article" published={d.published} modified={d.updated} section={meta.name} pageType={meta.pageType} cpp={pageCpp} jsonLd={jsonLd}>
+<Base title={d.seoTitle ?? d.title} description={d.description} type="article" published={d.published} modified={d.updated} section={meta.name} pageType={meta.pageType} cpp={pageCpp} jsonLd={jsonLd} overHero>
   <article class="article">
+    <div class="read-progress" aria-hidden="true"></div>
     <header class="a-head page-wash">
       <div class="container a-head-grid">
         <div class="a-head-copy">
@@ -154,7 +155,13 @@ const pageCpp = d.cpp ?? (d.cta !== 'none' ? CPP_FOR_ANGLE[d.cta] : undefined);
 </Base>
 
 <style>
-  .a-head { padding: clamp(1.5rem, 1rem + 2vw, 2.75rem) 0 clamp(1.5rem, 1rem + 2vw, 2.5rem); border-bottom: 1px solid var(--line); }
+  /* Reading progress: a thin colour line under the header that fills as you read (scroll-linked, where supported). */
+  .read-progress { display: none; }
+  @supports (animation-timeline: scroll()) {
+    .read-progress { display: block; position: fixed; inset: var(--header-h) 0 auto; height: 3px; z-index: 49; pointer-events: none; transform-origin: 0 50%; transform: scaleX(0); background: linear-gradient(90deg, #7a3bff, #e22aa8 30%, #ff6a3d 52%, #ffc95c 66%, #22d3ee 84%, #3b5bff); animation: read-progress linear both; animation-timeline: scroll(root); }
+    @keyframes read-progress { to { transform: scaleX(1); } }
+  }
+  .a-head { padding: calc(var(--header-h) + clamp(1.25rem, 0.9rem + 1.8vw, 2.5rem)) 0 clamp(1.25rem, 1rem + 1.5vw, 2.25rem); }
   .a-head-grid { display: grid; gap: 2rem; align-items: center; max-width: calc(68rem + var(--gutter) * 2); }
   @media (min-width: 720px) { .a-head-grid:has(.a-shot) { grid-template-columns: 1fr 200px; } }
   .a-shot { width: 200px; transform: rotate(3deg); }
@@ -189,7 +196,7 @@ const pageCpp = d.cpp ?? (d.cta !== 'none' ? CPP_FOR_ANGLE[d.cta] : undefined);
 
   /* Long-form typography */
   .prose { margin-top: 2rem; font-size: 1.075rem; line-height: 1.72; }
-  .prose :global(h2) { font-size: var(--step-3); letter-spacing: -0.028em; line-height: 1.15; margin: 2.75rem 0 0.9rem; scroll-margin-top: calc(var(--header-h) + 1rem); }
+  .prose :global(h2) { font-size: clamp(1.5rem, 1.3rem + 0.9vw, 1.95rem); letter-spacing: -0.024em; line-height: 1.15; margin: 2.75rem 0 0.9rem; scroll-margin-top: calc(var(--header-h) + 1rem); }
   .prose :global(h3) { font-size: var(--step-1); letter-spacing: -0.015em; margin: 2rem 0 0.6rem; scroll-margin-top: calc(var(--header-h) + 1rem); }
   .prose :global(p), .prose :global(ul), .prose :global(ol) { margin: 0 0 1.1rem; }
   .prose :global(ul), .prose :global(ol) { padding-left: 1.3rem; }

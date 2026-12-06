@@ -3,6 +3,7 @@ import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/sections/PageHero.astro';
 import Steps from '../../components/content/Steps.astro';
 import Path from '../../components/content/Path.astro';
+import Screen from '../../components/ui/Screen.astro';
 import Callout from '../../components/content/Callout.astro';
 import Faq from '../../components/sections/Faq.astro';
 import FinalCta from '../../components/sections/FinalCta.astro';
@@ -15,6 +16,8 @@ const description = 'From the second wrong passcode in a row, Quantum can log ea
 const crumbs = [{ name: 'Home', path: '/' }, { name: 'Features', path: '/features/' }, { name: 'Break-in alerts', path }];
 const P = APP.price;
 
+/** Text-safe colours (4.5:1 or better on white), cool to hot as the guessing goes on. */
+const heat = ['#0e7490', '#2563eb', '#4f46e5', '#7c3aed', '#a21caf', '#be185d', '#c2410c'];
 const ladder = [
   { n: '1st', what: 'Counted, but not logged, so your own typo doesn’t fill the log.' },
   { n: '2nd', what: 'Logged with its date, time and attempt number, plus a photo if Take a photo is on. Every wrong attempt after this is logged the same way.' },
@@ -36,13 +39,14 @@ const faqs = [
 const jsonLd = graph(organization(), website(), mobileApp(), webPage({ path, title, description }), breadcrumbs(crumbs), faq(faqs, path));
 ---
 
-<Base title={title} description={description} pageType="feature" cpp="breakins" overHero themeColor="#120b2e" jsonLd={jsonLd}>
-  <PageHero crumbs={crumbs} eyebrow="Break-in alerts" cpp="breakins" palette="ocean" shot="breakins" shotAlt="Quantum's Break-in alerts screen with Take a photo switched on and three logged attempts, each with a snapshot, the date and time, and the attempt number" lede="Turn on break-in alerts and, from the second wrong passcode in a row, Quantum logs each attempt with its time and a front-camera photo of whoever is holding your phone.">
+<Base title={title} description={description} pageType="feature" cpp="breakins" overHero jsonLd={jsonLd}>
+  <PageHero crumbs={crumbs} eyebrow="Break-in alerts" cpp="breakins" palette="ocean" store="03-break-in-photos" storeAlt="Quantum's Break-in alerts screen with Take a photo switched on and three logged attempts, beside a snapshot of the person who tried, stamped 2:14 AM, 3rd wrong try" lede="Turn on break-in alerts and, from the second wrong passcode in a row, Quantum logs each attempt with its time and a front-camera photo of whoever is holding your phone.">
     <Fragment slot="title">See who tried <span class="tint on-color">to get in</span>.</Fragment>
   </PageHero>
 
   <section class="section" aria-labelledby="on-h">
-    <div class="container prose-width">
+    <div class="container wide split">
+      <div class="copy-col">
       <p class="eyebrow"><span class="dot"></span>Turn it on</p>
       <h2 id="on-h" class="h-mid">Set up break-in photos</h2>
       <Steps>
@@ -54,6 +58,10 @@ const jsonLd = graph(organization(), website(), mobileApp(), webPage({ path, tit
         </ol>
       </Steps>
       <p class="muted">Failed attempts are logged even with Take a photo off. The switch only decides whether there’s a picture.</p>
+      </div>
+      <div class="shot-col reveal-scale">
+        <Screen name="settings" alt="Quantum’s Settings screen. Under Protection: Decoy vault, Break-in alerts and Disguise" sizes="(min-width: 900px) 280px, 62vw" />
+      </div>
     </div>
   </section>
 
@@ -66,7 +74,7 @@ const jsonLd = graph(organization(), website(), mobileApp(), webPage({ path, tit
       </header>
       <ol class="ladder">
         {ladder.map((r, i) => (
-          <li class="reveal" style={`--d:${i * 60}ms`}>
+          <li class:list={['reveal', { last: i === ladder.length - 1 }]} style={`--d:${i * 60}ms; --c:${heat[i]}`}>
             <span class="rung">{r.n}</span>
             <p>{r.what}</p>
           </li>
@@ -112,15 +120,19 @@ const jsonLd = graph(organization(), website(), mobileApp(), webPage({ path, tit
     </div>
   </section>
 
-  <FinalCta type="feature" cpp="breakins" heading="Caught in the act." />
+  <FinalCta type="feature" cpp="breakins" heading="Caught in the act." tint="Seen only by you." />
 </Base>
 
 <style>
   .h-mid { font-size: var(--step-3); margin-top: 0.8rem; }
-  .ladder { list-style: none; padding: 0; max-width: 46rem; margin: 0 auto; display: grid; gap: 0.7rem; }
-  .ladder li { display: grid; grid-template-columns: 8.5rem 1fr; gap: 1rem; align-items: start; padding: 1rem 1.2rem; border-radius: var(--r-m); background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow-1); }
-  @media (max-width: 560px) { .ladder li { grid-template-columns: 1fr; gap: 0.35rem; } }
-  .rung { font-weight: 800; font-size: var(--step--1); letter-spacing: 0.02em; background: var(--q-grad); -webkit-background-clip: text; background-clip: text; color: transparent; text-transform: uppercase; padding-top: 0.15rem; }
+  .ladder { position: relative; list-style: none; padding: 0; max-width: 44rem; margin: 0 auto; display: grid; }
+  .ladder::before { content: ""; position: absolute; left: 11px; top: 1.7rem; bottom: 2.2rem; width: 2px; border-radius: 2px; background: linear-gradient(#0e7490, #4f46e5 35%, #a21caf 70%, #c2410c); opacity: 0.45; }
+  .ladder li { position: relative; display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); gap: 0.3rem 1.25rem; padding: 0.95rem 1rem 0.95rem 2.75rem; }
+  .ladder li::before { content: ""; position: absolute; left: 4px; top: 1.28rem; width: 16px; height: 16px; border-radius: 50%; background: #fff; border: 3.5px solid var(--c); box-shadow: 0 4px 12px -4px var(--c); }
+  .ladder li.last { margin-top: 0.5rem; border-radius: var(--r-m); background: color-mix(in srgb, #ff6a3d 8%, var(--surface)); border: 1px solid color-mix(in srgb, #ff6a3d 30%, var(--line)); }
+  .ladder li.last::before { left: 3px; }
+  @media (max-width: 560px) { .ladder li { grid-template-columns: 1fr; } }
+  .rung { font-weight: 800; font-size: var(--step--1); letter-spacing: 0.03em; text-transform: uppercase; color: var(--c); padding-top: 0.15rem; }
   .ladder p { color: var(--ink-2); }
   .erase-note { max-width: 46rem; margin: 0 auto; }
   .ladder-note { text-align: center; color: var(--ink-2); max-width: 40rem; margin: 1.6rem auto 0; font-size: var(--step--1); }

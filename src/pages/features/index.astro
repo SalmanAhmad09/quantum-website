@@ -1,7 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/sections/PageHero.astro';
-import Screen from '../../components/ui/Screen.astro';
+import StoreShot, { type StoreArt } from '../../components/ui/StoreShot.astro';
 import Icon, { type IconName } from '../../components/ui/Icon.astro';
 import Faq from '../../components/sections/Faq.astro';
 import FinalCta from '../../components/sections/FinalCta.astro';
@@ -15,9 +15,10 @@ const crumbs = [{ name: 'Home', path: '/' }, { name: 'Features', path }];
 const P = APP.price;
 
 type Item = { icon: IconName; t: string; d: string; href?: string; more?: string };
-const groups: { id: string; h: string; tint: string; p: string; items: Item[] }[] = [
+const groups: { id: string; h: string; tint: string; p: string; art: StoreArt; artAlt: string; items: Item[] }[] = [
   {
     id: 'hide', h: 'Hide that it', tint: 'exists', p: 'Nothing on your Home Screen has to say “vault”.',
+    art: '06-covers', artAlt: 'Quantum’s covers: a working unit converter in front of the notebook and weather covers, above their four matching Home Screen icons',
     items: [
       { icon: 'calculator', t: 'A working calculator cover', d: 'Quantum opens as a calculator that really calculates. Type your passcode and press = to open the vault.', href: '/features/calculator-vault/', more: 'See the calculator' },
       { icon: 'note', t: 'Or a notebook, weather or unit converter', d: 'Each cover is a small working app. Type your passcode in its search box to get in.', href: '/features/calculator-vault/#covers', more: 'See all four covers' },
@@ -26,6 +27,7 @@ const groups: { id: string; h: string; tint: string; p: string; items: Item[] }[
   },
   {
     id: 'protect', h: 'Ready for', tint: 'nosy people', p: 'For the moment someone picks up your phone, or asks you to open it.',
+    art: '03-break-in-photos', artAlt: 'Quantum’s Break-in alerts log beside a snapshot of the person who tried, stamped 2:14 AM, 3rd wrong try',
     items: [
       { icon: 'layers', t: 'A decoy vault', d: 'A second passcode opens a separate, harmless vault. Your real one stays out of sight, and the vault file never shows how many vaults it holds.', href: '/features/decoy-vault/', more: 'How the decoy works' },
       { icon: 'camera', t: 'Break-in photos', d: 'Turn it on and, from the second wrong passcode in a row, Quantum logs each attempt with its time and a front-camera photo.', href: '/features/break-in-alerts/', more: 'About break-in alerts' },
@@ -36,6 +38,7 @@ const groups: { id: string; h: string; tint: string; p: string; items: Item[] }[
   },
   {
     id: 'encrypt', h: 'Encrypted on', tint: 'your iPhone', p: 'Your files are sealed before they’re saved, and nothing is ever uploaded.',
+    art: '01-photo-vault', artAlt: 'A Quantum vault of folders, photos, videos and documents, labelled Sealed. 5 locks deep., with 10 to the power 77 possible keys',
     items: [
       { icon: 'key', t: 'A key for every file', d: 'Each photo, video, document and note is encrypted with AES-256-GCM under a key made for that file alone.', href: '/security/', more: 'The security design' },
       { icon: 'eyeoff', t: 'Names and thumbnails too', d: 'File names, folders, thumbnails and notes are encrypted as well, not just the pictures.' },
@@ -45,6 +48,7 @@ const groups: { id: string; h: string; tint: string; p: string; items: Item[] }[
   },
   {
     id: 'everyday', h: 'Easy to', tint: 'live with', p: 'A vault you’ll actually use, not just a locked drawer.',
+    art: '07-photos-videos-documents', artAlt: 'A Quantum folder of travel photos and a video, with an ID card, a bank card and a note of Wi-Fi and door codes kept beside them',
     items: [
       { icon: 'camera', t: 'Private camera', d: 'Take photos and videos straight into the vault, so they never land in your camera roll.' },
       { icon: 'scan', t: 'Document scanner', d: 'Scan passports, cards and paperwork directly into an encrypted folder.' },
@@ -66,8 +70,8 @@ const faqs = [
 const jsonLd = graph(organization(), website(), mobileApp(), webPage({ path, title, description }), breadcrumbs(crumbs), faq(faqs, path));
 ---
 
-<Base title={title} description={description} pageType="feature" overHero themeColor="#120b2e" jsonLd={jsonLd}>
-  <PageHero crumbs={crumbs} eyebrow="Features" lede="Quantum hides your private photos, videos, documents and notes behind a working calculator, encrypts every file on your iPhone, and shows you who tried to get in." shot="settings" shotAlt="Quantum's settings: vault colours and theme, then Lock (change passcode, auto-lock, flip face-down to lock) and Protection (decoy vault, break-in alerts, disguise)">
+<Base title={title} description={description} pageType="feature" overHero jsonLd={jsonLd}>
+  <PageHero crumbs={crumbs} eyebrow="Features" store="02-calculator-disguise" storeAlt="Quantum disguised as a calculator showing 2,486, with a Your passcode label and a large equals key" lede="Quantum hides your private photos, videos, documents and notes behind a working calculator, encrypts every file on your iPhone, and shows you who tried to get in." shot="settings" shotAlt="Quantum's settings: vault colours and theme, then Lock (change passcode, auto-lock, flip face-down to lock) and Protection (decoy vault, break-in alerts, disguise)">
     <Fragment slot="title">Everything it does, <span class="tint on-color">and why</span>.</Fragment>
   </PageHero>
 
@@ -77,12 +81,15 @@ const jsonLd = graph(organization(), website(), mobileApp(), webPage({ path, tit
 
   {groups.map((g, gi) => (
     <section class:list={['section', { alt: gi % 2 === 1 }]} id={g.id} aria-labelledby={`${g.id}-h`}>
-      <div class="container wide">
-        <header class="section-head">
+      <div class:list={['container', 'wide', 'group', { flip: gi % 2 === 1 }]}>
+        <header class="section-head group-head">
           <h2 id={`${g.id}-h`}>{g.h} <span class="tint">{g.tint}</span>.</h2>
           <p>{g.p}</p>
         </header>
-        <ul class="grid-cards">
+        <div class="group-art reveal-scale">
+          <StoreShot name={g.art} alt={g.artAlt} sizes="(min-width: 1000px) 320px, (min-width: 640px) 280px, 60vw" />
+        </div>
+        <ul class="group-cards">
           {g.items.map((it, i) => (
             <li class="reveal" style={`--d:${Math.min(i, 5) * 60}ms`}>
               <article class="card">
@@ -99,15 +106,15 @@ const jsonLd = graph(organization(), website(), mobileApp(), webPage({ path, tit
   ))}
 
   <section class="section" id="export" aria-labelledby="export-h">
-    <div class="container wide split">
+    <div class="container wide split flip">
       <div class="copy-col">
         <p class="eyebrow"><span class="dot"></span>Never locked in</p>
         <h2 id="export-h">Your originals come back out, <span class="tint">any time</span>.</h2>
         <p>Export everything, or just what you pick, to Files, Photos or any app that accepts files. What comes out is exactly what went in. It’s also how you move to a new iPhone, and the purchase screen keeps an “Export my files” link even if you stop paying.</p>
         <a class="btn btn-quiet" href="/guides/move-photo-vault-to-new-iphone/">How to move to a new iPhone</a>
       </div>
-      <div class="shot-col reveal-scale">
-        <Screen name="export-done" alt="Quantum's Never locked in screen: export everything, or only the photos, videos or files you pick, to Files, Photos or Share" sizes="(min-width: 900px) 280px, 62vw" />
+      <div class="art-col reveal-scale">
+        <StoreShot name="08-export-anytime" alt="Quantum’s Export screen, ready to export everything, photos, documents and notes, labelled No account, No cloud and No ads" sizes="(min-width: 900px) 320px, 64vw" />
       </div>
     </div>
   </section>
@@ -141,6 +148,34 @@ const jsonLd = graph(organization(), website(), mobileApp(), webPage({ path, tit
   .jump { display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: center; margin-top: 1.5rem; }
   .jump a { padding: 0.45em 1em; border-radius: var(--r-full); background: var(--surface); border: 1px solid var(--line); font-weight: 620; font-size: var(--step--1); text-decoration: none; color: var(--ink-2); }
   .jump a:hover { color: var(--ink); border-color: var(--line-strong); }
+  /* Each group: its App Store art beside a two-column grid of cards (stacked under the heading on smaller screens). */
+  .group { display: grid; gap: clamp(1.75rem, 1rem + 2vw, 2.5rem); }
+  .group-head { margin-bottom: 0; }
+  .group-art { justify-self: center; width: min(60vw, 280px); }
+  .group-cards { list-style: none; padding: 0; display: grid; gap: 1rem; }
+  .group-cards > li > :global(.card) { height: 100%; }
+  @media (min-width: 640px) {
+    .group-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    /* An odd last card spans the row and lays out sideways, so no row is left half-empty. */
+    .group-cards > li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+    .group-cards > li:last-child:nth-child(odd) > :global(.card) { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 1.1rem; align-content: start; }
+    .group-cards > li:last-child:nth-child(odd) :global(.card-ico) { grid-row: span 3; margin-bottom: 0; }
+  }
+  @media (min-width: 1000px) {
+    .group { grid-template-columns: minmax(0, 320px) minmax(0, 1fr); grid-template-areas: "art head" "art cards"; column-gap: clamp(3rem, 1rem + 4vw, 5.5rem); row-gap: 2.2rem; align-items: start; }
+    .group.flip { grid-template-columns: minmax(0, 1fr) minmax(0, 320px); grid-template-areas: "head art" "cards art"; }
+    .group-head { grid-area: head; }
+    .group-art { grid-area: art; width: 100%; position: sticky; top: calc(var(--header-h) + 2rem); }
+    .group-cards { grid-area: cards; }
+  }
+  /* Phones: compact cards, icon beside the text. */
+  @media (max-width: 639px) {
+    .group-cards :global(.card) { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 0.95rem; align-content: start; padding: 1.15rem 1.15rem 1.2rem; }
+    .group-cards :global(.card-ico) { grid-row: span 3; width: 40px; height: 40px; border-radius: 12px; margin-bottom: 0; }
+    .group-cards :global(.card-ico svg) { width: 20px; height: 20px; }
+    .group-cards :global(.card p) { margin-top: 0.3rem; }
+  }
+  .art-col { justify-self: center; width: min(64vw, 320px); }
   .faq-wrap { max-width: 50rem; }
   .faq-title { font-size: var(--step-3); margin-bottom: 1.5rem; }
 </style>

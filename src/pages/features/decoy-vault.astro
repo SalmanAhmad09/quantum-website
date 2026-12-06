@@ -4,6 +4,7 @@ import PageHero from '../../components/sections/PageHero.astro';
 import Screen from '../../components/ui/Screen.astro';
 import Steps from '../../components/content/Steps.astro';
 import Path from '../../components/content/Path.astro';
+import KeySlots from '../../components/ui/KeySlots.astro';
 import Faq from '../../components/sections/Faq.astro';
 import FinalCta from '../../components/sections/FinalCta.astro';
 import { APP } from '../../config/site';
@@ -26,8 +27,8 @@ const faqs = [
 const jsonLd = graph(organization(), website(), mobileApp(), webPage({ path, title, description }), breadcrumbs(crumbs), faq(faqs, path));
 ---
 
-<Base title={title} description={description} pageType="feature" cpp="decoy" overHero themeColor="#120b2e" jsonLd={jsonLd}>
-  <PageHero crumbs={crumbs} eyebrow="Decoy vault" cpp="decoy" palette="sunset" shot="decoy" shotAlt="A decoy vault holding recipes, a workout plan and ordinary photos" lede="If someone pushes you to open your vault, type your decoy passcode instead. They see a believable vault you’ve filled with ordinary things. Your real one stays out of sight.">
+<Base title={title} description={description} pageType="feature" cpp="decoy" overHero jsonLd={jsonLd}>
+  <PageHero crumbs={crumbs} eyebrow="Decoy vault" cpp="decoy" palette="sunset" store="04-decoy-vault" storeAlt="Two vaults side by side: your real one, opened with the passcode 2486, and a decoy of ordinary notes and photos, opened with 9753" lede="If someone pushes you to open your vault, type your decoy passcode instead. They see a believable vault you’ve filled with ordinary things. Your real one stays out of sight.">
     <Fragment slot="title">One app. <span class="tint on-color">Two passcodes.</span></Fragment>
   </PageHero>
 
@@ -59,9 +60,7 @@ const jsonLd = graph(organization(), website(), mobileApp(), webPage({ path, tit
         <h2 id="slots-h">Eight slots, <span class="tint">always</span>.</h2>
         <p>A decoy only helps if nothing gives it away. So Quantum’s vault file never changes shape.</p>
       </header>
-      <div class="slots reveal" aria-hidden="true">
-        {Array.from({ length: 8 }, () => <span class="slot"><i></i></span>)}
-      </div>
+      <div class="slots-wrap reveal"><KeySlots /></div>
       <ul class="grid-cards">
         <li class="reveal"><article class="card"><h3>Every slot looks alike</h3><p>The file always holds eight key slots. Slots with no vault in them are filled with random data and a throwaway key, so they look just like slots in use.</p></article></li>
         <li class="reveal" style="--d:60ms"><article class="card"><h3>Same size on disk</h3><p>Each vault’s index is padded to fixed 16 KB steps, so a small decoy looks no different from an empty slot.</p></article></li>
@@ -103,17 +102,11 @@ const jsonLd = graph(organization(), website(), mobileApp(), webPage({ path, tit
     </div>
   </section>
 
-  <FinalCta type="feature" cpp="decoy" heading="Show them a vault." />
+  <FinalCta type="feature" cpp="decoy" heading="Show them a vault." tint="Not the real one." />
 </Base>
 
 <style>
-  .slots { display: grid; grid-template-columns: repeat(8, 1fr); gap: clamp(0.35rem, 0.2rem + 0.6vw, 0.75rem); max-width: 40rem; margin: 0 auto 2.5rem; }
-  .slot { aspect-ratio: 3 / 4; border-radius: 12px; background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow-1); display: grid; place-items: center; position: relative; overflow: hidden; }
-  .slot i { width: 46%; aspect-ratio: 1; border-radius: 50%; background: repeating-conic-gradient(from 20deg, var(--line-strong) 0 12deg, transparent 12deg 30deg); opacity: 0.9; }
-  .slot::after { content: ""; position: absolute; inset: 0; background: linear-gradient(115deg, transparent 30%, rgb(255 255 255 / 0.5) 48%, transparent 62%); transform: translateX(-120%); animation: shimmer 5.5s var(--ease-in-out) infinite; }
-  .slot:nth-child(2n)::after { animation-delay: 1.1s; } .slot:nth-child(3n)::after { animation-delay: 2.2s; }
-  @keyframes shimmer { 0%, 55% { transform: translateX(-120%); } 85%, 100% { transform: translateX(120%); } }
-  @media (prefers-reduced-motion: reduce) { .slot::after { animation: none; } }
+  .slots-wrap { margin-bottom: 2.5rem; }
   .h-mid { font-size: var(--step-3); }
   .faq-wrap { max-width: 50rem; }
   .faq-title { font-size: var(--step-3); margin-bottom: 1.5rem; }

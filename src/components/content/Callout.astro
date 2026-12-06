@@ -1,22 +1,25 @@
 ---
-/** Tip / note / warning / privacy box for articles. */
-interface Props { type?: 'tip' | 'note' | 'warning' | 'privacy'; title?: string }
+/** Tip / note / warning / privacy box for articles. Line icons from the site's own set, never emoji. */
+import Icon, { type IconName } from '../ui/Icon.astro';
+type Kind = 'tip' | 'note' | 'warning' | 'privacy';
+interface Props { type?: Kind; title?: string }
 const { type = 'note', title } = Astro.props;
-const icons = { tip: '💡', note: 'ℹ️', warning: '⚠️', privacy: '🔒' } as const;
-const labels = { tip: 'Tip', note: 'Note', warning: 'Watch out', privacy: 'Privacy' } as const;
+const icons: Record<Kind, IconName> = { tip: 'bulb', note: 'info', warning: 'warn', privacy: 'lock' };
+const labels: Record<Kind, string> = { tip: 'Tip', note: 'Note', warning: 'Watch out', privacy: 'Privacy' };
 ---
 
 <div class:list={['callout', `callout-${type}`]} role="note">
-  <p class="callout-title"><span aria-hidden="true">{icons[type]}</span> {title ?? labels[type]}</p>
+  <p class="callout-title"><span class="callout-ico"><Icon name={icons[type]} size={17} strokeWidth={2} /></span>{title ?? labels[type]}</p>
   <div class="callout-body"><slot /></div>
 </div>
 
 <style>
-  .callout { margin: 1.75rem 0; padding: 1rem 1.2rem; border-radius: var(--r-m); border: 1px solid var(--line); background: var(--bg-2); }
-  .callout-tip { background: color-mix(in srgb, #14b8a6 9%, var(--surface)); border-color: color-mix(in srgb, #14b8a6 30%, var(--line)); }
-  .callout-warning { background: color-mix(in srgb, #f59e0b 10%, var(--surface)); border-color: color-mix(in srgb, #f59e0b 35%, var(--line)); }
-  .callout-privacy { background: color-mix(in srgb, var(--q-violet) 8%, var(--surface)); border-color: color-mix(in srgb, var(--q-violet) 28%, var(--line)); }
-  .callout-title { font-weight: 720; margin: 0 0 0.35rem !important; }
+  .callout { --ico: linear-gradient(135deg, #3b82f6, #6366f1); margin: 1.75rem 0; padding: 1.05rem 1.2rem 1.1rem; border-radius: var(--r-m); border: 1px solid var(--line); background: var(--bg-2); }
+  .callout-tip { --ico: linear-gradient(135deg, #0d9488, #22d3ee); background: color-mix(in srgb, #14b8a6 8%, var(--surface)); border-color: color-mix(in srgb, #14b8a6 28%, var(--line)); }
+  .callout-warning { --ico: linear-gradient(135deg, #f59e0b, #f97316); background: color-mix(in srgb, #f59e0b 9%, var(--surface)); border-color: color-mix(in srgb, #f59e0b 32%, var(--line)); }
+  .callout-privacy { --ico: var(--q-grad); background: color-mix(in srgb, var(--q-violet) 7%, var(--surface)); border-color: color-mix(in srgb, var(--q-violet) 26%, var(--line)); }
+  .callout-title { display: flex; align-items: center; gap: 0.6rem; font-weight: 720; margin: 0 0 0.45rem !important; }
+  .callout-ico { flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 9px; color: #fff; background: var(--ico); box-shadow: 0 6px 14px -8px rgb(22 19 58 / 0.55); }
   .callout-body :global(> :first-child) { margin-top: 0; }
   .callout-body :global(> :last-child) { margin-bottom: 0; }
 </style>
