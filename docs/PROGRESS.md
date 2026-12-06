@@ -11,7 +11,7 @@ The living checklist and log. **New session? Read this file first**, then `CLAUD
   - The daily engine.
   - `npm run check` and `npm run verify` are clean: 0 type errors, 0 SEO-lint errors or warnings.
   - Lighthouse (mobile, in CI): 100 for performance, accessibility, best practices and SEO on the home, feature, guide, tool and pricing pages.
-- **Not live yet.** The owner bought `quantumlock.app` on 2026-12-06. The site goes live once it's deployed on Cloudflare: [OWNER-TASKS](OWNER-TASKS.md) 2.
+- **Live since 2026-12-06** at https://quantumlock.app/. GitHub Actions deploys every push to `main`, and `www` redirects to the root.
 - **The engine is ready but off.** It starts when the `CLAUDE_CODE_OAUTH_TOKEN` secret is added: OWNER-TASKS 7.
 
 ## Checklist (BRIEF §7 order)
@@ -95,10 +95,9 @@ The living checklist and log. **New session? Read this file first**, then `CLAUD
 
 ## Next up
 
-1. **Owner:** OWNER-TASKS 2–7. Domain, Cloudflare, Search Console, Bing and the engine token make the site live and start the daily loop.
+1. **Owner:** OWNER-TASKS 7. The App Store listing links are set on the next app version, which goes out with the owner's next code changes.
 2. **After launch:**
    - Verify the Smart App Banner and campaign tokens on a real iPhone.
-   - Run "Notify search engines" with *all*.
    - Watch the first week's indexing.
 3. **Mid-December:** iOS 27.3 refresh. Update `IOS.current`; the engine flags pages to re-check. The engine doesn't track tools, so also re-check the privacy checkup's steps in `src/lib/tools/privacy-checkup.ts` against the Apple pages it links, then update `CHECKED_ON` and `CHECKED_DATE`.
 
@@ -126,3 +125,9 @@ The living checklist and log. **New session? Read this file first**, then `CLAUD
   - Tested at 320 px and desktop, in light and dark: answers persist and sync across tabs, the controls work from the keyboard and have full accessible names, there's no console error, and no request leaves the site.
 - **2026-12-06.**
   - Moved the site from quantumphotovault.com to `quantumlock.app`, which the owner bought: config, support@ address, SEO lint, engine and docs. Alternatives checked are in DECISIONS D1.
+  - Cloudflare's GitHub app looped on "Connect GitHub" (a known dashboard bug), so GitHub Actions now deploys instead (`deploy.yml`, DECISIONS D2). Engine auto-merges start it with `gh workflow run`. OWNER-TASKS 2 rewritten: API token and account ID as repository secrets.
+  - **Site live at https://quantumlock.app/.** First deploy from GitHub Actions; custom domain and www → root redirect (301, keeps query strings) set up by the owner. Checked: key pages, robots, sitemap, llms.txt and the `/a/` proxy return 200, unknown paths 404, and the security headers are present.
+  - OWNER-TASKS 3 done: AI crawlers allowed in Cloudflare. robots.txt is the site's own, and GPTBot, OAI-SearchBot, ChatGPT-User, ClaudeBot, Claude-SearchBot, PerplexityBot, Googlebot, bingbot and Applebot user agents all get 200.
+  - OWNER-TASKS 4 done: support@quantumlock.app forwards to the owner (tested); MX and SPF records are live.
+  - OWNER-TASKS 5 done: Search Console Domain property verified (TXT record live), sitemap submitted, indexing requested for the home page, calculator-vault feature and hide-photos guide. Engine service account has Restricted access; `GSC_SERVICE_ACCOUNT_JSON` secret and `GSC_PROPERTY=sc-domain:quantumlock.app` variable set.
+  - OWNER-TASKS 6 done: Bing Webmaster Tools set up by import from Search Console, sitemap submitted, `BING_WEBMASTER_API_KEY` secret set. Ran Notify search engines with every URL: IndexNow accepted 29 URLs (HTTP 202).

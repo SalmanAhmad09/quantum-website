@@ -1,4 +1,4 @@
-// Cloudflare Workers deployment. Workers Builds runs the build command (npm run verify) and then
+// Cloudflare Workers deployment. The Deploy workflow (.github/workflows/deploy.yml) runs npm run verify and then
 // `npx wrangler deploy`, which uploads ./dist as static assets plus the tiny Worker in worker/index.js.
 // Only /a/* (the first-party analytics proxy, docs/DECISIONS.md D8) runs the Worker. Every page and
 // file is served as a static asset. Setup: docs/OWNER-TASKS.md.

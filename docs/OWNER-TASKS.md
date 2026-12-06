@@ -5,11 +5,11 @@ These steps need your accounts, money or judgment. Everything else is in the rep
 | # | Task | Time | Cost | Status |
 |---|---|---|---|---|
 | 1 | [Buy the domain](#1-buy-the-domain) | 10 min | about $14/year | ☑ |
-| 2 | [Deploy on Cloudflare](#2-deploy-on-cloudflare) | 15 min | free | ☐ |
-| 3 | [Keep AI crawlers allowed](#3-keep-ai-crawlers-allowed) | 2 min | free | ☐ |
-| 4 | [Forward support@ email](#4-forward-support-email) | 5 min | free | ☐ |
-| 5 | [Google Search Console](#5-google-search-console) | 20 min | free | ☐ |
-| 6 | [Bing Webmaster Tools and IndexNow](#6-bing-webmaster-tools-and-indexnow) | 10 min | free | ☐ |
+| 2 | [Deploy on Cloudflare](#2-deploy-on-cloudflare) | 15 min | free | ☑ |
+| 3 | [Keep AI crawlers allowed](#3-keep-ai-crawlers-allowed) | 2 min | free | ☑ |
+| 4 | [Forward support@ email](#4-forward-support-email) | 5 min | free | ☑ |
+| 5 | [Google Search Console](#5-google-search-console) | 20 min | free | ☑ |
+| 6 | [Bing Webmaster Tools and IndexNow](#6-bing-webmaster-tools-and-indexnow) | 10 min | free | ☑ |
 | 7 | [Turn on the content engine](#7-turn-on-the-content-engine) | 5 min | your Claude plan | ☐ |
 | 8 | [Choose analytics](#8-choose-analytics) | 10 min | free (Umami) or $9/mo (Plausible) | ☐ |
 | 9 | [App Store campaign links](#9-app-store-campaign-links) | 5 min | free | ☐ |
@@ -27,26 +27,38 @@ Then keep up the [routine](#routine). Separately, two [app suggestions](#app-sug
 
 ## 2. Deploy on Cloudflare
 
-1. Open **Workers & Pages › Create**, choose **Import a repository**, and connect GitHub. Give Cloudflare access to the `quantum-website` repository only.
-2. Use these settings:
-   - **Project name:** `quantum-website` (must match `name` in `wrangler.jsonc`)
-   - **Production branch:** `main`
-   - **Build command:** `npm run verify` (content guard, build and SEO lint; a broken page fails the build instead of going live)
-   - **Deploy command:** `npx wrangler deploy` (the default)
-   - **Non-production branch builds:** on, if offered. Every engine pull request then gets a preview link, so you can read the page as visitors will.
-3. After the first deploy, open the Worker's **Settings › Domains & Routes › Add › Custom domain** and add `quantumlock.app`.
-4. Send `www` to the main domain:
-   1. In **DNS**, add a record: type `AAAA`, name `www`, content `100::`, **Proxied**.
+**Done on 2026-12-06.** The site is live at https://quantumlock.app/, and `www` redirects to it. The App Store listing links (sub-step 8) are set on the next app version and go live when you submit it; Support and Marketing URLs can only change with a new version.
+
+GitHub deploys the site: the [Deploy workflow](../.github/workflows/deploy.yml) checks, builds and uploads it to Cloudflare on every change to `main`. Cloudflare's own GitHub app isn't used, because its connect step loops ([DECISIONS D2](DECISIONS.md)).
+
+1. **Create an API token.** In Cloudflare, open **My Profile › API Tokens › Create Token** and choose **Use template** next to **Edit Cloudflare Workers**.
+   - **Account Resources:** Include › your account.
+   - **Zone Resources:** Include › Specific zone › `quantumlock.app`.
+   - Choose **Continue to summary › Create Token** and copy the token. Cloudflare shows it only once.
+2. **Copy your Account ID.** It's in the right-hand column of your account home page, and under **Workers & Pages**.
+3. **Add both to GitHub.** In the `quantum-website` repository, open **Settings › Secrets and variables › Actions › New repository secret** and add:
+   - `CLOUDFLARE_API_TOKEN`: the token
+   - `CLOUDFLARE_ACCOUNT_ID`: the account ID
+
+   Never paste either into a file or a chat.
+4. **Run the first deploy.** In GitHub, open **Actions › Deploy › Run workflow**. It takes about 3 minutes, and creates the `quantum-website` Worker with a `workers.dev` address you can open.
+5. **Connect the domain.** In Cloudflare, open **Workers & Pages › quantum-website › Settings › Domains & Routes › Add › Custom domain**, enter `quantumlock.app` and choose **Add domain**. Cloudflare sets up the DNS record and certificate itself, which takes a few minutes.
+6. **Send `www` to the main domain:**
+   1. In the domain's **DNS › Records**, add a record: type `AAAA`, name `www`, IPv6 address `100::`, **Proxied**.
    2. In **Rules**, create a redirect rule from the **"Redirect from WWW to root"** template.
-5. Check that `https://quantumlock.app/` loads and that `https://www.quantumlock.app/guides/` redirects to `https://quantumlock.app/guides/`.
-6. Once it loads, open the app in **App Store Connect** and set the links on its listing:
+7. **Check** that `https://quantumlock.app/` loads and that `https://www.quantumlock.app/guides/` redirects to `https://quantumlock.app/guides/`.
+8. Once it loads, open the app in **App Store Connect** and set the links on its listing:
    - **Marketing URL:** `https://quantumlock.app/`
    - **Support URL:** `https://quantumlock.app/support/`
    - **Privacy Policy URL** (under App Privacy): `https://quantumlock.app/privacy/`
 
    The App Store then links back to the site, which helps people and search engines tie the two together.
 
+From then on, every merge to `main` goes live in about 3 minutes. Watch it under **Actions › Deploy**.
+
 ## 3. Keep AI crawlers allowed
+
+**Done on 2026-12-06.** Search, training and agent crawlers are all set to Allow; Bot Preference Sync (managed robots.txt), Bot Fight Mode and AI Labyrinth are off. Keep it that way.
 
 Being readable by ChatGPT, Claude, Perplexity, Copilot and Google's AI is part of the strategy ([DECISIONS D13](DECISIONS.md)). Cloudflare can block these crawlers at the edge, whatever `robots.txt` says. In your domain's dashboard:
 
@@ -58,6 +70,8 @@ Being readable by ChatGPT, Claude, Perplexity, Copilot and Google's AI is part o
 
 ## 4. Forward support@ email
 
+**Done on 2026-12-06,** and tested. The catch-all rule stays disabled. The destination is a school address; switch it to a long-lived personal one before you lose access.
+
 1. Open your domain's **Email › Email Routing** and choose **Get started**.
 2. Create the custom address `support@quantumlock.app` and set its destination to your personal inbox.
 3. Confirm the verification email. Cloudflare adds the DNS records itself.
@@ -66,18 +80,20 @@ Replies go out from your personal address unless you also set up "Send mail as" 
 
 ## 5. Google Search Console
 
+**Done on 2026-12-06.** The `quantumlock.app` Domain property is verified by a TXT record in Cloudflare DNS, the sitemap is submitted, and indexing was requested for the three pages below. The engine's service account (`engine` in the Google Cloud project `quantum-engine`, on a personal Google account) has Restricted access, and the `GSC_SERVICE_ACCOUNT_JSON` secret and `GSC_PROPERTY` variable are set. Search data starts appearing two to three days after verification; the first engine run (step 7) shows whether discovery reads it.
+
 **The property**
 
 1. Open **search.google.com/search-console › Add property › Domain** and enter `quantumlock.app`.
 2. Copy the TXT record it shows.
 3. In Cloudflare **DNS**, add the record: type `TXT`, name `@`.
 4. Back in Search Console, choose **Verify**.
-5. In **Sitemaps**, submit `https://quantumlock.app/sitemap.xml`.
+5. In **Sitemaps**, submit the full address, `https://quantumlock.app/sitemap.xml`. A Domain property rejects a bare `sitemap.xml`.
 6. Use **URL Inspection** on the home page, `/features/calculator-vault/` and `/guides/hide-photos-on-iphone/`, and choose **Request indexing** for each.
 
 **Read access for the engine.** The engine uses this to find searches the site shows up for but doesn't answer yet. Use a personal Google account. School and work accounts often block key creation.
 
-1. Open **console.cloud.google.com** and create a project, e.g. `quantum-seo`.
+1. Open **console.cloud.google.com** and create a project, e.g. `quantum-engine`. If it doesn't appear in the project picker, check the notifications bell, or create it from **Manage resources**.
 2. In **APIs & Services › Library**, enable **Google Search Console API**.
 3. In **IAM & Admin › Service Accounts**, choose **Create service account**. Name it `engine`, skip the roles and choose **Done**.
 4. Open the account, then **Keys › Add key › Create new key › JSON**. A file downloads.
@@ -89,10 +105,12 @@ Replies go out from your personal address unless you also set up "Send mail as" 
 
 ## 6. Bing Webmaster Tools and IndexNow
 
+**Done on 2026-12-06.** The site was imported from Search Console, the sitemap is submitted, the `BING_WEBMASTER_API_KEY` secret is set, and Notify search engines sent all 29 URLs (IndexNow answered HTTP 202).
+
 Bing feeds Microsoft Copilot and is ChatGPT's best-known search partner, so this is the cheapest AI-search work there is.
 
-1. Open **bing.com/webmasters** and sign in. Choose **Import from Google Search Console**; it's the fastest way, so do step 5 first.
-2. In **Sitemaps**, submit `https://quantumlock.app/sitemap.xml`.
+1. Open **bing.com/webmasters** and sign in. Choose **Import from Google Search Console**; it's the fastest way, so do step 5 first. If you're still on the Welcome page afterwards, refresh it.
+2. In **Sitemaps** (in the site's left menu, once the site is added), submit `https://quantumlock.app/sitemap.xml`. The import may bring in no sitemaps if Google hasn't read yours yet.
 3. Open **Settings (gear) › API access › API key** and choose **Generate**. Add the key as the repository secret `BING_WEBMASTER_API_KEY`.
 4. On GitHub, open **Actions › Notify search engines › Run workflow**. Tick **Submit every URL in the sitemap** and run it. You only do this once, at launch; after that every published change is submitted on its own.
 
@@ -173,7 +191,7 @@ Mentions on other sites drive AI recommendations more than anything on our own p
 ## Routine
 
 - **Daily, about 15 minutes.** Review the engine's pull request.
-  - Read it on the preview link.
+  - Read the page in the pull request: **Files changed › ⋯ › View file** shows it as written.
   - Check its fact table.
   - Try any iOS steps on your iPhone.
   - Merge it, or comment and close.

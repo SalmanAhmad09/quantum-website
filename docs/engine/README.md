@@ -14,7 +14,7 @@ Every day at 13:23 UTC a GitHub Actions workflow ([`.github/workflows/content-en
    - It researches the search results and Apple's documentation, then writes the page to [CONTENT-STYLE.md](../CONTENT-STYLE.md) using only facts from [BRIEF.md](../BRIEF.md).
    - It runs `npm run verify` and leaves a hand-off for you: what it did, why, and a fact-check table with sources.
 3. **Checks.** [`scripts/engine/gate.mjs`](../../scripts/engine/gate.mjs) confirms Claude changed only articles and engine notes, then the full build and SEO lint run again.
-4. **Opens a pull request** labelled `content-engine`, with a checklist. **You review and merge it**; Cloudflare deploys the merge, and [`indexnow.yml`](../../.github/workflows/indexnow.yml) tells Bing and other IndexNow engines the page changed.
+4. **Opens a pull request** labelled `content-engine`, with a checklist. **You review and merge it**; the [Deploy workflow](../../.github/workflows/deploy.yml) puts the merge live, and [`indexnow.yml`](../../.github/workflows/indexnow.yml) tells Bing and other IndexNow engines the page changed.
 
 On a day when nothing clears the bar, it opens no pull request and says why in the run summary. That's intended: one strong page beats three thin ones.
 

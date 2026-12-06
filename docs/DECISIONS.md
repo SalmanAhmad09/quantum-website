@@ -24,9 +24,9 @@ Settled choices and the reasons for them, so later sessions don't re-argue them.
 - **Decision:**
   - Astro 7 with MDX content collections, pure static output.
   - Everything is served as static assets from `./dist`. The only Worker code is the analytics proxy, which runs for `/a/*` alone (D8).
-  - Workers Builds runs `npm run verify` on every push to `main`.
+  - GitHub Actions deploys every push to `main` ([`deploy.yml`](../.github/workflows/deploy.yml)): `npm run verify`, then `wrangler deploy` with an API token. Changed on 2026-12-06 from Cloudflare's Workers Builds, whose GitHub connect step looped for the owner; it's a known Cloudflare dashboard bug with no reliable fix. The cost is no automatic preview links for pull requests.
 - **Why:**
-  - Static-asset requests on Workers are free and unlimited, and builds are free up to 3,000 minutes a month.
+  - Static-asset requests on Workers are free and unlimited. A deploy takes about 3 minutes of GitHub Actions time.
   - Cloudflare now points new static sites to Workers rather than Pages.
   - Static HTML is the fastest, safest thing to serve.
   - Vercel Hobby is non-commercial, Netlify's free deploys are too few for daily publishing, and GitHub Pages isn't for business sites.
@@ -180,7 +180,7 @@ Settled choices and the reasons for them, so later sessions don't re-argue them.
 - **Decision:**
   - Private GitHub repository on the owner's account.
   - The **Check** workflow runs the type check and `npm run verify` on every pull request and push.
-  - Workers Builds deploys `main`.
+  - The **Deploy** workflow puts every push to `main` live on Cloudflare (D2), in about 3 minutes of Actions time.
 - **Budget:** GitHub Free gives 2,000 Actions minutes a month for private repos. The engine uses about 20–40 a day, so if minutes run short, run it on weekdays only, or make the repo public. Its content is public on the site anyway, though the engine's prompts and scripts would become visible.
 
 ### D18. Free tools: buyer fit over raw demand (2026-12-05)
