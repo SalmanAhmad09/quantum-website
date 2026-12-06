@@ -1,0 +1,11 @@
+---
+/**
+ * Short display text (headings, titles, questions, intros, card text, table notes) that wraps well on phones: hyphenated words
+ * (break-in, AES-256, ML-KEM-768) and Apple's two-word names (Face ID) never split across lines. They go in
+ * <span class="nowrap"> and keep the plain hyphen, so search engines and copy-paste see the same text.
+ * Plain text only, not HTML; and not for body paragraphs, where a break at a hyphen is normal.
+ */
+interface Props { text: string }
+const parts = Astro.props.text.split(/(\S*\w-\w\S*|\b(?:Face|Touch|Apple) ID\b\S*)/);
+---
+{parts.map((part, i) => (i % 2 ? <span class="nowrap">{part}</span> : part))}

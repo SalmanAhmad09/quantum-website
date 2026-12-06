@@ -70,7 +70,9 @@ const icons = { scan: 'search', timer: 'timer', key: 'key', image: 'image', shie
   .tools-head { padding: calc(var(--header-h) + clamp(1.75rem, 1.25rem + 2.5vw, 3.5rem)) 0 clamp(0.5rem, 0.25rem + 1vw, 1.25rem); }
   h1 { font-size: clamp(2.4rem, 1.5rem + 3.8vw, 4.6rem); font-weight: 790; letter-spacing: -0.045em; line-height: 1; margin-top: 0.8rem; max-width: 16ch; text-wrap: balance; }
   .lede { font-size: var(--step-1); color: var(--ink-2); margin-top: 1rem; max-width: 40rem; }
-  .tools-grid { list-style: none; padding: 0; display: grid; gap: 1.1rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); }
+  .tools-grid { list-style: none; padding: 0; display: grid; gap: 1.1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); container-type: inline-size; }
+  /* Three tools in two columns: the third sits centred under the pair. */
+  @container (577.6px <= width < 875.2px) { .tools-grid > :last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center; width: calc(50% - 0.55rem); } }
   .tool-card { position: relative; height: 100%; display: flex; flex-direction: column; gap: 0.6rem; padding: clamp(1.3rem, 1rem + 1vw, 1.8rem); }
   .tool-ico { width: 52px; height: 52px; border-radius: 15px; display: grid; place-items: center; color: #fff; background: var(--q-grad); box-shadow: 0 10px 24px -10px rgb(109 40 217 / 0.6); }
   .tool-tag { position: absolute; top: 1.3rem; right: 1.3rem; font-size: var(--step--2); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); padding: 0.35em 0.7em; border-radius: var(--r-full); background: var(--bg-2); border: 1px solid var(--line); }
@@ -78,7 +80,8 @@ const icons = { scan: 'search', timer: 'timer', key: 'key', image: 'image', shie
   .tool-card p { color: var(--ink-2); flex: 1; }
   .more { font-weight: 680; color: var(--link); }
   .tool-card:hover .more::after { transform: translateX(3px); }
-  .promises { list-style: none; padding: 0; margin-top: clamp(2.2rem, 1.5rem + 2vw, 3.5rem); display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); }
+  .promises { list-style: none; padding: 0; margin-top: clamp(2.2rem, 1.5rem + 2vw, 3.5rem); display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); container-type: inline-size; }
+  @container (416px <= width < 632px) { .promises > :last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center; width: calc(50% - 0.5rem); } }
   .promises li { display: flex; gap: 0.8rem; align-items: flex-start; color: var(--q-violet); }
   .promises div { display: grid; gap: 0.2rem; color: var(--ink); }
   .promises span { color: var(--ink-2); font-size: var(--step--1); }

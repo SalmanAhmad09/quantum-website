@@ -29,4 +29,6 @@ import QMark from '../components/brand/QMark.astro';
   h1 { font-size: var(--step-4); letter-spacing: -0.045em; max-width: 16ch; }
   .lede { color: var(--ink-2); font-size: var(--step-1); }
   .links { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 0.6rem; justify-content: center; margin-top: 0.5rem; }
+  /* Phones: two by two, never three and a lone one. */
+  @media (max-width: 559px) { .links { display: grid; grid-template-columns: repeat(2, auto); } .links .btn { width: 100%; } }
 </style>

@@ -8,6 +8,7 @@
  *   side by side under it, each labelled with its column. The explicit ARIA roles keep it a table
  *   for screen readers once CSS changes its display.
  */
+import Whole from '../ui/Whole.astro';
 interface Row { label: string; values: (boolean | string)[]; note?: string }
 interface Props { caption: string; columns: string[]; rows: Row[]; highlight?: number; source?: string }
 const { caption, columns, rows, highlight = 0, source } = Astro.props;
@@ -26,7 +27,7 @@ const stack = rows.some((r) => r.values.some((v) => typeof v === 'string' && v.l
     <tbody role="rowgroup">
       {rows.map((r) => (
         <tr role="row">
-          <th scope="row" role="rowheader">{r.label}{r.note && <span class="note">{r.note}</span>}</th>
+          <th scope="row" role="rowheader"><Whole text={r.label} />{r.note && <span class="note"><Whole text={r.note} /></span>}</th>
           {r.values.map((v, i) => (
             <td role="cell" data-col={columns[i]} class:list={{ hl: i === highlight }}>
               {v === true ? (
@@ -84,5 +85,21 @@ const stack = rows.some((r) => r.values.some((v) => typeof v === 'string' && v.l
     .stack tbody td.hl::before { color: var(--link); }
     .stack .yes, .stack .no { width: 24px; height: 24px; }
     .stack .yes svg, .stack .no svg { width: 16px; height: 16px; }
+  }
+  /* Narrow phones (under 420px): beside the question, even short answers get only ~70px, so these tables
+     stack too, the same way. */
+  @media (max-width: 419px) {
+    .fit, .fit tbody { display: block; }
+    .fit thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    .fit tbody tr { display: grid; grid-template-columns: 1fr 1fr; gap: 0.45rem; padding: 0.9rem 0.9rem 0.95rem; border-bottom: 1px solid var(--line); }
+    .fit tbody tr:last-child { border-bottom: 0; }
+    .fit tbody th { grid-column: 1 / -1; width: auto; padding: 0 0.15rem 0.2rem; border: 0; }
+    .fit tbody td { display: grid; justify-items: center; align-content: start; gap: 0.3rem; padding: 0.5rem 0.5rem 0.6rem; border: 0; border-radius: var(--r-s); background: color-mix(in srgb, var(--ink) 3.5%, transparent); line-height: 1.35; }
+    .fit tbody td.hl { background: color-mix(in srgb, var(--q-violet) 8%, transparent); }
+    .fit tbody td::before { content: attr(data-col); content: attr(data-col) / ""; font-size: 0.75rem; font-weight: 650; color: var(--ink-3); }
+    .fit tbody td.hl::before { color: var(--link); }
+    .fit .txt { font-size: var(--step--1); text-align: center; }
+    .fit .yes, .fit .no { width: 24px; height: 24px; }
+    .fit .yes svg, .fit .no svg { width: 16px; height: 16px; }
   }
 </style>

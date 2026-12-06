@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/sections/PageHero.astro';
+import Whole from '../components/ui/Whole.astro';
 import { APP, SITE, FACTS } from '../config/site';
 import { graph, organization, website, mobileApp, webPage, breadcrumbs } from '../lib/schema';
 
@@ -38,7 +39,7 @@ const jsonLd = graph(organization(), website(), mobileApp(), webPage({ path, tit
 ---
 
 <Base title={title} description={description} pageType="page" overHero jsonLd={jsonLd}>
-  <PageHero crumbs={crumbs} eyebrow="Press kit" type="page" cta={false} lede="Writing about Quantum? Here are the facts, the icon and the screenshots. Everything on this page is free to use in coverage of the app.">
+  <PageHero prose crumbs={crumbs} eyebrow="Press kit" type="page" cta={false} lede="Writing about Quantum? Here are the facts, the icon and the screenshots. Everything on this page is free to use in coverage of the app.">
     <Fragment slot="title">Quantum, <span class="tint on-color">for the press</span>.</Fragment>
   </PageHero>
 
@@ -50,7 +51,7 @@ const jsonLd = graph(organization(), website(), mobileApp(), webPage({ path, tit
       <h2 id="facts">Key facts</h2>
       <table>
         <tbody>
-          {facts.map(([k, v]) => <tr><th scope="row">{k}</th><td>{v.startsWith('http') ? <a href={v} rel="noopener">{v}</a> : v}</td></tr>)}
+          {facts.map(([k, v]) => <tr><th scope="row">{k}</th><td>{v.startsWith('http') ? <a href={v} rel="noopener">{v}</a> : <Whole text={v} />}</td></tr>)}
         </tbody>
       </table>
 
@@ -84,7 +85,8 @@ const jsonLd = graph(organization(), website(), mobileApp(), webPage({ path, tit
   .icons { display: flex; gap: 1rem; flex-wrap: wrap; }
   .asset { display: grid; gap: 0.5rem; justify-items: center; text-decoration: none; font-size: var(--step--1); color: var(--ink-2); }
   .asset img { border-radius: 22.5%; box-shadow: var(--shadow-2); }
-  .shots { list-style: none; padding: 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); margin: 1rem 0 1.5rem; }
+  .shots { list-style: none; padding: 0; display: grid; gap: 1rem; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 1rem 0 1.5rem; }
+  @media (min-width: 480px) { .shots { grid-template-columns: repeat(4, minmax(0, 1fr)); } } /* eight shots: two even rows, never 5 + 3 */
   .shots a { display: grid; gap: 0.45rem; text-decoration: none; font-size: var(--step--1); color: var(--ink-2); text-align: center; }
   .shots img { width: 100%; height: auto; border-radius: 14px; box-shadow: var(--shadow-1); border: 1px solid var(--line); }
 </style>

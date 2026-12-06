@@ -115,6 +115,15 @@ import QMark from '../brand/QMark.astro';
   #ps-file:focus-visible ~ .ps-actions label { outline: 3px solid var(--q-cyan); outline-offset: 3px; }
   .ps-ios { display: none; position: relative; font-size: var(--step--1); color: var(--ink-3); max-width: 44ch; margin-top: 0.4rem; }
   :global(html.is-ios) .ps-ios { display: block; }
+  /* Laptops and wider: the picture beside the words, so "Choose photos" is on the first screen even at 1280×720. */
+  @media (min-width: 960px) {
+    .ps-drop { grid-template-columns: auto auto; justify-content: center; justify-items: start; text-align: left; column-gap: 2.5rem; row-gap: 0.45rem; }
+    .ps-art { grid-row: span 3; align-self: center; margin: 0; }
+    :global(html.is-ios) .ps-art { grid-row: span 4; }
+    .ps-title, .ps-sub, .ps-actions, .ps-ios { grid-column: 2; }
+    .ps-title, .ps-sub { max-width: none; }
+    .ps-actions { justify-content: flex-start; margin-top: 0.35rem; }
+  }
 
   /* Toolbar */
   .ps-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }

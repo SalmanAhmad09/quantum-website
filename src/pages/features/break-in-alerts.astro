@@ -48,7 +48,7 @@ const jsonLd = graph(organization(), website(), mobileApp(), webPage({ path, tit
     <div class="container wide split">
       <div class="copy-col">
       <p class="eyebrow"><span class="dot"></span>Turn it on</p>
-      <h2 id="on-h" class="h-mid">Set up break-in photos</h2>
+      <h2 id="on-h" class="h-mid">Set up <span class="nowrap">break-in</span> photos</h2>
       <Steps>
         <ol>
           <li>Open your vault and go to <Path to="Settings > Protection > Break-in alerts" />.</li>
@@ -96,11 +96,11 @@ const jsonLd = graph(organization(), website(), mobileApp(), webPage({ path, tit
         <h2 id="sealed-h">Sealed so <span class="tint">only you</span> can see them.</h2>
         <p>A break-in happens while your vault is locked, so Quantum doesn’t have your keys at that moment. Instead it seals each record to your vault’s public key using X-Wing, a post-quantum key exchange that combines ML-KEM-768 with X25519. Only your passcode can open it again.</p>
         <p>Each record is sealed separately for every vault on the device, decoy included, and each vault can open only its own copy. The photos never go into your photo library.</p>
-        <a class="btn btn-quiet" href="/security/#post-quantum">How the post-quantum sealing works</a>
+        <a class="btn btn-quiet" href="/security/#post-quantum">How the post&#8209;quantum sealing works</a>
       </div>
       <div class="copy-col">
         <div class="limits">
-          <h3>What break-in alerts can’t do</h3>
+          <h3>What <span class="nowrap">break-in</span> alerts can’t do</h3>
           <ul class="ticks minus">
             <li><strong>They only cover Quantum.</strong> They don’t watch your iPhone’s Lock Screen or other apps.</li>
             <li><strong>No live alert.</strong> With no server, nothing reaches you until you open your vault.</li>
@@ -138,5 +138,5 @@ const jsonLd = graph(organization(), website(), mobileApp(), webPage({ path, tit
   .ladder-note { text-align: center; color: var(--ink-2); max-width: 40rem; margin: 1.6rem auto 0; font-size: var(--step--1); }
   .faq-wrap { max-width: 50rem; }
   .faq-title { font-size: var(--step-3); margin-bottom: 1.5rem; }
-  .fine { margin-top: 1.5rem; font-size: var(--step--1); color: var(--ink-3); }
+  .fine { margin-top: 1.5rem; font-size: var(--step--1); color: var(--ink-3); max-width: 42rem; }
 </style>

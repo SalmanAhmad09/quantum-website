@@ -10,6 +10,7 @@ import StoreShot, { type StoreArt } from '../ui/StoreShot.astro';
 import Breadcrumbs from '../content/Breadcrumbs.astro';
 import AppStoreBadge from '../cta/AppStoreBadge.astro';
 import QrCode from '../cta/QrCode.astro';
+import Whole from '../ui/Whole.astro';
 import { APP } from '../../config/site';
 
 interface Props {
@@ -29,21 +30,24 @@ interface Props {
   cta?: boolean;
   /** Centred copy with no visual, for a page whose first section is the point (pricing). */
   center?: boolean;
+  /** Text pages (about, legal, press): the hero uses the same reading column as the text below, so their
+      left edges line up on wide screens. */
+  prose?: boolean;
   palette?: 'night' | 'prism' | 'ocean' | 'sunset' | 'mint' | 'lilac' | 'sun' | '';
 }
-const { crumbs, eyebrow, lede, type = 'feature', cpp, shot, shotAlt = '', store, storeAlt = '', cta = true, palette = '', center = false } = Astro.props;
+const { crumbs, eyebrow, lede, type = 'feature', cpp, shot, shotAlt = '', store, storeAlt = '', cta = true, palette = '', center = false, prose = false } = Astro.props;
 const hasVisual = Boolean(shot || store) || Astro.slots.has('visual');
 const P = APP.price;
 ---
 
 <section class:list={['page-hero', 'aurora', palette, { 'has-visual': hasVisual, centered: center }]} data-hide-sticky>
   <AuroraBg threads={false} ribbons={hasVisual} />
-  <div class="container wide grid">
+  <div class:list={['container', prose ? 'prose-width' : 'wide', 'grid']}>
     <div class="copy">
       <div class="crumb-wrap"><Breadcrumbs items={crumbs} /></div>
       <p class="eyebrow on-dark"><span class="dot"></span>{eyebrow}</p>
       <h1><slot name="title" /></h1>
-      <p class="lede">{lede}</p>
+      <p class="lede"><Whole text={lede} /></p>
       <slot />
       {cta && (
         <div class="cta-row">
@@ -76,6 +80,8 @@ const P = APP.price;
   .crumb-wrap :global(.crumbs a:hover) { color: var(--ink); }
   h1 { font-size: clamp(2.4rem, 1.5rem + 3.8vw, 4.6rem); font-weight: 790; letter-spacing: -0.045em; line-height: 1; margin-top: 1rem; max-width: 15ch; text-wrap: balance; }
   .page-hero:not(.has-visual) h1 { max-width: 20ch; }
+  /* A hero with no picture needs less room under it, or a band of empty wash reads like a missing image. */
+  .page-hero:not(.has-visual, .centered) { padding-bottom: clamp(1.5rem, 0.5rem + 2.5vw, 3rem); }
   .lede { font-size: clamp(1.06rem, 1rem + 0.4vw, 1.27rem); line-height: 1.55; margin-top: 1.3rem; max-width: 36rem; color: var(--ink-2); }
   .cta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 1.25rem; margin-top: 1.8rem; }
   .cta-row :global(.appstore-badge) { margin: 0; }

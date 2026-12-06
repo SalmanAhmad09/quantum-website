@@ -9,6 +9,7 @@ import Breadcrumbs from '../components/content/Breadcrumbs.astro';
 import CtaCard from '../components/content/CtaCard.astro';
 import Faq from '../components/sections/Faq.astro';
 import Screen from '../components/ui/Screen.astro';
+import Whole from '../components/ui/Whole.astro';
 import { KINDS, allEntries, urlOf, readingMinutes, formatDate, type Kind, type AnyEntry } from '../lib/content';
 import { SITE } from '../config/site';
 import { CPP_FOR_ANGLE } from '../lib/appstore';
@@ -55,7 +56,7 @@ const pageCpp = d.cpp ?? (d.cta !== 'none' ? CPP_FOR_ANGLE[d.cta] : undefined);
         <div class="a-head-copy">
           <Breadcrumbs items={crumbs} />
           <p class="eyebrow mt-3"><span class="dot"></span>{meta.singular}</p>
-          <h1>{d.title}</h1>
+          <h1><Whole text={d.title} /></h1>
           <p class="a-meta">
             <span>By <a href="/about/">{SITE.developer.name}</a></span>
             <span>Updated <time datetime={d.updated}>{formatDate(d.updated)}</time></span>
@@ -136,7 +137,7 @@ const pageCpp = d.cpp ?? (d.cta !== 'none' ? CPP_FOR_ANGLE[d.cta] : undefined);
               {related.map((r) => (
                 <a class="card rel" href={urlOf(r.kind, r.entry.id)}>
                   <span class="rel-kind">{KINDS[r.kind].singular}</span>
-                  <strong>{r.entry.data.title}</strong>
+                  <strong><Whole text={r.entry.data.title} /></strong>
                 </a>
               ))}
             </div>
@@ -165,6 +166,9 @@ const pageCpp = d.cpp ?? (d.cta !== 'none' ? CPP_FOR_ANGLE[d.cta] : undefined);
   .a-head-grid { display: grid; gap: 2rem; align-items: center; max-width: calc(68rem + var(--gutter) * 2); }
   @media (min-width: 720px) { .a-head-grid:has(.a-shot) { grid-template-columns: 1fr 200px; } }
   .a-shot { width: 200px; transform: rotate(3deg); }
+  /* Short landscape screens (a phone on its side): the title starts at the top instead of being centred
+     against the tall screenshot and pushed off the bottom. */
+  @media (max-height: 560px) { .a-head-grid { align-items: start; } .a-shot { width: 170px; } }
   h1 { font-size: clamp(2rem, 1.5rem + 2.4vw, 3.25rem); letter-spacing: -0.035em; line-height: 1.06; margin-top: 0.75rem; max-width: 22ch; }
   .a-meta { display: flex; flex-wrap: wrap; gap: 0.35rem 1.1rem; margin-top: 1.1rem; font-size: var(--step--1); color: var(--ink-3); }
   .a-meta a { color: var(--ink-2); }
@@ -172,6 +176,9 @@ const pageCpp = d.cpp ?? (d.cta !== 'none' ? CPP_FOR_ANGLE[d.cta] : undefined);
   .a-grid { display: grid; gap: 3rem; padding-block: clamp(2rem, 1.5rem + 2vw, 3rem) var(--section); max-width: calc(68rem + var(--gutter) * 2); }
   @media (min-width: 1100px) { .a-grid { grid-template-columns: minmax(0, 44rem) 16rem; justify-content: space-between; } }
   .a-main { min-width: 0; max-width: 44rem; }
+  /* Until the contents list fits beside the article (1100px), title and text share one centred column,
+     instead of a left-aligned column with an empty strip on its right. */
+  @media (max-width: 1099px) { .a-head-grid, .a-grid { max-width: calc(44rem + var(--gutter) * 2); } }
 
   .answer { padding: 1.3rem 1.4rem; border-radius: var(--r-l); background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow-1); border-left: 4px solid var(--q-violet); }
   .answer-label { font-size: var(--step--2); font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: var(--link); }
@@ -202,10 +209,25 @@ const pageCpp = d.cpp ?? (d.cta !== 'none' ? CPP_FOR_ANGLE[d.cta] : undefined);
   .prose :global(ul), .prose :global(ol) { padding-left: 1.3rem; }
   .prose :global(li + li) { margin-top: 0.4rem; }
   .prose :global(strong) { font-weight: 680; }
-  /* Plain Markdown tables. CompareTable (class .compare) brings its own design. */
-  .prose :global(table:not(.compare)) { width: 100%; margin: 1.5rem 0; font-size: var(--step--1); border: 1px solid var(--line); border-radius: var(--r-m); overflow: hidden; display: block; overflow-x: auto; }
-  .prose :global(table:not(.compare) th), .prose :global(table:not(.compare) td) { padding: 0.7rem 0.9rem; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
-  .prose :global(table:not(.compare) th) { background: var(--bg-2); font-weight: 700; }
+  /* Plain Markdown tables (wrapped and labelled at build time by src/lib/rehype-tables.mjs). CompareTable
+     (class .compare) brings its own design. The wrap draws the frame and scrolls if a table ever needs to;
+     the table inside fills it. */
+  .prose :global(.table-wrap) { margin: 1.5rem 0; border: 1px solid var(--line); border-radius: var(--r-m); overflow-x: auto; background: var(--surface); }
+  .prose :global(.table-wrap table) { width: 100%; border-collapse: collapse; font-size: var(--step--1); }
+  .prose :global(.table-wrap th), .prose :global(.table-wrap td) { padding: 0.7rem 0.9rem; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+  .prose :global(.table-wrap tbody tr:last-child > *) { border-bottom: 0; }
+  .prose :global(.table-wrap th) { background: var(--bg-2); font-weight: 700; }
+  /* Phones: a table of three or more columns becomes a list of cards, one per row. The first cell is the
+     card's title; every other value sits under its column's heading. */
+  @media (max-width: 559px) {
+    .prose :global(table[data-stack]), .prose :global(table[data-stack] tbody), .prose :global(table[data-stack] td) { display: block; }
+    .prose :global(table[data-stack] thead) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    .prose :global(table[data-stack] tr) { display: grid; gap: 0.6rem; padding: 1rem 1.1rem; border-bottom: 1px solid var(--line); }
+    .prose :global(table[data-stack] tr:last-child) { border-bottom: 0; }
+    .prose :global(table[data-stack] td) { padding: 0; border: 0; }
+    .prose :global(table[data-stack] td:first-child) { font-weight: 700; color: var(--ink); }
+    .prose :global(table[data-stack] td:not(:first-child)[data-label]::before) { content: attr(data-label); display: block; margin-bottom: 0.1rem; font-size: var(--step--2); font-weight: 700; letter-spacing: 0.02em; color: var(--ink-3); }
+  }
   .prose :global(blockquote) { margin: 1.5rem 0; padding-left: 1.1rem; border-left: 3px solid var(--q-violet); color: var(--ink-2); }
   .prose :global(code) { font-family: var(--font-mono); font-size: 0.9em; padding: 0.1em 0.35em; border-radius: 6px; background: var(--bg-2); }
   .prose :global(hr) { border: 0; border-top: 1px solid var(--line); margin: 2.5rem 0; }
@@ -218,6 +240,8 @@ const pageCpp = d.cpp ?? (d.cta !== 'none' ? CPP_FOR_ANGLE[d.cta] : undefined);
   .changelog summary { cursor: pointer; font-weight: 650; }
   .changelog ul { margin: 0.5rem 0 0; padding-left: 1.2rem; }
   .rel-grid { display: grid; gap: 0.9rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); }
-  .rel { display: grid; gap: 0.3rem; }
+  /* Label and title sit at the top of each card, so titles line up across a row whatever their length. */
+  .rel { display: grid; gap: 0.3rem; align-content: start; }
+  .rel strong { text-wrap: balance; }
   .rel-kind { font-size: var(--step--2); font-weight: 750; letter-spacing: 0.1em; text-transform: uppercase; color: var(--link); }
 </style>

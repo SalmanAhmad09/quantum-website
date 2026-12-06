@@ -98,7 +98,7 @@ The living checklist and log. **New session? Read this file first**, then `CLAUD
 
 1. **Owner:** OWNER-TASKS 8–12. The App Store listing links are set on the next app version, which goes out with the owner's next code changes.
 2. **After launch:**
-   - Verify the Smart App Banner and campaign tokens on a real iPhone.
+   - Verify the Smart App Banner and campaign tokens on a real iPhone. Look over the layout in Safari there too: the responsive pass was checked in Chrome.
    - Watch the first week's indexing.
    - Spot-check the engine's published pages weekly; it no longer waits for review.
 3. **Mid-December:** iOS 27.3 refresh. Update `IOS.current`; the engine flags pages to re-check. The engine doesn't track tools, so also re-check the privacy checkup's steps in `src/lib/tools/privacy-checkup.ts` against the Apple pages it links, then update `CHECKED_ON` and `CHECKED_DATE`.
@@ -166,3 +166,40 @@ The living checklist and log. **New session? Read this file first**, then `CLAUD
   - Fixes: the closing banner's "Except you." was added to every page's own heading ("Looks like a calculator. Except you."); feature pages now pass their own second line. Leftover dark `theme-color`s from the old design removed. The tools hub showed two arrows. Settings paths can't strand a full stop on the next line. Callouts use the site's line icons instead of emoji; "Good to know" lists use a dash instead of a minus-circle. Article subheads are smaller than the title. The phone footer lists links two to a row.
   - Shipped to `main` the same day, at the owner's go-ahead.
   - Checked: the changed pages at desktop and phone width; `npm run check` and `npm run verify` clean; Lighthouse (mobile) 100 in all four categories on 11 pages (home, features, break-in, calculator, security, pricing, guides hub, a guide, tools hub, a tool, compare hub), CLS 0, blocking time 0, LCP 0.8–1.4 s.
+- **2026-12-06, responsive pass** (every page at 39 screen sizes, 320 to 3440 px wide, phones and tablets in both orientations).
+  - **Nothing scrolls sideways at 320 px.** Article pages were 388–422 px wide there because the breadcrumb's last item widened the grid. `.crumbs` now has `contain: inline-size`, and the current page's name ends in an ellipsis.
+  - **Tables.**
+    - Article tables sit in a framed box that can scroll. On phones, tables with three or more columns stack each row as a labelled card.
+    - This is done by a Sätteri hast plugin, `src/lib/satteri-tables.mjs`, registered in `astro.config.mjs`. Astro 7's Markdown processor doesn't take unified rehype plugins.
+    - `@astrojs/markdown-satteri` is now a declared dependency.
+    - The crack-time tool's "at a glance" table stacks on phones.
+    - Narrow comparison tables (`CompareTable` `.fit`) stack below 420 px.
+  - **Wrapping.**
+    - `Whole` (`src/components/ui/Whole.astro`) keeps hyphenated names (AES-256, ML-KEM-768, break-in) and Face ID on one line in headings, intros and FAQ questions. It also covers the security page's layer cards and the comparison tables' notes, where "AES-" and "Face" had been left at the ends of lines.
+    - Buttons wrap to a balanced second line instead of running past the margin.
+    - Small text never goes below 12 px.
+  - **Grids.**
+    - A lone last card in a two-column row is centred: container queries on `.grid-cards`, `.numbers`, the tools grid and the support tasks.
+    - The footer is two columns on phones and three on small tablets.
+    - Security: the jump links are 2, 3 or 6 across. The threat table's columns line up, and it stacks on phones.
+    - Home: on small phones the "little things" tiles are one per row, with the icon beside the words. The privacy tile sits beside its label from 640 px.
+  - **Heroes.**
+    - The home demo's floating chips don't cover the demo at any width.
+    - The calculator page's demo fits a 1280×720 screen.
+    - Text-only heroes (about, press, privacy, terms) line up with their body column (`PageHero prose`) and leave less empty space under them.
+    - The photo scanner's drop zone is laid out sideways from 960 px, so "Choose photos" is on the first screen of a 1280×720 laptop.
+  - **Decoration.**
+    - The aurora ribbons reach both edges and fade out instead of being cut off. The global `svg { max-width: 100% }` reset had been capping them.
+    - Phone and chest glows no longer widen the page on small screens.
+  - **Line length.** Notes and captions that ran past about 100 characters a line on wide screens are capped:
+    - the security page's CryptoKit and post-quantum notes, and its layer cards;
+    - the features page's full-row card;
+    - the break-in page's fine print;
+    - the privacy checkup's limit note.
+  - Shipped to `main` the same day, at the owner's go-ahead.
+  - **Checked:**
+    - An automated layout audit of all 32 pages at the 39 sizes. It looks for sideways scrolling, text off screen or overlapping, small text, small tap targets, long lines and soft images.
+    - What it still reports is intended: the breadcrumb's ellipsis, table headings hidden on phones, edge-to-edge swipe rows, and inline source links.
+    - Screenshots of every changed section.
+    - `npm run check` and `npm run verify` are clean, re-run on top of the engine's Hidden-album refresh (#5). Its new three-column table stacks on phones.
+    - Not yet checked in real Safari: the iOS Simulator wasn't available to the session.

@@ -125,9 +125,13 @@ const jsonLd = graph(organization(), website(), mobileApp(), webPage({ path, tit
 
 <style>
   .demo-wrap { display: grid; gap: 1rem; justify-items: center; }
-  .cover-grid { list-style: none; padding: 0; display: grid; gap: clamp(2rem, 1.5rem + 2vw, 2.5rem) clamp(1rem, 0.5rem + 2vw, 2rem); grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); }
+  /* Beside the copy, the live demo is sized by the screen's height too, so the whole phone shows on a laptop. */
+  @media (min-width: 960px) { .demo-wrap :global(.calc-demo) { width: min(100%, clamp(240px, calc((100svh - var(--header-h) - 8rem) * 0.46), 340px)); } }
+  .cover-grid { list-style: none; padding: 0; display: grid; gap: clamp(2rem, 1.5rem + 2vw, 2.5rem) clamp(1rem, 0.5rem + 2vw, 2rem); grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* Two by two, then all four in a row: three-and-one never happens, and a phone never outgrows its column. */
+  @media (min-width: 1000px) { .cover-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
   .cover { display: grid; gap: 1rem; align-content: start; }
-  .cover :global(.phone-screen) { width: min(70vw, 240px); justify-self: center; }
+  .cover :global(.phone-screen) { width: min(100%, 240px); justify-self: center; }
   .cover-grid:focus-visible { outline: 3px solid var(--link); outline-offset: 6px; border-radius: var(--r-m); }
   /* Phones: one swipeable row instead of four phones stacked ~2,600 px tall. The next cover peeks in. */
   @media (max-width: 699px) {
