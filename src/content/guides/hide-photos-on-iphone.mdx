@@ -1,15 +1,15 @@
 ---
 title: "How to Hide Photos on iPhone (iOS 27): Every Method, Compared"
 seoTitle: "How to Hide Photos on iPhone (iOS 27)"
-description: "Hide photos on iPhone with the Hidden album, a locked Photos app or a vault app. Steps for iOS 27, plus what each method doesn't protect."
+description: "Hide photos on iPhone with the Hidden album, a locked note, a locked Photos app or a vault app. Steps for iOS 27, and what each one doesn't protect."
 query: "how to hide photos on iphone"
 published: 2026-12-05
-updated: 2026-12-05
+updated: 2026-12-06
 checkedOn: "27.2"
-answer: "Open a photo, tap the More button, then tap Hide, and it moves to the Hidden album, which iOS locks with Face ID, Touch ID or your passcode by default. For more privacy, turn off Show Hidden Album, lock the Photos app itself, or move the photos into an encrypted vault app with its own passcode, because anyone who knows your iPhone passcode can open the Hidden album."
+answer: "Open a photo, tap the More button, then tap Hide, and it moves to the Hidden album, which iOS locks with Face ID, Touch ID or your passcode by default. Because anyone who knows your iPhone passcode can open the Hidden album, put a few photos in a locked note with its own password, or move them into an encrypted vault app with its own passcode."
 takeaways:
-  - "The Hidden album is free and locked by default, but it opens with the same Face ID, Touch ID or passcode as your iPhone."
-  - "Turning off Show Hidden Album in Settings › Apps › Photos removes the album from view entirely."
+  - "The Hidden album is free and locked by default, but it opens with the same Face ID, Touch ID or passcode as your iPhone. Turning off Show Hidden Album hides the album itself."
+  - "A locked note with a custom password is the only free, built-in way to put photos behind a password your iPhone doesn't share. It takes photos but not videos, and Apple can't recover a forgotten password."
   - "With iCloud Photos on, hidden photos stay in iCloud and on every device signed in to your Apple Account. In a Shared Library, every participant can see them."
   - "Locking the Photos app (iOS 18 and later) puts Face ID in front of the whole app, not just one album."
   - "A vault app adds a passcode of its own and keeps photos out of iCloud Photos and off your other devices."
@@ -24,7 +24,9 @@ faq:
   - q: "Why does my Hidden album open without Face ID?"
     a: "The lock can be switched off. Go to Settings › Apps › Photos and turn on Use Face ID (or Use Touch ID or Use Passcode on iPhones without Face ID). The Hidden and Recently Deleted albums then need authentication again."
   - q: "Can I hide photos on iPhone without downloading an app?"
-    a: "Yes. The Hidden album, the Show Hidden Album setting and locking the Photos app are all built in and free. A vault app only becomes worth it if you need a passcode your iPhone doesn't share, a disguise, or photos that stay out of iCloud Photos."
+    a: "Yes. The Hidden album, the Show Hidden Album setting, a locked note with a custom password and locking the Photos app are all built in and free. A vault app becomes worth it for videos or a whole collection behind their own passcode, a disguise, or photos kept out of iCloud Photos."
+  - q: "Can I password-protect photos on iPhone without an app?"
+    a: "Yes, with a locked note. Set a custom password in Settings › Apps › Notes › Password, add the photos to a note, then tap the Note Actions button and Lock. It works for photos but not videos. Delete the originals from Photos and Recently Deleted afterwards."
 sources:
   - title: "Hide photos on your iPhone, iPad, Mac, or Apple Vision Pro with the Hidden album"
     url: "https://support.apple.com/en-us/104987"
@@ -44,6 +46,15 @@ sources:
   - title: "About Stolen Device Protection for iPhone"
     url: "https://support.apple.com/en-us/120340"
     publisher: "Apple Support"
+  - title: "Lock your notes on iPhone"
+    url: "https://support.apple.com/guide/iphone/lock-notes-iphf177bb154/ios"
+    publisher: "Apple iPhone User Guide"
+  - title: "Add photos, video, and more to notes on iPhone"
+    url: "https://support.apple.com/guide/iphone/iph23f4d9aa9/ios"
+    publisher: "Apple iPhone User Guide"
+  - title: "Secure features in the Notes app"
+    url: "https://support.apple.com/guide/security/secure-features-in-the-notes-app-sec1782bcab1/web"
+    publisher: "Apple Platform Security"
   - title: "What's New in the iOS 27 Photos App"
     url: "https://www.macrumors.com/guide/ios-27-photos-app/"
     publisher: "MacRumors"
@@ -57,9 +68,11 @@ shotAlt: "Quantum's Add to vault sheet with options for Photos, Camera, Scan, Fi
 changelog:
   - date: 2026-12-05
     note: "First published, with steps checked against Apple's documentation for iOS 27.2."
+  - date: 2026-12-06
+    note: "Added a free method: a locked note in Notes with a custom password, the only built-in way to put photos behind a password your iPhone doesn't share. Steps and limits checked against Apple's iOS 27 guide. Updated the summary, the comparison table and the FAQ to match."
 ---
 
-There are four ways to hide photos on an iPhone, and they protect you from very different things. The built-in **Hidden album** keeps photos out of your library at a glance. **Hiding the album itself** stops it from showing up at all. **Locking the Photos app** puts Face ID in front of everything. A **vault app** gives the photos a separate passcode and can keep them off iCloud. Here's how to use each one on iOS 27, and what each one does *not* protect.
+There are five ways to hide photos on an iPhone, and they protect you from very different things. The built-in **Hidden album** keeps photos out of your library at a glance. **Hiding the album itself** stops it from showing up at all. **Locking the Photos app** puts Face ID in front of everything. A **locked note** puts a few photos behind a password of their own, for free. A **vault app** gives a whole collection, videos included, a separate passcode and can keep it off iCloud. Here's how to use each one on iOS 27, and what each one does *not* protect.
 
 ## Hide photos with the Hidden album
 
@@ -99,11 +112,43 @@ Since iOS 18 you can require Face ID (or Touch ID or your passcode) to open an a
 
 A locked app's content also stays out of notification previews, search, Siri suggestions and CarPlay. Two limits are worth knowing: apps that come with your iPhone, like Photos, can be locked but not hidden, and the lock doesn't sync to your other devices through iCloud. If you turn on **Stolen Device Protection**, opening a locked app away from familiar places requires Face ID or Touch ID with no passcode fallback.
 
+## Put photos behind their own password with a locked note
+
+A locked note in Apple's **Notes** app is the only built-in way to give photos a password that isn't your iPhone passcode. It's free and suits a handful of photos, such as a few screenshots or a document photo. It can't hold videos.
+
+First, give Notes a password of its own. Notes can also lock with your iPhone passcode instead, but then anyone who knows that passcode can open the note, the same gap the Hidden album has.
+
+<Steps>
+1. Open <Path to="Settings > Apps > Notes" /> and tap **Password**.
+2. If you have more than one account in Notes, choose the one you'll keep the note in.
+3. Tap **Use Custom Password** and set a password that's different from your iPhone passcode.
+4. You can also turn on Face ID or Touch ID for convenience, but Apple advises against relying on them as the only way to unlock your notes. Make sure you'll remember the password.
+</Steps>
+
+Then move the photos into a note and lock it:
+
+<Steps>
+1. In **Notes**, start a new note and give it an ordinary title, because a locked note's title stays visible in the notes list.
+2. Tap the **Attachments** button and add the photos from your library.
+3. Tap the **Note Actions** button, then tap **Lock**.
+4. In **Photos**, delete the originals. Then tap **Collections**, tap **Recently Deleted** (below **Utilities**) and delete them there too, or they stay for 30 days.
+</Steps>
+
+To look at them later, tap the note, tap **View Note** and enter your Notes password. Opening one locked note unlocks every locked note in that account for several minutes; tap **Lock Now** at the top of the notes list to lock them again sooner.
+
+Behind the password, Apple's Platform Security guide says a locked note and its images are encrypted with AES-GCM under a key derived from your password (PBKDF2 with SHA-256), not from your iPhone passcode. The limits are worth knowing before you rely on it:
+
+- **No videos.** Apple says you can't lock notes with video, audio, PDF or file attachments, notes with tags, Quick Notes, or notes shared in iCloud.
+- **A forgotten password can't be recovered.** If you forget your custom password and can't use Face ID or Touch ID, Apple can't help you get the notes back. Resetting the password only applies to notes you lock afterwards.
+- **The title shows.** Anyone who opens Notes can see that a locked note exists and what it's called.
+- **It travels with your account.** A note kept in iCloud appears on every device signed in to the same Apple Account, and the same custom password opens it on each one.
+- **Photos taken in Notes.** When **Save to Photos** is on in <Path to="Settings > Apps > Notes" />, photos you take in Notes are saved to your library as well. Turn it off if you take private photos that way.
+
 ## What the built-in options don't protect
 
 The Hidden album and app lock are good at stopping a glance over your shoulder. They're weaker against someone who knows your passcode, or anyone else on your iCloud.
 
-- **Same key as your iPhone.** The Hidden album and a locked Photos app open with your iPhone's Face ID, Touch ID or passcode. A partner, parent or friend who knows your passcode can open them.
+- **Same key as your iPhone.** The Hidden album and a locked Photos app open with your iPhone's Face ID, Touch ID or passcode. A partner, parent or friend who knows your passcode can open them. Only a locked note with a custom password has a key of its own.
 - **iCloud carries them everywhere.** With iCloud Photos on, a photo hidden on your iPhone is stored in iCloud and appears in the Hidden album on every device signed in to your Apple Account, such as an iPad or a Mac the family shares. Unless you've turned on **Advanced Data Protection**, iCloud Photos isn't end-to-end encrypted, so Apple holds the keys.
 - **Shared Libraries share the Hidden album.** In an iCloud Shared Photo Library, hiding a photo moves it to the Hidden album *for every participant*, and any of them can view or unhide it. Read [how to hide photos from family on a Shared Library](/guides/hide-photos-from-shared-library/).
 - **Deleted isn't gone yet.** Deleted photos stay in **Recently Deleted** for 30 days before they're removed from your iPhone, iCloud and other devices.
@@ -113,7 +158,7 @@ For a deeper look at the Hidden album's security, read [is the iPhone Hidden alb
 
 ## When a vault app is the better fix
 
-A photo vault app moves photos out of your library into a separate, locked space with **its own passcode**, so knowing your iPhone passcode isn't enough. The better ones encrypt every file on the device and never upload anything. That's the gap the built-in tools leave, and it's why vault apps exist.
+A photo vault app moves photos out of your library into a separate, locked space with **its own passcode**, so knowing your iPhone passcode isn't enough. The better ones encrypt every file on the device and never upload anything. A locked note does that for a few photos; a vault does it for a whole collection, videos included, and a good one keeps it out of iCloud Photos.
 
 The trade-offs are real, so weigh them. Good vault apps cost money, a lost vault passcode usually can't be reset (that's what makes the encryption meaningful), and moving to a new iPhone means exporting your files first. Avoid any vault that needs an account to store your photos on its servers, or that can't export your originals.
 
@@ -141,6 +186,7 @@ Quantum seals each file with AES-256 under a key of its own, encrypts the names 
 | You just want a few photos out of the main grid | **Hidden album** |
 | You don't want anyone to know hidden photos exist | **Hidden album** with **Show Hidden Album** turned off |
 | People borrow your unlocked phone | **Lock the Photos app** |
-| Someone else knows your iPhone passcode | A **vault app** with its own passcode |
+| Someone else knows your iPhone passcode, and it's a few photos | A **locked note** with a custom password |
+| Someone else knows your iPhone passcode, and it's many photos or videos | A **vault app** with its own passcode |
 | You share an iCloud Shared Library or a family iPad | A **vault app** that keeps photos out of iCloud Photos |
 | You need to "open" it for someone without revealing it | A vault with a **decoy** passcode |
