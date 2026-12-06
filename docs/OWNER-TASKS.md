@@ -9,7 +9,7 @@ These steps need your accounts, money or judgment. Everything else is in the rep
 | 3 | [Keep AI crawlers allowed](#3-keep-ai-crawlers-allowed) | 2 min | free | ☑ |
 | 4 | [Forward support@ email](#4-forward-support-email) | 5 min | free | ☑ |
 | 5 | [Google Search Console](#5-google-search-console) | 20 min | free | ☑ |
-| 6 | [Bing Webmaster Tools and IndexNow](#6-bing-webmaster-tools-and-indexnow) | 10 min | free | ☐ |
+| 6 | [Bing Webmaster Tools and IndexNow](#6-bing-webmaster-tools-and-indexnow) | 10 min | free | ☑ |
 | 7 | [Turn on the content engine](#7-turn-on-the-content-engine) | 5 min | your Claude plan | ☐ |
 | 8 | [Choose analytics](#8-choose-analytics) | 10 min | free (Umami) or $9/mo (Plausible) | ☐ |
 | 9 | [App Store campaign links](#9-app-store-campaign-links) | 5 min | free | ☐ |
@@ -105,10 +105,12 @@ Replies go out from your personal address unless you also set up "Send mail as" 
 
 ## 6. Bing Webmaster Tools and IndexNow
 
+**Done on 2026-12-06.** The site was imported from Search Console, the sitemap is submitted, the `BING_WEBMASTER_API_KEY` secret is set, and Notify search engines sent all 29 URLs (IndexNow answered HTTP 202).
+
 Bing feeds Microsoft Copilot and is ChatGPT's best-known search partner, so this is the cheapest AI-search work there is.
 
-1. Open **bing.com/webmasters** and sign in. Choose **Import from Google Search Console**; it's the fastest way, so do step 5 first.
-2. In **Sitemaps**, submit the full address, `https://quantumlock.app/sitemap.xml`. A Domain property rejects a bare `sitemap.xml`.
+1. Open **bing.com/webmasters** and sign in. Choose **Import from Google Search Console**; it's the fastest way, so do step 5 first. If you're still on the Welcome page afterwards, refresh it.
+2. In **Sitemaps** (in the site's left menu, once the site is added), submit `https://quantumlock.app/sitemap.xml`. The import may bring in no sitemaps if Google hasn't read yours yet.
 3. Open **Settings (gear) › API access › API key** and choose **Generate**. Add the key as the repository secret `BING_WEBMASTER_API_KEY`.
 4. On GitHub, open **Actions › Notify search engines › Run workflow**. Tick **Submit every URL in the sitemap** and run it. You only do this once, at launch; after that every published change is submitted on its own.
 

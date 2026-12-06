@@ -95,7 +95,7 @@ The living checklist and log. **New session? Read this file first**, then `CLAUD
 
 ## Next up
 
-1. **Owner:** OWNER-TASKS 6–7. The App Store listing links are set on the next app version, which goes out with the owner's next code changes. Domain, Cloudflare, Search Console, Bing and the engine token make the site live and start the daily loop.
+1. **Owner:** OWNER-TASKS 7. The App Store listing links are set on the next app version, which goes out with the owner's next code changes. Domain, Cloudflare, Search Console, Bing and the engine token make the site live and start the daily loop.
 2. **Claude:** the iPhone Privacy Checkup tool.
 3. **After launch:**
    - Verify the Smart App Banner and campaign tokens on a real iPhone.
@@ -127,3 +127,4 @@ The living checklist and log. **New session? Read this file first**, then `CLAUD
   - OWNER-TASKS 3 done: AI crawlers allowed in Cloudflare. robots.txt is the site's own, and GPTBot, OAI-SearchBot, ChatGPT-User, ClaudeBot, Claude-SearchBot, PerplexityBot, Googlebot, bingbot and Applebot user agents all get 200.
   - OWNER-TASKS 4 done: support@quantumlock.app forwards to the owner (tested); MX and SPF records are live.
   - OWNER-TASKS 5 done: Search Console Domain property verified (TXT record live), sitemap submitted, indexing requested for the home page, calculator-vault feature and hide-photos guide. Engine service account has Restricted access; `GSC_SERVICE_ACCOUNT_JSON` secret and `GSC_PROPERTY=sc-domain:quantumlock.app` variable set.
+  - OWNER-TASKS 6 done: Bing Webmaster Tools set up by import from Search Console, sitemap submitted, `BING_WEBMASTER_API_KEY` secret set. Ran Notify search engines with every URL: IndexNow accepted 29 URLs (HTTP 202).
