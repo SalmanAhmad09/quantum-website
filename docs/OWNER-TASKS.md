@@ -10,7 +10,7 @@ These steps need your accounts, money or judgment. Everything else is in the rep
 | 4 | [Forward support@ email](#4-forward-support-email) | 5 min | free | ☑ |
 | 5 | [Google Search Console](#5-google-search-console) | 20 min | free | ☑ |
 | 6 | [Bing Webmaster Tools and IndexNow](#6-bing-webmaster-tools-and-indexnow) | 10 min | free | ☑ |
-| 7 | [Turn on the content engine](#7-turn-on-the-content-engine) | 5 min | your Claude plan | ☐ |
+| 7 | [Turn on the content engine](#7-turn-on-the-content-engine) | 5 min | your Claude plan | ☑ |
 | 8 | [Choose analytics](#8-choose-analytics) | 10 min | free (Umami) or $9/mo (Plausible) | ☐ |
 | 9 | [App Store campaign links](#9-app-store-campaign-links) | 5 min | free | ☐ |
 | 10 | [Custom product pages](#10-custom-product-pages) | 30–60 min each | free | ☐ |
@@ -115,6 +115,8 @@ Bing feeds Microsoft Copilot and is ChatGPT's best-known search partner, so this
 4. On GitHub, open **Actions › Notify search engines › Run workflow**. Tick **Submit every URL in the sitemap** and run it. You only do this once, at launch; after that every published change is submitted on its own.
 
 ## 7. Turn on the content engine
+
+**Done on 2026-12-06.** The `CLAUDE_CODE_OAUTH_TOKEN` secret is set. The first run read Search Console and Bing (both connected, no data yet) and refreshed the hide-photos guide with the locked-note method (pull request 2, merged). The engine now runs twice a day and publishes without review ([DECISIONS D19](DECISIONS.md)).
 
 1. In Terminal, run:
 

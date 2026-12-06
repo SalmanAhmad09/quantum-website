@@ -12,7 +12,7 @@ The living checklist and log. **New session? Read this file first**, then `CLAUD
   - `npm run check` and `npm run verify` are clean: 0 type errors, 0 SEO-lint errors or warnings.
   - Lighthouse (mobile, in CI): 100 for performance, accessibility, best practices and SEO on the home, feature, guide, tool and pricing pages.
 - **Live since 2026-12-06** at https://quantumlock.app/. GitHub Actions deploys every push to `main`, and `www` redirects to the root.
-- **The engine is ready but off.** It starts when the `CLAUDE_CODE_OAUTH_TOKEN` secret is added: OWNER-TASKS 7.
+- **The engine is on:** twice a day, publishing without review, at most 7 new pages a week ([DECISIONS D19](DECISIONS.md)). The 11 launch articles count toward that cap, so until about 2026-12-12 it only refreshes pages.
 
 ## Checklist (BRIEF §7 order)
 
@@ -84,7 +84,7 @@ The living checklist and log. **New session? Read this file first**, then `CLAUD
 - [x] Skill with research, writing and checking rules (`.claude/skills/content-engine/SKILL.md`).
 - [x] Workflow with separate draft and publish jobs, gate, MDX guard and weekly cap. Gate tested end to end: 24 cases, including tampered patches.
 - [x] IndexNow on every publish; Check workflow on every PR and push.
-- [ ] First live run. Needs the repo secret (OWNER-TASKS 7).
+- [x] First live run (2026-12-06): refreshed the hide-photos guide.
 
 ### 6. Owner launch tasks
 - [ ] See [OWNER-TASKS.md](OWNER-TASKS.md): domain, Cloudflare, crawlers, email, Search Console, Bing, engine token, analytics, provider token, custom product pages.
@@ -95,10 +95,11 @@ The living checklist and log. **New session? Read this file first**, then `CLAUD
 
 ## Next up
 
-1. **Owner:** OWNER-TASKS 7. The App Store listing links are set on the next app version, which goes out with the owner's next code changes.
+1. **Owner:** decide on GitHub Actions minutes (make the repo public, set a budget, or one run a day; engine README, Costs), then OWNER-TASKS 8–12. The App Store listing links are set on the next app version, which goes out with the owner's next code changes.
 2. **After launch:**
    - Verify the Smart App Banner and campaign tokens on a real iPhone.
    - Watch the first week's indexing.
+   - Spot-check the engine's published pages weekly; it no longer waits for review.
 3. **Mid-December:** iOS 27.3 refresh. Update `IOS.current`; the engine flags pages to re-check. The engine doesn't track tools, so also re-check the privacy checkup's steps in `src/lib/tools/privacy-checkup.ts` against the Apple pages it links, then update `CHECKED_ON` and `CHECKED_DATE`.
 
 ## Log
@@ -131,3 +132,6 @@ The living checklist and log. **New session? Read this file first**, then `CLAUD
   - OWNER-TASKS 4 done: support@quantumlock.app forwards to the owner (tested); MX and SPF records are live.
   - OWNER-TASKS 5 done: Search Console Domain property verified (TXT record live), sitemap submitted, indexing requested for the home page, calculator-vault feature and hide-photos guide. Engine service account has Restricted access; `GSC_SERVICE_ACCOUNT_JSON` secret and `GSC_PROPERTY=sc-domain:quantumlock.app` variable set.
   - OWNER-TASKS 6 done: Bing Webmaster Tools set up by import from Search Console, sitemap submitted, `BING_WEBMASTER_API_KEY` secret set. Ran Notify search engines with every URL: IndexNow accepted 29 URLs (HTTP 202).
+  - Merged pull request 1: the iPhone Privacy Checkup tool (conflict in this file resolved; check and verify clean).
+  - OWNER-TASKS 7 done: Claude token added. First engine run: Search Console and Bing connected (no data yet), refreshed `/guides/hide-photos-on-iphone/` with the locked-note method. Its push was refused because the engine schedule change landed on `main` mid-run (GitHub blocks a bot branch that carries an older workflow file), so the draft was applied by hand, checked and merged as pull request 2.
+  - At the owner's request: the engine runs twice a day, `ENGINE_AUTOMERGE=true`, `ENGINE_NEW_PER_WEEK=7` (DECISIONS D19). Lesson: don't push workflow changes while an engine run is in progress.
