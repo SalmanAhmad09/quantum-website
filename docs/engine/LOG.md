@@ -10,6 +10,12 @@ One entry per run, newest first. The engine appends here; people can too. Keep e
 - Follow-ups: ideas added to the backlog, things the reviewer should check
 ```
 
+## 2026-12-06 · refresh (second run)
+- Query: "is the hidden album on iphone safe" → /learn/is-the-hidden-album-safe/ (new section: can the Hidden album have its own passcode?)
+- Why: weekly cap reached (11 new pages in 7 days, cap 7), so a refresh. No Search Console or Bing data yet. Autocomplete for "hidden album passcode" returns "different passcode", "change … passcode", "how to set … passcode" and "password": an intent the page touched in one sentence. Its only answer for "someone knows my passcode" was a paid vault; it now gives the two free options first. Folds in the backlog row "can the hidden album have its own passcode" instead of a near-duplicate page.
+- Result: "Refresh: is-the-hidden-album-safe (adds: can the Hidden album have its own passcode?)"
+- Follow-ups: "calculator photo vault not working" noted on the "vault app not opening" row. Reviewer: on an iOS 27 device with Stolen Device Protection set to Always and Photos locked, check that Photos won't open with the passcode at home, and whether the Hidden album prompt inside Photos still accepts the passcode.
+
 ## 2026-12-06 · refresh
 - Query: "how to hide photos on iphone" → /guides/hide-photos-on-iphone/ (new section: locked note with a custom password)
 - Why: weekly cap reached (11 new pages in 7 days, cap 4), so a refresh. No Search Console or Bing data yet. The hub skipped the only free, built-in way to put photos behind a password the iPhone doesn't share, and sent "someone knows my passcode" straight to a vault app, against the free-first rule. Pages ranking for the query (How-To Geek, groovyPost, PetaPixel and others) cover the locked-note method. Autocomplete also shows "hidden album iphone passcode/password/face id only".
