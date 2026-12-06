@@ -193,3 +193,16 @@ Settled choices and the reasons for them, so later sessions don't re-argue them.
 
   Skip crypto toys (text encryption, hashes, steganography).
 - **Why:** Generic tool demand belongs to sites with thousands of links and doesn't install a photo vault. Tools that end where iOS's built-in protection stops make the app the natural next step.
+
+### D19. Engine: twice a day, publishing without review (2026-12-06)
+
+- **Decision (the owner's):** supersedes the cap in D4 and the review rule in D14.
+  - The engine runs twice a day, at 01:23 and 13:23 UTC.
+  - `ENGINE_AUTOMERGE` is `true`: a page that passes the gate, content guard, build and SEO lint merges, deploys and goes to IndexNow without a person reading it.
+  - `ENGINE_NEW_PER_WEEK` is `7`: at most about one new page a day. The other runs refresh a page or skip.
+- **Why:** The owner doesn't want to review each pull request and wants the engine working at least twice a day.
+- **Why the new-page cap stays at 7, not 14:**
+  - The domain is new, and Google's scaled-content policy targets many unreviewed AI pages on a site without a track record.
+  - There are only so many distinct intents in this niche; two new pages a day would run into near-duplicates within weeks.
+  - Raise it once Search Console shows the pages are indexed and earning impressions.
+- **Watch:** GitHub Actions minutes on the private repo (engine README, Costs), and the owner's Claude plan limits. Spot-check new pages weekly; set `ENGINE_AUTOMERGE` to `false` to go back to review.

@@ -126,7 +126,7 @@ Bing feeds Microsoft Copilot and is ChatGPT's best-known search partner, so this
 2. Add it as the repository secret `CLAUDE_CODE_OAUTH_TOKEN`. Never paste it into a file or a chat.
 3. Open **Actions › Content engine › Run workflow** to run it once now.
 
-From then on it runs every morning (13:23 UTC). Each run opens at most one pull request for you to review. Settings, pausing and costs are in [engine/README.md](engine/README.md).
+From then on it runs twice a day (01:23 and 13:23 UTC). Each run publishes at most one page, without review while `ENGINE_AUTOMERGE` is on ([DECISIONS D19](DECISIONS.md)). Settings, pausing and costs are in [engine/README.md](engine/README.md).
 
 ## 8. Choose analytics
 

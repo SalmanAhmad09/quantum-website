@@ -135,7 +135,7 @@ Spend more only when the data shows a lever: for example, Plausible when the fre
 | When | Focus |
 |---|---|
 | **Launch week** | Buy the domain, deploy on Cloudflare, connect Search Console and Bing, submit the sitemap and IndexNow, choose analytics, set the provider token, turn on the engine |
-| **Weeks 1–4** | Indexing. Review engine pull requests daily. Create the first three custom product pages. List on AlternativeTo. Verify the Smart App Banner and tokens on a real iPhone |
+| **Weeks 1–4** | Indexing. Spot-check the engine's published pages weekly. Create the first three custom product pages. List on AlternativeTo. Verify the Smart App Banner and tokens on a real iPhone |
 | **Months 2–3** | First long-tail rankings and AI citations. Refresh for iOS 27.3, including the privacy checkup's steps. Product Hunt launch. YouTube versions of the explainers |
 | **Months 4–6** | Double down on clusters that earn impressions. Raise the weekly cap if indexing keeps up. Publish a quarterly data study, e.g. privacy labels of the top 50 vault apps |
 | **Months 6–12** | Compounding. A/B test the sticky bar and price-forward copy with campaign download-to-paid data. Add custom product pages for decoy and break-in |

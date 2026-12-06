@@ -9,7 +9,9 @@ name: Content engine
 
 on:
   schedule:
-    - cron: '23 13 * * *' # daily, 13:23 UTC (5:23 Pacific); off the hour, when GitHub's scheduler is less busy
+    # Twice a day, off the hour, when GitHub's scheduler is less busy (DECISIONS D19).
+    - cron: '23 13 * * *' # 13:23 UTC, 5:23 Pacific
+    - cron: '23 1 * * *' # 01:23 UTC, 17:23 Pacific
   workflow_dispatch:
     inputs:
       mode:
@@ -190,8 +192,8 @@ jobs:
           echo "url=$url" >> "$GITHUB_OUTPUT"
           echo "### Opened $url" >> "$GITHUB_STEP_SUMMARY"
 
-      # Off by default: a person merges each page. Set the repository variable ENGINE_AUTOMERGE to "true"
-      # to publish without review. A merge made with this workflow's token doesn't trigger other workflows,
+      # On when the repository variable ENGINE_AUTOMERGE is "true" (on since 2026-12-06, DECISIONS D19);
+      # otherwise a person merges each page. A merge made with this workflow's token doesn't trigger other workflows,
       # so this step starts the Deploy workflow itself, then notifies IndexNow once the page is live.
       - name: Publish without review (only if ENGINE_AUTOMERGE is on)
         if: vars.ENGINE_AUTOMERGE == 'true'
