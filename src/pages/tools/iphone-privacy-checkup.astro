@@ -1,0 +1,87 @@
+---
+import Tool from '../../layouts/Tool.astro';
+import PrivacyCheckup from '../../components/tools/PrivacyCheckup.astro';
+import { CHECKS, SOURCES, CHECKED_ON, CHECKED_DATE } from '../../lib/tools/privacy-checkup';
+import { APP } from '../../config/site';
+import { formatDate } from '../../lib/content';
+
+const path = '/tools/iphone-privacy-checkup/';
+const title = 'iPhone Privacy Settings Checklist (iOS 27)';
+const description = 'Go through the iPhone privacy settings that matter on iOS 27, with Apple’s steps for each. Tick them off as you go; your answers stay in your browser.';
+const updated = '2026-12-05';
+const capitalize = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+
+const faqs = [
+  {
+    q: 'Which iPhone privacy settings should I turn on first?',
+    a: '<p>Start with the two that protect everything else: a longer passcode and Stolen Device Protection. Then hide message previews on the Lock Screen, lock the Photos app and check that the Hidden album is locked. The rest depend on how you use your iPhone. Shared Library, Guided Access and Safety Check matter most if you share photos, hand your iPhone to other people, or have shared your location in the past.</p>',
+  },
+  {
+    q: 'Can this page see my iPhone’s settings?',
+    a: '<p>No. No website can read your iPhone’s settings, so the checklist relies on you ticking each one. Your answers are saved in this browser’s storage on your device, and nothing you tick is sent anywhere.</p>',
+  },
+  {
+    q: 'Is Stolen Device Protection on by default?',
+    a: '<p>It might be: Apple says it may be turned on by default. To check, go to Settings › Face ID & Passcode, enter your passcode and look for Stolen Device Protection. It needs iOS 17.3 or later, and it only helps if it’s on before your iPhone is lost or stolen.</p>',
+  },
+  {
+    q: 'Does Advanced Data Protection protect my iCloud photos?',
+    a: '<p>Yes. With it on, iCloud Photos is end-to-end encrypted, along with iCloud Backup, Notes and other data, so Apple doesn’t hold the keys and can’t recover your data for you. Shared Albums aren’t covered, and an iCloud Shared Photo Library stays end-to-end encrypted only if everyone in it has turned Advanced Data Protection on.</p>',
+  },
+  {
+    q: 'Can someone see my hidden photos if they know my passcode?',
+    a: '<p>Usually, yes. The Hidden album opens with your iPhone’s Face ID, Touch ID or passcode, so anyone who knows the passcode can open it. If you lock the Photos app and set Stolen Device Protection to Always, opening Photos takes Face ID or Touch ID, with no passcode fallback. For photos that need a passcode of their own, use a vault app.</p>',
+  },
+  {
+    q: 'How do I see which apps have accessed my photos?',
+    a: '<p>Turn on App Privacy Report in Settings › Privacy & Security. After a few days, its Data & Sensor Access section shows which apps used your photos, camera, microphone, location and more over the past 7 days. To change an app’s access, go to Settings › Privacy & Security › Photos and tap the app.</p>',
+  },
+];
+---
+
+<Tool
+  title={title}
+  description={description}
+  path={path}
+  name="iPhone privacy checkup"
+  lede="The built-in settings that keep your iPhone, your photos and your accounts private, each with what it protects against and Apple’s steps for iOS 27. Tick them off as you go."
+  updated={updated}
+  faqs={faqs}
+  sources={SOURCES}
+  cta="calculator"
+  privacy="Runs in your browser. Your answers are saved on this device only."
+  requirements="Requires JavaScript and local storage"
+>
+  <Fragment slot="title">Check your iPhone’s privacy settings, <span class="tint">one by one.</span></Fragment>
+  <PrivacyCheckup slot="tool" />
+
+  <h2 id="how-it-works">How this checkup works</h2>
+  <p>The checklist covers {CHECKS.length} settings built into iOS, grouped by what they guard: getting into your iPhone, your photos and your accounts. Each one says what it protects against and gives Apple’s steps for iOS 27. Mark it <strong>Done</strong> once it’s set, or <strong>Not for me</strong> if it doesn’t apply to you, like Shared Library if you don’t use one.</p>
+  <p>This page can’t see your iPhone’s settings, and no website can. Your answers are saved in this browser’s storage on this device, and nothing you tick is sent anywhere. Clearing your browsing data, or tapping <strong>Clear my answers</strong>, removes them.</p>
+  <p>We checked every step against Apple’s own guides for iOS {CHECKED_ON} on {formatDate(CHECKED_DATE)}, and each setting links the Apple page we used. Menus can move between versions of iOS, so if a step doesn’t match your iPhone, please tell us.</p>
+
+  <h2 id="at-a-glance">The settings at a glance</h2>
+  <table>
+    <thead>
+      <tr><th scope="col">Setting</th><th scope="col">Protects against</th></tr>
+    </thead>
+    <tbody>
+      {CHECKS.map((c) => (
+        <tr><td><a href={`#check-${c.id}`}>{c.title}</a></td><td>{capitalize(c.protects)}</td></tr>
+      ))}
+    </tbody>
+  </table>
+
+  <h2 id="where-it-stops">Where iOS’s built-in protection stops</h2>
+  <p>These settings make your iPhone much harder to get into, but most of them come back to one key: your iPhone’s passcode. The Hidden album and locked apps open with Face ID, Touch ID or that passcode, so anyone who knows it, or has watched you type it, can usually open them. Stolen Device Protection closes part of that gap: away from familiar places, or everywhere if you choose <strong>Always</strong>, a locked app opens only with Face ID or Touch ID.</p>
+  <ul>
+    <li><strong>iCloud carries your library.</strong> With iCloud Photos on, a photo you hide is hidden on every device signed in to your Apple Account, not removed from them, so a shared iPad or Mac holds it too.</li>
+    <li><strong>Deleted isn’t gone yet.</strong> Deleted photos stay in Recently Deleted for 30 days.</li>
+    <li><strong>Shared means shared.</strong> Everyone in an iCloud Shared Photo Library can see what’s in it, including photos hidden there.</li>
+  </ul>
+  <p>For a closer look at these gaps, read <a href="/learn/is-the-hidden-album-safe/">is the iPhone Hidden album safe?</a> and <a href="/guides/hide-photos-on-iphone/">how to hide photos on iPhone</a>.</p>
+
+  <h2 id="separate-passcode">When photos need a passcode of their own</h2>
+  <p>If some photos should stay private even from people who know your iPhone passcode, they need a lock of their own, and that’s what a photo vault app adds. Quantum, our app, keeps photos and videos in a vault encrypted with AES-256 on your iPhone, behind its own passcode, inside an app that opens as a <a href="/features/calculator-vault/">working calculator</a>. It never uploads anything, and the vault stays out of iCloud Photos.</p>
+  <p>The trade-offs are deliberate. The vault’s passcode is a 4-digit PIN with no Face ID, there’s no passcode reset, and moving to a new iPhone means exporting your files and importing them again. Quantum costs {APP.price.monthlyLabel} a month after a {APP.price.trialDays}-day free trial, or {APP.price.lifetimeLabel} once (US prices). <a href="/security/">See how its encryption works</a>.</p>
+</Tool>

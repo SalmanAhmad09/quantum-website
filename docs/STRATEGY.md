@@ -86,7 +86,7 @@ Searchers say *hide* and *lock*, not *encrypt*. Titles use their words, and encr
 | Calculator-disguise demo (home page) | Built | The product in miniature; "calculator vault" draws 1,600 US searches a month |
 | Photo Privacy Scanner (EXIF/GPS view and remove) | Built | "metadata viewer" draws 8,100; photos plus privacy fits the buyer |
 | Encryption crack-time table | Built | Linkable reference; hosts the honest post-quantum explainer |
-| iPhone Privacy Checkup | Next | "iphone privacy settings" draws 1,300; no interactive tool ranks for it |
+| iPhone Privacy Checkup | Built | "iphone privacy settings" draws 1,300; no interactive tool ranks for it |
 | Password strength with breach check | Later | Demand, but weak install intent |
 | Text encryption, hashes, steganography | Skip | Demand without buyers |
 
@@ -136,7 +136,7 @@ Spend more only when the data shows a lever: for example, Plausible when the fre
 |---|---|
 | **Launch week** | Buy the domain, deploy on Cloudflare, connect Search Console and Bing, submit the sitemap and IndexNow, choose analytics, set the provider token, turn on the engine |
 | **Weeks 1–4** | Indexing. Review engine pull requests daily. Create the first three custom product pages. List on AlternativeTo. Verify the Smart App Banner and tokens on a real iPhone |
-| **Months 2–3** | First long-tail rankings and AI citations. Build the iPhone Privacy Checkup. Refresh for iOS 27.3. Product Hunt launch. YouTube versions of the explainers |
+| **Months 2–3** | First long-tail rankings and AI citations. Refresh for iOS 27.3, including the privacy checkup's steps. Product Hunt launch. YouTube versions of the explainers |
 | **Months 4–6** | Double down on clusters that earn impressions. Raise the weekly cap if indexing keeps up. Publish a quarterly data study, e.g. privacy labels of the top 50 vault apps |
 | **Months 6–12** | Compounding. A/B test the sticky bar and price-forward copy with campaign download-to-paid data. Add custom product pages for decoy and break-in |
 

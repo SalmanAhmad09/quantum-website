@@ -1,0 +1,10 @@
+---
+/** Renders one line of checklist text from src/lib/tools/privacy-checkup.ts: bold, settings paths and links. */
+import Path from '../content/Path.astro';
+import { tokens } from '../../lib/tools/privacy-checkup';
+
+interface Props { text: string }
+const toks = tokens(Astro.props.text);
+---
+
+{toks.map((t) => (t.kind === 'strong' ? <strong>{t.text}</strong> : t.kind === 'path' ? <Path to={t.text} /> : t.kind === 'link' ? <a href={t.href}>{t.text}</a> : t.text))}
