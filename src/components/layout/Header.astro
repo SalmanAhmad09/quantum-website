@@ -1,7 +1,7 @@
 ---
 import QMark from '../brand/QMark.astro';
 import GetAppButton from '../cta/GetAppButton.astro';
-import { NAV } from '../../config/site';
+import { APP, NAV } from '../../config/site';
 
 interface Props {
   /** Transparent, white header that sits on a colourful hero until the page scrolls. */
@@ -16,11 +16,11 @@ const isCurrent = (href: string) => (href === '/' ? path === '/' : path.startsWi
 <header class:list={['site-header', { 'over-hero': overHero }]} data-header>
   <div class="container wide bar">
     <a href="/" class="brand" aria-label="Quantum home">
-      <QMark size={30} orbit={true} orbitColor="currentColor" class="brand-mark" />
+      <QMark size={30} orbit={true} orbitColor="currentColor" electronColor="#4c52ff" class="brand-mark" />
       <span class="brand-word">Quantum</span>
     </a>
 
-    <nav class="nav hide-sm" aria-label="Main">
+    <nav class="nav" aria-label="Main">
       <ul>
         {NAV.map((item) => (
           <li><a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>{item.label}</a></li>
@@ -30,7 +30,7 @@ const isCurrent = (href: string) => (href === '/' ? path === '/' : path.startsWi
 
     <div class="actions">
       <GetAppButton placement="header" type={pageType} size="small" label="Get the app" class="header-cta" />
-      <button class="menu-btn show-sm" popovertarget="mobile-nav" aria-label="Open menu">
+      <button class="menu-btn menu-open" popovertarget="mobile-nav" aria-label="Open menu">
         <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
       </button>
     </div>
@@ -38,7 +38,7 @@ const isCurrent = (href: string) => (href === '/' ? path === '/' : path.startsWi
 
   <div id="mobile-nav" popover class="mobile-nav">
     <div class="mobile-top">
-      <a href="/" class="brand"><QMark size={28} orbitColor="currentColor" /><span class="brand-word">Quantum</span></a>
+      <a href="/" class="brand"><QMark size={28} orbitColor="rgba(22,19,58,.3)" electronColor="#4c52ff" /><span class="brand-word">Quantum</span></a>
       <button popovertarget="mobile-nav" popovertargetaction="hide" class="menu-btn" aria-label="Close menu">
         <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
       </button>
@@ -51,30 +51,32 @@ const isCurrent = (href: string) => (href === '/' ? path === '/' : path.startsWi
       </ul>
     </nav>
     <GetAppButton placement="header" type={pageType} label="Get Quantum on the App Store" class="mobile-cta" />
-    <p class="mobile-note">iPhone & iPad · iOS 26 or later · 7-day free trial</p>
+    <p class="mobile-note">iPhone & iPad · iOS {APP.minOS} or later · {APP.price.trialDays}-day free trial</p>
   </div>
 </header>
 
 <style>
   .site-header { position: sticky; top: 0; z-index: 50; height: var(--header-h); color: var(--ink); transition: background-color var(--dur-2), color var(--dur-2), box-shadow var(--dur-2), backdrop-filter var(--dur-2); }
   .site-header:not(.over-hero), :global(html.is-scrolled) .site-header {
-    background: color-mix(in srgb, var(--bg) 78%, transparent);
-    backdrop-filter: blur(18px) saturate(1.6);
-    -webkit-backdrop-filter: blur(18px) saturate(1.6);
-    box-shadow: 0 1px 0 var(--line);
+    background: rgb(253 253 255 / 0.72);
+    backdrop-filter: blur(20px) saturate(1.8);
+    -webkit-backdrop-filter: blur(20px) saturate(1.8);
+    box-shadow: 0 1px 0 var(--line), 0 8px 24px -18px rgb(22 19 58 / 0.25);
   }
-  .site-header.over-hero { position: fixed; inset-inline: 0; color: #fff; }
-  :global(html.is-scrolled) .site-header.over-hero { color: var(--ink); }
+  /* Over a light-wash hero the bar starts clear and frosts once the page scrolls. */
+  .site-header.over-hero { position: fixed; inset-inline: 0; }
   .bar { height: 100%; display: flex; align-items: center; gap: 1.5rem; }
   .brand { display: inline-flex; align-items: center; gap: 0.55rem; color: inherit; text-decoration: none; font-weight: 760; font-size: 1.16rem; letter-spacing: -0.02em; }
   .brand:hover { color: inherit; }
-  .brand-mark { color: color-mix(in srgb, currentColor 35%, transparent); }
+  .brand-mark { color: color-mix(in srgb, currentColor 28%, transparent); }
   .nav { margin-inline: auto; }
   .nav ul { display: flex; gap: 0.25rem; list-style: none; padding: 0; }
-  .nav a { display: block; padding: 0.5rem 0.8rem; border-radius: var(--r-full); color: inherit; opacity: 0.82; text-decoration: none; font-size: 0.95rem; font-weight: 560; transition: opacity var(--dur-1), background var(--dur-1); }
-  .nav a:hover, .nav a[aria-current='page'] { opacity: 1; background: color-mix(in srgb, currentColor 9%, transparent); }
+  .nav a { display: block; padding: 0.5rem 0.85rem; border-radius: var(--r-full); color: var(--ink-2); text-decoration: none; font-size: 0.94rem; font-weight: 560; transition: color var(--dur-1), background var(--dur-1); }
+  .nav a:hover, .nav a[aria-current='page'] { color: var(--ink); background: rgb(22 19 58 / 0.06); }
   .actions { margin-left: auto; display: flex; align-items: center; gap: 0.5rem; }
-  @media (min-width: 720px) { .actions { margin-left: 0; } }
+  /* The full menu needs about 940 px; below that the bar shows the menu button instead. */
+  @media (max-width: 959px) { .nav { display: none; } }
+  @media (min-width: 960px) { .actions { margin-left: 0; } .menu-btn.menu-open { display: none; } }
   .menu-btn { display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; color: inherit; }
   .menu-btn:hover { background: color-mix(in srgb, currentColor 9%, transparent); }
   /* .header-cta is GetAppButton's root, so it needs :global() to be reached from this component's styles. */
@@ -84,7 +86,7 @@ const isCurrent = (href: string) => (href === '/' ? path === '/' : path.startsWi
 
   .mobile-nav { inset: 0; width: 100%; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0 var(--gutter) 2rem; border: 0; background: var(--bg); color: var(--ink); overflow-y: auto; }
   .mobile-nav:popover-open { display: flex; flex-direction: column; animation: sheet-in 320ms var(--ease-out); }
-  .mobile-nav::backdrop { background: rgb(10 8 25 / 0.4); }
+  .mobile-nav::backdrop { background: rgb(22 19 58 / 0.25); }
   .mobile-top { height: var(--header-h); display: flex; align-items: center; justify-content: space-between; }
   .mobile-nav ul { list-style: none; padding: 1rem 0; }
   .mobile-nav li a { display: block; padding: 0.95rem 0.25rem; font-size: 1.45rem; font-weight: 700; letter-spacing: -0.02em; color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line); }

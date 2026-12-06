@@ -45,7 +45,7 @@ const cols = [
   <div class="container wide">
     <div class="top">
       <div class="brand-col">
-        <a href="/" class="brand"><QMark size={34} orbitColor="currentColor" /><span>Quantum</span></a>
+        <a href="/" class="brand"><QMark size={34} orbitColor="currentColor" electronColor="#4c52ff" /><span>Quantum</span></a>
         <p class="pitch">{SITE.tagline} An encrypted vault for your private photos, videos and files, hidden behind a working calculator.</p>
         <GetAppButton placement="footer" type={pageType} label="Get Quantum on the App Store" />
         <p class="meta">iPhone & iPad · iOS {APP.minOS} or later · {APP.price.trialDays}-day free trial</p>
@@ -69,11 +69,11 @@ const cols = [
 </footer>
 
 <style>
-  .site-footer { background: var(--bg-2); border-top: 1px solid var(--line); padding: clamp(3.5rem, 2.5rem + 4vw, 5.5rem) 0 2rem; font-size: var(--step--1); color: var(--ink-2); }
+  .site-footer { background: linear-gradient(180deg, #f6f5fc, #f2f1fa); border-top: 1px solid var(--line); padding: clamp(3.5rem, 2.5rem + 4vw, 5.5rem) 0 2rem; font-size: var(--step--1); color: var(--ink-2); }
   .top { display: grid; gap: 2.5rem; grid-template-columns: 1fr; }
   @media (min-width: 720px) { .top { grid-template-columns: 1.6fr repeat(3, 1fr); } }
   .brand { display: inline-flex; align-items: center; gap: 0.6rem; color: var(--ink); font-weight: 760; font-size: 1.25rem; letter-spacing: -0.02em; text-decoration: none; }
-  .brand :global(svg) { color: color-mix(in srgb, var(--ink) 30%, transparent); }
+  .brand :global(svg) { color: color-mix(in srgb, var(--ink) 24%, transparent); }
   .pitch { margin: 1rem 0 1.25rem; max-width: 34ch; font-size: var(--step-0); line-height: 1.55; }
   .meta { margin-top: 0.4rem; color: var(--ink-3); }
   h2 { font-size: var(--step--2); letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-3); font-weight: 700; margin-bottom: 0.9rem; }

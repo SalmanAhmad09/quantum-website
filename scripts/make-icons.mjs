@@ -55,8 +55,8 @@ const manifest = {
     { src: '/icon-192.png', sizes: '192x192', type: 'image/png' },
     { src: '/icon-512.png', sizes: '512x512', type: 'image/png' },
   ],
-  theme_color: '#120b2e',
-  background_color: '#0a0914',
+  theme_color: '#fdfdff',
+  background_color: '#fdfdff',
   display: 'browser',
 };
 await fs.writeFile(path.join(pub, 'site.webmanifest'), JSON.stringify(manifest, null, 2) + '\n');

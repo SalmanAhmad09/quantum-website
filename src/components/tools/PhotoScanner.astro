@@ -184,10 +184,10 @@ import QMark from '../brand/QMark.astro';
   .ps-error { font-size: var(--step--1); color: var(--ink); }
 
   /* App nudge */
-  .ps-app { display: grid; grid-template-columns: auto 1fr auto; gap: 1rem; align-items: center; padding: 1rem 1.2rem; border-radius: var(--r-l); color: #fff; background: radial-gradient(120% 160% at 0% 0%, #4c1d95 0%, #1e1446 55%, #0f172a 100%); box-shadow: var(--shadow-2); }
+  .ps-app { display: grid; grid-template-columns: auto 1fr auto; gap: 1rem; align-items: center; padding: 1rem 1.2rem; border-radius: var(--r-l); color: var(--ink); background: radial-gradient(90% 140% at 0% 0%, #e9e0ff 0%, rgb(233 224 255 / 0) 60%), radial-gradient(80% 140% at 100% 100%, #ffe1ee 0%, rgb(255 225 238 / 0) 60%), linear-gradient(120deg, #f3efff, #e6f3ff); border: 1px solid #fff; box-shadow: inset 0 1px 0 #fff, var(--shadow-2); }
   .ps-app[hidden] { display: none; }
   .ps-app-title { font-weight: 720; letter-spacing: -0.01em; line-height: 1.3; }
-  .ps-app-sub { font-size: var(--step--1); color: rgb(255 255 255 / 0.78); margin-top: 0.2rem; }
+  .ps-app-sub { font-size: var(--step--1); color: var(--ink-2); margin-top: 0.2rem; }
   @media (max-width: 640px) { .ps-app { grid-template-columns: auto 1fr; } .ps-app :global(.btn) { grid-column: 1 / -1; justify-self: start; } }
 
   @media (prefers-reduced-motion: reduce) {

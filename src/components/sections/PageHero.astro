@@ -1,6 +1,6 @@
 ---
 /**
- * Hero for product and company pages: dark aurora, breadcrumbs, H1 (slot "title"), lede, an App Store
+ * Hero for product and company pages: a light colour wash, breadcrumbs, H1 (slot "title"), lede, an App Store
  * call to action with the price stated up front, and an optional app capture or custom visual (slot "visual").
  */
 import AuroraBg from '../ui/AuroraBg.astro';
@@ -22,7 +22,7 @@ interface Props {
   shotAlt?: string;
   /** Show the App Store badge and price line (off for legal and support pages). */
   cta?: boolean;
-  palette?: 'night' | 'ocean' | 'sunset' | '';
+  palette?: 'night' | 'prism' | 'ocean' | 'sunset' | 'mint' | 'lilac' | 'sun' | '';
 }
 const { crumbs, eyebrow, lede, type = 'feature', cpp, shot, shotAlt = '', cta = true, palette = '' } = Astro.props;
 const hasVisual = Boolean(shot) || Astro.slots.has('visual');
@@ -30,7 +30,7 @@ const P = APP.price;
 ---
 
 <section class:list={['page-hero', 'aurora', palette, { 'has-visual': hasVisual }]} data-hide-sticky>
-  <AuroraBg threads={false} />
+  <AuroraBg threads={false} ribbons={hasVisual} />
   <div class="container wide grid">
     <div class="copy">
       <div class="crumb-wrap"><Breadcrumbs items={crumbs} /></div>
@@ -56,19 +56,23 @@ const P = APP.price;
 
 <style>
   .page-hero { padding-top: calc(var(--header-h) + clamp(1.75rem, 1rem + 3vw, 3.5rem)); padding-bottom: clamp(3rem, 2rem + 4vw, 5.5rem); }
+  /* The wash fades out at the bottom, so the page below continues without an edge. */
+  .page-hero { background: transparent; }
+  .page-hero > :global(.aurora-bg) { -webkit-mask-image: linear-gradient(180deg, #000 55%, transparent 92%); mask-image: linear-gradient(180deg, #000 55%, transparent 92%); }
+  .page-hero > :global(.ribbons) { -webkit-mask-image: linear-gradient(180deg, #000 50%, transparent 90%); mask-image: linear-gradient(180deg, #000 50%, transparent 90%); }
+  .page-hero::after { -webkit-mask-image: linear-gradient(180deg, #000 60%, transparent); mask-image: linear-gradient(180deg, #000 60%, transparent); }
   .grid { display: grid; gap: clamp(2.75rem, 2rem + 4vw, 4.5rem); align-items: center; }
   @media (min-width: 960px) { .has-visual .grid { grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); } }
   .crumb-wrap { margin-bottom: 1.4rem; }
-  .crumb-wrap :global(.crumbs ol), .crumb-wrap :global(.crumbs li + li::before) { color: rgb(255 255 255 / 0.62); }
-  .crumb-wrap :global(.crumbs a) { color: rgb(255 255 255 / 0.8); }
-  .crumb-wrap :global(.crumbs a:hover) { color: #fff; }
-  .on-dark { color: rgb(255 255 255 / 0.84); }
-  h1 { color: #fff; font-size: clamp(2.35rem, 1.5rem + 3.6vw, 4.4rem); font-weight: 820; letter-spacing: -0.042em; line-height: 1; margin-top: 1rem; max-width: 15ch; text-wrap: balance; }
+  .crumb-wrap :global(.crumbs ol), .crumb-wrap :global(.crumbs li + li::before) { color: var(--ink-2); }
+  .crumb-wrap :global(.crumbs a) { color: var(--ink-2); }
+  .crumb-wrap :global(.crumbs a:hover) { color: var(--ink); }
+  h1 { font-size: clamp(2.4rem, 1.5rem + 3.8vw, 4.6rem); font-weight: 790; letter-spacing: -0.045em; line-height: 1; margin-top: 1rem; max-width: 15ch; text-wrap: balance; }
   .page-hero:not(.has-visual) h1 { max-width: 20ch; }
-  .lede { font-size: clamp(1.06rem, 1rem + 0.4vw, 1.27rem); line-height: 1.55; margin-top: 1.3rem; max-width: 36rem; color: rgb(255 255 255 / 0.88); }
+  .lede { font-size: clamp(1.06rem, 1rem + 0.4vw, 1.27rem); line-height: 1.55; margin-top: 1.3rem; max-width: 36rem; color: var(--ink-2); }
   .cta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 1.25rem; margin-top: 1.8rem; }
   .cta-row :global(.appstore-badge) { margin: 0; }
-  .meta { font-size: var(--step--1); color: rgb(255 255 255 / 0.78); max-width: 22rem; }
+  .meta { font-size: var(--step--1); color: var(--ink-2); max-width: 22rem; }
   .copy :global(.hero-qr) { margin-top: 1.4rem; }
   .visual { justify-self: center; width: min(64vw, 300px); }
 </style>

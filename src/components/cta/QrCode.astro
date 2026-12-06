@@ -10,7 +10,7 @@ import { appStoreUrl } from '../../lib/appstore';
 interface Props { type?: string; size?: number; class?: string; tone?: 'light' | 'glass' }
 const { type = 'page', size = 104, class: cls = '', tone = 'glass' } = Astro.props;
 const url = appStoreUrl({ type, placement: 'qr' });
-const svg: string = await QRCode.toString(url, { type: 'svg', margin: 0, errorCorrectionLevel: 'M', color: { dark: '#120b2eff', light: '#00000000' } });
+const svg: string = await QRCode.toString(url, { type: 'svg', margin: 0, errorCorrectionLevel: 'M', color: { dark: '#16133aff', light: '#00000000' } });
 ---
 
 <figure class:list={['qr', `qr-${tone}`, cls]} data-qr>
@@ -24,10 +24,10 @@ const svg: string = await QRCode.toString(url, { type: 'svg', margin: 0, errorCo
 <style>
   .qr { display: none; align-items: center; gap: 1rem; padding: 0.75rem 1.1rem 0.75rem 0.75rem; border-radius: var(--r-l); width: fit-content; }
   :global(html.is-desktop) .qr { display: flex; }
-  .qr-glass { background: linear-gradient(160deg, rgb(255 255 255 / 0.2), rgb(255 255 255 / 0.07)); border: 1px solid rgb(255 255 255 / 0.3); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); color: #fff; }
+  .qr-glass { background: linear-gradient(160deg, rgb(255 255 255 / 0.8), rgb(255 255 255 / 0.55)); border: 1px solid rgb(255 255 255 / 0.95); box-shadow: inset 0 1px 0 #fff, 0 18px 40px -20px rgb(58 44 150 / 0.35); backdrop-filter: blur(16px) saturate(1.5); -webkit-backdrop-filter: blur(16px) saturate(1.5); color: var(--ink); }
   .qr-light { background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow-1); color: var(--ink); }
-  .code { width: var(--s); height: var(--s); padding: 8px; background: #fff; border-radius: 14px; flex: none; box-sizing: content-box; }
+  .code { width: var(--s); height: var(--s); padding: 8px; background: #fff; border-radius: 14px; flex: none; box-sizing: content-box; box-shadow: 0 0 0 1px var(--line); }
   .code :global(svg) { width: 100%; height: 100%; }
   figcaption { display: grid; gap: 0.2rem; max-width: 15rem; font-size: var(--step--1); line-height: 1.35; }
-  figcaption span { opacity: 0.8; }
+  figcaption span { color: var(--ink-2); }
 </style>

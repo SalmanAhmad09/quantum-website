@@ -13,7 +13,7 @@ interface Props { passcode?: string; class?: string; eager?: boolean }
 const { passcode = '2486', class: cls = '', eager = true } = Astro.props;
 
 const keys = [
-  { k: 'clear', label: 'AC', kind: 'fn', aria: 'All clear' },
+  { k: 'clear', label: 'AC', kind: 'fn', aria: 'AC, all clear' },
   { k: 'neg', label: '±', kind: 'fn', aria: 'Plus or minus' },
   { k: 'pct', label: '%', kind: 'fn', aria: 'Percent' },
   { k: '/', label: '÷', kind: 'op', aria: 'Divide' },
@@ -23,7 +23,7 @@ const keys = [
   { k: '-', label: '−', kind: 'op', aria: 'Minus' },
   { k: '1', label: '1', kind: 'num' }, { k: '2', label: '2', kind: 'num' }, { k: '3', label: '3', kind: 'num' },
   { k: '+', label: '+', kind: 'op', aria: 'Plus' },
-  { k: 'fx', label: 'ƒ(x)', kind: 'fn fx', aria: 'Scientific functions' },
+  { k: 'fx', label: 'ƒ(x)', kind: 'fn fx', aria: 'ƒ(x), scientific functions' },
   { k: '0', label: '0', kind: 'num' },
   { k: '.', label: '.', kind: 'num', aria: 'Decimal point' },
   { k: '=', label: '=', kind: 'eq', aria: 'Equals' },
@@ -75,7 +75,7 @@ const keys = [
 </div>
 
 <style>
-  .calc-demo { position: relative; width: min(100%, 340px); margin-inline: auto; }
+  .calc-demo { --screen-bg: #10141a; position: relative; width: min(100%, 340px); margin-inline: auto; }
   .calc-demo.in-article { margin-block: 2.25rem 3.75rem; }
   .status { position: absolute; top: 0; left: 0; right: 0; height: 9.8cqw; display: flex; align-items: center; justify-content: space-between; padding: 1.4cqw 6.5cqw 0 8.5cqw; color: #fff; z-index: 3; font-weight: 600; font-size: 4.2cqw; letter-spacing: -0.01em; }
   .status .icons { display: flex; gap: 1.4cqw; align-items: center; }
@@ -170,6 +170,7 @@ const keys = [
     const passcode = root.dataset.passcode ?? '2486';
     const display = root.querySelector<HTMLOutputElement>('[data-display]')!;
     const clearLabel = root.querySelector<HTMLElement>('[data-clear-label]')!;
+    const clearKey = clearLabel.closest('button')!;
     const hintText = root.querySelector<HTMLElement>('[data-hint-text]')!;
     const relock = root.querySelector<HTMLButtonElement>('[data-relock]')!;
     const vault = root.querySelector<HTMLElement>('[data-vault]')!;
@@ -182,7 +183,9 @@ const keys = [
       display.textContent = text;
       display.classList.toggle('long', text.length > 9 && text.length <= 12);
       display.classList.toggle('longer', text.length > 12);
-      clearLabel.textContent = !s.fresh && s.entry !== '0' ? '⌫' : 'AC';
+      const backspace = !s.fresh && s.entry !== '0';
+      clearLabel.textContent = backspace ? '⌫' : 'AC';
+      clearKey.setAttribute('aria-label', backspace ? 'Delete' : 'AC, all clear');
       root.querySelectorAll('.key.op').forEach((k) => k.classList.toggle('active', !!s.op && s.fresh && (k as HTMLElement).dataset.key === s.op));
       const typed = s.fresh ? '' : s.entry.replace(/[^0-9]/g, '');
       if (!s.op && typed && passcode.startsWith(typed)) hintText.innerHTML = typed.length === passcode.length ? 'Now tap <b>=</b>' : 'Keep going…';

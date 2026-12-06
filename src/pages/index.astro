@@ -1,9 +1,10 @@
 ---
-import { Image } from 'astro:assets';
+import { Image, Picture } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
 import Base from '../layouts/Base.astro';
 import AuroraBg from '../components/ui/AuroraBg.astro';
 import Screen from '../components/ui/Screen.astro';
-import Icon from '../components/ui/Icon.astro';
+import Icon, { type IconName } from '../components/ui/Icon.astro';
 import CalculatorDemo from '../components/demo/CalculatorDemo.astro';
 import AppStoreBadge from '../components/cta/AppStoreBadge.astro';
 import QrCode from '../components/cta/QrCode.astro';
@@ -16,12 +17,30 @@ import iconCalculator from '../assets/brand/icon-calculator.png';
 import iconNotebook from '../assets/brand/icon-notebook.png';
 import iconForecast from '../assets/brand/icon-forecast.png';
 import iconConverter from '../assets/brand/icon-converter.png';
-import { APP, SITE, IOS } from '../config/site';
+import storeVault from '../assets/store/01-photo-vault.webp';
+import storeCalculator from '../assets/store/02-calculator-disguise.webp';
+import storeBreakIn from '../assets/store/03-break-in-photos.webp';
+import storeDecoy from '../assets/store/04-decoy-vault.webp';
+import storeCovers from '../assets/store/06-covers.webp';
+import storeEverything from '../assets/store/07-photos-videos-documents.webp';
+import storeExport from '../assets/store/08-export-anytime.webp';
+import { APP, SITE, IOS, FACTS } from '../config/site';
 import { graph, organization, website, author, mobileApp, webPage, faq } from '../lib/schema';
 
 const title = SITE.titleDefault;
 const description = SITE.description;
 const P = APP.price;
+
+/** The App Store screenshots, in store order. Each opens the page that tells its story. */
+const tour: { img: ImageMetadata; href: string; label: string; alt: string }[] = [
+  { img: storeVault, href: '/security/', label: 'How it’s encrypted', alt: 'No one can get in. World’s strongest encryption. On your iPhone.' },
+  { img: storeCalculator, href: '/features/calculator-vault/', label: 'The calculator disguise', alt: 'Hides as a calculator. Type your passcode. Tap =. Your vault opens.' },
+  { img: storeBreakIn, href: '/features/break-in-alerts/', label: 'Break-in alerts', alt: 'Snoopers get caught. A photo of anyone who gets your passcode wrong.' },
+  { img: storeDecoy, href: '/features/decoy-vault/', label: 'The decoy vault', alt: 'Two passcodes. Two vaults. Forced to unlock? Open the decoy.' },
+  { img: storeCovers, href: '/features/calculator-vault/#covers', label: 'All four covers', alt: 'Pick your disguise. Calculator, notebook, weather or converter.' },
+  { img: storeEverything, href: '/features/', label: 'Everything it keeps', alt: 'Everything private. Photos, videos, documents and notes.' },
+  { img: storeExport, href: '/features/#export', label: 'Exporting', alt: 'Never locked in. Export your originals. Anytime. Anywhere.' },
+];
 
 const covers = [
   { shot: 'calculator', icon: iconCalculator, label: 'Calculator', how: 'Type your code, then =', alt: 'Quantum disguised as a calculator, showing 2,486 on its display' },
@@ -31,12 +50,24 @@ const covers = [
 ];
 
 const chests = [
-  { n: 1, t: 'Its own key', d: 'A new 256-bit AES key, made for that one file alone.' },
-  { n: 2, t: 'Your vault key', d: 'Seals every file key, and every name and thumbnail too.' },
-  { n: 3, t: 'Your passcode', d: 'Stretched 600,000 times (PBKDF2-SHA256) to slow every guess.' },
-  { n: 4, t: 'This iPhone', d: 'A 256-bit secret held in its Keychain. It never leaves the device.' },
-  { n: 5, t: 'The iPhone itself', d: 'Apple’s hardware encryption, around it all.' },
+  { t: 'Its own key', d: 'A fresh AES-256 key for every file.' },
+  { t: 'Your vault key', d: 'Seals each file key, name and thumbnail.' },
+  { t: 'Your passcode', d: `Stretched ${FACTS.pbkdf2Rounds} times to slow every guess.` },
+  { t: 'This iPhone', d: 'A secret in its Keychain that never leaves it.' },
+  { t: 'The iPhone itself', d: 'Apple’s hardware encryption, around it all.' },
 ];
+
+const extras: { icon: IconName; hue: string; t: string; d: string }[] = [
+  { icon: 'camera', hue: '#ff5c8a', t: 'Private camera', d: 'Shoot and scan straight into the vault.' },
+  { icon: 'video', hue: '#8b5cf6', t: 'Encrypted video', d: 'Plays from the encrypted file, with scrubbing.' },
+  { icon: 'eyeoff', hue: '#0ea5e9', t: 'Names hidden too', d: 'File names, folders and thumbnails are sealed.' },
+  { icon: 'flip', hue: '#10b981', t: 'Face-down lock', d: 'Turn your iPhone over and it locks.' },
+  { icon: 'export', hue: '#f59e0b', t: 'Export anytime', d: 'Your originals come back out, untouched.' },
+  { icon: 'wifioff', hue: '#6366f1', t: 'Works offline', d: 'No server to talk to. Nothing uploaded.' },
+];
+
+/** Words for the slow ticker under the hero: what Quantum is built on, and what it leaves out. */
+const ticker = ['AES-256-GCM', 'Apple CryptoKit', 'X-Wing post-quantum', 'ML-KEM-768', `PBKDF2 × ${FACTS.pbkdf2Rounds}`, 'No account', 'No cloud', 'No ads', 'Data Not Collected', 'Works offline'];
 
 const faqs = [
   { q: 'Is Quantum free?', a: `<p>No. Quantum needs Quantum Pro: ${P.monthlyLabel} a month after a ${P.trialDays}-day free trial, or ${P.lifetimeLabel} once for lifetime access (US prices). There is no free version, and there are no ads.</p>` },
@@ -59,23 +90,25 @@ const jsonLd = graph(
 );
 ---
 
-<Base title={title} titleExact description={description} pageType="home" overHero themeColor="#120b2e" jsonLd={jsonLd}>
+<Base title={title} titleExact description={description} pageType="home" overHero jsonLd={jsonLd}>
   <!-- ============ HERO ============ -->
   <section class="hero aurora" aria-labelledby="hero-h" data-hide-sticky>
-    <AuroraBg />
+    <AuroraBg ribbons />
     <div class="container wide hero-grid">
       <div class="hero-copy">
-        <p class="eyebrow hero-eyebrow"><span class="dot"></span>Secret photo vault for iPhone</p>
-        <h1 id="hero-h">Private photos, hidden in a <span class="tint on-color">working calculator</span>.</h1>
-        <p class="lede">Quantum locks your photos, videos and files with AES-256 encryption, right on your iPhone. To anyone else it’s just a calculator. Type your code, press =, and your vault opens.</p>
-        <ul class="pills" aria-label="At a glance">
-          <li>No account</li><li>No cloud</li><li>No ads</li><li>Data Not Collected</li>
-        </ul>
+        <p class="eyebrow"><span class="dot"></span>Secret photo vault for iPhone</p>
+        <h1 id="hero-h">Private photos, hidden in a <span class="tint">working calculator</span>.</h1>
+        <p class="lede">Encrypted on your iPhone. To anyone else, it’s just a calculator.</p>
         <div class="hero-ctas">
           <AppStoreBadge type="home" placement="hero" height={54} />
-          <a class="btn btn-glass" href="#how">See how it works</a>
+          <a class="btn btn-glass" href="#tour">Take the tour</a>
         </div>
-        <p class="hero-meta">Free for {P.trialDays} days, then {P.monthlyLabel}/month. Or {P.lifetimeLabel} once, for life. iPhone & iPad.</p>
+        <ul class="checks" aria-label="At a glance">
+          <li><Icon name="check" size={15} strokeWidth={2.6} />No account</li>
+          <li><Icon name="check" size={15} strokeWidth={2.6} />No cloud</li>
+          <li><Icon name="check" size={15} strokeWidth={2.6} />No ads</li>
+        </ul>
+        <p class="hero-meta">Free for {P.trialDays} days, then {P.monthlyLabel}/month. Or {P.lifetimeLabel} once, for life.</p>
         <p class="android-note" role="note">Quantum is an iPhone and iPad app. Open this page on your iPhone to get it.</p>
         <QrCode type="home" class="hero-qr" />
       </div>
@@ -83,63 +116,56 @@ const jsonLd = graph(
       <div class="hero-visual">
         <CalculatorDemo />
         <p class="float f1 glass" aria-hidden="true"><span class="ico"><Icon name="lock" size={15} strokeWidth={2.2} /></span> Wrong code? Just a calculator.</p>
-        <p class="float f2 glass" aria-hidden="true"><b>AES-256</b> · on your iPhone</p>
+        <p class="float f2 glass-dark" aria-hidden="true"><span class="spark"></span><b>AES-256</b> on your iPhone</p>
       </div>
-    </div>
-
-    <div class="container wide">
-      <FactsBar class="hero-facts glass" />
     </div>
   </section>
 
-  <!-- ============ HOW IT WORKS ============ -->
-  <section class="section" id="how" aria-labelledby="how-h">
-    <div class="container">
-      <header class="section-head center">
-        <p class="eyebrow"><span class="dot"></span>How it works</p>
-        <h2 id="how-h">A vault no one knows is <span class="tint">there</span>.</h2>
-        <p>Set it up once in about a minute. After that, Quantum looks like an ordinary app until the moment you type your code.</p>
-      </header>
-      <ol class="steps">
-        <li class="step reveal">
-          <Screen name="disguise" alt="Quantum's Disguise settings: app icons, cover icons and the app it opens as" sizes="(min-width: 900px) 260px, 70vw" />
-          <div class="step-text">
-            <span class="step-n">1</span>
-            <h3>Pick a disguise</h3>
-            <p>Quantum opens as a calculator that really calculates, or as a notebook, a weather app or a unit converter. Change its Home Screen icon and name to match.</p>
-          </div>
+  <!-- ============ TICKER ============ -->
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      {[0, 1].map(() => (
+        <ul>{ticker.map((t) => <li>{t}</li>)}</ul>
+      ))}
+    </div>
+  </div>
+
+  <!-- ============ TOUR: the App Store screenshots ============ -->
+  <section class="tour" id="tour" aria-labelledby="tour-h" data-rail>
+    <div class="container wide tour-head">
+      <h2 id="tour-h">Get to know <span class="tint">Quantum</span>.</h2>
+      <a class="more" href="/features/">All features</a>
+    </div>
+    <ul class="tour-track reveal-group" data-rail-track>
+      {tour.map((t, i) => (
+        <li style={`--i:${Math.min(i, 5)}`}>
+          <a class="tour-card" href={t.href}>
+            <span class="tour-shot">
+              <Picture src={t.img} alt={t.alt} formats={['avif']} fallbackFormat="webp" widths={[340, 520, 700, 1000]} sizes="(min-width: 1100px) 318px, (min-width: 700px) 30vw, 72vw" loading="lazy" decoding="async" />
+            </span>
+            <span class="tour-label">{t.label}<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" /></svg></span>
+          </a>
         </li>
-        <li class="step reveal" style="--d: 90ms">
-          <Screen name="add" alt="The Add to vault sheet with Photos, Camera, Scan, Files, Note and Folder" sizes="(min-width: 900px) 260px, 70vw" />
-          <div class="step-text">
-            <span class="step-n">2</span>
-            <h3>Move your private things in</h3>
-            <p>Add photos and videos from your library and let Quantum delete the originals from Photos. Or shoot, scan and write straight into the vault.</p>
-          </div>
-        </li>
-        <li class="step reveal" style="--d: 180ms">
-          <Screen name="home" alt="The open vault with folders for Travel, IDs and Cards, and Private, plus photos, videos and notes" sizes="(min-width: 900px) 260px, 70vw" />
-          <div class="step-text">
-            <span class="step-n">3</span>
-            <h3>Only your code opens it</h3>
-            <p>Type your passcode and press =. Everyone else gets a calculator, and nothing on your iPhone hints that a vault exists.</p>
-          </div>
-        </li>
-      </ol>
+      ))}
+    </ul>
+    <div class="container wide tour-nav">
+      <button type="button" class="tour-btn" data-prev aria-label="Previous screenshots" disabled><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3.5 5.5 8l4.5 4.5" /></svg></button>
+      <button type="button" class="tour-btn" data-next aria-label="More screenshots"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" /></svg></button>
     </div>
   </section>
 
   <!-- ============ COVERS ============ -->
-  <section class="section alt covers below-fold" aria-labelledby="covers-h">
+  <section class="section covers aurora sky melt below-fold" aria-labelledby="covers-h">
+    <AuroraBg threads={false} />
     <div class="container wide">
       <header class="section-head center">
         <p class="eyebrow"><span class="dot"></span>Hidden in plain sight</p>
-        <h2 id="covers-h">Not a vault. <span class="tint">A calculator.</span></h2>
-        <p>Or a notebook, a weather app or a unit converter. Each cover is a small working app: the calculator calculates, the notebook keeps notes, the converter converts, and the weather app shows believable weather without ever going online.</p>
+        <h2 id="covers-h">Pick your <span class="tint">disguise</span>.</h2>
+        <p>Each cover is a small app that really works. Only your code opens the vault.</p>
       </header>
-      <div class="cover-row">
+      <div class="cover-row reveal-group">
         {covers.map((c, i) => (
-          <figure class="cover reveal" style={`--d:${i * 70}ms`}>
+          <figure class="cover" style={`--i:${i}`}>
             <Screen name={c.shot} alt={c.alt} sizes="(min-width: 1100px) 250px, (min-width: 700px) 22vw, 58vw" />
             <figcaption>
               <Image src={c.icon} alt="" width={44} height={44} class="cover-icon" />
@@ -151,112 +177,97 @@ const jsonLd = graph(
     </div>
   </section>
 
-  <!-- ============ FEATURES ============ -->
-  <section class="section features below-fold" aria-labelledby="feat-h">
-    <div class="container wide">
-      <header class="section-head center">
-        <p class="eyebrow"><span class="dot"></span>Built for real life</p>
-        <h2 id="feat-h">Ready for the moment someone <span class="tint">picks up your phone</span>.</h2>
-      </header>
-
-      <div class="bento">
-        <article class="tile tile-decoy reveal">
-          <div class="tile-text">
-            <h3>A second code opens a decoy</h3>
-            <p>If someone pushes you to unlock it, use your decoy code. They see a harmless vault you’ve filled; your real one stays out of sight. Eight identical key slots mean the vault never shows how many vaults it holds.</p>
-            <a class="more" href="/features/decoy-vault/">How the decoy vault works</a>
-          </div>
-          <Screen name="decoy" alt="A decoy vault holding recipes, a workout plan and ordinary photos" class="tile-shot" sizes="(min-width: 900px) 240px, 60vw" />
-        </article>
-
-        <article class="tile tile-breakin reveal" style="--d: 80ms">
-          <div class="tile-text">
-            <h3>See who tried to get in</h3>
-            <p>Turn on break-in alerts and, from the second wrong passcode in a row, Quantum logs each attempt with its time and a front-camera photo. You can also have it erase everything after 10 wrong tries.</p>
-            <a class="more" href="/features/break-in-alerts/">About break-in alerts</a>
-          </div>
-          <Screen name="breakins" alt="Break-in alerts listing three failed attempts, each with a photo of the person and the time" class="tile-shot" sizes="(min-width: 900px) 240px, 60vw" />
-        </article>
-
-        <article class="tile small reveal">
-          <span class="tile-ico" aria-hidden="true"><Icon name="camera" /></span>
-          <h3>Private camera and scanner</h3>
-          <p>Take photos and scan documents straight into the vault, not your camera roll.</p>
-        </article>
-
-        <article class="tile small reveal" style="--d: 60ms">
-          <span class="tile-ico" aria-hidden="true"><Icon name="video" /></span>
-          <h3>Videos that stay encrypted</h3>
-          <p>Videos stream from the encrypted file, decrypted in memory, with scrubbing and speed control.</p>
-        </article>
-
-        <article class="tile small reveal" style="--d: 120ms">
-          <span class="tile-ico" aria-hidden="true"><Icon name="eyeoff" /></span>
-          <h3>Even the names are hidden</h3>
-          <p>File names, folders, thumbnails and notes are encrypted too, not just the pictures.</p>
-        </article>
-
-        <article class="tile small reveal" style="--d: 180ms">
-          <span class="tile-ico" aria-hidden="true"><Icon name="flip" /></span>
-          <h3>Flip face-down to lock</h3>
-          <p>Auto-lock the moment you leave, or turn your iPhone over to lock it instantly.</p>
-        </article>
-
-        <article class="tile tile-export reveal">
-          <div class="tile-text">
-            <h3>Never locked in</h3>
-            <p>Export everything, or just what you pick, to Files, Photos or any app. Your originals come back out exactly as they went in.</p>
-          </div>
-          <Screen name="export" alt="The Export screen choosing photos, documents, videos and notes, sending 45 items to Files" class="tile-shot" sizes="(min-width: 900px) 220px, 60vw" />
-        </article>
-
-        <article class="tile tile-private reveal" style="--d: 80ms">
-          <div class="tile-text">
-            <h3>No account. No cloud. No ads.</h3>
-            <p>Nothing to sign up for, and Quantum never uploads a thing. It works offline, and its App Store privacy label says it plainly: <strong>Data Not Collected</strong>.</p>
-          </div>
-          <div class="label-card" aria-hidden="true">
-            <span class="label-ico">✓</span>
-            <strong>Data Not Collected</strong>
-            <small>The developer does not collect any data from this app.</small>
-          </div>
-        </article>
-      </div>
+  <!-- ============ BREAK-IN + DECOY ============ -->
+  <section class="section duo-section below-fold" aria-labelledby="duo-h">
+    <h2 id="duo-h" class="sr-only">Ready for nosy people</h2>
+    <div class="container wide duo">
+      <article class="duo-tile warm reveal">
+        <p class="eyebrow"><span class="dot"></span>Break-in alerts</p>
+        <h3>Snoopers get <span class="tint">caught</span>.</h3>
+        <p>Keep guessing, and Quantum takes a photo of who’s holding your phone.</p>
+        <a class="more" href="/features/break-in-alerts/">How break-in alerts work</a>
+        <div class="duo-shot parallax" style="--px: 28px">
+          <Screen name="breakins" alt="Break-in alerts listing three failed attempts, each with a photo of the person and the time" sizes="(min-width: 900px) 280px, 62vw" />
+        </div>
+      </article>
+      <article class="duo-tile sunny reveal" style="--d: 90ms">
+        <p class="eyebrow"><span class="dot"></span>Decoy vault</p>
+        <h3>Two passcodes. <span class="tint">Two vaults.</span></h3>
+        <p>Forced to unlock it? Your decoy code opens a harmless vault instead.</p>
+        <a class="more" href="/features/decoy-vault/">How the decoy works</a>
+        <div class="duo-shot parallax" style="--px: 28px">
+          <Screen name="decoy" alt="A decoy vault holding recipes, a workout plan and ordinary photos" sizes="(min-width: 900px) 280px, 62vw" />
+        </div>
+      </article>
     </div>
   </section>
 
   <!-- ============ SECURITY ============ -->
-  <section class="security aurora night below-fold" aria-labelledby="sec-h">
+  <section class="section security aurora prism melt below-fold" aria-labelledby="sec-h">
     <AuroraBg threads={false} />
-    <div class="container wide sec-grid">
-      <div class="sec-visual reveal-scale">
-        <Screen name="seal-done" alt="Quantum's sealing animation: a file locked inside five nested glowing chests" glow sizes="(min-width: 900px) 320px, 66vw" />
-      </div>
-      <div class="sec-copy">
-        <p class="eyebrow on-dark"><span class="dot"></span>Security</p>
-        <h2 id="sec-h">Sealed <span class="tint on-color">five chests deep</span>.</h2>
-        <p class="sec-lede">Every file is locked inside five layers before it’s stored. Each one has to be opened in turn to read it, and only your passcode lifts the lids.</p>
-        <ol class="chests">
+    <div class="container wide">
+      <header class="section-head center">
+        <p class="eyebrow"><span class="dot"></span>Security</p>
+        <h2 id="sec-h">Sealed <span class="tint">five chests deep</span>.</h2>
+        <p>Every file is locked in five layers before it’s saved. Only your passcode opens them.</p>
+      </header>
+      <div class="sec-grid">
+        <div class="sec-visual reveal-scale">
+          <Screen name="seal-done" alt="Quantum's sealing animation: a file locked inside five nested glowing chests" glow sizes="(min-width: 900px) 300px, 62vw" />
+        </div>
+        <ol class="chests reveal-group">
           {chests.map((c, i) => (
-            <li class="reveal" style={`--d:${i * 70}ms`}>
-              <span class="chest-n">{c.n}</span>
-              <div><strong>{c.t}</strong><span>{c.d}</span></div>
+            <li style={`--i:${i}`}>
+              <span class="chest-n">{i + 1}</span>
+              <span class="chest-t"><strong>{c.t}</strong>{c.d}</span>
             </li>
           ))}
         </ol>
-        <p class="sec-note">Break-in records are sealed with X-Wing, a post-quantum key exchange (ML-KEM-768 + X25519). There is no backdoor, no master key and no copy on any server, which is also why no one can reset a forgotten passcode.</p>
-        <a class="btn btn-glass" href="/security/">Read the full security design</a>
+      </div>
+      <div class="sec-facts glass reveal">
+        <FactsBar />
+      </div>
+      <p class="sec-more"><a class="more" href="/security/">Read the full security design</a></p>
+    </div>
+  </section>
+
+  <!-- ============ THE LITTLE THINGS ============ -->
+  <section class="section below-fold" aria-labelledby="extras-h">
+    <div class="container wide">
+      <header class="section-head center">
+        <p class="eyebrow"><span class="dot"></span>Everyday</p>
+        <h2 id="extras-h">The little things, <span class="tint">done right</span>.</h2>
+      </header>
+      <div class="extras reveal-group">
+        <article class="privacy-tile" style="--i:0">
+          <div>
+            <h3>No account. No&nbsp;cloud. <span class="tint">No&nbsp;ads.</span></h3>
+            <p>Nothing to sign up for, and nothing ever uploaded. The App Store privacy label says it plainly.</p>
+          </div>
+          <div class="label-card" aria-label="App Store privacy label: Data Not Collected">
+            <span class="label-ico"><Icon name="check" size={22} strokeWidth={3} /></span>
+            <strong>Data Not Collected</strong>
+            <small>The developer does not collect any data from this app.</small>
+          </div>
+        </article>
+        {extras.map((x, i) => (
+          <article class="mini" style={`--i:${i + 1}; --h:${x.hue}`}>
+            <span class={`mini-ico h${i}`} aria-hidden="true"><Icon name={x.icon} size={22} /></span>
+            <h3>{x.t}</h3>
+            <p>{x.d}</p>
+          </article>
+        ))}
       </div>
     </div>
   </section>
 
   <!-- ============ COMPARE ============ -->
-  <section class="section below-fold" aria-labelledby="cmp-h">
+  <section class="section alt below-fold" aria-labelledby="cmp-h">
     <div class="container">
       <header class="section-head center">
         <p class="eyebrow"><span class="dot"></span>Compared</p>
         <h2 id="cmp-h">Why not just use the <span class="tint">Hidden album</span>?</h2>
-        <p>The iPhone’s Hidden album is free and built in, and for some people it’s enough. Here’s what it doesn’t do.</p>
+        <p>It’s free and built in. Here’s what it doesn’t do.</p>
       </header>
       <CompareTable
         caption="Quantum compared with the iPhone's built-in Hidden album"
@@ -272,35 +283,30 @@ const jsonLd = graph(
         ]}
         source={`Hidden album behaviour per Apple Support and the iPhone User Guide, checked on iOS ${IOS.current}.`}
       />
-      <p class="cmp-more">Only need to tuck a few photos out of sight? Our guide shows <a href="/guides/hide-photos-on-iphone/">every way to hide photos on iPhone</a>, free ones first.</p>
+      <p class="cmp-more">Only need to tuck a few photos away? See <a href="/guides/hide-photos-on-iphone/">every way to hide photos on iPhone</a>, free ones first.</p>
     </div>
   </section>
 
   <!-- ============ PRICING ============ -->
-  <section class="section alt below-fold" id="pricing" aria-labelledby="price-h">
+  <section class="section below-fold" id="pricing" aria-labelledby="price-h">
     <div class="container">
       <header class="section-head center">
         <p class="eyebrow"><span class="dot"></span>Pricing</p>
         <h2 id="price-h">One price. <span class="tint">Every feature.</span></h2>
-        <p>Try everything free for {P.trialDays} days. Then keep it monthly, or pay once and own it for good.</p>
+        <p>Free for {P.trialDays} days. Then monthly, or once for life.</p>
       </header>
       <Pricing type="home" />
-    </div>
-  </section>
-
-  <!-- ============ MAKER ============ -->
-  <section class="section tight below-fold" aria-labelledby="maker-h">
-    <div class="container maker">
-      <h2 id="maker-h" class="sr-only">Who makes Quantum</h2>
-      <p class="maker-quote">“Quantum makes money one way: from the people who choose to pay for it. No ads, no data, nothing else to sell.”</p>
-      <p class="maker-by">Salman Ahmad, independent iOS developer and maker of Quantum · <a href="/about/">About</a></p>
+      <figure class="maker">
+        <blockquote>“Quantum makes money one way: from the people who choose to pay for it. No ads, no data, nothing else to sell.”</blockquote>
+        <figcaption>Salman Ahmad, independent iOS developer and maker of Quantum · <a href="/about/">About</a></figcaption>
+      </figure>
     </div>
   </section>
 
   <!-- ============ FAQ ============ -->
   <section class="section below-fold" aria-labelledby="faq-h">
-    <div class="container faq-wrap">
-      <header class="section-head">
+    <div class="container faq-grid">
+      <header class="faq-head">
         <p class="eyebrow"><span class="dot"></span>Questions</p>
         <h2 id="faq-h">Good to know <span class="tint">before you install</span>.</h2>
         <p>More answers on the <a href="/support/">support page</a>.</p>
@@ -312,103 +318,199 @@ const jsonLd = graph(
   <FinalCta type="home" />
 </Base>
 
+<script>
+  // The screenshot rail: arrow buttons page through it; native swipe and scroll work everywhere.
+  const smooth = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  for (const rail of document.querySelectorAll<HTMLElement>('[data-rail]')) {
+    const track = rail.querySelector<HTMLElement>('[data-rail-track]');
+    const prev = rail.querySelector<HTMLButtonElement>('[data-prev]');
+    const next = rail.querySelector<HTMLButtonElement>('[data-next]');
+    if (!track || !prev || !next) continue;
+    const page = () => {
+      const card = track.querySelector('li');
+      const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+      const w = card ? card.getBoundingClientRect().width + gap : track.clientWidth;
+      return Math.max(1, Math.floor((track.clientWidth - 64) / w)) * w;
+    };
+    const sync = () => {
+      const max = track.scrollWidth - track.clientWidth - 2;
+      prev.disabled = track.scrollLeft <= 2;
+      next.disabled = track.scrollLeft >= max;
+      rail.classList.toggle('fits', max <= 2);
+    };
+    prev.addEventListener('click', () => track.scrollBy({ left: -page(), behavior: smooth ? 'smooth' : 'auto' }));
+    next.addEventListener('click', () => track.scrollBy({ left: page(), behavior: smooth ? 'smooth' : 'auto' }));
+    track.addEventListener('scroll', sync, { passive: true });
+    addEventListener('resize', sync, { passive: true });
+    sync();
+  }
+</script>
+
 <style>
   /* ---------- Hero ---------- */
-  .hero { padding-top: calc(var(--header-h) + clamp(2rem, 1rem + 4vw, 4.5rem)); padding-bottom: clamp(2.5rem, 2rem + 2vw, 3.5rem); }
-  .hero-grid { display: grid; gap: clamp(3.5rem, 2rem + 4vw, 5rem); align-items: center; }
-  @media (min-width: 960px) { .hero-grid { grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr); min-height: min(calc(100svh - var(--header-h) - 12rem), 760px); } }
-  .hero-eyebrow { color: rgb(255 255 255 / 0.86); }
-  .hero h1 { font-size: clamp(2.55rem, 1.45rem + 4.6vw, 5.1rem); font-weight: 820; letter-spacing: -0.045em; line-height: 0.98; margin-top: 1.1rem; max-width: 13ch; }
-  .lede { font-size: clamp(1.08rem, 1rem + 0.45vw, 1.3rem); line-height: 1.55; margin-top: 1.4rem; max-width: 34rem; color: rgb(255 255 255 / 0.88); }
-  .pills { display: flex; flex-wrap: wrap; gap: 0.5rem; list-style: none; padding: 0; margin-top: 1.4rem; }
-  .pills li { font-size: var(--step--1); font-weight: 620; padding: 0.38em 0.85em; border-radius: var(--r-full); background: rgb(255 255 255 / 0.12); border: 1px solid rgb(255 255 255 / 0.24); }
-  .hero-ctas { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1rem; margin-top: 2rem; }
+  .hero { padding-top: calc(var(--header-h) + clamp(2.5rem, 1rem + 5vw, 6rem)); padding-bottom: clamp(4.5rem, 3rem + 5vw, 7.5rem); }
+  /* Melt the wash into the page below. */
+  .hero > :global(.aurora-bg) { -webkit-mask-image: linear-gradient(180deg, #000 62%, transparent 92%); mask-image: linear-gradient(180deg, #000 62%, transparent 92%); }
+  .hero > :global(.ribbons) { -webkit-mask-image: linear-gradient(180deg, #000 58%, transparent 90%); mask-image: linear-gradient(180deg, #000 58%, transparent 90%); }
+  .hero { background: transparent; }
+  .hero::after { -webkit-mask-image: linear-gradient(180deg, #000 60%, transparent); mask-image: linear-gradient(180deg, #000 60%, transparent); }
+  .hero-grid { display: grid; gap: clamp(4rem, 2rem + 5vw, 5.5rem); align-items: center; }
+  @media (min-width: 960px) { .hero-grid { grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); min-height: min(calc(100svh - var(--header-h) - 9rem), 720px); } }
+  .hero h1 { font-size: clamp(2.7rem, 1.4rem + 5.2vw, 5.6rem); font-weight: 800; letter-spacing: -0.044em; word-spacing: 0.06em; line-height: 0.98; margin-top: 1.2rem; max-width: 12.5ch; }
+  .lede { font-size: clamp(1.15rem, 1.02rem + 0.55vw, 1.45rem); line-height: 1.45; margin-top: 1.4rem; max-width: 30rem; color: var(--ink-2); font-weight: 450; letter-spacing: -0.01em; }
+  .hero-ctas { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1rem; margin-top: 2.2rem; }
   .hero-ctas :global(.appstore-badge) { margin: 0; }
-  .hero-meta { margin-top: 1rem; font-size: var(--step--1); color: rgb(255 255 255 / 0.78); }
-  .android-note { display: none; margin-top: 1rem; padding: 0.75rem 1rem; border-radius: var(--r-m); background: rgb(255 255 255 / 0.14); border: 1px solid rgb(255 255 255 / 0.28); font-weight: 600; max-width: 30rem; }
+  .checks { display: flex; flex-wrap: wrap; gap: 0.4rem 1.2rem; list-style: none; padding: 0; margin-top: 1.6rem; font-size: var(--step--1); font-weight: 620; color: var(--ink); }
+  .checks li { display: inline-flex; align-items: center; gap: 0.4rem; }
+  .checks :global(svg) { color: #fff; background: linear-gradient(135deg, #7a3bff, #3b82f6); border-radius: 50%; padding: 3px; width: 19px; height: 19px; box-shadow: 0 4px 10px -4px rgb(76 60 255 / 0.6); }
+  .hero-meta { margin-top: 0.8rem; font-size: var(--step--1); color: var(--ink-3); }
+  .android-note { display: none; margin-top: 1rem; padding: 0.75rem 1rem; border-radius: var(--r-m); background: rgb(255 255 255 / 0.75); border: 1px solid #fff; box-shadow: var(--shadow-1); font-weight: 600; max-width: 30rem; }
   :global(html.is-android) .android-note { display: block; }
-  .hero-copy :global(.hero-qr) { margin-top: 1.6rem; }
+  .hero-copy :global(.hero-qr) { margin-top: 1.8rem; }
 
-  .hero-visual { position: relative; justify-self: center; width: min(76vw, 330px); }
-  .float { position: absolute; z-index: 8; display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.6rem 0.95rem; font-size: 0.86rem; font-weight: 600; white-space: nowrap; border-radius: var(--r-full); animation: bob 7s var(--ease-in-out) infinite alternate; }
-  .f1 { top: 14%; left: -32%; }
-  .f2 { bottom: 22%; right: -26%; animation-delay: -3s; }
+  .hero { --c1: #c2a4ff; --c2: #94d6ff; --c3: #ffc09c; --c4: #ffa6cf; --c5: #86eee2; }
+  .hero :global(.aurora-bg::after) { background: radial-gradient(46% 56% at 24% 50%, rgb(255 255 255 / 0.62), rgb(255 255 255 / 0) 72%); }
+  .hero-visual { position: relative; justify-self: center; width: min(76vw, 340px); }
+  .hero-visual::before { /* the aura: the App Store art's colours, turning slowly behind the phone */
+    content: ""; position: absolute; z-index: -1; left: 50%; top: 50%; width: 165%; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%;
+    background: conic-gradient(from 200deg, #7a3bff, #e22aa8, #ff6a3d, #ffc95c, #22d3ee, #3b5bff, #7a3bff);
+    filter: blur(64px); opacity: 0.5; will-change: transform; animation: aura 22s linear infinite;
+  }
+  @keyframes aura { to { transform: rotate(1turn); } }
+  html:not(.motion-on) .hero-visual::before, .hero.is-offscreen .hero-visual::before { animation-play-state: paused; }
+  .float { position: absolute; z-index: 8; pointer-events: none; display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.62rem 1rem; font-size: 0.86rem; font-weight: 620; white-space: nowrap; border-radius: var(--r-full); animation: float-in 900ms var(--spring) both, bob 7s var(--ease-in-out) 900ms infinite alternate; }
+  .f1 { top: 13%; left: -34%; animation-delay: 300ms, 1.2s; }
+  .f2 { bottom: 24%; right: -28%; animation-delay: 500ms, -2s; }
   .ico { display: inline-flex; color: var(--q-violet); }
+  .spark { width: 8px; height: 8px; border-radius: 50%; background: linear-gradient(135deg, #7df0f5, #8fb8ff); box-shadow: 0 0 10px #7df0f5; }
+  .f2 b { background: linear-gradient(100deg, #9ff3ff, #c9b8ff); -webkit-background-clip: text; background-clip: text; color: transparent; }
   .hero-visual:has(.is-unlocked) .float { opacity: 0; transition: opacity 300ms; }
-  @media (max-width: 700px) { .f1 { left: -8%; top: -4%; } .f2 { right: -6%; bottom: 13%; } }
-  @keyframes bob { from { transform: translateY(-5px); } to { transform: translateY(6px); } }
+  @media (max-width: 700px) { .f1 { left: -7%; top: -5%; } .f2 { display: none; } }
+  @keyframes float-in { from { transform: translateY(14px) scale(0.9); } to { transform: none; } }
 
-  .hero :global(.hero-facts) { margin-top: clamp(3.5rem, 2.5rem + 3vw, 5rem); padding: 1.6rem 1.5rem 1.3rem; border-radius: var(--r-xl); }
+  /* ---------- Ticker ---------- */
+  .ticker { overflow: hidden; padding-block: 1.1rem; border-block: 1px solid var(--line); background: rgb(255 255 255 / 0.6); -webkit-mask: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); mask: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
+  .ticker-track { display: flex; width: max-content; animation: ticker 48s linear infinite; }
+  .ticker ul { display: flex; list-style: none; margin: 0; padding: 0; }
+  .ticker li { display: inline-flex; align-items: center; gap: 2.2rem; padding-right: 2.2rem; font-size: var(--step--1); font-weight: 650; letter-spacing: 0.01em; color: var(--ink-2); white-space: nowrap; }
+  .ticker li::after { content: ""; width: 6px; height: 6px; border-radius: 50%; background: linear-gradient(135deg, #7a3bff, #22d3ee); opacity: 0.7; }
+  @keyframes ticker { to { transform: translateX(-50%); } }
+  html:not(.motion-on) .ticker-track { animation-play-state: paused; }
 
-  /* ---------- Steps ---------- */
-  .steps { list-style: none; padding: 0; display: grid; gap: clamp(2.5rem, 2rem + 2vw, 3rem); grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); }
-  .step { display: grid; gap: 1.4rem; justify-items: center; text-align: center; }
-  .step :global(.phone-screen) { width: min(64vw, 240px); }
-  .step-text { display: grid; justify-items: center; gap: 0.5rem; max-width: 22rem; }
-  .step-n { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--q-grad); color: #fff; font-weight: 800; font-size: 0.95rem; box-shadow: var(--glow); }
-  .step h3 { font-size: var(--step-1); }
-  .step p { color: var(--ink-2); }
+  /* ---------- Tour ---------- */
+  .tour { padding-block: clamp(4rem, 2.5rem + 5vw, 7.5rem) clamp(3.5rem, 2rem + 4vw, 6rem); overflow: clip; }
+  .tour-head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; margin-bottom: clamp(1.8rem, 1.2rem + 2vw, 2.8rem); }
+  .tour-head h2 { font-size: var(--step-4); letter-spacing: -0.045em; }
+  .tour-head .more { white-space: nowrap; }
+  .tour-track {
+    --edge: max(var(--gutter), calc((100% - var(--max-wide)) / 2));
+    display: grid; grid-auto-flow: column; grid-auto-columns: min(72vw, 318px); gap: clamp(14px, 0.6rem + 1vw, 24px);
+    list-style: none; margin: 0; padding: 1rem var(--edge) 2.4rem; overflow-x: auto; overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory; scroll-padding-inline: var(--edge); scrollbar-width: none;
+  }
+  .tour-track::-webkit-scrollbar { display: none; }
+  @media (min-width: 700px) { .tour-track { grid-auto-columns: clamp(230px, 27vw, 318px); } }
+  @media (min-width: 1100px) { .tour-track { grid-auto-columns: clamp(250px, 23vw, 318px); } }
+  .tour-track > li { scroll-snap-align: start; }
+  .tour-track.reveal-group > * { transform: translateX(64px); }
+  .tour-track.reveal-group.is-in > * { transform: none; }
+  .tour-card { display: grid; gap: 1rem; text-decoration: none; color: var(--ink-2); }
+  .tour-shot { display: block; border-radius: clamp(22px, 2.2vw, 30px); overflow: hidden; background: #f1eefc; box-shadow: 0 1px 2px rgb(22 19 58 / 0.06), 0 26px 50px -28px rgb(58 44 150 / 0.45); transition: transform 600ms var(--ease-out), box-shadow 600ms var(--ease-out); }
+  .tour-shot :global(img) { display: block; width: 100%; height: auto; aspect-ratio: 1000 / 2173; }
+  .tour-card:hover .tour-shot { transform: translateY(-6px); box-shadow: 0 1px 2px rgb(22 19 58 / 0.06), 0 40px 70px -30px rgb(58 44 150 / 0.55); }
+  .tour-label { display: inline-flex; align-items: center; gap: 0.3rem; padding-inline: 0.3rem; font-weight: 650; font-size: var(--step-0); }
+  .tour-label svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; transition: transform var(--dur-2) var(--ease-out); }
+  .tour-card:hover .tour-label { color: var(--link); }
+  .tour-card:hover .tour-label svg { transform: translateX(3px); }
+  .tour-card:focus-visible { outline: none; }
+  .tour-card:focus-visible .tour-shot { outline: 3px solid var(--link); outline-offset: 4px; }
+  .tour-nav { display: flex; justify-content: flex-end; gap: 0.7rem; }
+  .fits .tour-nav { display: none; }
+  .tour-btn { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; border: 0; background: rgb(22 19 58 / 0.07); color: var(--ink); cursor: pointer; transition: background var(--dur-1), transform var(--dur-2) var(--ease-out), opacity var(--dur-2); }
+  .tour-btn:hover:not(:disabled) { background: rgb(22 19 58 / 0.12); transform: scale(1.06); }
+  .tour-btn:disabled { opacity: 0.35; cursor: default; }
+  .tour-btn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
 
   /* ---------- Covers ---------- */
-  .cover-row { display: grid; grid-auto-flow: column; grid-auto-columns: min(60vw, 250px); gap: clamp(1rem, 0.5rem + 2vw, 2rem); overflow-x: auto; scroll-snap-type: x mandatory; padding: 0.5rem var(--gutter) 1.5rem; margin-inline: calc(var(--gutter) * -1); scrollbar-width: none; }
+  .cover-row { display: grid; grid-auto-flow: column; grid-auto-columns: min(60vw, 250px); max-width: 1180px; gap: clamp(1rem, 0.5rem + 2vw, 2rem); overflow-x: auto; scroll-snap-type: x mandatory; padding: 0.5rem var(--gutter) 2.5rem; margin-inline: calc(var(--gutter) * -1); scrollbar-width: none; }
   .cover-row::-webkit-scrollbar { display: none; }
-  @media (min-width: 1100px) { .cover-row { grid-auto-flow: row; grid-template-columns: repeat(4, 1fr); overflow: visible; margin: 0; padding-inline: 0; } }
-  .cover { scroll-snap-align: center; display: grid; gap: 1.1rem; }
-  .cover:nth-child(even) { transform: translateY(1.5rem); }
-  @media (max-width: 1099px) { .cover:nth-child(even) { transform: none; } }
+  @media (min-width: 1100px) { .cover-row { grid-auto-flow: row; grid-template-columns: repeat(4, 1fr); gap: 2.6rem; overflow: visible; margin: 0 auto; padding-inline: 0; } }
+  .cover { scroll-snap-align: center; display: grid; gap: 1.2rem; }
+  @media (min-width: 1100px) { .cover:nth-child(even) { margin-top: 2.5rem; } }
   .cover figcaption { display: flex; align-items: center; gap: 0.75rem; }
-  .cover figcaption span { display: grid; line-height: 1.25; }
-  .cover small { color: var(--ink-3); font-size: var(--step--1); }
-  .cover :global(.cover-icon) { width: 44px; height: 44px; border-radius: 22.5%; box-shadow: var(--shadow-1); }
+  .cover figcaption span { display: grid; line-height: 1.3; }
+  .cover small { color: var(--ink-2); font-size: var(--step--1); }
+  .cover :global(.cover-icon) { width: 44px; height: 44px; border-radius: 22.5%; box-shadow: 0 6px 16px -8px rgb(22 19 58 / 0.4); }
 
-  /* ---------- Bento ---------- */
-  .bento { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); }
-  @media (min-width: 1000px) {
-    .bento { grid-template-columns: repeat(4, 1fr); }
-    .tile-decoy, .tile-breakin, .tile-export, .tile-private { grid-column: span 2; }
-  }
-  .tile { position: relative; overflow: hidden; border-radius: var(--r-xl); padding: clamp(1.4rem, 1.1rem + 1vw, 2rem); background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow-1); display: flex; flex-direction: column; gap: 0.6rem; }
-  .tile h3 { font-size: var(--step-1); letter-spacing: -0.02em; }
-  .tile p { color: var(--ink-2); }
-  .tile-decoy, .tile-breakin, .tile-export, .tile-private { display: grid; gap: 1.5rem; align-items: center; }
-  @media (min-width: 640px) { .tile-decoy, .tile-breakin, .tile-export, .tile-private { grid-template-columns: 1fr minmax(0, 0.8fr); } }
-  .tile-text { display: grid; gap: 0.6rem; align-content: start; }
-  .tile :global(.tile-shot) { width: min(100%, 220px); justify-self: center; margin-bottom: -4.5rem; }
-  .tile-decoy { background: linear-gradient(160deg, #fff7ed, var(--surface) 70%); }
-  .tile-breakin { background: linear-gradient(160deg, #fdf2f8, var(--surface) 70%); }
-  .tile-export { background: linear-gradient(160deg, #ecfeff, var(--surface) 70%); }
-  .tile-private { background: linear-gradient(160deg, #f5f3ff, var(--surface) 70%); }
-  @media (prefers-color-scheme: dark) {
-    .tile-decoy, .tile-breakin, .tile-export, .tile-private { background: var(--surface); }
-  }
-  .more { font-weight: 650; text-decoration: none; margin-top: 0.3rem; }
-  .more::after { content: " →"; }
-  .tile-ico { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 13px; background: var(--q-grad); color: #fff; box-shadow: 0 10px 24px -12px rgb(124 58 237 / 0.7); }
-  .label-card { justify-self: center; display: grid; justify-items: center; gap: 0.3rem; text-align: center; padding: 1.5rem 1.3rem; border-radius: var(--r-l); background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow-2); max-width: 15rem; }
-  .label-ico { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; color: #fff; background: #0a84ff; font-weight: 800; font-size: 1.3rem; }
-  .label-card small { color: var(--ink-3); font-size: var(--step--2); }
+  /* ---------- Duo ---------- */
+  .duo-section { padding-top: calc(var(--section) * 0.45); }
+  .duo { display: grid; gap: 1.25rem; }
+  @media (min-width: 900px) { .duo { grid-template-columns: 1fr 1fr; } }
+  .duo-tile { position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; align-items: center; text-align: center; padding: clamp(2.2rem, 1.6rem + 2.4vw, 3.6rem) clamp(1.4rem, 1rem + 2vw, 3rem) 0; border-radius: var(--r-2xl); min-height: clamp(600px, 50vw, 720px); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.7), var(--shadow-1); }
+  .duo-tile.warm { background: radial-gradient(70% 55% at 15% 0%, #ffd9c6 0%, rgb(255 217 198 / 0) 70%), radial-gradient(70% 60% at 100% 30%, #ffc9dc 0%, rgb(255 201 220 / 0) 70%), radial-gradient(90% 60% at 50% 100%, #e8dcff 0%, rgb(232 220 255 / 0) 75%), #fff6f3; }
+  .duo-tile.sunny { background: radial-gradient(70% 55% at 85% 0%, #fff0b3 0%, rgb(255 240 179 / 0) 70%), radial-gradient(70% 60% at 0% 35%, #d9f5e6 0%, rgb(217 245 230 / 0) 70%), radial-gradient(90% 60% at 50% 100%, #dfe6ff 0%, rgb(223 230 255 / 0) 75%), #fffbef; }
+  .duo-tile h3 { font-size: var(--step-3); font-weight: 780; letter-spacing: -0.045em; line-height: 1.02; margin-top: 0.8rem; }
+  .duo-tile.warm .tint { background-image: var(--grad-text-warm); }
+  .duo-tile.sunny .tint { background-image: var(--grad-text-cool); }
+  .duo-tile > p:not(.eyebrow) { color: var(--ink-2); font-size: var(--step-1); line-height: 1.45; margin-top: 0.8rem; max-width: 25rem; }
+  .duo-tile .more { margin-top: 0.9rem; }
+  .duo-shot { width: min(64%, 280px); margin-top: auto; padding-top: 2.5rem; margin-bottom: -26%; }
 
   /* ---------- Security ---------- */
-  .security { padding-block: var(--section); }
-  .sec-grid { display: grid; gap: clamp(3rem, 2rem + 4vw, 5rem); align-items: center; }
-  @media (min-width: 960px) { .sec-grid { grid-template-columns: 0.8fr 1.2fr; } }
-  .sec-visual { justify-self: center; width: min(66vw, 310px); }
-  .on-dark { color: rgb(255 255 255 / 0.78); }
-  .security h2 { font-size: var(--step-4); letter-spacing: -0.04em; line-height: 1.02; margin-top: 0.9rem; }
-  .sec-lede { margin-top: 1rem; font-size: var(--step-1); color: rgb(255 255 255 / 0.85); max-width: 36rem; }
-  .chests { list-style: none; padding: 0; margin: 1.8rem 0; display: grid; gap: 0.7rem; }
-  .chests li { display: flex; gap: 1rem; align-items: flex-start; padding: 0.95rem 1.1rem; border-radius: var(--r-m); background: rgb(255 255 255 / 0.06); border: 1px solid rgb(255 255 255 / 0.12); }
-  .chests strong { display: block; }
-  .chests li span:not(.chest-n) { color: rgb(255 255 255 / 0.76); font-size: var(--step--1); }
-  .chest-n { flex: none; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 9px; font-weight: 800; font-size: 0.9rem; background: var(--q-grad); color: #fff; }
-  .sec-note { color: rgb(255 255 255 / 0.72); font-size: var(--step--1); max-width: 38rem; margin-bottom: 1.6rem; }
+  .sec-grid { display: grid; gap: clamp(2.5rem, 1.5rem + 4vw, 5rem); align-items: center; justify-content: center; }
+  @media (min-width: 900px) { .sec-grid { grid-template-columns: minmax(0, 300px) minmax(0, 30rem); } }
+  .sec-visual { justify-self: center; width: min(62vw, 300px); }
+  .chests { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.7rem; counter-reset: none; }
+  .chests li { display: flex; gap: 1rem; align-items: center; padding: 0.95rem 1.15rem; border-radius: var(--r-m); background: linear-gradient(160deg, rgb(255 255 255 / 0.9), rgb(255 255 255 / 0.62)); border: 1px solid #fff; box-shadow: inset 0 1px 0 #fff, 0 14px 30px -20px rgb(58 44 150 / 0.35); backdrop-filter: blur(14px) saturate(1.4); -webkit-backdrop-filter: blur(14px) saturate(1.4); }
+  .chest-t { display: grid; gap: 0.1rem; color: var(--ink-2); font-size: var(--step--1); line-height: 1.4; }
+  .chest-t strong { color: var(--ink); font-size: var(--step-0); }
+  .chest-n { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 11px; font-weight: 800; font-size: 0.92rem; color: #fff; box-shadow: 0 8px 18px -10px rgb(58 44 150 / 0.8), inset 0 1px 0 rgb(255 255 255 / 0.35); }
+  .chests li:nth-child(1) .chest-n { background: linear-gradient(135deg, #a855f7, #7a3bff); }
+  .chests li:nth-child(2) .chest-n { background: linear-gradient(135deg, #7a3bff, #4c52ff); }
+  .chests li:nth-child(3) .chest-n { background: linear-gradient(135deg, #4c52ff, #1f8fe0); }
+  .chests li:nth-child(4) .chest-n { background: linear-gradient(135deg, #1f8fe0, #0aa890); }
+  .chests li:nth-child(5) .chest-n { background: linear-gradient(135deg, #ec4899, #f97316); }
+  .sec-facts { margin: clamp(3rem, 2rem + 3vw, 4.5rem) auto 0; max-width: 56rem; padding: 2rem 1.5rem 1.6rem; border-radius: var(--r-xl); }
+  .sec-facts :global(.num) { background: var(--grad-text); -webkit-background-clip: text; background-clip: text; color: transparent; padding-bottom: 0.06em; font-size: clamp(2.8rem, 2rem + 3vw, 4.4rem); font-weight: 800; }
+  .sec-more { text-align: center; margin-top: 1.8rem; }
 
-  /* ---------- Compare, maker, FAQ ---------- */
+  /* ---------- The little things ---------- */
+  .extras { display: grid; gap: 0.8rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  @media (min-width: 640px) { .extras { gap: 1.1rem; } }
+  .privacy-tile { grid-column: 1 / -1; }
+  @media (min-width: 900px) { .extras { grid-template-columns: repeat(3, 1fr); } .privacy-tile { grid-template-columns: minmax(0, 1fr) auto; align-items: center; } }
+  .mini { display: grid; align-content: start; gap: 0.45rem; padding: 1.6rem 1.5rem 1.7rem; border-radius: var(--r-xl); background: radial-gradient(110% 90% at 0% 0%, color-mix(in srgb, var(--h, #7a3bff) 10%, #fff), #fff 62%); border: 1px solid var(--line); box-shadow: var(--shadow-1); transition: opacity 900ms var(--ease-out) calc(var(--i, 0) * 70ms), transform 600ms var(--ease-out), box-shadow 500ms var(--ease-out); }
+  .mini:hover { transform: translateY(-4px); box-shadow: var(--shadow-2); }
+  .mini h3 { font-size: var(--step-1); letter-spacing: -0.02em; margin-top: 0.55rem; }
+  @media (max-width: 639px) { .mini { padding: 1.15rem 1rem 1.25rem; border-radius: var(--r-l); } .mini h3 { font-size: 1.02rem; } .mini-ico { width: 40px; height: 40px; border-radius: 12px; } }
+  .mini p { color: var(--ink-2); font-size: var(--step--1); line-height: 1.5; }
+  .mini-ico { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 15px; color: #fff; box-shadow: 0 10px 22px -12px rgb(22 19 58 / 0.55), inset 0 1px 0 rgb(255 255 255 / 0.35); }
+  .mini-ico.h0 { background: linear-gradient(135deg, #ff7aa8, #f9701a); }
+  .mini-ico.h1 { background: linear-gradient(135deg, #a855f7, #6a3bff); }
+  .mini-ico.h2 { background: linear-gradient(135deg, #22c1ee, #2a7bff); }
+  .mini-ico.h3 { background: linear-gradient(135deg, #34d399, #0aa890); }
+  .mini-ico.h4 { background: linear-gradient(135deg, #fbbf24, #f97316); }
+  .mini-ico.h5 { background: linear-gradient(135deg, #6366f1, #3b5bff); }
+  .privacy-tile { display: grid; gap: 2rem; padding: clamp(1.8rem, 1.4rem + 1.5vw, 2.6rem); border-radius: var(--r-xl); background: radial-gradient(80% 70% at 0% 0%, #e6dcff 0%, rgb(230 220 255 / 0) 70%), radial-gradient(70% 70% at 100% 100%, #d4f0ff 0%, rgb(212 240 255 / 0) 70%), #f8f7ff; box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.8), var(--shadow-1); }
+  .privacy-tile h3 { font-size: var(--step-3); letter-spacing: -0.045em; line-height: 1.04; }
+  .privacy-tile p { color: var(--ink-2); margin-top: 0.8rem; max-width: 26rem; font-size: var(--step-1); line-height: 1.45; }
+  .label-card { justify-self: start; min-width: 15rem; display: grid; justify-items: center; gap: 0.35rem; text-align: center; padding: 1.5rem 1.4rem 1.3rem; border-radius: var(--r-l); background: var(--surface); box-shadow: 0 1px 2px rgb(22 19 58 / 0.05), 0 24px 44px -24px rgb(58 44 150 / 0.4); max-width: 16rem; }
+  .label-ico { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; color: #fff; background: linear-gradient(180deg, #2f9bff, #0a84ff); box-shadow: 0 8px 18px -8px rgb(10 132 255 / 0.8); }
+  .label-card strong { font-size: var(--step-1); letter-spacing: -0.015em; }
+  .label-card small { color: var(--ink-3); font-size: var(--step--2); line-height: 1.4; }
+
+  /* ---------- Compare, pricing, FAQ ---------- */
   .cmp-more { text-align: center; margin-top: 1.5rem; color: var(--ink-2); }
-  .maker { text-align: center; max-width: 44rem; }
-  .maker-quote { font-family: var(--font-display); font-size: var(--step-2); font-weight: 650; letter-spacing: -0.025em; line-height: 1.3; text-wrap: balance; }
-  .maker-by { margin-top: 1rem; color: var(--ink-3); font-size: var(--step--1); }
-  .faq-wrap { max-width: 50rem; }
+  .maker { max-width: 42rem; margin: clamp(3.5rem, 2.5rem + 3vw, 5rem) auto 0; text-align: center; }
+  .maker blockquote { margin: 0; font-family: var(--font-display); font-size: var(--step-2); font-weight: 650; letter-spacing: -0.025em; line-height: 1.3; text-wrap: balance; }
+  .maker figcaption { margin-top: 1rem; color: var(--ink-3); font-size: var(--step--1); }
+  .faq-grid { display: grid; gap: 2rem 4rem; }
+  @media (min-width: 960px) { .faq-grid { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); align-items: start; } .faq-head { position: sticky; top: calc(var(--header-h) + 2rem); } }
+  .faq-head h2 { margin-top: 0.8rem; }
+  .faq-head p:not(.eyebrow) { margin-top: 1rem; color: var(--ink-2); font-size: var(--step-1); }
 
-  @media (prefers-reduced-motion: reduce) { .float { animation: none; } }
+  @media (prefers-reduced-motion: reduce) {
+    .float, .ticker-track, .hero-visual::before { animation: none; }
+    .tour-shot, .mini { transition: none; }
+  }
 </style>
