@@ -29,7 +29,7 @@ const icons = { scan: 'search', timer: 'timer', key: 'key', image: 'image', shie
 ---
 
 <Base title={title} description={description} pageType="tool" jsonLd={jsonLd}>
-  <header class="tools-head">
+  <header class="tools-head page-wash">
     <div class="container">
       <Breadcrumbs items={crumbs} />
       <p class="eyebrow mt-3"><span class="dot"></span>Free tools</p>
@@ -66,7 +66,7 @@ const icons = { scan: 'search', timer: 'timer', key: 'key', image: 'image', shie
 </Base>
 
 <style>
-  .tools-head { padding: clamp(2rem, 1.5rem + 3vw, 4rem) 0 clamp(1.5rem, 1rem + 2vw, 2.5rem); background: radial-gradient(120% 140% at 0% 0%, color-mix(in srgb, var(--q-violet) 13%, transparent), transparent 60%), radial-gradient(100% 120% at 100% 0%, color-mix(in srgb, var(--q-cyan) 11%, transparent), transparent 55%); border-bottom: 1px solid var(--line); }
+  .tools-head { padding: clamp(2rem, 1.5rem + 3vw, 4rem) 0 clamp(1.5rem, 1rem + 2vw, 2.5rem); border-bottom: 1px solid var(--line); }
   h1 { font-size: var(--step-5); letter-spacing: -0.04em; line-height: 1.02; margin-top: 0.8rem; max-width: 16ch; text-wrap: balance; }
   .lede { font-size: var(--step-1); color: var(--ink-2); margin-top: 1rem; max-width: 40rem; }
   .tools-grid { list-style: none; padding: 0; display: grid; gap: 1.1rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); }

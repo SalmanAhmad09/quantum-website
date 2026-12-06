@@ -189,14 +189,6 @@ const startSpeed = 18;
     box-shadow: var(--shadow-2);
     padding: clamp(0.9rem, 0.4rem + 2.2vw, 2rem);
   }
-  @media (prefers-color-scheme: dark) {
-    .ct {
-      --track: color-mix(in srgb, var(--ink) 7%, var(--surface));
-      --thumb: color-mix(in srgb, var(--ink) 17%, var(--surface));
-      --thumb-shadow: 0 1px 2px rgb(0 0 0 / 0.5);
-      --sw-off: color-mix(in srgb, var(--ink) 22%, var(--surface));
-    }
-  }
   .ct [hidden] { display: none !important; }
 
   .ct-grid { display: grid; gap: clamp(1.75rem, 1rem + 2.5vw, 2.75rem); }

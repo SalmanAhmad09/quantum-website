@@ -11,7 +11,7 @@ import StickyCta from '../components/cta/StickyCta.astro';
 import { ANALYTICS } from '../config/analytics';
 
 interface Props extends SeoProps {
-  /** Transparent white header over a dark hero. */
+  /** Transparent header over a colourful hero, frosted once the page scrolls. */
   overHero?: boolean;
   /** Mobile sticky "Get" bar. */
   sticky?: boolean;
@@ -42,14 +42,9 @@ const pageType = seo.pageType ?? 'page';
       })(document, navigator, window);
     </script>
     <Seo {...seo} />
-    {themeColor ? (
-      <meta name="theme-color" content={themeColor} />
-    ) : (
-      <>
-        <meta name="theme-color" media="(prefers-color-scheme: light)" content="#fcfbff" />
-        <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0a0914" />
-      </>
-    )}
+    {/* Always light, whatever the visitor's system setting. */}
+    <meta name="color-scheme" content="light only" />
+    <meta name="theme-color" content={themeColor ?? '#fdfdff'} />
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -126,7 +121,7 @@ const pageType = seo.pageType ?? 'page';
   onScroll();
 
   // ---- Scroll reveals
-  const revealables = document.querySelectorAll('.reveal, .reveal-scale');
+  const revealables = document.querySelectorAll('.reveal, .reveal-scale, .reveal-pop, .reveal-group');
   if ('IntersectionObserver' in window) {
     const io = new IntersectionObserver((entries) => {
       for (const en of entries) if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); }

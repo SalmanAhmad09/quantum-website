@@ -22,6 +22,7 @@ The marketing, content and free-tools site for the iOS app **Secret Photo Vault:
 - **iOS steps** are verified against Apple's documentation for `IOS.current` and logged in `docs/VERIFIED-FACTS.md`.
 - **Article MDX** may use only the components exported in `src/components/content/mdx.ts`, with literal props: no imports, exports or `{expressions}`. Write a literal brace as `\{`. `npm run check:content` enforces this.
 - **Review.** Never set `reviewedBy` on a page you wrote. Only a person who checked the page adds it.
+- **Always light.** The site has one light theme on every device (DECISIONS D21). Don't add `prefers-color-scheme: dark` rules or dark sections.
 
 ## Commands
 

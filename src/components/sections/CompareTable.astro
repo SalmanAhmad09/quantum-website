@@ -2,27 +2,33 @@
 /**
  * Fair, factual comparison table. A value is true (yes), false (no) or a short string.
  * Column 0 is the row label; `highlight` marks Quantum's column.
+ * On phones a side-scrolling table would hide the second column, so it never scrolls:
+ * - short answers (ticks, a few words): the table narrows to fit the screen;
+ * - long answers (any over 40 characters): each row stacks, the question on top and the answers
+ *   side by side under it, each labelled with its column. The explicit ARIA roles keep it a table
+ *   for screen readers once CSS changes its display.
  */
 interface Row { label: string; values: (boolean | string)[]; note?: string }
 interface Props { caption: string; columns: string[]; rows: Row[]; highlight?: number; source?: string }
 const { caption, columns, rows, highlight = 0, source } = Astro.props;
+const stack = rows.some((r) => r.values.some((v) => typeof v === 'string' && v.length > 40));
 ---
 
 <div class="compare-wrap">
-  <table class="compare">
+  <table class:list={['compare', stack ? 'stack' : 'fit']} role="table">
     <caption class="sr-only">{caption}</caption>
-    <thead>
-      <tr>
-        <td></td>
-        {columns.map((c, i) => <th scope="col" class:list={{ hl: i === highlight }}>{c}</th>)}
+    <thead role="rowgroup">
+      <tr role="row">
+        <td role="cell"></td>
+        {columns.map((c, i) => <th scope="col" role="columnheader" class:list={{ hl: i === highlight }}>{c}</th>)}
       </tr>
     </thead>
-    <tbody>
+    <tbody role="rowgroup">
       {rows.map((r) => (
-        <tr>
-          <th scope="row">{r.label}{r.note && <span class="note">{r.note}</span>}</th>
+        <tr role="row">
+          <th scope="row" role="rowheader">{r.label}{r.note && <span class="note">{r.note}</span>}</th>
           {r.values.map((v, i) => (
-            <td class:list={{ hl: i === highlight }}>
+            <td role="cell" data-col={columns[i]} class:list={{ hl: i === highlight }}>
               {v === true ? (
                 <span class="yes"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5 8.2 14 15.5 6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /></svg><span class="sr-only">Yes</span></span>
               ) : v === false ? (
@@ -54,6 +60,29 @@ const { caption, columns, rows, highlight = 0, source } = Astro.props;
   .no { background: color-mix(in srgb, var(--ink) 6%, transparent); color: var(--ink-3); }
   .yes svg, .no svg { width: 18px; height: 18px; }
   .txt { color: var(--ink-2); }
-  @media (prefers-color-scheme: dark) { .yes { color: #67e8f9; } }
   .source { padding: 0.8rem 1.1rem; border-top: 1px solid var(--line); font-size: var(--step--2); color: var(--ink-3); text-align: left; }
+
+  /* Phones: never side-scroll (it would hide the second column). See the note at the top. */
+  @media (max-width: 639px) {
+    .compare { min-width: 0; }
+
+    .fit { table-layout: fixed; }
+    .fit thead td { width: 48%; }
+    .fit th, .fit td { padding: 0.8rem 0.45rem; }
+    .fit tbody th { padding-left: 0.95rem; }
+    .fit thead th { font-size: var(--step--1); line-height: 1.2; padding-block: 0.9rem; }
+    .fit .txt { display: block; font-size: var(--step--2); line-height: 1.3; }
+
+    .stack, .stack tbody { display: block; }
+    .stack thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    .stack tbody tr { display: grid; grid-template-columns: 1fr 1fr; gap: 0.45rem; padding: 0.9rem 0.9rem 0.95rem; border-bottom: 1px solid var(--line); }
+    .stack tbody tr:last-child { border-bottom: 0; }
+    .stack tbody th { grid-column: 1 / -1; width: auto; padding: 0 0.15rem 0.2rem; border: 0; }
+    .stack tbody td { display: grid; justify-items: center; align-content: start; gap: 0.3rem; padding: 0.5rem 0.5rem 0.6rem; border: 0; border-radius: var(--r-s); background: color-mix(in srgb, var(--ink) 3.5%, transparent); line-height: 1.35; }
+    .stack tbody td.hl { background: color-mix(in srgb, var(--q-violet) 8%, transparent); }
+    .stack tbody td::before { content: attr(data-col); content: attr(data-col) / ""; font-size: 0.75rem; font-weight: 650; color: var(--ink-3); }
+    .stack tbody td.hl::before { color: var(--link); }
+    .stack .yes, .stack .no { width: 24px; height: 24px; }
+    .stack .yes svg, .stack .no svg { width: 16px; height: 16px; }
+  }
 </style>

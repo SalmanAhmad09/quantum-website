@@ -13,11 +13,11 @@ import { APP } from '../config/site';
 const P = APP.price;
 ---
 
-<Base title="Download Quantum for iPhone and iPad" description={`Get Quantum, the encrypted photo vault that hides as a calculator, on the App Store. Free for ${P.trialDays} days, then ${P.monthlyLabel}/month or ${P.lifetimeLabel} once.`} pageType="page" noindex overHero sticky={false} themeColor="#120b2e">
-  <section class="dl aurora" data-hide-sticky>
-    <AuroraBg />
+<Base title="Download Quantum for iPhone and iPad" description={`Get Quantum, the encrypted photo vault that hides as a calculator, on the App Store. Free for ${P.trialDays} days, then ${P.monthlyLabel}/month or ${P.lifetimeLabel} once.`} pageType="page" noindex overHero sticky={false}>
+  <section class="dl aurora sky" data-hide-sticky>
+    <AuroraBg ribbons />
     <div class="container inner">
-      <QMark size={96} animate glow />
+      <QMark size={96} animate glow orbitColor="rgba(22,19,58,.16)" />
       <h1>Get <span class="tint on-color">Quantum</span></h1>
       <p class="lede">The encrypted photo vault that looks like a calculator. For iPhone and iPad.</p>
 
@@ -44,14 +44,13 @@ const P = APP.price;
 <style>
   .dl { min-height: 100svh; display: grid; place-items: center; padding: calc(var(--header-h) + 3rem) 0 4rem; text-align: center; }
   .inner { display: grid; justify-items: center; gap: 1.1rem; }
-  h1 { color: #fff; font-size: var(--step-5); letter-spacing: -0.045em; }
-  .lede { font-size: var(--step-1); color: rgb(255 255 255 / 0.86); max-width: 30rem; }
+  h1 { font-size: var(--step-5); letter-spacing: -0.05em; }
+  .lede { font-size: var(--step-1); color: var(--ink-2); max-width: 30rem; }
   .for-ios, .for-desktop, .for-android { display: none; }
   :global(html.is-ios) .for-ios, :global(html:not(.is-ios):not(.is-android):not(.is-desktop)) .for-ios { display: block; }
   :global(html.is-desktop) .for-desktop { display: grid; justify-items: center; gap: 1rem; }
-  :global(html.is-android) .for-android { display: block; max-width: 26rem; padding: 1rem 1.2rem; border-radius: var(--r-m); background: rgb(255 255 255 / 0.14); border: 1px solid rgb(255 255 255 / 0.28); font-weight: 600; }
+  :global(html.is-android) .for-android { display: block; max-width: 26rem; padding: 1rem 1.2rem; border-radius: var(--r-m); background: rgb(255 255 255 / 0.7); border: 1px solid #fff; box-shadow: var(--shadow-1); font-weight: 600; }
   .for-desktop :global(.qr) { flex-direction: column; text-align: center; }
-  .alt-link, .price, .more { font-size: var(--step--1); color: rgb(255 255 255 / 0.78); }
-  .alt-link a, .more a { color: #fff; }
+  .alt-link, .price, .more { font-size: var(--step--1); color: var(--ink-2); }
   .price { max-width: 28rem; }
 </style>

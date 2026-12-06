@@ -2,7 +2,7 @@
 
 The living checklist and log. **New session? Read this file first**, then `CLAUDE.md`. Keep "Next up" current, tick items as they land, and add a dated line to the log at the end of every working session.
 
-## Where things stand (2026-12-05)
+## Where things stand (2026-12-06)
 
 - **Built and passing:**
   - 32 pages: 31 routes plus the 404.
@@ -12,6 +12,7 @@ The living checklist and log. **New session? Read this file first**, then `CLAUD
   - `npm run check` and `npm run verify` are clean: 0 type errors, 0 SEO-lint errors or warnings.
   - Lighthouse (mobile, in CI): 100 for performance, accessibility, best practices and SEO on the home, feature, guide, tool and pricing pages.
 - **Live since 2026-12-06** at https://quantumlock.app/. GitHub Actions deploys every push to `main`, and `www` redirects to the root.
+- **The light "Daylight" design is live** (2026-12-06, [DECISIONS D21](DECISIONS.md)).
 - **The engine is on:** twice a day, publishing without review, at most 7 new pages a week ([DECISIONS D19](DECISIONS.md)). The 11 launch articles count toward that cap, so until about 2026-12-12 it only refreshes pages.
 
 ## Checklist (BRIEF §7 order)
@@ -20,10 +21,10 @@ The living checklist and log. **New session? Read this file first**, then `CLAUD
 - [x] Research: competitors, keywords, SEO/GEO, tools, stack, conversion. See [reports/](reports/) and [STRATEGY.md](STRATEGY.md).
 - [x] Domain: quantumlock.app, bought by the owner on 2026-12-06 ([DECISIONS D1](DECISIONS.md)).
 - [x] Astro 7 + MDX static site with Cloudflare Workers config, security headers and the `/tools/*` CSP.
-- [x] Design system:
-  - violet→cyan brand;
-  - aurora backgrounds and glass;
-  - device frames with real app captures;
+- [x] Design system ("Daylight", [DECISIONS D21](DECISIONS.md)):
+  - always light, whatever the visitor's system setting;
+  - pastel light washes and silk ribbons, with the App Store art's vivid colours as accents;
+  - device frames with real app captures, and the App Store screenshots in a tour;
   - motion that respects reduced-motion;
   - system fonts (SF Pro on Apple devices), so no web-font downloads.
 - [x] Conversion parts:
@@ -136,3 +137,18 @@ The living checklist and log. **New session? Read this file first**, then `CLAUD
   - OWNER-TASKS 7 done: Claude token added. First engine run: Search Console and Bing connected (no data yet), refreshed `/guides/hide-photos-on-iphone/` with the locked-note method. Its push was refused because the engine schedule change landed on `main` mid-run (GitHub blocks a bot branch that carries an older workflow file), so the draft was applied by hand, checked and merged as pull request 2.
   - At the owner's request: the engine runs twice a day, `ENGINE_AUTOMERGE=true`, `ENGINE_NEW_PER_WEEK=7` (DECISIONS D19). Lesson: don't push workflow changes while an engine run is in progress.
   - Made the repo public at the owner's request, so Actions minutes are free (DECISIONS D20). Checked first: no secrets in history, no personal details in files, no risky workflow triggers.
+- **2026-12-06, light redesign ("Daylight", DECISIONS D21).**
+  - At the owner's request the whole site is light, on every device: `color-scheme: light only`, and every dark-mode rule and dark band removed.
+  - New design system in `global.css`: pastel washes in seven palettes, silk ribbons, melting bands (`.aurora.melt`), `.page-wash` headers for articles, tools and hubs, and staggered `.reveal-group` entrances.
+  - Home page rewritten, short and visual:
+    - a hero with a colour aura behind the live calculator demo;
+    - a ticker of what Quantum is built on;
+    - a tour of the new App Store screenshots (`src/assets/store/`), each linking to its feature page;
+    - covers, break-in and decoy tiles, the five layers with the numbers, the little things, compare, pricing, FAQ.
+  - The 05 screenshot ("No government can break in") is left off the site's pages; it isn't an approved line (BRIEF §2).
+  - Social images redrawn light. Phone frames show a light placeholder while a capture loads.
+  - Header: the full menu shows from 960 px wide; below that, the menu button. The six links wrapped and pushed "Get the app" off screen at tablet widths.
+  - Comparison tables no longer scroll sideways on phones, which hid the Hidden album column. Short answers fit as a narrow table; long answers (over 40 characters) stack under each question. The article layout's Markdown-table styles no longer restyle them.
+  - Calculator demo: the AC and ƒ(x) keys' spoken names now start with their visible labels (WCAG 2.5.3, for voice control), and the AC key is announced as "Delete" while it shows ⌫.
+  - Shipped to `main` the same day, at the owner's go-ahead.
+  - Checked: every page at desktop and phone width; `npm run check` and `npm run verify` clean; Lighthouse (mobile) 100 in all four categories on the five key pages, CLS 0.

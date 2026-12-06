@@ -4,11 +4,11 @@ import AuroraBg from '../components/ui/AuroraBg.astro';
 import QMark from '../components/brand/QMark.astro';
 ---
 
-<Base title="Page not found" description="This page doesn't exist, or it has moved." pageType="page" canonical={false} noindex noSmartBanner overHero sticky={false} themeColor="#120b2e">
-  <section class="nf aurora">
-    <AuroraBg />
+<Base title="Page not found" description="This page doesn't exist, or it has moved." pageType="page" canonical={false} noindex noSmartBanner overHero sticky={false}>
+  <section class="nf aurora lilac">
+    <AuroraBg ribbons />
     <div class="container inner">
-      <QMark size={88} animate glow />
+      <QMark size={88} animate glow orbitColor="rgba(22,19,58,.16)" />
       <p class="code">404</p>
       <h1>This page is hidden <span class="tint on-color">a little too well</span>.</h1>
       <p class="lede">It doesn’t exist, or it has moved. Try one of these instead:</p>
@@ -25,8 +25,8 @@ import QMark from '../components/brand/QMark.astro';
 <style>
   .nf { min-height: 100svh; display: grid; place-items: center; padding: calc(var(--header-h) + 3rem) 0 4rem; text-align: center; }
   .inner { display: grid; justify-items: center; gap: 1rem; }
-  .code { font-family: var(--font-mono); font-size: var(--step-0); letter-spacing: 0.3em; color: rgb(255 255 255 / 0.7); }
-  h1 { color: #fff; font-size: var(--step-4); letter-spacing: -0.04em; max-width: 16ch; }
-  .lede { color: rgb(255 255 255 / 0.85); font-size: var(--step-1); }
+  .code { font-family: var(--font-mono); font-size: var(--step-0); letter-spacing: 0.3em; color: var(--ink-2); }
+  h1 { font-size: var(--step-4); letter-spacing: -0.045em; max-width: 16ch; }
+  .lede { color: var(--ink-2); font-size: var(--step-1); }
   .links { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 0.6rem; justify-content: center; margin-top: 0.5rem; }
 </style>
