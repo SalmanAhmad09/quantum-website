@@ -6,7 +6,7 @@ import CrackTime from '../../components/tools/CrackTime.astro';
 const faqs = [
   {
     q: 'How long would it take to crack AES-256?',
-    a: '<p>About 1.8 × 10⁵¹ years on average, even at a billion billion (10¹⁸) guesses a second. That’s roughly 10⁴¹ times the age of the universe, which is why real attacks go after the password, the device or the person instead of the cipher.</p>',
+    a: '<p>About 1.8 × 10⁵¹ years on average, even at a billion billion (10¹⁸) guesses a second. That’s roughly 10⁴¹ times the age of the universe, which is why real attacks go after the password, the device or the person instead of the cipher.</p>',
   },
   {
     q: 'Can quantum computers break AES-256?',
@@ -18,7 +18,7 @@ const faqs = [
   },
   {
     q: 'Is a long password better than a complex one?',
-    a: '<p>Usually, yes. Each extra character multiplies the possibilities by the size of the character set, so 16 random lowercase letters (about 4.4 × 10²²) beat 10 random characters from all 95 (about 6 × 10¹⁹). Either way, it only holds if the characters are random, not a word with a few swaps.</p>',
+    a: '<p>Usually, yes. Each extra character multiplies the possibilities by the size of the character set, so 16 random lowercase letters (about 4.4 × 10²²) beat 10 random characters from all 95 (about 6 × 10¹⁹). Either way, it only holds if the characters are random, not a word with a few swaps.</p>',
   },
   {
     q: 'Does key stretching make a weak password safe?',
@@ -39,12 +39,12 @@ const glanceCaption = 'Average time to find a random answer at 10¹² guesses a 
 const glance = [
   { what: '4-digit PIN', n: '10,000', plain: 'Instantly', stretched: 'Instantly' },
   { what: '6-digit PIN', n: '1,000,000', plain: 'Instantly', stretched: 'Instantly' },
-  { what: '8 random characters, all 95', n: '6.63 × 10¹⁵', plain: '55 minutes', stretched: '63 years' },
-  { what: '12 random characters, all 95', n: '5.4 × 10²³', plain: '8,600 years', stretched: '5.1 × 10⁹ years' },
-  { what: '16 random lowercase letters', n: '4.36 × 10²²', plain: '690 years', stretched: '4.1 × 10⁸ years' },
-  { what: '6 random Diceware words', n: '2.21 × 10²³', plain: '3,500 years', stretched: '2.1 × 10⁹ years' },
-  { what: 'AES-128 key', n: '3.4 × 10³⁸', plain: '5.4 × 10¹⁸ years', stretched: 'Doesn’t apply' },
-  { what: 'AES-256 key', n: '1.16 × 10⁷⁷', plain: '1.8 × 10⁵⁷ years', stretched: 'Doesn’t apply' },
+  { what: '8 random characters, all 95', n: '6.63 × 10¹⁵', plain: '55 minutes', stretched: '63 years' },
+  { what: '12 random characters, all 95', n: '5.4 × 10²³', plain: '8,600 years', stretched: '5.1 × 10⁹ years' },
+  { what: '16 random lowercase letters', n: '4.36 × 10²²', plain: '690 years', stretched: '4.1 × 10⁸ years' },
+  { what: '6 random Diceware words', n: '2.21 × 10²³', plain: '3,500 years', stretched: '2.1 × 10⁹ years' },
+  { what: 'AES-128 key', n: '3.4 × 10³⁸', plain: '5.4 × 10¹⁸ years', stretched: 'Doesn’t apply' },
+  { what: 'AES-256 key', n: '1.16 × 10⁷⁷', plain: '1.8 × 10⁵⁷ years', stretched: 'Doesn’t apply' },
 ];
 ---
 
@@ -65,7 +65,7 @@ const glance = [
   <h2 id="how-it-works">How this calculator works</h2>
   <p>It counts every possible answer, assumes the attacker finds the right one halfway through on average, and divides by how fast they can guess.</p>
   <ul>
-    <li><strong>Possibilities.</strong> A 4-digit PIN has 10⁴ = 10,000. A random password multiplies its character set once per character, so 12 characters from all 95 letters, digits and symbols give 95¹² ≈ 5.4 × 10²³. A Diceware passphrase multiplies by 7,776 per word, and an AES key doubles with every bit.</li>
+    <li><strong>Possibilities.</strong> A 4-digit PIN has 10⁴ = 10,000. A random password multiplies its character set once per character, so 12 characters from all 95 letters, digits and symbols give 95¹² ≈ 5.4 × 10²³. A Diceware passphrase multiplies by 7,776 per word, and an AES key doubles with every bit.</li>
     <li><strong>Expected time</strong> is half the possibilities divided by the guesses a second. If the answer is the very last one tried, it takes twice as long.</li>
     <li><strong>Key stretching</strong> divides the attacker’s speed by 600,000.</li>
     <li><strong>Grover’s algorithm</strong> needs about √N steps to search N possibilities. The calculator lets each step run as fast as one ordinary guess, which flatters a quantum attacker.</li>
@@ -73,30 +73,31 @@ const glance = [
   <p>The assumptions: the answer was picked at random; the attacker knows its format (the length and character types, or the word list) but nothing else; and nothing slows them down, with no lockouts or waits between tries. A year is 365.25 days, and the universe is about 13.8 billion years old. Everything runs in your browser, and the calculator never asks for a real password.</p>
 
   <p class="table-cap" aria-hidden="true">{glanceCaption}</p>
-  <table>
+  {/* The roles keep this a table for screen readers when phones show each row as a card (Safari drops them otherwise). */}
+  <table class="glance" role="table">
     <caption class="sr-only">{glanceCaption}</caption>
-    <thead>
-      <tr><th scope="col">What’s guessed</th><th scope="col">Possibilities</th><th scope="col">No stretching</th><th scope="col">PBKDF2, 600,000 rounds</th></tr>
+    <thead role="rowgroup">
+      <tr role="row"><th scope="col" role="columnheader">What’s guessed</th><th scope="col" role="columnheader">Possibilities</th><th scope="col" role="columnheader">No stretching</th><th scope="col" role="columnheader">PBKDF2, 600,000 rounds</th></tr>
     </thead>
-    <tbody>
+    <tbody role="rowgroup">
       {glance.map((r) => (
-        <tr><th scope="row">{r.what}</th><td>{r.n}</td><td>{r.plain}</td><td>{r.stretched}</td></tr>
+        <tr role="row"><th scope="row" role="rowheader">{r.what}</th><td role="cell" data-label="Possibilities">{r.n}</td><td role="cell" data-label="No stretching">{r.plain}</td><td role="cell" data-label="PBKDF2, 600,000 rounds">{r.stretched}</td></tr>
       ))}
     </tbody>
   </table>
 
   <h2 id="what-256-bit-means">What 256-bit means</h2>
-  <p>A 256-bit key is a string of 256 random ones and zeros, so there are 2²⁵⁶ possible keys: about 1.16 × 10⁷⁷, a 78-digit number. Every extra bit doubles the count, which makes AES-256 not twice as hard to brute-force as AES-128 but 2¹²⁸ times as hard.</p>
-  <p>AES, the Advanced Encryption Standard, is NIST’s FIPS 197, and it takes 128-, 192- or 256-bit keys. At a billion billion (10¹⁸) guesses a second, an AES-128 key takes about 5.4 × 10¹² years to find on average, and an AES-256 key about 1.8 × 10⁵¹ years. For how the cipher itself works, read <a href="/learn/aes-256-encryption/">what AES-256 encryption is</a>.</p>
+  <p>A 256-bit key is a string of 256 random ones and zeros, so there are 2²⁵⁶ possible keys: about 1.16 × 10⁷⁷, a 78-digit number. Every extra bit doubles the count, which makes AES-256 not twice as hard to brute-force as AES-128 but 2¹²⁸ times as hard.</p>
+  <p>AES, the Advanced Encryption Standard, is NIST’s FIPS 197, and it takes 128-, 192- or 256-bit keys. At a billion billion (10¹⁸) guesses a second, an AES-128 key takes about 5.4 × 10¹² years to find on average, and an AES-256 key about 1.8 × 10⁵¹ years. For how the cipher itself works, read <a href="/learn/aes-256-encryption/">what AES-256 encryption is</a>.</p>
 
   <h2 id="why-passwords-get-cracked">Why passwords, not ciphers, get cracked</h2>
   <p>Passwords get cracked because people choose them, and people are predictable. When a key comes from a password, the attacker only has to guess the password, and they start with leaked and common ones instead of trying every combination.</p>
   <p>Hive Systems’ 2026 password table shows the gap. Against 16 rented RTX 5090 graphics cards and passwords stored with bcrypt, trying every 8-character password made of letters, digits and eight common symbols would take about 132 years. A random-looking one fell in about three seconds on a single card once the attackers tried leaked and predictable passwords first.</p>
   <p>Key stretching fights back by making every guess expensive: the system runs the password through a deliberately slow function many times before it becomes a key. OWASP’s Password Storage Cheat Sheet recommends PBKDF2 with HMAC-SHA-256 and at least 600,000 iterations where FIPS-140 compliance is required. Turn on stretching above, and a random 8-character password against a GPU rig goes from about 55 minutes to about 63 years.</p>
-  <p>Length is the other lever, and it beats complexity. Each extra character multiplies the possibilities by the size of the character set, so 16 random lowercase letters (4.4 × 10²²) beat 10 random characters from all 95 (6 × 10¹⁹). Six random Diceware words give 2.2 × 10²³ possibilities, about 77.5 bits, and are far easier to remember.</p>
+  <p>Length is the other lever, and it beats complexity. Each extra character multiplies the possibilities by the size of the character set, so 16 random lowercase letters (4.4 × 10²²) beat 10 random characters from all 95 (6 × 10¹⁹). Six random Diceware words give 2.2 × 10²³ possibilities, about 77.5 bits, and are far easier to remember.</p>
 
   <h2 id="quantum-computers">What about quantum computers?</h2>
-  <p>For AES-256, they don’t change the answer. Grover’s algorithm lets a quantum computer search N possibilities in about √N steps, which in theory turns a 256-bit key into a 128-bit problem: still about 3.4 × 10³⁸ steps.</p>
+  <p>For AES-256, they don’t change the answer. Grover’s algorithm lets a quantum computer search N possibilities in about √N steps, which in theory turns a 256-bit key into a 128-bit problem: still about 3.4 × 10³⁸ steps.</p>
   <p>In practice, it needs large, error-corrected quantum computers far beyond today’s, and its steps must run one after another, so it can’t be spread across thousands of machines the way ordinary guessing can. NIST expects it to help very little against AES, if at all, and expects AES-128 to stay secure for decades and AES-256 for a very long time.</p>
   <p>The bigger quantum worry is public-key cryptography, which devices use to agree on a shared key over a network. A large enough quantum computer could break today’s RSA and elliptic-curve methods, which is why NIST standardized ML-KEM (FIPS 203) for key exchange.</p>
 
@@ -111,8 +112,18 @@ const glance = [
 </Tool>
 
 <style>
-  /* The visible caption sits outside the table: on phones the table scrolls sideways (global .doc table), and a real caption would scroll with it. */
+  /* The visible caption sits outside the table, so it reads as the heading of the cards on phones too. */
   .table-cap { margin: 1.6rem 0 0.6rem; font-size: var(--step--1); font-weight: 650; line-height: 1.5; color: var(--ink-2); }
   .table-cap + table { margin-top: 0; }
   td { white-space: nowrap; font-variant-numeric: tabular-nums; }
+  /* Phones: four columns don't fit, so each row becomes a card: what's guessed on top, then each figure
+     beside the name of its column. */
+  @media (max-width: 639px) {
+    .glance, .glance tbody, .glance tr, .glance th, .glance td { display: block; }
+    .glance thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    .glance tr { padding: 0.85rem 0; border-bottom: 1px solid var(--line); }
+    .glance tbody th { padding: 0 0 0.3rem; border: 0; background: none; }
+    .glance td { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: 0.12rem 0; border: 0; text-align: right; }
+    .glance td::before { content: attr(data-label); color: var(--ink-2); text-align: left; white-space: normal; } /* the name may wrap; the figure stays on one line */
+  }
 </style>

@@ -14,10 +14,16 @@ const { items } = Astro.props;
 </nav>
 
 <style>
+  /* The trail takes the width it's given and never widens its column (a long page title would otherwise
+     stretch a grid column past the screen); the current page trims to fit instead. */
+  .crumbs { contain: inline-size; }
   .crumbs ol { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 0.35rem; font-size: var(--step--1); color: var(--ink-3); }
   .crumbs li { display: inline-flex; align-items: center; gap: 0.35rem; min-width: 0; }
   .crumbs li + li::before { content: "›"; color: var(--ink-3); }
   .crumbs a { color: var(--ink-2); text-decoration: none; }
   .crumbs a:hover { color: var(--link); text-decoration: underline; }
-  .crumbs [aria-current] { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 28ch; }
+  /* The current page takes the room left on the first line and trims with an ellipsis (the H1 below has it
+     in full), so the trail never wraps onto a second line that starts with "›". */
+  .crumbs li:last-child { flex: 1 1 0; }
+  .crumbs [aria-current] { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 </style>

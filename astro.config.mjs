@@ -1,6 +1,8 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 import mdx from '@astrojs/mdx';
+import { satteri } from '@astrojs/markdown-satteri';
+import { tablesPlugin } from './src/lib/satteri-tables.mjs';
 
 // The production domain. Change it here (and in src/config/site.ts) if the domain changes.
 export const SITE_URL = 'https://quantumlock.app';
@@ -11,6 +13,9 @@ export default defineConfig({
   trailingSlash: 'always',
   build: { format: 'directory', inlineStylesheets: 'auto' },
   integrations: [mdx()],
+  // Sätteri is Astro's default Markdown/MDX processor; this only adds the article-table plugin to it
+  // (a frame that can scroll, and on phones each row of a wide table shown as a card).
+  markdown: { processor: satteri({ hastPlugins: [tablesPlugin] }) },
   // Prefetch on hover/touch only for links that opt in, so we never waste a visitor's data.
   prefetch: { prefetchAll: false, defaultStrategy: 'hover' },
   image: { responsiveStyles: true },

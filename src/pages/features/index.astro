@@ -3,6 +3,7 @@ import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/sections/PageHero.astro';
 import StoreShot, { type StoreArt } from '../../components/ui/StoreShot.astro';
 import Icon, { type IconName } from '../../components/ui/Icon.astro';
+import Whole from '../../components/ui/Whole.astro';
 import Faq from '../../components/sections/Faq.astro';
 import FinalCta from '../../components/sections/FinalCta.astro';
 import { APP } from '../../config/site';
@@ -95,7 +96,7 @@ const jsonLd = graph(organization(), website(), mobileApp(), webPage({ path, tit
               <article class="card">
                 <span class="card-ico"><Icon name={it.icon} /></span>
                 <h3>{it.t}</h3>
-                <p>{it.d}</p>
+                <p><Whole text={it.d} /></p>
                 {it.href && <a class="more" href={it.href}>{it.more}</a>}
               </article>
             </li>
@@ -160,6 +161,7 @@ const jsonLd = graph(organization(), website(), mobileApp(), webPage({ path, tit
     .group-cards > li:last-child:nth-child(odd) { grid-column: 1 / -1; }
     .group-cards > li:last-child:nth-child(odd) > :global(.card) { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 1.1rem; align-content: start; }
     .group-cards > li:last-child:nth-child(odd) :global(.card-ico) { grid-row: span 3; margin-bottom: 0; }
+    .group-cards > li:last-child:nth-child(odd) :global(.card p) { max-width: 72ch; } /* a readable line, not the row's full width */
   }
   @media (min-width: 1000px) {
     .group { grid-template-columns: minmax(0, 320px) minmax(0, 1fr); grid-template-areas: "art head" "art cards"; column-gap: clamp(3rem, 1rem + 4vw, 5.5rem); row-gap: 2.2rem; align-items: start; }

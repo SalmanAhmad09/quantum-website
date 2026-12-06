@@ -26,6 +26,8 @@ const bytes = [
   .key-slots { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(0.5rem, 0.3rem + 0.8vw, 0.85rem); max-width: 44rem; margin-inline: auto; }
   @media (min-width: 700px) { .key-slots { grid-template-columns: repeat(8, minmax(0, 1fr)); } }
   .slot { position: relative; overflow: hidden; display: grid; justify-items: center; align-content: center; gap: 0.6rem; aspect-ratio: 3 / 4; padding: 0.7rem 0.3rem; border-radius: 14px; background: linear-gradient(170deg, #fff, #f4f2fe); border: 1px solid var(--line); box-shadow: inset 0 1px 0 #fff, 0 10px 22px -16px rgb(58 44 150 / 0.45); }
+  /* Small phones: a 3:4 tile four to a row is shorter than its key and bytes, so it grows to fit them instead of clipping. */
+  @media (max-width: 479px) { .slot { aspect-ratio: auto; gap: 0.5rem; padding: 0.85rem 0.25rem; } }
   .slot-key { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 11px; color: #fff; background: var(--q-grad); box-shadow: 0 8px 16px -10px rgb(76 60 255 / 0.8); }
   .slot-bytes { display: grid; font: 600 0.66rem / 1.45 ui-monospace, "SF Mono", Menlo, monospace; letter-spacing: 0.04em; color: var(--ink-3); text-align: center; white-space: nowrap; }
   /* A slow sheen passes over every slot in turn. */

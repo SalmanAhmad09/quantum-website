@@ -1,6 +1,7 @@
 ---
 import { Image, Picture } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
+import Whole from '../components/ui/Whole.astro';
 import Base from '../layouts/Base.astro';
 import AuroraBg from '../components/ui/AuroraBg.astro';
 import Screen from '../components/ui/Screen.astro';
@@ -43,7 +44,7 @@ const tour: { img: ImageMetadata; href: string; label: string; alt: string }[] =
 ];
 
 const covers = [
-  { shot: 'calculator', icon: iconCalculator, label: 'Calculator', how: 'Type your code, then =', alt: 'Quantum disguised as a calculator, showing 2,486 on its display' },
+  { shot: 'calculator', icon: iconCalculator, label: 'Calculator', how: 'Type your code, then\u00a0=', alt: 'Quantum disguised as a calculator, showing 2,486 on its display' },
   { shot: 'cover-notebook', icon: iconNotebook, label: 'Notebook', how: 'Type your code in Search', alt: 'Quantum disguised as a notebook app with a shopping list and other everyday notes' },
   { shot: 'cover-forecast', icon: iconForecast, label: 'Weather', how: 'Type your code in Search', alt: 'Quantum disguised as a weather app showing a ten-day forecast for New York' },
   { shot: 'cover-tools', icon: iconConverter, label: 'Unit converter', how: 'Type your code in Search', alt: 'Quantum disguised as a unit converter turning metres into feet' },
@@ -166,7 +167,7 @@ const jsonLd = graph(
       <div class="cover-row reveal-group">
         {covers.map((c, i) => (
           <figure class="cover" style={`--i:${i}`}>
-            <Screen name={c.shot} alt={c.alt} sizes="(min-width: 1100px) 250px, (min-width: 700px) 22vw, 58vw" />
+            <Screen name={c.shot} alt={c.alt} sizes="(min-width: 417px) 264px, 60vw" />
             <figcaption>
               <Image src={c.icon} alt="" width={44} height={44} class="cover-icon" />
               <span><strong>{c.label}</strong><small>{c.how}</small></span>
@@ -253,7 +254,7 @@ const jsonLd = graph(
         {extras.map((x, i) => (
           <article class="mini spot" style={`--i:${i + 1}; --h:${x.hue}`}>
             <span class={`mini-ico h${i}`} aria-hidden="true"><Icon name={x.icon} size={22} /></span>
-            <h3>{x.t}</h3>
+            <h3><Whole text={x.t} /></h3>
             <p>{x.d}</p>
           </article>
         ))}
@@ -381,8 +382,11 @@ const jsonLd = graph(
   @keyframes aura { to { transform: rotate(1turn); } }
   html:not(.motion-on) .hero-visual::before, .hero.is-offscreen .hero-visual::before { animation-play-state: paused; }
   .float { position: absolute; z-index: 8; pointer-events: none; display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.62rem 1rem; font-size: 0.86rem; font-weight: 620; white-space: nowrap; border-radius: var(--r-full); animation: float-in 900ms var(--spring) both, bob 7s var(--ease-in-out) 900ms infinite alternate; }
-  .f1 { top: 13%; left: -34%; animation-delay: 300ms, 1.2s; }
-  .f2 { bottom: 24%; right: -28%; animation-delay: 500ms, -2s; }
+  .f1 { top: 16%; left: -34%; animation-delay: 300ms, 1.2s; }
+  /* Top right, just under the status bar, where the live demo's screen is empty: lower down it would cover
+     the operator keys, and at the bottom the demo's own "Try it" hint. It sits higher than .f1 so the two
+     never meet where they overlap sideways (a narrow phone at 1024px), even mid-bob. */
+  .f2 { top: 5%; right: -22%; animation-delay: 500ms, -2s; }
   .ico { display: inline-flex; color: var(--q-violet); }
   .spark { width: 8px; height: 8px; border-radius: 50%; background: linear-gradient(135deg, #7df0f5, #8fb8ff); box-shadow: 0 0 10px #7df0f5; }
   .f2 b { background: linear-gradient(100deg, #9ff3ff, #c9b8ff); -webkit-background-clip: text; background-clip: text; color: transparent; }
@@ -412,7 +416,8 @@ const jsonLd = graph(
 
   /* ---------- Tour ---------- */
   .tour { padding-block: clamp(3.5rem, 2.2rem + 4vw, 6rem) clamp(3rem, 1.8rem + 3vw, 5rem); overflow: clip; }
-  .tour-head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; margin-bottom: clamp(1.8rem, 1.2rem + 2vw, 2.8rem); }
+  /* On a phone the heading gets the full width and the link drops under it, instead of squeezing the heading. */
+  .tour-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.6rem 1rem; margin-bottom: clamp(1.8rem, 1.2rem + 2vw, 2.8rem); }
   .tour-head h2 { font-size: var(--step-4); letter-spacing: -0.045em; }
   .tour-head .more { white-space: nowrap; }
   .tour-track {
@@ -491,12 +496,21 @@ const jsonLd = graph(
   .extras { display: grid; gap: 0.8rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   @media (min-width: 640px) { .extras { gap: 1.1rem; } }
   .privacy-tile { grid-column: 1 / -1; }
-  @media (min-width: 900px) { .extras { grid-template-columns: repeat(3, 1fr); } .privacy-tile { grid-template-columns: minmax(0, 1fr) auto; align-items: center; } }
+  /* Words beside the privacy label as soon as there is room, not under it with a wide gap to its right. */
+  @media (min-width: 640px) { .privacy-tile { grid-template-columns: minmax(0, 1fr) auto; align-items: center; } }
+  @media (min-width: 900px) { .extras { grid-template-columns: repeat(3, 1fr); } }
   .mini { display: grid; align-content: start; gap: 0.45rem; padding: 1.6rem 1.5rem 1.7rem; border-radius: var(--r-xl); background: radial-gradient(110% 90% at 0% 0%, color-mix(in srgb, var(--h, #7a3bff) 10%, #fff), #fff 62%); border: 1px solid var(--line); box-shadow: var(--shadow-1); transition: opacity 900ms var(--ease-out) calc(var(--i, 0) * 70ms), transform 600ms var(--ease-out), box-shadow 500ms var(--ease-out); }
   .mini:hover { transform: translateY(-4px); box-shadow: var(--shadow-2); }
   .mini h3 { font-size: var(--step-1); letter-spacing: -0.02em; margin-top: 0.55rem; }
   @media (max-width: 639px) { .mini { padding: 1.15rem 1rem 1.25rem; border-radius: var(--r-l); } .mini h3 { font-size: 1.02rem; } .mini-ico { width: 40px; height: 40px; border-radius: 12px; } }
   .mini p { color: var(--ink-2); font-size: var(--step--1); line-height: 1.5; }
+  /* Small phones: one tile per row, the icon beside the words, so the text isn't squeezed into 100px. */
+  @media (max-width: 479px) {
+    .extras { grid-template-columns: 1fr; }
+    .mini { grid-template-columns: auto minmax(0, 1fr); column-gap: 1rem; row-gap: 0.25rem; padding: 1.15rem 1.25rem 1.2rem; }
+    .mini-ico { grid-row: span 2; width: 44px; height: 44px; border-radius: 14px; }
+    .mini h3 { margin-top: 0.1rem; }
+  }
   .mini-ico { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 15px; color: #fff; box-shadow: 0 10px 22px -12px rgb(22 19 58 / 0.55), inset 0 1px 0 rgb(255 255 255 / 0.35); }
   .mini-ico.h0 { background: linear-gradient(135deg, #ff7aa8, #f9701a); }
   .mini-ico.h1 { background: linear-gradient(135deg, #a855f7, #6a3bff); }

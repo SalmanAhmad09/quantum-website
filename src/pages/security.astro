@@ -4,6 +4,7 @@ import PageHero from '../components/sections/PageHero.astro';
 import AuroraBg from '../components/ui/AuroraBg.astro';
 import Screen from '../components/ui/Screen.astro';
 import Icon from '../components/ui/Icon.astro';
+import Whole from '../components/ui/Whole.astro';
 import KeySlots from '../components/ui/KeySlots.astro';
 import Faq from '../components/sections/Faq.astro';
 import FinalCta from '../components/sections/FinalCta.astro';
@@ -99,7 +100,7 @@ const jsonLd = graph(
           {layers.map((l, i) => (
             <li class="reveal" style={`--d:${i * 60}ms`}>
               <span class="layer-n">{l.n}</span>
-              <div><h3>{l.t}</h3><p>{l.d}</p></div>
+              <div><h3>{l.t}</h3><p><Whole text={l.d} /></p></div>
             </li>
           ))}
         </ol>
@@ -116,9 +117,9 @@ const jsonLd = graph(
         <p>AES-256 is the strongest form of the encryption standard that governments, banks and Apple itself rely on. Here’s the working behind the numbers we use.</p>
       </header>
       <div class="numbers">
-        <div class="number reveal"><span class="big">10<sup>77</sup></span><strong>possible keys</strong><p>A 256-bit key has 2<sup>256</sup> possible values: about 1.16 × 10<sup>77</sup>.</p></div>
+        <div class="number reveal"><span class="big">10<sup>77</sup></span><strong>possible keys</strong><p>A <span class="nowrap">256-bit</span> key has 2<sup>256</sup> possible values: about 1.16 × 10<sup>77</sup>.</p></div>
         <div class="number reveal" style="--d:70ms"><span class="big">10<sup>51</sup></span><strong>years to crack</strong><p>Checking half of them at a billion billion (10<sup>18</sup>) guesses a second takes about 1.8 × 10<sup>51</sup> years. The universe is about 1.4 × 10<sup>10</sup> years old.</p></div>
-        <div class="number reveal" style="--d:140ms"><span class="big">0</span><strong>times cracked</strong><p>The best published attack on full AES-256 (2011) still needs 2<sup>254.4</sup> operations, about a third of trying every key.</p></div>
+        <div class="number reveal" style="--d:140ms"><span class="big">0</span><strong>times cracked</strong><p>The best published attack on full <span class="nowrap">AES-256</span> (2011) still needs 2<sup>254.4</sup> operations, about a third of trying every key.</p></div>
       </div>
       <div class="limits mt-4">
         <h3>What the numbers don’t mean</h3>
@@ -136,7 +137,7 @@ const jsonLd = graph(
         <ul class="ticks">
           <li><strong>Off your iPhone, there’s nothing to guess against.</strong> The vault key needs the device secret as well, and that never leaves this iPhone’s Keychain. Copy the vault’s files somewhere else and they can’t be opened, even with the right passcode.</li>
           <li><strong>On your iPhone, every guess goes through Quantum.</strong> After the fifth wrong passcode in a row it makes you wait, from 30 seconds up to an hour per try, and it can <a href="/features/break-in-alerts/">photograph the guesser</a> and erase everything after ten.</li>
-          <li><strong>Each guess is slow by design.</strong> Your passcode is stretched with 600,000 rounds of PBKDF2-SHA256 before it’s used.</li>
+          <li><strong>Each guess is slow by design.</strong> Your passcode is stretched with 600,000 rounds of <span class="nowrap">PBKDF2-SHA256</span> before it’s used.</li>
         </ul>
         <p>And because the passcode is part of the key, there’s no Face ID shortcut and no reset that could open the vault without it.</p>
       </div>
@@ -154,14 +155,14 @@ const jsonLd = graph(
       <div class="pq-grid">
         <div>
           <h3>Break-in records: X-Wing</h3>
-          <p>A break-in happens while your vault is locked, when Quantum doesn’t have your keys. So each record is sealed to your vault’s public key with {FACTS.pq}, a hybrid key exchange: ML-KEM-768, standardised by NIST in FIPS 203, paired with the proven X25519. To read a record, an attacker would have to break both.</p>
+          <p>A break-in happens while your vault is locked, when Quantum doesn’t have your keys. So each record is sealed to your vault’s public key with <Whole text={FACTS.pq} />, a hybrid key exchange: <span class="nowrap">ML-KEM-768</span>, standardised by NIST in FIPS 203, paired with the proven X25519. To read a record, an attacker would have to break both.</p>
         </div>
         <div>
           <h3>Your files: AES-256</h3>
-          <p>Your files are protected with a symmetric cipher, AES-256. The best known quantum attack on ciphers like it, Grover’s algorithm, at most halves the effective key length, and NIST expects AES-256 to stay safe for a very long time.</p>
+          <p>Your files are protected with a symmetric cipher, <span class="nowrap">AES-256</span>. The best known quantum attack on ciphers like it, Grover’s algorithm, at most halves the effective key length, and NIST expects <span class="nowrap">AES-256</span> to stay safe for a very long time.</p>
         </div>
       </div>
-      <p class="pq-note">We don’t call Quantum “quantum-proof”. No one can honestly promise that about the future. We use the strongest standardised tools available today.</p>
+      <p class="pq-note">We don’t call Quantum <span class="nowrap">“quantum-proof”</span>. No one can honestly promise that about the future. We use the strongest standardised tools available today.</p>
     </div>
   </section>
 
@@ -225,15 +226,19 @@ const jsonLd = graph(
 </Base>
 
 <style>
-  .jump { display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: center; margin-top: 1.5rem; }
-  .jump a { padding: 0.45em 1em; border-radius: var(--r-full); background: var(--surface); border: 1px solid var(--line); font-weight: 620; font-size: var(--step--1); text-decoration: none; color: var(--ink-2); }
+  /* Six links: one row on wide screens, otherwise even rows of three or two (never five and one). */
+  .jump { display: grid; grid-template-columns: repeat(2, auto); gap: 0.5rem; justify-content: center; margin-top: 1.5rem; }
+  @media (min-width: 440px) { .jump { grid-template-columns: repeat(3, auto); } }
+  @media (min-width: 900px) { .jump { grid-template-columns: repeat(6, auto); } }
+  .jump a { text-align: center; padding: 0.45em 1em; border-radius: var(--r-full); background: var(--surface); border: 1px solid var(--line); font-weight: 620; font-size: var(--step--1); text-decoration: none; color: var(--ink-2); }
   .jump a:hover { color: var(--ink); border-color: var(--line-strong); }
 
   /* Five layers: nested chests beside the list. Hovering a layer lights its chest. */
   .sealed { display: grid; gap: clamp(2.5rem, 2rem + 3vw, 4.5rem); align-items: center; max-width: 66rem; margin: 0 auto; }
   @media (min-width: 960px) { .sealed { grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr); } }
   .chests { position: relative; width: min(100%, 440px); justify-self: center; margin: 0; }
-  .chests::before { content: ""; position: absolute; inset: -14% -18%; z-index: -1; border-radius: 50%; background: radial-gradient(closest-side, rgb(196 176 255 / 0.55), rgb(143 216 255 / 0.28) 55%, transparent 78%); filter: blur(26px); pointer-events: none; }
+  /* Sideways reach: 18% of the figure, but never past the screen edge when the figure nearly fills the screen. */
+  .chests::before { content: ""; position: absolute; inset: -14% max(-18%, (100% - 100vw) / 2); z-index: -1; border-radius: 50%; background: radial-gradient(closest-side, rgb(196 176 255 / 0.55), rgb(143 216 255 / 0.28) 55%, transparent 78%); filter: blur(26px); pointer-events: none; }
   .chest { --tone: 246 244 255; position: relative; padding: 8%; border-radius: 30px; background: rgb(var(--tone) / 0.72); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.9), 0 16px 36px -24px rgb(58 44 150 / 0.45); transition: box-shadow 400ms var(--ease-out); }
   .chest::before { content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1.5px; background: linear-gradient(135deg, rgb(122 59 255 / 0.55), rgb(59 130 246 / 0.35) 50%, rgb(34 211 238 / 0.55)); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); pointer-events: none; }
   .c5 { aspect-ratio: 1; --tone: 248 250 255; }
@@ -244,6 +249,13 @@ const jsonLd = graph(
   .cn { position: absolute; top: 0; transform: translateY(-50%); z-index: 1; padding: 0.22em 0.65em; border-radius: var(--r-full); font-size: 0.7rem; font-weight: 720; letter-spacing: 0.01em; white-space: nowrap; color: var(--ink-2); background: #fff; border: 1px solid var(--line); box-shadow: 0 4px 10px -6px rgb(22 19 58 / 0.35); transition: color 300ms, border-color 300ms, background-color 300ms; }
   .c5 > .cn, .c3 > .cn, .c1 > .cn { left: 9%; }
   .c4 > .cn, .c2 > .cn { right: 9%; }
+  /* Narrow screens: a fixed step between the chests' top edges gives each label its own row (a percentage
+     step shrinks below the label's height), slimmer sides keep room for the photo, and the glow stays
+     within the screen. */
+  @media (max-width: 559px) {
+    .chest { padding: 1.75rem 4.5% 5%; }
+    .chests::before { inset: -10% -3%; }
+  }
   .file { display: grid; justify-items: center; gap: 0.35rem; font-size: var(--step--2); font-weight: 650; color: var(--ink-2); }
   .file :global(svg) { width: 54px; height: 54px; padding: 11px; border-radius: 16px; color: #fff; background: var(--q-grad); box-shadow: 0 12px 24px -12px rgb(76 60 255 / 0.8); }
   .sealed:has(.layers li:nth-child(1):hover) .c1, .sealed:has(.layers li:nth-child(2):hover) .c2, .sealed:has(.layers li:nth-child(3):hover) .c3, .sealed:has(.layers li:nth-child(4):hover) .c4, .sealed:has(.layers li:nth-child(5):hover) .c5 { box-shadow: inset 0 1px 0 #fff, 0 0 0 4px rgb(122 59 255 / 0.12), 0 18px 40px -20px rgb(122 59 255 / 0.6); }
@@ -259,9 +271,9 @@ const jsonLd = graph(
   .layers li:hover { border-color: color-mix(in srgb, var(--q-violet) 35%, var(--line)); }
   .layers li { display: flex; gap: 1rem; align-items: flex-start; padding: 1.1rem 1.25rem; border-radius: var(--r-m); background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow-1); }
   .layers h3 { font-size: var(--step-0); }
-  .layers p { color: var(--ink-2); font-size: var(--step--1); margin-top: 0.25rem; }
+  .layers p { color: var(--ink-2); font-size: var(--step--1); margin-top: 0.25rem; max-width: 70ch; }
   .layer-n { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; background: var(--q-grad); color: #fff; font-weight: 800; }
-  .built { max-width: 52rem; margin: 2.5rem auto 0; color: var(--ink-3); font-size: var(--step--1); text-align: center; }
+  .built { max-width: 42rem; margin: 2.5rem auto 0; color: var(--ink-3); font-size: var(--step--1); text-align: center; text-wrap: balance; }
 
   .night-band { padding-block: var(--section); }
   .night-band h2 { font-size: var(--step-4); letter-spacing: -0.045em; margin-top: 0.8rem; max-width: 18ch; }
@@ -269,13 +281,14 @@ const jsonLd = graph(
   .pq-grid > div { padding: 1.5rem 1.5rem 1.6rem; border-radius: var(--r-l); background: linear-gradient(160deg, rgb(255 255 255 / 0.85), rgb(255 255 255 / 0.6)); border: 1px solid #fff; box-shadow: inset 0 1px 0 #fff, 0 20px 44px -22px rgb(58 44 150 / 0.3); -webkit-backdrop-filter: blur(14px) saturate(1.4); backdrop-filter: blur(14px) saturate(1.4); }
   .pq-grid h3 { font-size: var(--step-1); }
   .pq-grid p { color: var(--ink-2); margin-top: 0.6rem; }
-  .pq-note { margin-top: 1.5rem; color: var(--ink-2); font-size: var(--step--1); max-width: 44rem; }
+  .pq-note { margin-top: 1.5rem; color: var(--ink-2); font-size: var(--step--1); max-width: 40rem; }
 
   .h-mid { font-size: var(--step-3); margin-top: 0.8rem; }
   .slots-wrap { margin-top: 2rem; }
 
   .threats { max-width: 60rem; margin: 0 auto; border: 1px solid var(--line); border-radius: var(--r-l); overflow: hidden; background: var(--surface); }
-  .t-row { display: grid; grid-template-columns: 1.2fr 0.55fr 1.6fr; gap: 1rem; padding: 1rem 1.25rem; border-top: 1px solid var(--line); align-items: start; }
+  /* The middle column is a fixed width, so every row lines up whichever badge it holds (each row is its own grid). */
+  .t-row { display: grid; grid-template-columns: minmax(0, 1.2fr) 9.5rem minmax(0, 1.6fr); gap: 1rem; padding: 1rem 1.25rem; border-top: 1px solid var(--line); align-items: start; }
   .t-head { border-top: 0; background: var(--bg-2); font-weight: 700; font-size: var(--step--1); color: var(--ink-2); }
   .t-who { font-weight: 650; }
   .t-how { color: var(--ink-2); font-size: var(--step--1); }
@@ -283,8 +296,13 @@ const jsonLd = graph(
   .badge.warn { color: #9a5b00; background: color-mix(in srgb, #f59e0b 18%, transparent); }
   @media (max-width: 680px) {
     .t-head { display: none; }
-    .t-row { grid-template-columns: 1fr auto; }
+    .t-row { grid-template-columns: minmax(0, 1fr) auto; }
     .t-how { grid-column: 1 / -1; }
+  }
+  /* Small phones: the badge goes under the heading instead of squeezing it. */
+  @media (max-width: 479px) {
+    .t-row { grid-template-columns: minmax(0, 1fr); gap: 0.45rem; }
+    .t-how { margin-top: 0.15rem; }
   }
 
   .faq-wrap { max-width: 50rem; }
