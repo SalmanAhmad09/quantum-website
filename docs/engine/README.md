@@ -72,7 +72,7 @@ The engine reads arbitrary web pages every day, so it runs with tight limits:
 ## Costs
 
 - **Claude.** Runs count against your Claude plan's usage limits; there's no separate API bill. Expect a run to take 15–30 minutes. If it crowds out your own use, lower `ENGINE_EFFORT`, or pick a different model with `ENGINE_MODEL`.
-- **GitHub Actions.** A private repository on GitHub Free gets 2,000 minutes a month. Two engine runs a day at roughly 20–40 minutes each, plus the deploy and IndexNow after each publish, can pass that. When minutes run out, every workflow stops until the month resets, deploys included. To avoid it: make the repository public (standard runners are then free), drop to one run a day (delete one `cron` line), or raise GitHub's Actions budget.
+- **GitHub Actions.** Free: the repository is public, and standard runners cost nothing on public repos ([DECISIONS D20](../DECISIONS.md)). If it ever goes private again, GitHub Free gives 2,000 minutes a month, which two runs a day can pass. When minutes run out, every workflow stops, deploys included.
 - **Data.** Search Console, Bing Webmaster Tools, IndexNow and autocomplete are free.
 
 ## Files

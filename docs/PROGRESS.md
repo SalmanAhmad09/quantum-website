@@ -95,7 +95,7 @@ The living checklist and log. **New session? Read this file first**, then `CLAUD
 
 ## Next up
 
-1. **Owner:** decide on GitHub Actions minutes (make the repo public, set a budget, or one run a day; engine README, Costs), then OWNER-TASKS 8–12. The App Store listing links are set on the next app version, which goes out with the owner's next code changes.
+1. **Owner:** OWNER-TASKS 8–12. The App Store listing links are set on the next app version, which goes out with the owner's next code changes.
 2. **After launch:**
    - Verify the Smart App Banner and campaign tokens on a real iPhone.
    - Watch the first week's indexing.
@@ -135,3 +135,4 @@ The living checklist and log. **New session? Read this file first**, then `CLAUD
   - Merged pull request 1: the iPhone Privacy Checkup tool (conflict in this file resolved; check and verify clean).
   - OWNER-TASKS 7 done: Claude token added. First engine run: Search Console and Bing connected (no data yet), refreshed `/guides/hide-photos-on-iphone/` with the locked-note method. Its push was refused because the engine schedule change landed on `main` mid-run (GitHub blocks a bot branch that carries an older workflow file), so the draft was applied by hand, checked and merged as pull request 2.
   - At the owner's request: the engine runs twice a day, `ENGINE_AUTOMERGE=true`, `ENGINE_NEW_PER_WEEK=7` (DECISIONS D19). Lesson: don't push workflow changes while an engine run is in progress.
+  - Made the repo public at the owner's request, so Actions minutes are free (DECISIONS D20). Checked first: no secrets in history, no personal details in files, no risky workflow triggers.

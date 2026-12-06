@@ -205,4 +205,15 @@ Settled choices and the reasons for them, so later sessions don't re-argue them.
   - The domain is new, and Google's scaled-content policy targets many unreviewed AI pages on a site without a track record.
   - There are only so many distinct intents in this niche; two new pages a day would run into near-duplicates within weeks.
   - Raise it once Search Console shows the pages are indexed and earning impressions.
-- **Watch:** GitHub Actions minutes on the private repo (engine README, Costs), and the owner's Claude plan limits. Spot-check new pages weekly; set `ENGINE_AUTOMERGE` to `false` to go back to review.
+- **Watch:** the owner's Claude plan limits. Actions minutes stopped being a limit when the repo went public (D20). Spot-check new pages weekly; set `ENGINE_AUTOMERGE` to `false` to go back to review.
+
+### D20. Public repository (2026-12-06)
+
+- **Decision (the owner's):** `SalmanAhmad09/quantum-website` is public. Supersedes "Private GitHub repository" in D17.
+- **Why:** Twice-daily engine runs would pass the 2,000 free Actions minutes a private repo gets, and running out stops every workflow, deploys included. Standard runners are free on public repos.
+- **Checked before switching:** no tokens, keys or `.env` files anywhere in the history; no personal details in files; no `pull_request_target`, `workflow_run` or `issue_comment` triggers. Fork pull requests run without secrets, and first-time contributors' runs need the owner's approval.
+- **Now visible, accepted by the owner:**
+  - the owner's commit email;
+  - the strategy and research docs;
+  - the engine's prompts and rules (the gate doesn't rely on being secret);
+  - Actions logs and artifacts, including the engine's discovery report with Search Console queries.
