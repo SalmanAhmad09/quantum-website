@@ -15,7 +15,7 @@ const analyticsName = ANALYTICS.provider === 'plausible' ? 'Plausible Analytics'
 const jsonLd = graph(organization(), website(), webPage({ path, title: `${title} · ${SITE.name}`, description }), breadcrumbs(crumbs));
 ---
 
-<Base title={title} description={description} pageType="page" overHero sticky={false} themeColor="#120b2e" jsonLd={jsonLd}>
+<Base title={title} description={description} pageType="page" overHero sticky={false} jsonLd={jsonLd}>
   <PageHero crumbs={crumbs} eyebrow="Privacy" type="page" cta={false} lede="The Quantum app collects no data at all. This website collects as little as it can, uses no tracking cookies, and never sells anything about you.">
     <Fragment slot="title">Privacy, <span class="tint on-color">in plain words</span>.</Fragment>
   </PageHero>

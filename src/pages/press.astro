@@ -37,7 +37,7 @@ const shots = [
 const jsonLd = graph(organization(), website(), mobileApp(), webPage({ path, title, description }), breadcrumbs(crumbs));
 ---
 
-<Base title={title} description={description} pageType="page" overHero themeColor="#120b2e" jsonLd={jsonLd}>
+<Base title={title} description={description} pageType="page" overHero jsonLd={jsonLd}>
   <PageHero crumbs={crumbs} eyebrow="Press kit" type="page" cta={false} lede="Writing about Quantum? Here are the facts, the icon and the screenshots. Everything on this page is free to use in coverage of the app.">
     <Fragment slot="title">Quantum, <span class="tint on-color">for the press</span>.</Fragment>
   </PageHero>

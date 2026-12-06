@@ -80,4 +80,23 @@ if (existsSync(shots)) {
   }
 }
 
+// The same screenshots for the site's own pages (src/assets/store/), minus 05, which stays off the
+// site. device/ holds each one cut just below its own headline, for use beside a page's heading.
+const STORE_ON_SITE = ['01-photo-vault', '02-calculator-disguise', '03-break-in-photos', '04-decoy-vault', '06-covers', '07-photos-videos-documents', '08-export-anytime'];
+const HEADLINE_SHARE = 0.255;
+if (existsSync(shots)) {
+  const store = join(root, 'src/assets/store');
+  mkdirSync(join(store, 'device'), { recursive: true });
+  for (const name of STORE_ON_SITE) {
+    const src = join(shots, `${name}.png`);
+    if (!existsSync(src)) { console.warn(`skip: ${name}.png not found`); continue; }
+    const { width, height } = await sharp(src).metadata();
+    await sharp(src).resize({ width: 1000 }).webp({ quality: 90, effort: 6 }).toFile(join(store, `${name}.webp`));
+    const top = Math.round(height * HEADLINE_SHARE);
+    const cut = await sharp(src).extract({ left: 0, top, width, height: height - top }).png().toBuffer();
+    await sharp(cut).resize({ width: 1000 }).webp({ quality: 90, effort: 6 }).toFile(join(store, 'device', `${name}.webp`));
+    count += 2;
+  }
+}
+
 console.log(`Imported ${count} files.`);

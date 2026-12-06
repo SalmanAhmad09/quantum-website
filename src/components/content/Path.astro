@@ -1,20 +1,17 @@
 ---
-/** An iOS settings path, e.g. <Path to="Settings > Apps > Photos" />, shown as tappable-looking crumbs. */
+/**
+ * An iOS settings path, e.g. <Path to="Settings > Apps > Photos" />, shown as tappable-looking crumbs.
+ * The crumbs are plain inline text, not inline-blocks: an inline-block lets the line break right after
+ * it, which left a full stop that follows the component alone on the next line. Now the line can
+ * only break after a "›". Keep the markup on one line: any whitespace inside would show as a space.
+ */
 interface Props { to: string }
 const parts = Astro.props.to.split('>').map((p) => p.trim()).filter(Boolean);
 ---
 
-<span class="ios-path" aria-label={parts.join(', then ')}>
-  {parts.map((p, i) => (
-    <>
-      <span class="seg">{p}</span>
-      {i < parts.length - 1 && <span class="sep" aria-hidden="true">›</span>}
-    </>
-  ))}
-</span>
+<span class="ios-path" aria-label={parts.join(', then ')}>{parts.map((p, i) => (i < parts.length - 1 ? <><span class="seg">{p}</span>{'\u00a0'}<span class="sep" aria-hidden="true">›</span>{' '}</> : <span class="seg">{p}</span>))}</span>
 
 <style>
-  .ios-path { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0.2rem 0.3rem; vertical-align: baseline; }
-  .seg { display: inline-block; padding: 0.06em 0.5em; border-radius: 7px; background: var(--bg-2); border: 1px solid var(--line); font-weight: 620; font-size: 0.93em; line-height: 1.5; white-space: nowrap; }
+  .seg { padding: 0.08em 0.5em; border-radius: 7px; background: var(--bg-2); border: 1px solid var(--line); font-weight: 620; font-size: 0.93em; white-space: nowrap; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
   .sep { color: var(--ink-3); font-weight: 700; }
 </style>

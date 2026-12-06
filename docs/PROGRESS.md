@@ -12,7 +12,7 @@ The living checklist and log. **New session? Read this file first**, then `CLAUD
   - `npm run check` and `npm run verify` are clean: 0 type errors, 0 SEO-lint errors or warnings.
   - Lighthouse (mobile, in CI): 100 for performance, accessibility, best practices and SEO on the home, feature, guide, tool and pricing pages.
 - **Live since 2026-12-06** at https://quantumlock.app/. GitHub Actions deploys every push to `main`, and `www` redirects to the root.
-- **The light "Daylight" design is live** (2026-12-06, [DECISIONS D21](DECISIONS.md)).
+- **The light "Daylight" design is live** (2026-12-06, [DECISIONS D21](DECISIONS.md)), with a second polish pass the same day (see the log).
 - **The engine is on:** twice a day, publishing without review, at most 7 new pages a week ([DECISIONS D19](DECISIONS.md)). The 11 launch articles count toward that cap, so until about 2026-12-12 it only refreshes pages.
 
 ## Checklist (BRIEF §7 order)
@@ -152,3 +152,17 @@ The living checklist and log. **New session? Read this file first**, then `CLAUD
   - Calculator demo: the AC and ƒ(x) keys' spoken names now start with their visible labels (WCAG 2.5.3, for voice control), and the AC key is announced as "Delete" while it shows ⌫.
   - Shipped to `main` the same day, at the owner's go-ahead.
   - Checked: every page at desktop and phone width; `npm run check` and `npm run verify` clean; Lighthouse (mobile) 100 in all four categories on the five key pages, CLS 0.
+- **2026-12-06, polish pass 2** (after a screenshot audit of all 16 page types at desktop and phone).
+  - **Glass was broken outside Safari.** Astro builds for `esnext`, so the CSS minifier had no browser targets and kept only the last of `backdrop-filter` / `-webkit-backdrop-filter`: Chrome, Edge and Firefox got no frosted header, buttons or pills. `astro.config.mjs` now sets `vite.build.cssTarget` (Vite's "widely available" baseline), and the built CSS carries both.
+  - Spacing: a tighter `--section` scale and soft-edged `.section.alt` bands. The home hero fits a 1280×680 laptop screen; on scroll the demo phone recedes (scroll-driven, transform and opacity only).
+  - Cursor light on cards and tiles (`.card`, `.spot`; mouse and trackpad only) and a reading-progress bar on articles.
+  - App Store art as the main picture on the break-in, decoy, security, features and pricing pages (`StoreShot`, `PageHero store=`), cut below its own headline (DECISIONS D21).
+  - Features page: each group is its App Store art beside a two-column grid of cards; an odd last card spans the row; compact cards on phones.
+  - Security: the four sealing-animation captures became a light diagram of five nested chests beside the list; hovering a layer lights its chest. The decoy key slots are drawn (`KeySlots`) there and on the decoy page, as keys in random bytes instead of spinner-like glyphs. The post-quantum band now melts into the page.
+  - Pricing: centred header with the plans above the fold, the app beside "Everything, on both plans", and "Monthly or Lifetime?" folded into the FAQ (it repeated the plan cards, and its price note was a duplicate).
+  - Break-in alerts: the setup steps sit beside the real Settings screen; the wrong-guess schedule is a timeline that warms from cyan to orange.
+  - Calculator page: the four covers swipe on phones (the page is about 2,300 px shorter); the duplicate "Type 2486" caption is gone.
+  - Hubs, tools and articles: the page wash runs under the clear header (no hard edge or hairline), titles match the other pages, hubs and the tools page end with the closing banner, and a short hub grid fills its row.
+  - Fixes: the closing banner's "Except you." was added to every page's own heading ("Looks like a calculator. Except you."); feature pages now pass their own second line. Leftover dark `theme-color`s from the old design removed. The tools hub showed two arrows. Settings paths can't strand a full stop on the next line. Callouts use the site's line icons instead of emoji; "Good to know" lists use a dash instead of a minus-circle. Article subheads are smaller than the title. The phone footer lists links two to a row.
+  - Shipped to `main` the same day, at the owner's go-ahead.
+  - Checked: the changed pages at desktop and phone width; `npm run check` and `npm run verify` clean; Lighthouse (mobile) 100 in all four categories on 11 pages (home, features, break-in, calculator, security, pricing, guides hub, a guide, tools hub, a tool, compare hub), CLS 0, blocking time 0, LCP 0.8–1.4 s.

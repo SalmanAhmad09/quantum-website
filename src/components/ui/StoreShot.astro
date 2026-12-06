@@ -1,0 +1,46 @@
+---
+/**
+ * One of the App Store screenshots as a rounded tile. variant "device" (the default) is the same art
+ * cut just below its own headline (src/assets/store/device/), for use beside a page or section
+ * heading, where a second headline would compete; "full" is the whole screenshot.
+ * Both are made from the app repo's store art by `npm run assets:import`. Screenshot 05 stays off the site.
+ */
+import { Picture } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+export type StoreArt = '01-photo-vault' | '02-calculator-disguise' | '03-break-in-photos' | '04-decoy-vault' | '06-covers' | '07-photos-videos-documents' | '08-export-anytime';
+
+const full = import.meta.glob<{ default: ImageMetadata }>('../../assets/store/*.webp', { eager: true });
+const device = import.meta.glob<{ default: ImageMetadata }>('../../assets/store/device/*.webp', { eager: true });
+
+interface Props {
+  name: StoreArt;
+  alt: string;
+  variant?: 'device' | 'full';
+  sizes?: string;
+  priority?: boolean;
+  class?: string;
+}
+const { name, alt, variant = 'device', sizes = '(min-width: 960px) 340px, 72vw', priority = false, class: cls } = Astro.props;
+const mod = variant === 'device' ? device[`../../assets/store/device/${name}.webp`] : full[`../../assets/store/${name}.webp`];
+if (!mod) throw new Error(`Unknown store art "${name}" (${variant}). Run npm run assets:import.`);
+---
+
+<span class:list={['store-shot', variant, cls]}>
+  <Picture
+    src={mod.default}
+    alt={alt}
+    formats={['avif']}
+    fallbackFormat="webp"
+    widths={[340, 520, 700, 1000]}
+    sizes={sizes}
+    loading={priority ? 'eager' : 'lazy'}
+    fetchpriority={priority ? 'high' : 'auto'}
+    decoding="async"
+  />
+</span>
+
+<style>
+  .store-shot { display: block; border-radius: clamp(24px, 2.4vw, 34px); overflow: hidden; background: #ece8fb; box-shadow: 0 1px 2px rgb(22 19 58 / 0.06), 0 34px 64px -34px rgb(58 44 150 / 0.55), 0 20px 40px -28px rgb(226 42 168 / 0.3); }
+  .store-shot :global(img) { display: block; width: 100%; height: auto; }
+</style>

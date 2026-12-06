@@ -11,7 +11,7 @@ const p = APP.price;
 ---
 
 <div class="pricing" data-hide-sticky>
-  <article class="plan">
+  <article class="plan spot">
     <H class="plan-name">Monthly</H>
     <p class="price"><span class="amt">{p.monthlyLabel}</span><span class="per">/ month</span></p>
     <p class="lead">Starts with a {p.trialDays}-day free trial.</p>
@@ -22,7 +22,7 @@ const p = APP.price;
     </ul>
     <GetAppButton type={type} placement="pricing" variant="quiet" label="Start the free trial" class="plan-cta" />
   </article>
-  <article class="plan best edge">
+  <article class="plan best edge spot">
     <p class="tag">Best value</p>
     <H class="plan-name">Lifetime</H>
     <p class="price"><span class="amt">{p.lifetimeLabel}</span><span class="per">once</span></p>

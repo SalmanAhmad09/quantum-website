@@ -77,7 +77,7 @@ const faqs = [
 const jsonLd = graph(organization(), website(), mobileApp(), webPage({ path, title, description }), breadcrumbs(crumbs), faq([...trouble, ...faqs], path));
 ---
 
-<Base title={title} description={description} pageType="page" overHero themeColor="#120b2e" jsonLd={jsonLd}>
+<Base title={title} description={description} pageType="page" overHero jsonLd={jsonLd}>
   <PageHero crumbs={crumbs} eyebrow="Support" type="page" cta={false} palette="ocean" lede="Quick answers to the things people ask most, step-by-step help for every setting, and a real person on the other end of the email.">
     <Fragment slot="title">How can we <span class="tint on-color">help</span>?</Fragment>
     <a class="btn btn-glass mail" href={`mailto:${SITE.email}?subject=Quantum%20support`}><Icon name="mail" size={20} /> {SITE.email}</a>

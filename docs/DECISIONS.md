@@ -223,7 +223,8 @@ Settled choices and the reasons for them, so later sessions don't re-argue them.
 - **Decision (the owner's):** the site is light, on every device and whatever the visitor's system setting. It replaces the dark aurora design.
   - `color-scheme: light only`, a `color-scheme` meta tag, and no `prefers-color-scheme: dark` rules anywhere.
   - Colour comes from pastel light washes that drift slowly (`.aurora` with a palette class), silk ribbons, and the App Store art's vivid hues as accents: the hero aura, gradient text, tile icons, the screenshot tour.
-  - Bands in the middle of a page melt into the white around them (`.aurora.melt`); reading pages use `.page-wash` headers.
+  - Bands in the middle of a page melt into the white around them (`.aurora.melt`); reading pages use `.page-wash` headers, with the wash running under the clear header as on every other page.
+  - The App Store art is the main picture on the feature, security, features and pricing pages (polish pass 2, 2026-12-06). Beside a heading it is cut just below its own headline (`src/assets/store/device/`, made by `npm run assets:import`), so two headlines never compete. Sepia in-app captures stay only where a section shows one specific screen (Settings, the covers, Disguise, the passcode).
   - The home page is short and visual: a headline, one line, the demo, then the App Store screenshots and short sections. Detail lives on the feature and security pages.
   - Social images (`/og/*.png`) are light too.
 - **Why:** The owner wanted a brighter, more premium look in the style of apple.com, built around the new App Store screenshots.

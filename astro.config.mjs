@@ -15,4 +15,13 @@ export default defineConfig({
   prefetch: { prefetchAll: false, defaultStrategy: 'hover' },
   image: { responsiveStyles: true },
   devToolbar: { enabled: false },
+  vite: {
+    build: {
+      // Astro builds for "esnext", so the CSS minifier was given no browsers to support. It then treated
+      // backdrop-filter and -webkit-backdrop-filter as one property and kept only the last, which took
+      // the frosted glass away from either Chrome or older Safari. With real targets (Vite's "widely
+      // available" baseline) it keeps the standard property and adds the -webkit- copy Safari 16–17 need.
+      cssTarget: ['chrome111', 'edge111', 'firefox114', 'safari16.4'],
+    },
+  },
 });

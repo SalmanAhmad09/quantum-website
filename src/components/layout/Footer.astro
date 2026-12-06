@@ -70,8 +70,10 @@ const cols = [
 
 <style>
   .site-footer { background: linear-gradient(180deg, #f6f5fc, #f2f1fa); border-top: 1px solid var(--line); padding: clamp(3.5rem, 2.5rem + 4vw, 5.5rem) 0 2rem; font-size: var(--step--1); color: var(--ink-2); }
-  .top { display: grid; gap: 2.5rem; grid-template-columns: 1fr; }
-  @media (min-width: 720px) { .top { grid-template-columns: 1.6fr repeat(3, 1fr); } }
+  /* Phones: the link lists sit two to a row instead of one long stack. */
+  .top { display: grid; gap: 2.25rem 1.5rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .brand-col { grid-column: 1 / -1; }
+  @media (min-width: 720px) { .top { gap: 2.5rem; grid-template-columns: 1.6fr repeat(3, 1fr); } .brand-col { grid-column: auto; } }
   .brand { display: inline-flex; align-items: center; gap: 0.6rem; color: var(--ink); font-weight: 760; font-size: 1.25rem; letter-spacing: -0.02em; text-decoration: none; }
   .brand :global(svg) { color: color-mix(in srgb, var(--ink) 24%, transparent); }
   .pitch { margin: 1rem 0 1.25rem; max-width: 34ch; font-size: var(--step-0); line-height: 1.55; }

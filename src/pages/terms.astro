@@ -13,7 +13,7 @@ const appTerms = `${SITE.developer.site}terms.html`;
 const jsonLd = graph(organization(), website(), webPage({ path, title: `${title} · ${SITE.name}`, description }), breadcrumbs(crumbs));
 ---
 
-<Base title={title} description={description} pageType="page" overHero sticky={false} themeColor="#120b2e" jsonLd={jsonLd}>
+<Base title={title} description={description} pageType="page" overHero sticky={false} jsonLd={jsonLd}>
   <PageHero crumbs={crumbs} eyebrow="Terms" type="page" cta={false} lede="The ground rules for this website, its guides and its free tools. The app has its own terms, linked below.">
     <Fragment slot="title">Terms of <span class="tint on-color">use</span>.</Fragment>
   </PageHero>

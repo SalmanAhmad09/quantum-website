@@ -59,8 +59,8 @@ const isCurrent = (href: string) => (href === '/' ? path === '/' : path.startsWi
   .site-header { position: sticky; top: 0; z-index: 50; height: var(--header-h); color: var(--ink); transition: background-color var(--dur-2), color var(--dur-2), box-shadow var(--dur-2), backdrop-filter var(--dur-2); }
   .site-header:not(.over-hero), :global(html.is-scrolled) .site-header {
     background: rgb(253 253 255 / 0.72);
-    backdrop-filter: blur(20px) saturate(1.8);
     -webkit-backdrop-filter: blur(20px) saturate(1.8);
+    backdrop-filter: blur(20px) saturate(1.8);
     box-shadow: 0 1px 0 var(--line), 0 8px 24px -18px rgb(22 19 58 / 0.25);
   }
   /* Over a light-wash hero the bar starts clear and frosts once the page scrolls. */
