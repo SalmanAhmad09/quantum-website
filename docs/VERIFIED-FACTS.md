@@ -25,6 +25,23 @@ Source: Apple iPhone User Guide, iOS 27 editions (URLs ending `/27/ios/27`), che
   - A locked app's content stays out of search, notifications, Siri suggestions, CarPlay and call history.
   - The lock doesn't sync through iCloud. Preinstalled apps can't be hidden. Children under 13 in Family Sharing can't lock or hide apps.
 
+## Locked notes (Notes app, iOS 27)
+
+Sources, checked 2026-12-06:
+- Apple iPhone User Guide, "Lock your notes on iPhone", https://support.apple.com/guide/iphone/lock-notes-iphf177bb154/27/ios/27
+- Apple iPhone User Guide, "Add photos, video, and more to notes on iPhone", https://support.apple.com/guide/iphone/iph23f4d9aa9/27/ios/27
+- Apple Platform Security, "Secure features in the Notes app" (published 2024-12-19), https://support.apple.com/guide/security/secure-features-in-the-notes-app-sec1782bcab1/web
+
+- **Two ways to lock:** the device passcode (iOS 16 or later) or a custom password (iOS 9.3 or later). Set it in Settings › Apps › Notes › Password › Use Custom Password (choose the account first if there are several). Face ID or Touch ID can be turned on too; Apple says "Don't rely on Face ID or Touch ID as the only means of unlocking your notes."
+- **Lock a note:** open it, tap the Note Actions button, tap Lock. Remove: Note Actions › Remove. Open: tap the note, tap the Lock button or View Note, then authenticate.
+- **Stays unlocked:** opening one locked note opens all locked notes in that account "for several minutes". Tap Lock Now at the top of the notes list to re-lock.
+- **Title:** "When a note is locked, the title remains visible in the notes list."
+- **Can't be locked:** notes with video, audio, PDF or file attachments, notes with tags, Quick Notes, notes that sync with other accounts, notes shared in iCloud. Photos aren't excluded.
+- **Forgotten custom password:** if you also can't use Face ID or Touch ID, "Apple can't help you regain access to those notes." Reset Password applies only to notes locked from then on.
+- **Accounts:** a custom password works on all devices signed in to that account; each iCloud or On My iPhone account can have its own.
+- **Adding photos:** in a note, tap the Attachments button, then choose an option (Apple's iOS 27 page doesn't name the library option). Photos and videos taken in Notes go to Photos too when Settings › Apps › Notes › Save to Photos is on.
+- **Encryption (Platform Security):** a 16-byte key is derived from the user's passphrase with PBKDF2 and SHA-256; the note and its attachments are encrypted with AES-GCM. Supported attachments include images, sketches, tables, maps and websites. Encrypted records sync through CloudKit.
+
 ## Location in photos
 
 Source: Apple Personal Safety User Guide, "Manage location metadata in Photos" (published September 2026),
