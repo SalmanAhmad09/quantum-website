@@ -153,6 +153,19 @@ Source: iPhone User Guide, "Add content to an iCloud Shared Photo Library on iPh
 - **Take back a photo you added:** open it › More › Move to Personal Library.
 - Everything in a Shared Library is visible to every participant.
 
+## Backups, Quick Start and moving to a new iPhone
+
+Sources, checked 2026-12-07:
+- Apple Support, "What does iCloud back up?" (published May 1, 2025), https://support.apple.com/en-us/108770;
+- Apple Support, "Use Quick Start to transfer data to a new iPhone or iPad" (published November 17, 2026), https://support.apple.com/en-us/102659;
+- Apple Support, "Restore your iPhone, iPad, or iPod touch from a backup" (published October 12, 2026), https://support.apple.com/en-us/118105;
+- Apple Platform Security, "Keychain data protection" (published December 19, 2024), https://support.apple.com/guide/security/secb0694df1a/web.
+
+- **iCloud Backup:** "iCloud Backup includes app data for the apps that you've downloaded on your device." With iCloud Photos on, photos and videos sync to iCloud and "aren't included in your daily backup"; with it off, the backup "may include" them.
+- **Quick Start:** offers to download apps and data from iCloud (they "download in the background") or to transfer directly from the previous device (wait for the transfer to finish on both). The iOS 27 page doesn't name the buttons.
+- **Restoring a backup:** "If you already set up your device, erase it before you follow these steps." For iCloud: at the Hello screen, continue to the **Transfer Your Apps & Data** screen and tap **From iCloud Backup**.
+- **"This device only" Keychain items:** "always protected with the UID when being copied from the device during a backup, rendering it useless if it's restored to a different device." Don't describe Quick Start's handling of these items: Apple's page doesn't, and developer-forum reports conflict.
+
 ## Mac Photos
 
 Source: Apple Personal Safety User Guide, "Hide photos and videos on Apple devices",

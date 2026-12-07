@@ -1,12 +1,12 @@
 ---
-title: "How to Move a Photo Vault App to a New iPhone Without Losing Photos"
-seoTitle: "How to Move a Photo Vault to a New iPhone"
-description: "Vault photos may not survive an iCloud backup or Quick Start. Export first, import on the new iPhone, and keep the old one until you've checked."
+title: "Will Your Photo Vault Transfer to a New iPhone? How to Move It Safely"
+seoTitle: "Will a Photo Vault Transfer to a New iPhone?"
+description: "The vault app transfers to a new iPhone, but the photos inside may not. What each kind of vault does, and how to move yours without losing anything."
 query: "move photo vault to new iphone"
 published: 2026-12-05
-updated: 2026-12-05
+updated: 2026-12-07
 checkedOn: "27.2"
-answer: "Export your photos from the vault app on the old iPhone, import them into the app on the new one, and keep the old phone untouched until every file opens. Don't rely on an iCloud backup or Quick Start alone, because a vault may keep your files, or part of its key, only on the original device or in an account, so the app can arrive without your photos or a way to open them."
+answer: "The vault app usually transfers to a new iPhone, but the photos inside it may not: a backup or Quick Start can bring the app across without your files, or without the key that opens them. Export your photos on the old iPhone, import them into the app on the new one, and keep the old phone untouched until every file opens."
 takeaways:
   - "A backup or Quick Start can bring a vault app to your new iPhone without the photos inside it, or without a way to open them."
   - "Export a copy of everything before you erase the old iPhone, even if your vault app has a cloud backup."
@@ -17,6 +17,8 @@ cta: switch
 faq:
   - q: "Does an iCloud backup include my photo vault?"
     a: "Sometimes, but don't count on it. A backup or Quick Start can bring the app across without your photos or a way to open them, because a vault may keep files or part of its key only on the old device or in an account. Export a copy and check before erasing the old iPhone."
+  - q: "Will a calculator vault transfer to a new phone?"
+    a: "Only if its files move too. A calculator vault is an ordinary vault app behind a working calculator, so the same rules apply. Open the vault on the old iPhone, look in its settings for backup, export or transfer options, and use them before you erase the old phone. Don't delete the app to fix a failed transfer."
   - q: "Why won't my vault passcode work on my new iPhone?"
     a: "Some vaults tie part of their key to the iPhone that created them, so a copy restored onto another phone can't be opened with any passcode. Quantum works this way. If you still have the old iPhone, export your files there and import them into a new vault on the new one."
   - q: "Can I move a photo vault without the old iPhone?"
@@ -26,6 +28,18 @@ faq:
   - q: "Are files exported from Quantum still encrypted?"
     a: "No. Quantum exports your original files, readable anywhere, which is what lets you import them into a new vault or another app. Keep them somewhere you control and delete them once they're back inside a vault. If they pass through iCloud, Apple holds the keys unless Advanced Data Protection is on."
 sources:
+  - title: "What does iCloud back up?"
+    url: "https://support.apple.com/en-us/108770"
+    publisher: "Apple Support"
+  - title: "Use Quick Start to transfer data to a new iPhone or iPad"
+    url: "https://support.apple.com/en-us/102659"
+    publisher: "Apple Support"
+  - title: "Restore your iPhone, iPad, or iPod touch from a backup"
+    url: "https://support.apple.com/en-us/118105"
+    publisher: "Apple Support"
+  - title: "Keychain data protection"
+    url: "https://support.apple.com/guide/security/secb0694df1a/web"
+    publisher: "Apple Platform Security"
   - title: "iCloud data security overview"
     url: "https://support.apple.com/en-us/102651"
     publisher: "Apple Support"
@@ -44,25 +58,47 @@ sources:
   - title: "Secret Photo Vault: Keepsafe"
     url: "https://apps.apple.com/us/app/id510873505"
     publisher: "App Store"
+  - title: "Calculator Lock - Secure Vault"
+    url: "https://apps.apple.com/us/app/id6446200267"
+    publisher: "App Store"
+  - title: "Calculator# Hide Photos Videos"
+    url: "https://apps.apple.com/us/app/id1165276801"
+    publisher: "App Store"
 related:
   - "guides/forgot-photo-vault-password"
   - "compare/how-to-choose-a-photo-vault-app"
+  - "learn/calculator-vault-apps"
   - "learn/is-the-hidden-album-safe"
   - "guides/hide-photos-on-iphone"
 shot: export-done
 shotAlt: "Quantum screen reading Never locked in: export everything, or only the photos, videos or files you pick, with Files, Photos and Share options"
 changelog:
+  - date: 2026-12-07
+    note: "Answers “will my photo vault transfer?” up front, with a table by type of vault. Adds what Apple says iCloud Backup and Quick Start carry and why a device-only key can't be restored elsewhere, a section on calculator vaults, an FAQ on them, and restoring an older backup if the old iPhone is erased."
   - date: 2026-12-05
     note: "First published."
 ---
 
-When you set up a new iPhone from an iCloud backup or with Quick Start (setting up the new phone from your old one), your other apps come across. A photo vault may not: it can arrive without your photos, or with photos it can't open. The method that works for every vault app is simple: export your files on the old iPhone, import them on the new one, and keep the old phone until you've checked. Here's why, a checklist for any vault app, how it works in Quantum, and what to try if the old phone is already erased.
+When you set up a new iPhone from an iCloud backup or with Quick Start (setting up the new phone from your old one), your other apps come across. A photo vault may not: it can arrive without your photos, or with photos it can't open. The method that works for every vault app is simple: export your files on the old iPhone, import them on the new one, and keep the old phone until you've checked. Here's what transfers and what doesn't, a checklist for any vault app, how it works in Quantum, and what to try if the old phone is already erased.
+
+## Will your photo vault transfer to a new iPhone?
+
+The app usually transfers; whether your photos come with it depends on where the vault keeps them and its key. Apple says an iCloud backup "includes app data for the apps that you've downloaded," and Quick Start can either copy your data straight from the old iPhone or download it from iCloud. So the vault's files can arrive, but arriving isn't the same as opening.
+
+| Where the vault keeps your photos | Do they come across in a backup or Quick Start? | What to do before you switch |
+|---|---|---|
+| The **Hidden album** in Photos | Yes. Hidden photos are part of your Photos library, which moves through iCloud Photos, the backup or the transfer | Check the Hidden album after setup |
+| A vault with an account or its own cloud | Only after you sign in, and only what finished uploading | Confirm the upload, know every password, and export a copy too |
+| A vault that keeps files only on the iPhone, with no backup of its own turned on | Maybe. The files may be in the backup, but the app may not open them | Export everything, or turn on the app's own backup |
+| A vault that ties its key to the iPhone, like Quantum | No, by design. The encrypted files may come across, but they won't open on another iPhone | Export on the old iPhone, import on the new one |
+
+If you don't know which kind you have, treat it as the third: export before you erase anything.
 
 ## Why vault photos don't come across in a backup or Quick Start
 
 A well-made vault is designed so that a copy of your phone isn't enough to open it. Depending on the app, one of three things is going on:
 
-- **The key stays on the old iPhone.** Some vaults keep part of their encryption key in the original iPhone's Keychain, the built-in encrypted store for passwords and keys, where it exists only on that device. A backup or transfer can bring the app across, but not a vault it can open. Quantum works this way.
+- **The key stays on the old iPhone.** Some vaults keep part of their encryption key in the original iPhone's Keychain, the built-in encrypted store for passwords and keys, marked so it exists only on that device. Apple's security guide says such an item is protected with a key unique to that iPhone when it's backed up, "rendering it useless if it's restored to a different device." A backup or transfer can bring the app and even its encrypted files across, but not a vault it can open. Quantum works this way.
 - **The files live in an account.** Vaults with their own cloud give your files back only after you sign in on the new phone, only what finished uploading, and sometimes only with a separate backup password. As of December 2026, restoring from Private Photo Vault's Cloud Vault needs your account plus a Cloud Vault password that's separate from the app's unlock code, and its free version doesn't back up to Cloud Vault. Keepsafe's App Store listing describes syncing to every Keepsafe installation, with Private Cloud storage as a Premium feature.
 - **The files never left the phone.** Some vaults keep everything on the device unless you turn on a backup. Private Photo Vault's guide warns not to assume an ordinary phone backup includes every vault file.
 
@@ -97,6 +133,17 @@ Exported files are often ordinary copies anyone can open, so move them by a rout
 - **iCloud Drive or iCloud Photos** is convenient, but the copies are then stored in iCloud. Unless you've turned on **Advanced Data Protection**, Apple's optional end-to-end encryption for iCloud, Apple holds the keys to both.
 - **The Photos app,** with iCloud Photos on, puts the copies in your library on every device signed in to your Apple Account. Once they're back inside a vault, delete them from Photos and then from **Recently Deleted**, which otherwise keeps them for 30 days.
 
+## Moving a calculator vault: look behind the calculator
+
+A calculator vault moves like any other vault app, but its backup and export options sit inside the vault, behind the disguise. On the old iPhone, open the vault itself (in many apps you type your passcode and press =), then look in its settings for backup, export or transfer. Our explainer on [calculator vault apps](/learn/calculator-vault-apps/) covers how the disguise works.
+
+Two examples, from their App Store listings as of December 2026:
+
+- **Calculator Lock - Secure Vault** (ZipoApps) describes Google Drive or iCloud backup options and warns that uninstalling the app loses all your files.
+- **Calculator# Hide Photos Videos** (NewSoftwares.net) describes cloud backup to iCloud, Dropbox, Google Drive and OneDrive.
+
+If your app offers a cloud backup, use it only if you're comfortable with your photos being stored with that service, and still export a copy of anything you can't lose. If the calculator app opens on the new iPhone but your code doesn't open the vault, don't delete it or reinstall it: go back to the old iPhone and export from there.
+
 ## How to move your vault to a new iPhone in Quantum
 
 A Quantum vault never moves with a backup or transfer, because part of its key is a 256-bit secret in the original iPhone's Keychain that exists only on that iPhone. Moving takes an export on the old phone and an import on the new one.
@@ -129,6 +176,7 @@ It depends on where your vault kept its files: if they lived only on the old pho
 - **Make sure it's really erased.** If the old iPhone still turns on and opens the vault, export now, before it's reset or traded in.
 - **Sign in, if your app had an account.** Files that finished uploading should come back when you sign in on the new iPhone, but you may need a separate backup password, and some companies can't recover that for you.
 - **Look inside the restored app before changing anything.** If you set up the new iPhone from a backup, whether the files survived depends on the app. Don't delete or reinstall it while you check.
+- **Consider an older backup, with care.** An iCloud or computer backup of the old iPhone may still hold the app's files. To use it, you'd erase the new iPhone and set it up again from that backup (for an iCloud backup, choose **From iCloud Backup** on the **Transfer Your Apps & Data** screen); Apple says a device that's already set up must be erased first. Anything on the new iPhone that isn't backed up is lost, and a vault that ties its key to the old iPhone, like Quantum, still won't open. Ask the developer whether it can work for their app before you try.
 - **Look for other copies:** an earlier export, your computer, or another device.
 - **Ask the developer,** who knows where the app keeps your files.
 

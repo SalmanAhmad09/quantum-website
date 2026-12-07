@@ -10,6 +10,12 @@ One entry per run, newest first. The engine appends here; people can too. Keep e
 - Follow-ups: ideas added to the backlog, things the reviewer should check
 ```
 
+## 2026-12-07 · refresh
+- Query: "move photo vault to new iphone" → /guides/move-photo-vault-to-new-iphone/ (answers "will my photo vault transfer?" up front; adds calculator vaults)
+- Why: weekly cap reached (11 new pages in 7 days, cap 7), so a refresh. No Search Console or Bing data yet. Autocomplete returns seven "will/does photo vault transfer to new phone" phrasings, including private photo vault and calculator photo vault, which the page didn't answer head-on. The pages ranking now give no Apple-sourced reason why a vault app arrives but won't open.
+- Result: "Refresh: move-photo-vault-to-new-iphone (answers "will my photo vault transfer?", adds calculator vaults)"
+- Follow-ups: backlog row added for "photo vault transfer to computer"; the "photo vault recovery" row has new autocomplete evidence and is the top new-page candidate when the cap allows. Keepsafe's help center returns 403 to the fetcher. Reviewer: optionally confirm on a device that the Hidden album arrives after a direct Quick Start transfer with iCloud Photos off.
+
 ## 2026-12-06 · refresh (second run)
 - Query: "is the hidden album on iphone safe" → /learn/is-the-hidden-album-safe/ (new section: can the Hidden album have its own passcode?)
 - Why: weekly cap reached (11 new pages in 7 days, cap 7), so a refresh. No Search Console or Bing data yet. Autocomplete for "hidden album passcode" returns "different passcode", "change … passcode", "how to set … passcode" and "password": an intent the page touched in one sentence. Its only answer for "someone knows my passcode" was a paid vault; it now gives the two free options first. Folds in the backlog row "can the hidden album have its own passcode" instead of a near-duplicate page.
