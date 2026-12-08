@@ -166,6 +166,14 @@ Sources, checked 2026-12-07:
 - **Restoring a backup:** "If you already set up your device, erase it before you follow these steps." For iCloud: at the Hello screen, continue to the **Transfer Your Apps & Data** screen and tap **From iCloud Backup**.
 - **"This device only" Keychain items:** "always protected with the UID when being copied from the device during a backup, rendering it useless if it's restored to a different device." Don't describe Quick Start's handling of these items: Apple's page doesn't, and developer-forum reports conflict.
 
+## Deleting an app (iOS 27)
+
+Source: Apple iPhone User Guide, "Remove or delete apps from iPhone", https://support.apple.com/guide/iphone/remove-or-delete-apps-iph248b543ca/27/ios/27, checked 2026-12-08.
+
+- **Delete:** touch and hold the app on the Home Screen or in App Library, tap Remove App, then Delete App, then Delete to confirm.
+- Deleting an app "removes it and its data from your iPhone." Data the app stored in iCloud "isn't deleted when you delete the app."
+- Some built-in apps can be removed from the Home Screen but can't be deleted. The iOS 27 page doesn't mention offloading; don't cite it for that.
+
 ## Mac Photos
 
 Source: Apple Personal Safety User Guide, "Hide photos and videos on Apple devices",
