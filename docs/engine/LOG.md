@@ -10,6 +10,12 @@ One entry per run, newest first. The engine appends here; people can too. Keep e
 - Follow-ups: ideas added to the backlog, things the reviewer should check
 ```
 
+## 2026-12-08 · refresh
+- Query: "forgot photo vault password" → /guides/forgot-photo-vault-password/ (adds calculator vaults, "don't delete the app to reset it", and a dated table of each app's documented reset)
+- Why: weekly cap reached (11 new pages in 7 days, cap 7), so a refresh. No Search Console or Bing data yet. Autocomplete returns ten-plus calculator-vault phrasings of this intent ("calculator vault forgot password", "forgot calculator password iphone", "calculator forgot password code", "… reset without losing data") and "keepsafe forgot pin", none answered. The pages ranking now are forum threads, recovery-tool sellers and an unsourced rival guide.
+- Result: "Refresh: forgot-photo-vault-password (adds calculator vaults, "don't delete the app", and each app's documented reset)"
+- Follow-ups: the "is a photo vault app safe" row has new autocomplete evidence. VERIFIED-FACTS gains Apple's iOS 27 delete-app wording. The two `doing` rows merged in #5 and #7 are now `done`. Reviewer: open Keepsafe's help article and confirm the emailed-code reset, because the fetcher gets a 403 there.
+
 ## 2026-12-07 · refresh
 - Query: "move photo vault to new iphone" → /guides/move-photo-vault-to-new-iphone/ (answers "will my photo vault transfer?" up front; adds calculator vaults)
 - Why: weekly cap reached (11 new pages in 7 days, cap 7), so a refresh. No Search Console or Bing data yet. Autocomplete returns seven "will/does photo vault transfer to new phone" phrasings, including private photo vault and calculator photo vault, which the page didn't answer head-on. The pages ranking now give no Apple-sourced reason why a vault app arrives but won't open.
