@@ -10,6 +10,12 @@ One entry per run, newest first. The engine appends here; people can too. Keep e
 - Follow-ups: ideas added to the backlog, things the reviewer should check
 ```
 
+## 2026-12-09 · refresh
+- Query: "how to hide photos on iphone" → /guides/hide-photos-on-iphone/ (new section: find your hidden photos again, including album missing and without Face ID)
+- Why: weekly cap reached (11 new pages in 7 days, cap 7), so a refresh. Search Console shows 9 impressions over 7 queries, none listed in the report. Autocomplete returns about 25 find/view/missing phrasings of the hidden-photos seeds ("how to find", "where are hidden photos on iphone", "hidden album not showing", "cant find hidden album", "disappeared", "without face id"), which the page answered in one step. The top result (How-To Geek, updated January 2025) gives iOS 18 steps and skips iCloud, Mac, Recently Deleted and Recovered. This also folds in the backlog row "hidden album missing on iphone" instead of a near-duplicate page.
+- Result: "Refresh: hide-photos-on-iphone (adds: find your hidden photos again, album missing, without Face ID)"
+- Follow-ups: the forgot-photo-vault-password row is now `done` (#8). The backlog gains "show someone one photo without them swiping", and more evidence for "can you lock photos on iphone" (top new-page candidate with photo vault recovery) and for a "hacked" answer on is-the-hidden-album-safe. VERIFIED-FACTS gains finding hidden photos, the Recovered collection and iCloud Photos setup. Reviewer: on an iOS 27 device, check that a failed Face ID on the Hidden album offers the passcode.
+
 ## 2026-12-08 · refresh
 - Query: "forgot photo vault password" → /guides/forgot-photo-vault-password/ (adds calculator vaults, "don't delete the app to reset it", and a dated table of each app's documented reset)
 - Why: weekly cap reached (11 new pages in 7 days, cap 7), so a refresh. No Search Console or Bing data yet. Autocomplete returns ten-plus calculator-vault phrasings of this intent ("calculator vault forgot password", "forgot calculator password iphone", "calculator forgot password code", "… reset without losing data") and "keepsafe forgot pin", none answered. The pages ranking now are forum threads, recovery-tool sellers and an unsourced rival guide.
