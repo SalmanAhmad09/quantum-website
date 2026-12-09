@@ -10,6 +10,12 @@ One entry per run, newest first. The engine appends here; people can too. Keep e
 - Follow-ups: ideas added to the backlog, things the reviewer should check
 ```
 
+## 2026-12-09 · refresh (second run)
+- Query: "is the hidden album on iphone safe" → /learn/is-the-hidden-album-safe/ (new section: can the Hidden album be hacked or leaked?)
+- Why: weekly cap reached (11 new pages in 7 days, cap 7), so a refresh. Search Console: 9 impressions, 7 queries, none listed. Autocomplete returns about ten "hacked / leaked" and "can apps see hidden photos" phrasings, which the page never answered head-on (the backlog row flagged it). The pages ranking now are forum threads, a VPN blog and App Store listings, with no sources, nothing on full-access apps and nothing on how the 2014 iCloud leak happened.
+- Result: "Refresh: is-the-hidden-album-safe (adds: can the Hidden album be hacked or leaked, and can apps see hidden photos?)"
+- Follow-ups: the "hidden album missing" and "how to hide photos on iphone" rows are now `done` (#9). VERIFIED-FACTS gains "How hidden photos can leak" (includeHiddenAssets, limited library, compromised-account signs, the 2014 advisory, Lockdown Mode). Reviewer: if possible, check on an iOS 27 device whether an app with full photo access receives hidden photos.
+
 ## 2026-12-09 · refresh
 - Query: "how to hide photos on iphone" → /guides/hide-photos-on-iphone/ (new section: find your hidden photos again, including album missing and without Face ID)
 - Why: weekly cap reached (11 new pages in 7 days, cap 7), so a refresh. Search Console shows 9 impressions over 7 queries, none listed in the report. Autocomplete returns about 25 find/view/missing phrasings of the hidden-photos seeds ("how to find", "where are hidden photos on iphone", "hidden album not showing", "cant find hidden album", "disappeared", "without face id"), which the page answered in one step. The top result (How-To Geek, updated January 2025) gives iOS 18 steps and skips iCloud, Mac, Recently Deleted and Recovered. This also folds in the backlog row "hidden album missing on iphone" instead of a near-duplicate page.
