@@ -1,30 +1,30 @@
 ---
 title: "Is the iPhone Hidden Album Safe? What It Protects (and What It Doesn't)"
-seoTitle: "Is the iPhone Hidden Album Safe? What It Protects"
-description: "The iPhone Hidden album stops a glance, but it can't have its own passcode. What it doesn't protect on iOS 27, and how to get Face ID only or a password."
+seoTitle: "Is the iPhone Hidden Album Safe? Can It Be Hacked?"
+description: "The iPhone Hidden album stops a glance, but it can't have its own passcode. Can it be hacked, which apps can see it, and how to lock it down on iOS 27."
 query: "is the hidden album on iphone safe"
 published: 2026-12-05
-updated: 2026-12-06
+updated: 2026-12-09
 checkedOn: "27.2"
-answer: "The Hidden album is safe against a casual glance and against anyone who can't unlock your iPhone, because iOS 16 and later lock it with Face ID, Touch ID or your passcode. It doesn't stop anyone who knows that passcode, your other iCloud devices or Shared Library participants, and iCloud only end-to-end encrypts it if you turn on Advanced Data Protection."
+answer: "The Hidden album is safe against a casual glance and against anyone who can't unlock your iPhone, because iOS 16 and later lock it with Face ID, Touch ID or your passcode. It doesn't stop anyone who knows that passcode or your Apple Account password, your other iCloud devices, Shared Library participants, or apps with access to all your photos."
 takeaways:
   - "Hidden photos disappear from your Library, other albums and the Photos widget, and the album has been locked by default since iOS 16."
   - "The lock is your iPhone's own Face ID, Touch ID or passcode. You can't give the album a different passcode, so anyone who knows yours can open it."
   - "The closest free fixes: lock the Photos app and set Stolen Device Protection to Always, so Photos opens with Face ID or Touch ID only, or put a few photos in a locked note with its own password."
-  - "With iCloud Photos on, hidden photos are on every device that uses your library, and a Mac unlocks them with Touch ID or its login password."
+  - "Hidden photos leak around the lock, not through it: through your other iCloud devices, iCloud.com if someone gets your Apple Account password, and apps you've given access to all your photos."
   - "In a Shared Library, a hidden photo moves to every participant's Hidden album, where they can view or unhide it. Deleted photos stay in Recently Deleted for 30 days."
 cta: hide
 faq:
-  - q: "Can someone see my Hidden album without my passcode?"
-    a: "Not on your iPhone, as long as Use Face ID (or Use Touch ID or Use Passcode) is on in Settings › Apps › Photos. But with iCloud Photos on, hidden photos are also on your other devices, including a Mac, where Touch ID or the Mac's login password opens them, and on iCloud.com."
+  - q: "Can my hidden photos be hacked?"
+    a: "Not easily from a locked iPhone, because a passcode turns on data protection, which encrypts its data. Realistic leaks go around the album's lock: someone who signs in to your Apple Account and opens Hidden on iCloud.com, an app with access to all your photos, or a person who knows your passcode."
+  - q: "Can apps see my hidden photos?"
+    a: "An app you've given access to all your photos can include hidden ones when it reads your library; Apple's Photos framework has a setting for it. Apps limited to selected photos, and apps that use Apple's photo picker, see only what you choose. Check each app in Settings › Privacy & Security › Photos."
   - q: "Is the Hidden album encrypted?"
     a: "In iCloud, your photos are encrypted, but under standard data protection Apple holds the keys. With Advanced Data Protection on, iCloud Photos is end-to-end encrypted and only your trusted devices hold the keys. The album itself has no password of its own; it uses your iPhone's Face ID, Touch ID or passcode."
   - q: "Can I set a different passcode for the Hidden album?"
     a: "No. On iPhone and iPad, the Hidden album opens with Face ID, Touch ID or your device passcode, and there's no setting for a separate one. Changing your iPhone passcode changes it for the album too. For a password of its own, use a locked note with a custom password, or a vault app."
   - q: "Can people in my Shared Library see my hidden photos?"
     a: "They can see any photo you hide inside the Shared Library. Apple says it moves to the Hidden album for all participants, where they can view it or stop hiding it. Photos you hide in your Personal Library stay in your own Hidden album."
-  - q: "Does deleting a hidden photo remove it right away?"
-    a: "No. Deleted photos and videos stay in Recently Deleted for 30 days before they're permanently removed from your iPhone, iCloud and your other devices. To remove one sooner, open Recently Deleted, tap Select, choose the photo, then tap More and Delete."
   - q: "Is the Hidden album safer than a vault app?"
     a: "Not against someone who knows your passcode. The Hidden album is free and well locked against strangers, but it shares your iPhone's passcode and syncs with iCloud. A vault app with its own passcode, real encryption and no cloud covers those gaps, for a price."
 sources:
@@ -58,6 +58,27 @@ sources:
   - title: "Set a passcode on iPhone"
     url: "https://support.apple.com/guide/iphone/set-a-passcode-iph14a867ae/ios"
     publisher: "Apple iPhone User Guide"
+  - title: "If you think your Apple Account has been compromised"
+    url: "https://support.apple.com/en-us/102560"
+    publisher: "Apple Support"
+  - title: "Apple Media Advisory: update to celebrity photo investigation (September 2, 2014)"
+    url: "https://www.apple.com/newsroom/2014/09/02Apple-Media-Advisory/"
+    publisher: "Apple Newsroom"
+  - title: "includeHiddenAssets (PHFetchOptions)"
+    url: "https://developer.apple.com/documentation/photos/phfetchoptions/includehiddenassets"
+    publisher: "Apple Developer Documentation"
+  - title: "Delivering an enhanced privacy experience in your photos app"
+    url: "https://developer.apple.com/documentation/photokit/delivering-an-enhanced-privacy-experience-in-your-photos-app"
+    publisher: "Apple Developer Documentation"
+  - title: "App privacy features in Apple products"
+    url: "https://support.apple.com/guide/personal-safety/app-privacy-features-ipsd4dac4a2c/web"
+    publisher: "Apple Personal Safety User Guide"
+  - title: "About App Privacy Report"
+    url: "https://support.apple.com/en-us/102188"
+    publisher: "Apple Support"
+  - title: "About Lockdown Mode"
+    url: "https://support.apple.com/en-us/105120"
+    publisher: "Apple Support"
   - title: "User Threat Models for Using Vault Applications (SOUPS 2024)"
     url: "https://www.usenix.org/conference/soups2024/presentation/geeng"
     publisher: "USENIX"
@@ -73,9 +94,11 @@ changelog:
     note: "First published."
   - date: 2026-12-06
     note: "Added a section on whether the Hidden album can have its own passcode (it can't), with two free alternatives checked against Apple's pages: Face ID or Touch ID only for the Photos app with Stolen Device Protection set to Always, and a locked note with a custom password. The takeaways, FAQ and the vault section now mention them."
+  - date: 2026-12-09
+    note: "Added a section on whether the Hidden album can be hacked or leaked: a table of the realistic routes (a taken-over Apple Account, apps with access to all your photos, someone who knows your passcode, a stolen iPhone, Apple's servers, spyware) and what stops each, checked against Apple's support and developer pages. Two steps added to the checklist (protect your Apple Account; check which apps can see all your photos). New FAQs on hacking and on apps seeing hidden photos replace two whose answers are in the body. New SEO title and description."
 ---
 
-Mostly, for what it's built to do. The iPhone's **Hidden album** keeps private photos out of your library and behind Face ID, which stops a glance and anyone who can't unlock your phone. Its gaps are people who know your iPhone passcode and every other place your iCloud Photos library reaches. Here's what it protects on iOS 27, what it doesn't, and how to close as many gaps as you can. If you haven't hidden anything yet, start with [how to hide photos on iPhone](/guides/hide-photos-on-iphone/).
+Mostly, for what it's built to do. The iPhone's **Hidden album** keeps private photos out of your library and behind Face ID, which stops a glance and anyone who can't unlock your phone. Its gaps are people who know your iPhone passcode and every other place your iCloud Photos library reaches. Here's what it protects on iOS 27, what it doesn't, whether it can be hacked, and how to close as many gaps as you can. If you haven't hidden anything yet, start with [how to hide photos on iPhone](/guides/hide-photos-on-iphone/).
 
 ## What the Hidden album protects well
 
@@ -94,7 +117,7 @@ The Hidden album uses your iPhone's passcode as its key and your iCloud Photos l
 
 ### Anyone who knows your iPhone passcode
 
-The album opens with Face ID, Touch ID or your iPhone passcode, and you can't give it a password of its own. If Face ID doesn't recognize someone, your passcode still opens it, so a partner, parent or friend who knows the code can get in. And if **Use Face ID** has been turned off in <Path to="Settings > Apps > Photos" />, the album isn't locked at all. The [next section](#can-the-hidden-album-have-its-own-passcode) covers the closest things to a separate lock.
+The album opens with Face ID, Touch ID or your iPhone passcode, and you can't give it a password of its own. If Face ID doesn't recognize someone, your passcode still opens it, so a partner, parent or friend who knows the code can get in. And if **Use Face ID** has been turned off in <Path to="Settings > Apps > Photos" />, the album isn't locked at all. The section [Can the Hidden album have its own passcode?](#can-the-hidden-album-have-its-own-passcode) below covers the closest things to a separate lock.
 
 ### Your other devices and iCloud.com
 
@@ -111,6 +134,51 @@ Under standard data protection, which is the default, iCloud Photos is encrypted
 ### Deleted photos, for 30 days
 
 Deleting a hidden photo moves it to **Recently Deleted**, where it stays for 30 days before it's removed from your iPhone, iCloud and your other devices. Recently Deleted sits behind the same lock as the Hidden album, so the same people can open it.
+
+## Can the Hidden album be hacked or leaked?
+
+Breaking the album's lock on a locked iPhone isn't the realistic risk. Hidden photos leak through the routes around the lock: a stolen Apple Account password, an app you gave access to all your photos, or someone who knows your passcode.
+
+| How hidden photos could get out | What it takes | What stops it |
+|---|---|---|
+| Someone signs in to your Apple Account | Your Apple Account password, plus a two-factor code if that's on | Two-factor authentication, a unique password, Advanced Data Protection |
+| An app reads your whole photo library | You gave the app access to all your photos | Let it see only selected photos, or none |
+| Someone opens Photos on your iPhone | Your iPhone passcode | A new passcode; Face ID or Touch ID only for Photos |
+| A thief has your iPhone | Your passcode; without it, the data is encrypted | A strong passcode, Stolen Device Protection |
+| Apple's servers are reached | Apple holds the keys under standard protection | Advanced Data Protection |
+| Targeted spyware | Rare attacks aimed at specific people | Updates; Lockdown Mode if you could be a target |
+
+### Your Apple Account is the likeliest leak
+
+If someone gets into your Apple Account, they can see your hidden photos without ever touching your iPhone, because iCloud.com shows them under **Hidden** in the sidebar. The best-known iCloud photo leak worked this way: in September 2014, Apple said the stolen celebrity photos came from a targeted attack on user names, passwords and security questions, not from a breach of Apple's systems.
+
+To close this route:
+
+- Use a strong password you don't use anywhere else, and keep **two-factor authentication** on. Apple also suggests **Security Keys** for extra protection against phishing.
+- On [account.apple.com](https://account.apple.com), select **Devices** and remove any device you don't recognize.
+- Turn on **Advanced Data Protection**. It end-to-end encrypts iCloud Photos and turns off web access at iCloud.com, unless you allow it for a short time.
+
+Apple's signs of a compromised account include a two-factor code you didn't request, a sign-in alert you don't recognize, and a password that suddenly stops working. If you see one, change your password straight away.
+
+### Apps you've given access to all your photos
+
+An app with access to your whole photo library can read your hidden photos too. Apple's Photos framework, the system that lets apps read your library, has a setting that includes hidden photos in what an app fetches. It's off unless the app turns it on, and Apple doesn't say the Hidden album's Face ID lock applies to other apps.
+
+Apps that only see the photos you select can't fetch the rest of your library, and an app using Apple's photo picker gets only the photos you tap. To check:
+
+<Steps>
+1. Go to <Path to="Settings > Privacy & Security > Photos" /> to see which apps can access your photos.
+2. Tap an app and change what it can access. Keep full access only for apps you trust with every photo you own.
+3. For a record of which apps actually opened your photos, go to <Path to="Settings > Privacy & Security" />, scroll down and turn on **App Privacy Report**. It records only from then on, and shows the past 7 days.
+</Steps>
+
+### A lost or stolen iPhone
+
+A locked iPhone guards the Hidden album along with everything else on it: setting a passcode turns on data protection, which encrypts your iPhone's data with 256-bit AES. The bigger risk is a thief who watched you type your passcode. With **Stolen Device Protection** on and the Photos app locked, opening Photos away from familiar places takes Face ID or Touch ID, with no passcode fallback. If you also want the iPhone wiped after 10 failed passcode attempts in a row, turn on **Erase Data** at the bottom of <Path to="Settings > Face ID & Passcode" />.
+
+### Spyware
+
+Spyware that breaks into iPhones does exist, but Apple describes these attacks as "extremely rare and highly sophisticated," aimed at a very few people because of who they are or what they do. Keep iOS updated. If you could be a target, turn on Apple's **Lockdown Mode**: go to <Path to="Settings > Privacy & Security" />, scroll down and tap **Lockdown Mode**.
 
 ## Can the Hidden album have its own passcode?
 
@@ -163,9 +231,11 @@ You can't give the Hidden album its own password, but these steps close most of 
 3. **Lock the Photos app.** Touch and hold **Photos** on the Home Screen, tap **Require Face ID**, then confirm. A locked app's content also stays out of notification previews, search and Siri suggestions.
 4. **Turn on Stolen Device Protection** in <Path to="Settings > Face ID & Passcode > Stolen Device Protection" /> (**Touch ID & Passcode** on iPhones with Touch ID; iOS 17.3 or later). Away from familiar places such as home and work, opening a locked app then takes Face ID or Touch ID, with no passcode fallback.
 5. **Change your iPhone passcode** in <Path to="Settings > Face ID & Passcode" /> (or **Touch ID & Passcode**) if anyone else knows it.
-6. **Turn on Advanced Data Protection for iCloud** so Apple no longer holds the keys to your photos. You'll set up a recovery contact or recovery key, because Apple can't recover your data for you.
-7. **Keep private photos out of shared spaces:** in your Personal Library rather than a Shared Library, and out of Shared Albums.
-8. **Empty Recently Deleted.** In Photos, tap **Collections**, then **Recently Deleted** under **Utilities**. Tap **View Album** and unlock, tap **Select** and choose the photos, then tap **More** and **Delete**.
+6. **Protect your Apple Account** with a unique password and two-factor authentication, and remove devices you don't recognize at account.apple.com.
+7. **Turn on Advanced Data Protection for iCloud** so Apple no longer holds the keys to your photos. You'll set up a recovery contact or recovery key, because Apple can't recover your data for you.
+8. **Check which apps can see all your photos** in <Path to="Settings > Privacy & Security > Photos" />, and cut back any you don't trust with every photo.
+9. **Keep private photos out of shared spaces:** in your Personal Library rather than a Shared Library, and out of Shared Albums.
+10. **Empty Recently Deleted.** In Photos, tap **Collections**, then **Recently Deleted** under **Utilities**. Tap **View Album** and unlock, tap **Select** and choose the photos, then tap **More** and **Delete**.
 </Steps>
 
 Even with every step done, two gaps remain. Unless you choose **Always** under **Require Security Delay**, Stolen Device Protection's extra check doesn't apply at familiar places like home, so someone there who knows your passcode can still open the album. And with iCloud Photos on, your hidden photos still go wherever your library goes.

@@ -109,6 +109,23 @@ Source: Apple Support, "Hide photos on your iPhone, iPad, Mac, or Apple Vision P
 
 - iPhone and iPad: "use Face ID or Touch ID to unlock your Hidden album" (locked by default in iOS 16, iPadOS 16.1 and later). Mac: Touch ID or the login password. Vision Pro: Optic ID or the passcode. No page offers a password of the album's own.
 
+### How hidden photos can leak (apps, Apple Account, spyware)
+
+Sources, checked 2026-12-09:
+- Apple Developer Documentation, "includeHiddenAssets" (PHFetchOptions), https://developer.apple.com/documentation/photos/phfetchoptions/includehiddenassets;
+- Apple Developer Documentation, "Delivering an enhanced privacy experience in your photos app", https://developer.apple.com/documentation/photokit/delivering-an-enhanced-privacy-experience-in-your-photos-app;
+- Apple Personal Safety User Guide, "App privacy features in Apple products" (October 2025), https://support.apple.com/guide/personal-safety/app-privacy-features-ipsd4dac4a2c/web;
+- Apple Support, "If you think your Apple Account has been compromised" (published December 5, 2025), https://support.apple.com/en-us/102560;
+- Apple Newsroom, "Apple Media Advisory" (September 2, 2014), https://www.apple.com/newsroom/2014/09/02Apple-Media-Advisory/;
+- Apple Support, "About Lockdown Mode" (published September 14, 2026), https://support.apple.com/en-us/105120.
+
+- **Apps can fetch hidden photos:** `includeHiddenAssets` "determines whether the fetch result includes assets marked as hidden." Default `false`; when `true`, "fetches include all assets regardless of their hidden state." Available since iOS 8. No Apple page says the Hidden album's Face ID lock applies to other apps. Not tested on a device; describe it as what the framework allows, not as something every app does.
+- **Limited access:** since iOS 14 a person can share selected photos; "your app can only access these assets." The system photo picker (PHPickerViewController) runs in a separate process and needs no photo-library permission.
+- **Review app access:** Settings › Privacy & Security › select a data type such as Photos to see which apps have access; "For photos you can also change access given to apps." Apple's iOS 27 user pages don't name the access options (Full Access, Limited Access and so on); don't put those labels in bold as menu names.
+- **Compromised Apple Account signs:** activity you don't recognize, a two-factor code you didn't request, a password that no longer works, a device locked or put in Lost Mode by someone else. Steps: change (or reset) the password; at account.apple.com select Devices and remove any you don't recognize; confirm you control the email addresses and phone numbers. Apple suggests two-factor authentication, considering Security Keys against phishing, a passcode and Stolen Device Protection.
+- **2014 celebrity photo leak:** Apple said it was "a very targeted attack on user names, passwords and security questions" and that none of the cases it investigated came from a breach of Apple's systems.
+- **Lockdown Mode:** for "the very few individuals" who face "extremely rare and highly sophisticated cyber attacks", such as mercenary spyware. Settings › Privacy & Security › scroll down › Lockdown Mode › Turn On Lockdown Mode › Turn On & Restart.
+
 ### Lock Screen notification previews
 
 Source: iPhone User Guide, "Change notification settings on iPhone", https://support.apple.com/guide/iphone/change-notification-settings-iph7c3d96bab/ios.
