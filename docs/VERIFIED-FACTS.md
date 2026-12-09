@@ -25,6 +25,22 @@ Source: Apple iPhone User Guide, iOS 27 editions (URLs ending `/27/ios/27`), che
   - A locked app's content stays out of search, notifications, Siri suggestions, CarPlay and call history.
   - The lock doesn't sync through iCloud. Preinstalled apps can't be hidden. Children under 13 in Family Sharing can't lock or hide apps.
 
+### Finding hidden photos, and when they seem to vanish
+
+Sources, checked 2026-12-09:
+- Apple iPhone User Guide, "Delete or hide photos and videos on iPhone" (iOS 27), https://support.apple.com/guide/iphone/delete-or-hide-photos-and-videos-iphb4defbde9/27/ios/27;
+- Apple Support, "Hide photos on your iPhone, iPad, Mac, or Apple Vision Pro with the Hidden album" (published March 16, 2026), https://support.apple.com/en-us/104987;
+- Apple Support, "About the Recovered album in Photos" (published September 15, 2025), https://support.apple.com/en-us/120347;
+- Apple iCloud User Guide, "Set up iCloud Photos on all your devices", https://support.apple.com/guide/icloud/mm7e90c1ba48.
+
+- **Only one place:** "Hidden photos are moved to the Hidden collection. You can't view them anywhere else." Not in the Library, other albums or the Photos widget (104987). On iPad, "you may need to open the sidebar first."
+- **Unlock:** the iOS 27 guide says the Hidden and Recently Deleted collections are locked by default and unlock with "Face ID, Touch ID, or your passcode". (104987 names only Face ID or Touch ID for iPhone and iPad; the user guide is the one that names the passcode.)
+- **Show Hidden Album off:** hidden photos and videos aren't visible in Photos (104987).
+- **Recover a deleted item:** Collections › Recently Deleted (below Utilities) › View Album › unlock › Select › choose items › More › Recover (or Delete). Kept 30 days. "If an item isn't in Recently Deleted, it may be in the Recovered collection" (iOS 27 guide).
+- **Recovered collection:** iOS 18, iPadOS 18, macOS Sequoia 15.1, visionOS 2.4 and later; Collections › Utilities › Recovered; unlocks with Face ID, Touch ID or Optic ID. Appears only when the device finds photos or videos stored on it but not in the library. Per item: Restore to Library or Permanently Delete (skips Recently Deleted, can't be undone). Restored items sync with iCloud Photos (120347).
+- **iCloud Photos:** "any photos you delete or hide are deleted or hidden on all your devices" (iOS 27 guide). Turn on: Settings › [your name] › iCloud › Photos › Sync this [device]; sign in to the same Apple Account on each device; with iCloud Photos off, "you won't be able to access your photos and videos on the device" (iCloud guide).
+- **Not verified:** whether Photos search can find hidden items. No Apple page for iOS 27 says so either way; don't claim it.
+
 ## Locked notes (Notes app, iOS 27)
 
 Sources, checked 2026-12-06:
