@@ -1,21 +1,23 @@
 ---
-title: "What Is AES-256 Encryption, and Could Anyone Crack It?"
-seoTitle: "What Is AES-256 Encryption, and Can It Be Cracked?"
-description: "AES-256 is the cipher NIST standardized in 2001. What the 256 means, how long brute force would take (working shown), and what quantum computers change."
+title: "What Is AES-256 Encryption, and Has Anyone Ever Cracked It?"
+seoTitle: "What Is AES-256, and Has It Ever Been Cracked?"
+description: "AES-256 has never been cracked. What the 256 means, how long brute force would take (working shown), the attacks behind the headlines, and what quantum changes."
 query: "what is aes 256 encryption"
 published: 2026-12-05
-updated: 2026-12-05
+updated: 2026-12-10
 answer: "AES-256 is the Advanced Encryption Standard, the cipher NIST published in 2001, used with a 256-bit key, which allows 2²⁵⁶ (about 1.16 × 10⁷⁷) possible keys. Trying half of them at a billion billion (10¹⁸) guesses a second would take about 1.8 × 10⁵¹ years, which is why real attacks target passwords and devices instead of the cipher."
 takeaways:
   - "AES is the Advanced Encryption Standard that NIST published as FIPS 197 in 2001. The 256 is the key length in bits."
-  - "A 256-bit key has 2²⁵⁶ ≈ 1.16 × 10⁷⁷ possible values. Searching half of them at 10¹⁸ guesses a second would take about 1.8 × 10⁵¹ years."
+  - "A 256-bit key has 2²⁵⁶ ≈ 1.16 × 10⁷⁷ possible values. Searching half of them at 10¹⁸ guesses a second would take about 1.8 × 10⁵¹ years, and Grover's quantum algorithm would still leave about 2¹²⁸ steps."
+  - "No one has cracked AES-256. The best attack on the full cipher (2011) needs about 2²⁵⁴·⁴ operations instead of 2²⁵⁶, and the 'cracked' headlines are about shortened versions, related keys or keys stolen from a device."
   - "Attackers go after the password or the device instead, which is why key stretching such as PBKDF2 and secrets that stay on the device matter."
-  - "Grover's algorithm could in theory cut the search to about 2¹²⁸ steps, and NIST expects AES-256 to stay safe for a very long time."
   - "Quantum seals every file with AES-256-GCM under a key of its own, and uses post-quantum X-Wing for break-in records."
 cta: encryption
 faq:
   - q: "Has AES-256 ever been cracked?"
-    a: "Not as far as NIST is concerned: it says current applications can keep using AES with 256-bit keys, and it expects AES-256 to stay safe for a very long time, assuming no new weaknesses are found. Attackers go after weak or stolen passwords, leaked keys and flaws in the software around the cipher instead, because those are far easier targets than the key itself."
+    a: "No. The best published attack on the full cipher, from 2011, needs about 2²⁵⁴·⁴ operations instead of 2²⁵⁶, still far beyond any computer, and NIST says current applications can keep using AES-256. Real-world 'cracks' guess weak passwords or steal keys from a device; they don't break the cipher."
+  - q: "Can AES-256-GCM be cracked?"
+    a: "Not through AES itself. GCM adds a tamper check, and it has one firm rule: the IV (initialization vector, a value used once per encryption) must never repeat under the same key. MDN's guidance is blunt: \"never reuse an IV with the same key.\" Well-built software picks IVs for you."
   - q: "Is AES-256 more secure than AES-128?"
     a: "It has a bigger safety margin: 2¹²⁸ times as many keys, and 14 rounds instead of 10. Both are considered secure, and NIST says current applications can keep using AES with 128-, 192- or 256-bit keys. The longer key mainly adds headroom, including against future quantum computers."
   - q: "Can quantum computers break AES-256?"
@@ -43,6 +45,27 @@ sources:
   - title: "AesGcmParams"
     url: "https://developer.mozilla.org/en-US/docs/Web/API/AesGcmParams"
     publisher: "MDN Web Docs"
+  - title: "AES Encryption Isn't Cracked"
+    url: "https://1password.com/blog/aes-encryption-isnt-cracked"
+    publisher: "1Password"
+  - title: "Biclique Cryptanalysis of the Full AES (Bogdanov, Khovratovich, Rechberger, ASIACRYPT 2011)"
+    url: "https://eprint.iacr.org/2011/449"
+    publisher: "IACR Cryptology ePrint Archive"
+  - title: "Related-key Cryptanalysis of the Full AES-192 and AES-256 (Biryukov, Khovratovich, ASIACRYPT 2009)"
+    url: "https://eprint.iacr.org/2009/317"
+    publisher: "IACR Cryptology ePrint Archive"
+  - title: "Key Recovery Attacks of Practical Complexity on AES Variants With Up To 10 Rounds"
+    url: "https://www.microsoft.com/en-us/research/?p=184568"
+    publisher: "Microsoft Research"
+  - title: "Another New AES Attack"
+    url: "https://www.schneier.com/blog/archives/2009/07/another_new_aes.html"
+    publisher: "Schneier on Security"
+  - title: "Cache attacks on AES (Osvik, Shamir, Tromer)"
+    url: "https://cs-people.bu.edu/tromer/cache/"
+    publisher: "Eran Tromer"
+  - title: "AES-256 crypto cracked in 50 secs using €200 of kit one metre away"
+    url: "https://www.theregister.com/2017/06/23/aes_256_cracked_50_seconds_200_kit/"
+    publisher: "The Register"
 related:
   - "guides/forgot-photo-vault-password"
   - "guides/move-photo-vault-to-new-iphone"
@@ -51,11 +74,13 @@ related:
 shot: seal-scan
 shotAlt: "Quantum's sealing animation turning a photo named IMG_4102.HEIC into rows of random hex bytes, captioned Scrambled. AES-256 turns it into noise. Even its name."
 changelog:
+  - date: 2026-12-10
+    note: "Added \"Has AES-256 been cracked?\": the biclique (2011), related-key (2009), reduced-round and side-channel attacks, what each needs and why none breaks correctly used AES-256. New FAQ on AES-256-GCM; title and description now answer \"has it been cracked\"."
   - date: 2026-12-05
     note: "First published."
 ---
 
-AES-256 appears in the description of nearly every privacy app, ours included. Here's what it actually is, what the 256 means, how long a brute-force attack would take with the working shown, and why quantum computers change less than you might expect.
+AES-256 appears in the description of nearly every privacy app, ours included. Here's what it actually is, what the 256 means, how long a brute-force attack would take with the working shown, what the "AES cracked" headlines were really about, and why quantum computers change less than you might expect.
 
 ## What AES is
 
@@ -75,7 +100,7 @@ A 256-bit key is one of 2²⁵⁶ (2 to the power of 256) possible values. Writt
 
 The key length also sets how many rounds of scrambling AES runs: 10 for a 128-bit key, 12 for 192 bits and 14 for 256 bits. AES-256 has 2¹²⁸ times as many keys as AES-128. NIST considers all three sizes fine for current use, so the longer key mainly buys extra safety margin.
 
-## The real numbers, with the working shown
+## How long it would take to crack AES-256, with the working shown
 
 Brute-forcing an AES-256 key would take about 1.8 × 10⁵¹ years at a billion billion guesses a second. Here's the working, so you can check it:
 
@@ -93,6 +118,42 @@ The guess rate is an assumption, so stress-test it. A billion times faster, 10²
 | AES-256 | 14 | 2²⁵⁶ ≈ 1.16 × 10⁷⁷ | ≈ 1.8 × 10⁵¹ years |
 
 Try your own assumptions with our [encryption crack-time calculator](/tools/encryption-crack-time/).
+
+## Has AES-256 been cracked?
+
+No. In 25 years of public study, nobody has shown a practical way to recover an AES-256 key from data that was encrypted correctly. Cryptographers have published real attacks, though, and they explain every "AES cracked" headline you'll find.
+
+| Attack | Year | What it showed | Why it doesn't open correctly encrypted files |
+|---|---|---|---|
+| Biclique | 2011 | Key recovery on the full 14-round cipher in about 2²⁵⁴·⁴ operations, instead of 2²⁵⁶ | Still about 1.2 × 10⁵¹ years at 10¹⁸ guesses a second |
+| Related-key | 2009 | Key recovery in about 2⁹⁹·⁵ steps | Needs data encrypted under several keys related in a pattern the attacker picks |
+| Reduced-round | 2009 | Shortened versions broken: 9 rounds in about 2³⁹ steps, 10 in about 2⁴⁵ | Real AES-256 runs 14 rounds, and these also need related keys |
+| Side channels | 2005, 2017 | Keys read from a machine's memory cache or radio leakage while it encrypts | They attack one device's implementation, not the cipher, and need the attacker's code or equipment right next to it |
+
+### The best attack on full AES-256 barely beats guessing
+
+In 2011, Andrey Bogdanov, Dmitry Khovratovich and Christian Rechberger published the first key-recovery attack on full AES faster than brute force. For AES-256 it needs about 2²⁵⁴·⁴ operations instead of 2²⁵⁶, roughly three times fewer.
+
+That's a genuine result, and it's why some headlines said AES was "broken". In practice, 2²⁵⁴·⁴ operations at a billion billion a second still take about 1.2 × 10⁵¹ years, against about 3.7 × 10⁵¹ years to try every key. When the attack appeared, 1Password's blog explained why it isn't practical: the gain is tiny, and it needs enormous amounts of stored data.
+
+### Related-key attacks need keys that well-built software doesn't create
+
+In 2009, Alex Biryukov and Dmitry Khovratovich showed a key-recovery attack on full AES-256 in about 2⁹⁹·⁵ steps. That's far fewer than 2²⁵⁶, but it only works if the attacker gets about 2⁹⁹·⁵ blocks of data encrypted under several secret keys that differ in a pattern the attacker chooses.
+
+Software that generates keys properly, from a random source or a key-derivation function, doesn't produce keys related that way, so the attack has nothing to work on. Its real lesson was about AES-256's key schedule, the step that expands the key into round keys, which turned out weaker than AES-128's.
+
+Later that year, a team including Adi Shamir broke shortened versions of AES-256: 9 of its 14 rounds in about 2³⁹ steps and 10 rounds in about 2⁴⁵, again with related keys. The cryptographer Bruce Schneier wrote that this shrinks the safety margin but that "there is no reason to scrap AES in favor of another algorithm."
+
+### Side-channel attacks steal keys from devices, not from the math
+
+A side-channel attack watches a device while it encrypts, through timing, power use or radio emissions, and works out the key from what leaks.
+
+- **Cache timing (2005).** Dag Arne Osvik, Adi Shamir and Eran Tromer recovered the full AES key of an encrypted Linux disk partition (dm-crypt) after 800 writes to it, in 65 milliseconds. Their attack ran as an ordinary, unprivileged program on the same processor.
+- **Radio leakage (2017).** Researchers at the Dutch security firm Fox-IT pulled an AES-256 key from a test board's electromagnetic emissions with under €200 of equipment. In lab tests it took about 50 seconds from 30 cm and about five minutes from 1 meter.
+
+These attacks are real, and they're why the quality of the code around the cipher matters. But they read the key from one machine as it works. They don't let anyone decrypt a copied file without that key, and they need the attacker's program on your device or their equipment beside it.
+
+So when encrypted data does get opened in practice, the way in is the password that produces the key, or a device that's already unlocked.
 
 ## Why attackers go after passwords and devices instead
 
@@ -131,7 +192,7 @@ Quantum, the photo vault we make, seals every file with AES-256-GCM under a key 
 - **Per-file keys.** Every photo, video, document and note has its own key.
 - **Passcode plus device secret.** Keys come from your passcode, stretched with PBKDF2-SHA256 at 600,000 rounds, combined with a 256-bit secret held in this iPhone's Keychain. Guessing the passcode on another computer isn't enough without that secret.
 - **Names too.** File names, folders and thumbnails are encrypted, not just the files.
-- **Hardware underneath.** Apple's hardware encryption wraps it all.
+- **Apple's crypto library, Apple's hardware.** Quantum is built on Apple's CryptoKit rather than its own AES code, and Apple's hardware encryption wraps it all.
 - **Post-quantum sealing for break-in records.** Break-in records are sealed with X-Wing, a hybrid of the post-quantum ML-KEM-768 and X25519, a long-established elliptic-curve method. Photos and files rely on AES-256, which quantum computers threaten far less than public-key cryptography.
 - **No account, no cloud.** There are no servers, it works offline, and the App Store privacy label is Data Not Collected.
 

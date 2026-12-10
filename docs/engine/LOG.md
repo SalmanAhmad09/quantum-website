@@ -10,6 +10,12 @@ One entry per run, newest first. The engine appends here; people can too. Keep e
 - Follow-ups: ideas added to the backlog, things the reviewer should check
 ```
 
+## 2026-12-10 · refresh
+- Query: "has aes 256 been cracked" / "can aes 256 be cracked" → /learn/aes-256-encryption/ (new section: Has AES-256 been cracked?)
+- Why: weekly cap reached (11 new pages in 7 days, cap 7), so a refresh. This is the first run with Search Console data: 54 impressions, and the only queries with no page of their own are three AES-256 cracking questions, two of which Google already answers with this page at position 10–11. The page answered them in one FAQ line. The pages ranking now are 2009–2017 news stories with "cracked" headlines, a 2011 1Password post and vendor blogs; none puts all the published attacks side by side with what each needs.
+- Result: "Refresh: aes-256-encryption (adds: has AES-256 been cracked? Every published attack and what it needs)"
+- Follow-ups: the is-the-hidden-album-safe row is now `done` (#10). The "how to lock apps on iphone" row gains about 50 autocomplete phrasings. VERIFIED-FACTS gains "AES cryptanalysis". The engine can't edit `src/pages/`, so the suggested link from /tools/encryption-crack-time/ to the new section is in the PR body for a person to add. Reviewer: IACR ePrint and Springer block the fetcher, so the biclique and related-key figures are cross-checked from search abstracts, 1Password, Schneier and Microsoft Research instead; open the two ePrint links to confirm.
+
 ## 2026-12-09 · refresh (second run)
 - Query: "is the hidden album on iphone safe" → /learn/is-the-hidden-album-safe/ (new section: can the Hidden album be hacked or leaked?)
 - Why: weekly cap reached (11 new pages in 7 days, cap 7), so a refresh. Search Console: 9 impressions, 7 queries, none listed. Autocomplete returns about ten "hacked / leaked" and "can apps see hidden photos" phrasings, which the page never answered head-on (the backlog row flagged it). The pages ranking now are forum threads, a VPN blog and App Store listings, with no sources, nothing on full-access apps and nothing on how the 2014 iCloud leak happened.
