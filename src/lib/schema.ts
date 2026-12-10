@@ -89,8 +89,24 @@ export function mobileApp() {
     offers: [
       {
         '@type': 'Offer',
-        name: `Quantum Pro, monthly (${APP.price.trialDays}-day free trial)`,
+        name: `Quantum, free for the first ${APP.price.freeItems} items in a vault`,
+        price: '0',
+        priceCurrency: APP.price.currency,
+        category: 'free',
+        url: APP.storeUrl,
+      },
+      {
+        '@type': 'Offer',
+        name: 'Quantum Pro, monthly',
         price: APP.price.monthly.toFixed(2),
+        priceCurrency: APP.price.currency,
+        category: 'subscription',
+        url: APP.storeUrl,
+      },
+      {
+        '@type': 'Offer',
+        name: 'Quantum Pro, yearly',
+        price: APP.price.yearly.toFixed(2),
         priceCurrency: APP.price.currency,
         category: 'subscription',
         url: APP.storeUrl,

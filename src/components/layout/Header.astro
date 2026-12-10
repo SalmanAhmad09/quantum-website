@@ -1,39 +1,144 @@
 ---
+/**
+ * The header: a floating bar. Desktop gets hover/focus panels under Features, Guides and Free tools (plain
+ * links revealed by CSS, so nothing waits on JavaScript), and "Get the app" opens a QR code, because a
+ * computer can't install an iPhone app. Phones get a full-screen menu with the install button pinned at
+ * the bottom.
+ */
+import { Image } from 'astro:assets';
+import QRCode from 'qrcode';
 import QMark from '../brand/QMark.astro';
 import GetAppButton from '../cta/GetAppButton.astro';
-import { APP, NAV } from '../../config/site';
+import Icon, { type IconName } from '../ui/Icon.astro';
+import { APP } from '../../config/site';
+import { TOOLS, toolPath } from '../../config/tools';
+import { latest } from '../../lib/content';
+import { appStoreUrl } from '../../lib/appstore';
+import iconCalculator from '../../assets/brand/icon-calculator.png';
+import iconNotebook from '../../assets/brand/icon-notebook.png';
+import iconForecast from '../../assets/brand/icon-forecast.png';
+import iconConverter from '../../assets/brand/icon-converter.png';
 
 interface Props {
-  /** Transparent, white header that sits on a colourful hero until the page scrolls. */
+  /** Clear over a colourful hero until the page scrolls. */
   overHero?: boolean;
   pageType?: string;
 }
 const { overHero = false, pageType = 'page' } = Astro.props;
 const path = Astro.url.pathname;
 const isCurrent = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
+const P = APP.price;
+
+type Item = { href: string; t: string; d: string; icon: IconName; hue: string };
+const features: Item[] = [
+  { href: '/features/calculator-vault/', t: 'Disguises', d: 'Opens as a calculator, notebook, weather app or converter', icon: 'calculator', hue: 'lilac' },
+  { href: '/features/decoy-vault/', t: 'Decoy vault', d: 'A second passcode opens a harmless vault', icon: 'layers', hue: 'butter' },
+  { href: '/features/break-in-alerts/', t: 'Break-in alerts', d: 'A photo of whoever keeps guessing', icon: 'camera', hue: 'rose' },
+  { href: '/security/', t: 'Encryption', d: 'AES-256, with a key for every file', icon: 'shield', hue: 'sky' },
+];
+const toolIcon: Record<string, IconName> = { scan: 'scan', timer: 'timer', key: 'key', image: 'image', shield: 'shield' };
+const toolHue = ['mint', 'sky', 'peach', 'lilac', 'rose'];
+const tools: Item[] = TOOLS.map((t, i) => ({ href: toolPath(t.slug), t: t.name, d: t.blurb, icon: toolIcon[t.icon], hue: toolHue[i % toolHue.length] }));
+const covers = [
+  { img: iconCalculator, label: 'Calculator' },
+  { img: iconNotebook, label: 'Notebook' },
+  { img: iconForecast, label: 'Weather' },
+  { img: iconConverter, label: 'Converter' },
+];
+const [guides, explainers, comparisons] = await Promise.all([latest('guides', 4), latest('learn', 3), latest('compare', 2)]);
+
+/** The phone menu's main destinations. */
+const tiles: { href: string; t: string; icon: IconName; hue: string }[] = [
+  { href: '/features/', t: 'Features', icon: 'grid', hue: 'lilac' },
+  { href: '/security/', t: 'Security', icon: 'shield', hue: 'sky' },
+  { href: '/guides/', t: 'Guides', icon: 'list', hue: 'mint' },
+  { href: '/tools/', t: 'Free tools', icon: 'sparkle', hue: 'peach' },
+  { href: '/compare/', t: 'Compare', icon: 'layers', hue: 'butter' },
+  { href: '/pricing/', t: 'Pricing', icon: 'check', hue: 'rose' },
+];
+
+const qr: string = await QRCode.toString(appStoreUrl({ type: pageType, placement: 'qr' }), { type: 'svg', margin: 0, errorCorrectionLevel: 'M', color: { dark: '#16133aff', light: '#00000000' } });
 ---
 
 <header class:list={['site-header', { 'over-hero': overHero }]} data-header>
-  <div class="container wide bar">
-    <a href="/" class="brand" aria-label="Quantum home">
-      <QMark size={30} orbit={true} orbitColor="currentColor" electronColor="#4c52ff" class="brand-mark" />
-      <span class="brand-word">Quantum</span>
-    </a>
+  <div class="container wide">
+    <div class="bar">
+      <a href="/" class="brand" aria-label="Quantum home">
+        <QMark size={30} orbit={true} orbitColor="currentColor" electronColor="#4c52ff" class="brand-mark" />
+        <span class="brand-word">Quantum</span>
+      </a>
 
-    <nav class="nav" aria-label="Main">
-      <ul>
-        {NAV.map((item) => (
-          <li><a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>{item.label}</a></li>
-        ))}
-      </ul>
-    </nav>
+      <nav class="nav" aria-label="Main">
+        <ul class="nav-list">
+          <li class="has-panel">
+            <a class="top" href="/features/" aria-current={isCurrent('/features/') ? 'page' : undefined}>Features<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5l3-3" /></svg></a>
+            <div class="panel panel-features">
+              <ul class="rich">
+                {features.map((f) => (
+                  <li><a href={f.href}><span class:list={['swatch', f.hue]}><Icon name={f.icon} /></span><span class="rich-t"><strong>{f.t}</strong><small>{f.d}</small></span></a></li>
+                ))}
+              </ul>
+              <a class="panel-side tile lilac" href="/features/calculator-vault/#covers">
+                <span class="side-icons">{covers.map((c) => <Image src={c.img} alt="" width={44} height={44} loading="lazy" />)}</span>
+                <strong>Four covers, one vault</strong>
+                <small>Each one is a small app that really works.</small>
+                <span class="more">See the disguises</span>
+              </a>
+              <p class="panel-foot"><a class="more" href="/features/">All features</a><a class="more" href="/pricing/">Pricing</a><a class="more" href="/support/">Support</a></p>
+            </div>
+          </li>
+          <li><a class="top" href="/security/" aria-current={isCurrent('/security/') ? 'page' : undefined}>Security</a></li>
+          <li class="has-panel">
+            <a class="top" href="/guides/" aria-current={isCurrent('/guides/') || isCurrent('/learn/') || isCurrent('/compare/') ? 'page' : undefined}>Guides<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5l3-3" /></svg></a>
+            <div class="panel panel-guides">
+              <div class="cols">
+                <div>
+                  <p class="col-h"><span class="swatch mint"><Icon name="list" /></span>Step-by-step guides</p>
+                  <ul class="plain">{guides.map((g) => <li><a href={g.href}>{g.label}</a></li>)}</ul>
+                </div>
+                <div>
+                  <p class="col-h"><span class="swatch sky"><Icon name="bulb" /></span>Explained</p>
+                  <ul class="plain">{explainers.map((g) => <li><a href={g.href}>{g.label}</a></li>)}</ul>
+                </div>
+                <div>
+                  <p class="col-h"><span class="swatch butter"><Icon name="layers" /></span>Compared</p>
+                  <ul class="plain">{comparisons.map((g) => <li><a href={g.href}>{g.label}</a></li>)}</ul>
+                </div>
+              </div>
+              <p class="panel-foot"><a class="more" href="/guides/">All guides</a><a class="more" href="/learn/">All explainers</a><a class="more" href="/compare/">All comparisons</a></p>
+            </div>
+          </li>
+          <li class="has-panel">
+            <a class="top" href="/tools/" aria-current={isCurrent('/tools/') ? 'page' : undefined}>Free tools<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5l3-3" /></svg></a>
+            <div class="panel panel-tools">
+              <ul class="rich one">
+                {tools.map((f) => (
+                  <li><a href={f.href}><span class:list={['swatch', f.hue]}><Icon name={f.icon} /></span><span class="rich-t"><strong>{f.t}</strong><small>{f.d}</small></span></a></li>
+                ))}
+              </ul>
+              <p class="panel-foot"><a class="more" href="/tools/">All free tools</a><span class="foot-note">They run in your browser. Nothing is uploaded.</span></p>
+            </div>
+          </li>
+          <li><a class="top" href="/pricing/" aria-current={isCurrent('/pricing/') ? 'page' : undefined}>Pricing</a></li>
+        </ul>
+      </nav>
 
-    <div class="actions">
-      <GetAppButton placement="header" type={pageType} size="small" label="Get the app" class="header-cta" />
-      <button class="menu-btn menu-open" popovertarget="mobile-nav" aria-label="Open menu">
-        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
-      </button>
+      <div class="actions">
+        <GetAppButton placement="header" type={pageType} size="small" label="Get the app" class="header-cta cta-link" />
+        <button type="button" class="btn btn-primary btn-small header-cta cta-pop" popovertarget="get-pop"><span>Get the app</span></button>
+        <button class="menu-btn menu-open" popovertarget="mobile-nav" aria-label="Open menu">
+          <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 8h16M4 16h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
+        </button>
+      </div>
     </div>
+  </div>
+
+  <div id="get-pop" popover class="get-pop">
+    <div class="get-code" role="img" aria-label="QR code that opens Quantum on the App Store" set:html={qr} />
+    <p class="get-t">Scan with your iPhone</p>
+    <p class="get-d">Point the camera here and Quantum opens on the App Store.</p>
+    <p class="get-price">Free for your first {P.freeItems} items. Unlimited from {P.monthlyLabel} a month, or {P.lifetimeLabel} once.</p>
+    <a class="more" href={appStoreUrl({ type: pageType, placement: 'header' })} data-track="appstore" data-placement="header" rel="noopener">Open the App Store page</a>
   </div>
 
   <div id="mobile-nav" popover class="mobile-nav">
@@ -43,56 +148,170 @@ const isCurrent = (href: string) => (href === '/' ? path === '/' : path.startsWi
         <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
       </button>
     </div>
-    <nav aria-label="Mobile">
-      <ul>
+    <nav class="mobile-body" aria-label="Mobile">
+      <ul class="m-tiles">
+        {tiles.map((t, i) => (
+          <li style={`--i:${i}`}><a class:list={['m-tile', 'tile', t.hue]} href={t.href} aria-current={isCurrent(t.href) ? 'page' : undefined}><span class="m-ico"><Icon name={t.icon} size={24} /></span>{t.t}</a></li>
+        ))}
+      </ul>
+      <p class="m-h">Inside the app</p>
+      <ul class="m-list">
+        {features.map((f) => <li><a href={f.href}><span class:list={['swatch', f.hue]}><Icon name={f.icon} /></span><span class="rich-t"><strong>{f.t}</strong><small>{f.d}</small></span></a></li>)}
+      </ul>
+      <p class="m-h">Popular guides</p>
+      <ul class="m-links">
+        {[...guides.slice(0, 3), ...explainers.slice(0, 1)].map((g) => <li><a href={g.href}>{g.label}</a></li>)}
+      </ul>
+      <ul class="m-small">
         <li><a href="/">Home</a></li>
-        {NAV.map((item) => <li><a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>{item.label}</a></li>)}
         <li><a href="/support/">Support</a></li>
+        <li><a href="/about/">About</a></li>
+        <li><a href="/learn/">Explainers</a></li>
       </ul>
     </nav>
-    <GetAppButton placement="header" type={pageType} label="Get Quantum on the App Store" class="mobile-cta" />
-    <p class="mobile-note">iPhone&nbsp;&amp;&nbsp;iPad&nbsp;· iOS&nbsp;{APP.minOS}&nbsp;or&nbsp;later&nbsp;· {APP.price.trialDays}&#8209;day&nbsp;free&nbsp;trial</p>
+    <div class="mobile-foot">
+      <GetAppButton placement="header" type={pageType} label="Get Quantum on the App Store" class="mobile-cta" />
+      <p class="mobile-note">iPhone&nbsp;&amp;&nbsp;iPad&nbsp;· iOS&nbsp;{APP.minOS}&nbsp;or&nbsp;later&nbsp;· Free&nbsp;for&nbsp;your&nbsp;first&nbsp;{P.freeItems}&nbsp;items</p>
+    </div>
   </div>
 </header>
 
+<script>
+  // Escape closes an open panel (they open on hover and on keyboard focus, in CSS).
+  document.querySelector('[data-header]')?.addEventListener('keydown', (e) => {
+    if ((e as KeyboardEvent).key !== 'Escape') return;
+    const a = document.activeElement as HTMLElement | null;
+    if (a?.closest('.has-panel')) a.blur();
+  });
+</script>
+
 <style>
-  .site-header { position: sticky; top: 0; z-index: 50; height: var(--header-h); color: var(--ink); transition: background-color var(--dur-2), color var(--dur-2), box-shadow var(--dur-2), backdrop-filter var(--dur-2); }
-  .site-header:not(.over-hero), :global(html.is-scrolled) .site-header {
-    background: rgb(253 253 255 / 0.72);
-    -webkit-backdrop-filter: blur(20px) saturate(1.8);
-    backdrop-filter: blur(20px) saturate(1.8);
-    box-shadow: 0 1px 0 var(--line), 0 8px 24px -18px rgb(22 19 58 / 0.25);
-  }
-  /* Over a light-wash hero the bar starts clear and frosts once the page scrolls. */
+  .site-header { position: sticky; top: 0; z-index: 50; height: var(--header-h); color: var(--ink); pointer-events: none; }
+  /* Over a light-wash hero the header is out of the flow, so the wash runs up behind it. */
   .site-header.over-hero { position: fixed; inset-inline: 0; }
-  .bar { height: 100%; display: flex; align-items: center; gap: 1.5rem; }
+  .site-header > .container { height: 100%; display: flex; align-items: center; }
+
+  /* The bar floats: clear at the top of a hero, frosted glass everywhere else. */
+  .bar { position: relative; pointer-events: auto; flex: none; height: 52px; display: flex; align-items: center; gap: 1.25rem; padding: 0 0.45rem 0 1rem; margin-inline: -0.6rem; width: calc(100% + 1.2rem); border-radius: var(--r-full); border: 1px solid transparent; transition: background-color var(--dur-2), box-shadow var(--dur-2), border-color var(--dur-2), backdrop-filter var(--dur-2); }
+  .site-header:not(.over-hero) .bar, :global(html.is-scrolled) .bar {
+    background: rgb(255 255 255 / 0.72);
+    -webkit-backdrop-filter: blur(22px) saturate(1.8);
+    backdrop-filter: blur(22px) saturate(1.8);
+    border-color: rgb(255 255 255 / 0.9);
+    box-shadow: 0 0 0 1px rgb(22 19 58 / 0.05), 0 14px 34px -18px rgb(58 44 150 / 0.35), inset 0 1px 0 #fff;
+  }
   .brand { display: inline-flex; align-items: center; gap: 0.55rem; color: inherit; text-decoration: none; font-weight: 760; font-size: 1.16rem; letter-spacing: -0.02em; }
   .brand:hover { color: inherit; }
   .brand-mark { color: color-mix(in srgb, currentColor 28%, transparent); }
+
+  /* ---------- Desktop menu ---------- */
   .nav { margin-inline: auto; }
-  .nav ul { display: flex; gap: 0.25rem; list-style: none; padding: 0; }
-  .nav a { display: block; padding: 0.5rem 0.85rem; border-radius: var(--r-full); color: var(--ink-2); text-decoration: none; font-size: 0.94rem; font-weight: 560; transition: color var(--dur-1), background var(--dur-1); }
-  .nav a:hover, .nav a[aria-current='page'] { color: var(--ink); background: rgb(22 19 58 / 0.06); }
-  .actions { margin-left: auto; display: flex; align-items: center; gap: 0.5rem; }
-  /* The full menu needs about 940 px; below that the bar shows the menu button instead. */
+  .nav-list { display: flex; gap: 0.15rem; list-style: none; padding: 0; }
+  .top { display: inline-flex; align-items: center; gap: 0.3rem; padding: 0.5rem 0.85rem; border-radius: var(--r-full); color: var(--ink-2); text-decoration: none; font-size: 0.95rem; font-weight: 580; transition: color var(--dur-1), background var(--dur-1); }
+  .top:hover, .top[aria-current='page'], .has-panel:hover > .top, .has-panel:focus-within > .top { color: var(--ink); background: rgb(22 19 58 / 0.06); }
+  .chev { width: 11px; height: 11px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; opacity: 0.6; transition: transform var(--dur-2) var(--ease-out); }
+  .has-panel:hover .chev, .has-panel:focus-within .chev { transform: rotate(180deg); }
+
+  /* A panel hangs from the bar, centred. It closes a beat late, so the pointer can cross the gap or cut a corner. */
+  .panel {
+    position: absolute; top: calc(100% + 10px); left: 50%; z-index: 2; width: min(46rem, 100vw - var(--gutter) * 2);
+    padding: 0.75rem; border-radius: 28px; background: rgb(255 255 255 / 0.96); border: 1px solid #fff;
+    box-shadow: 0 0 0 1px rgb(22 19 58 / 0.06), 0 40px 80px -30px rgb(58 44 150 / 0.45), 0 12px 28px -14px rgb(22 19 58 / 0.18);
+    -webkit-backdrop-filter: blur(24px) saturate(1.6); backdrop-filter: blur(24px) saturate(1.6);
+    visibility: hidden; opacity: 0; transform: translate(-50%, 8px) scale(0.985); transform-origin: 50% 0;
+    transition: opacity 180ms var(--ease-out) 110ms, transform 260ms var(--ease-out) 110ms, visibility 0s linear 300ms;
+  }
+  .panel::before { content: ""; position: absolute; inset: -12px 0 auto; height: 12px; } /* bridges the gap under the bar */
+  .has-panel:hover > .panel, .has-panel:focus-within > .panel { visibility: visible; opacity: 1; transform: translate(-50%, 0); z-index: 3; transition-delay: 0s, 0s, 0s; }
+  .panel-features { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr); gap: 0.5rem; }
+  .panel-tools { width: min(30rem, 100vw - var(--gutter) * 2); }
+  .rich { list-style: none; padding: 0; display: grid; gap: 0.15rem; align-content: start; }
+  .rich a, .m-list a { display: flex; align-items: center; gap: 0.85rem; padding: 0.65rem 0.7rem; border-radius: 18px; color: var(--ink); text-decoration: none; transition: background var(--dur-1); }
+  .rich a:hover { background: var(--bg-2); color: var(--ink); }
+  .rich-t { display: grid; gap: 0.1rem; line-height: 1.3; min-width: 0; }
+  .rich-t strong { font-size: 0.98rem; font-weight: 660; letter-spacing: -0.01em; }
+  .rich-t small { font-size: 0.84rem; color: var(--ink-2); }
+  .rich.one small { display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .panel-side { display: grid; align-content: end; gap: 0.3rem; padding: 1.1rem 1.1rem 1.15rem; border-radius: 20px; color: var(--ink); text-decoration: none; line-height: 1.3; }
+  .panel-side:hover { color: var(--ink); }
+  .side-icons { display: flex; margin-bottom: auto; padding-bottom: 1.4rem; }
+  .side-icons :global(img) { width: 44px; height: 44px; border-radius: 22.5%; box-shadow: 0 8px 18px -8px rgb(22 19 58 / 0.45); transition: transform var(--dur-2) var(--spring); }
+  .side-icons :global(img + img) { margin-left: -8px; }
+  .panel-side:hover .side-icons :global(img) { transform: translateY(-3px) rotate(-3deg); }
+  .panel-side:hover .side-icons :global(img:nth-child(even)) { transform: translateY(-3px) rotate(3deg); }
+  .panel-side strong { font-size: 1.05rem; letter-spacing: -0.015em; }
+  .panel-side small { color: var(--ink-2); font-size: 0.86rem; }
+  .panel-side .more { margin-top: 0.5rem; font-size: 0.9rem; color: var(--lilac-ink); }
+  .panel-foot { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 1.5rem; margin-top: 0.35rem; padding: 0.8rem 0.8rem 0.45rem; border-top: 1px solid var(--line); font-size: 0.9rem; }
+  .foot-note { color: var(--ink-3); margin-left: auto; }
+  .cols { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 0.5rem; padding: 0.5rem 0.35rem 0.4rem; }
+  .col-h { display: flex; align-items: center; gap: 0.6rem; padding: 0 0.45rem 0.5rem; font-size: 0.86rem; font-weight: 700; color: var(--ink); }
+  .col-h .swatch { width: 32px; height: 32px; border-radius: 10px; }
+  .col-h .swatch :global(svg) { width: 17px; height: 17px; }
+  .plain { list-style: none; padding: 0; display: grid; }
+  .plain a { display: block; padding: 0.42rem 0.45rem; border-radius: 10px; color: var(--ink-2); text-decoration: none; font-size: 0.92rem; line-height: 1.3; }
+  .plain a:hover { background: var(--bg-2); color: var(--ink); }
+
+  .actions { margin-left: auto; display: flex; align-items: center; gap: 0.35rem; }
+  /* The full menu needs about 900 px; below that the bar shows the menu button instead. */
   @media (max-width: 959px) { .nav { display: none; } }
   @media (min-width: 960px) { .actions { margin-left: 0; } .menu-btn.menu-open { display: none; } }
-  .menu-btn { display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; color: inherit; }
+  .menu-btn { display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; color: inherit; }
   .menu-btn:hover { background: color-mix(in srgb, currentColor 9%, transparent); }
   /* .header-cta is GetAppButton's root, so it needs :global() to be reached from this component's styles. */
-  @media (max-width: 719px) { .actions :global(.header-cta) { padding-inline: 0.9em; } .bar { gap: 1rem; } }
+  .actions :global(.header-cta) { min-height: 40px; }
+  @media (max-width: 719px) { .actions :global(.header-cta) { padding-inline: 0.95em; } .bar { gap: 0.75rem; } }
   /* Under 360px (iPhone SE with Display Zoom, small Androids) the sticky bar and Smart App Banner carry the ask. */
   @media (max-width: 359px) { .actions :global(.header-cta) { display: none; } }
+  /* On a computer the button opens the QR code; everywhere else it is a link to the App Store. */
+  .cta-pop { display: none; }
+  @supports selector(:popover-open) {
+    :global(html.is-desktop) .actions :global(.cta-link) { display: none; }
+    :global(html.is-desktop) .cta-pop { display: inline-flex; }
+  }
 
-  .mobile-nav { inset: 0; width: 100%; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0 var(--gutter) 2rem; border: 0; background: var(--bg); color: var(--ink); overflow-y: auto; }
+  .get-pop { position: fixed; inset: calc(var(--header-h) + 4px) max(var(--gutter), calc((100vw - var(--max-wide)) / 2 - 0.6rem)) auto auto; margin: 0; width: 17.5rem; padding: 1.1rem 1.1rem 1.2rem; border: 1px solid #fff; border-radius: 28px; background: rgb(255 255 255 / 0.97); color: var(--ink); text-align: center; box-shadow: 0 0 0 1px rgb(22 19 58 / 0.06), 0 40px 80px -30px rgb(58 44 150 / 0.5), 0 12px 28px -14px rgb(22 19 58 / 0.2); }
+  .get-pop:popover-open { display: grid; justify-items: center; gap: 0.3rem; animation: pop-in 260ms var(--ease-out); }
+  .get-pop::backdrop { background: transparent; }
+  .get-code { width: 168px; height: 168px; padding: 12px; border-radius: 20px; background: #fff; box-shadow: 0 0 0 1px var(--line), 0 14px 30px -18px rgb(58 44 150 / 0.5); margin-bottom: 0.6rem; }
+  .get-code :global(svg) { width: 100%; height: 100%; display: block; }
+  .get-t { font-weight: 720; font-size: 1.08rem; letter-spacing: -0.015em; }
+  .get-d, .get-price { font-size: 0.86rem; color: var(--ink-2); line-height: 1.4; }
+  .get-price { color: var(--ink-3); }
+  .get-pop .more { margin-top: 0.5rem; font-size: 0.9rem; }
+  @keyframes pop-in { from { opacity: 0; transform: translateY(-6px) scale(0.97); } }
+
+  /* ---------- Phone menu ---------- */
+  .mobile-nav { inset: 0; width: 100%; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; color: var(--ink); overflow: hidden;
+    background: radial-gradient(90% 50% at 0% 0%, rgb(196 176 255 / 0.5), transparent 70%), radial-gradient(80% 45% at 100% 0%, rgb(143 216 255 / 0.5), transparent 70%), radial-gradient(90% 40% at 50% 100%, rgb(255 198 228 / 0.45), transparent 70%), var(--bg); }
   .mobile-nav:popover-open { display: flex; flex-direction: column; animation: sheet-in 320ms var(--ease-out); }
   .mobile-nav::backdrop { background: rgb(22 19 58 / 0.25); }
-  .mobile-top { height: var(--header-h); display: flex; align-items: center; justify-content: space-between; }
-  .mobile-nav ul { list-style: none; padding: 1rem 0; }
-  .mobile-nav li a { display: block; padding: 0.95rem 0.25rem; font-size: 1.45rem; font-weight: 700; letter-spacing: -0.02em; color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line); }
-  .mobile-nav li a[aria-current='page'] { color: var(--link); }
-  .mobile-cta { margin-top: 1.5rem; width: 100%; }
-  .mobile-note { margin-top: 0.75rem; text-align: center; color: var(--ink-3); font-size: var(--step--1); }
-  @keyframes sheet-in { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
-  @media (prefers-reduced-motion: reduce) { .mobile-nav:popover-open { animation: none; } }
+  .mobile-top { flex: none; height: var(--header-h); display: flex; align-items: center; justify-content: space-between; padding-inline: max(var(--gutter), env(safe-area-inset-left)) max(calc(var(--gutter) - 0.6rem), env(safe-area-inset-right)); }
+  .mobile-body { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 0.5rem var(--gutter) 1.5rem; }
+  .mobile-body ul { list-style: none; padding: 0; }
+  .m-tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.65rem; }
+  @media (min-width: 560px) { .m-tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .m-tile { display: grid; gap: 0.7rem; padding: 0.9rem 1rem 0.9rem; border-radius: 22px; color: var(--ink); text-decoration: none; font-size: 1.12rem; font-weight: 700; letter-spacing: -0.02em; }
+  .m-tile[aria-current='page'] { box-shadow: inset 0 0 0 2px var(--tile-ink); }
+  .m-ico { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: rgb(255 255 255 / 0.75); color: var(--tile-ink); }
+  .m-h { margin: 1.6rem 0 0.4rem; font-size: var(--step--2); font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-3); }
+  .m-list { display: grid; background: rgb(255 255 255 / 0.7); border: 1px solid #fff; border-radius: 22px; padding: 0.3rem; }
+  .m-list a { padding: 0.6rem; }
+  .m-links { display: grid; background: rgb(255 255 255 / 0.7); border: 1px solid #fff; border-radius: 22px; padding: 0.3rem 1rem; }
+  .m-links a { display: block; padding: 0.8rem 0; color: var(--ink); text-decoration: none; font-weight: 600; line-height: 1.3; }
+  .m-links li + li { border-top: 1px solid var(--line); }
+  .m-small { display: flex; flex-wrap: wrap; gap: 0.2rem 1.4rem; margin-top: 1.2rem; }
+  .m-small a { display: block; padding: 0.55rem 0; color: var(--ink-2); text-decoration: none; font-weight: 600; }
+  .mobile-foot { flex: none; padding: 0.9rem var(--gutter) calc(0.9rem + env(safe-area-inset-bottom)); background: rgb(255 255 255 / 0.8); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); border-top: 1px solid var(--line); }
+  .mobile-foot :global(.mobile-cta) { width: 100%; }
+  .mobile-note { margin-top: 0.55rem; text-align: center; color: var(--ink-3); font-size: var(--step--2); }
+  :global(html.is-android) .mobile-foot { display: none; }
+  @keyframes sheet-in { from { opacity: 0; transform: translateY(-8px); } }
+  /* The tiles arrive one after another as the menu opens. */
+  .mobile-nav:popover-open .m-tiles li { animation: tile-in 520ms var(--spring) both; animation-delay: calc(var(--i) * 40ms + 60ms); }
+  @keyframes tile-in { from { opacity: 0; transform: translateY(14px) scale(0.96); } }
+  @media (prefers-reduced-motion: reduce) {
+    .mobile-nav:popover-open, .mobile-nav:popover-open .m-tiles li, .get-pop:popover-open { animation: none; }
+    .panel, .chev { transition: none; }
+  }
 </style>

@@ -10,8 +10,8 @@ import { graph, organization, website, mobileApp, webPage, breadcrumbs, faq } fr
 
 const P = APP.price;
 const path = '/pricing/';
-const title = `Quantum Pricing: ${P.monthlyLabel}/Month or ${P.lifetimeLabel} Lifetime`;
-const description = `Quantum costs ${P.monthlyLabel} a month after a ${P.trialDays}-day free trial, or ${P.lifetimeLabel} once for life (US prices). Every feature included. No ads, no free tier.`;
+const title = `Quantum Pricing: Free to Start, Pro from ${P.monthlyLabel}`;
+const description = `Quantum is free for your first ${P.freeItems} items in a vault. Quantum Pro removes the limit: ${P.monthlyLabel} a month, ${P.yearlyLabel} a year or ${P.lifetimeLabel} once (US prices). No ads.`;
 const crumbs = [{ name: 'Home', path: '/' }, { name: 'Pricing', path }];
 
 const included = [
@@ -27,13 +27,15 @@ const included = [
 ];
 
 const faqs = [
-  { q: 'Is there a free version of Quantum?', a: '<p>No. Quantum needs Quantum Pro to use. We’d rather tell you that here than have you find out after installing. You can try every feature free for 7 days with the monthly plan.</p>' },
-  { q: 'Should I choose Monthly or Lifetime?', a: `<p>Choose Monthly if you want the ${P.trialDays}-day free trial first, or only need a vault for a while. Choose Lifetime if you’ll keep a vault for more than about four months, or simply don’t want another subscription: ${P.lifetimeLabel} once, and it’s settled.</p>` },
-  { q: 'How does the free trial work?', a: `<p>Start the monthly plan in the app and the first ${P.trialDays} days are free. If you don’t want to continue, cancel at least 24 hours before the trial ends and you won’t be charged. Apple handles the subscription and the billing.</p>` },
+  { q: 'Is Quantum free?', a: `<p>Yes, with a limit. Quantum is free to download and use, and without Quantum Pro a vault holds ${P.freeItems} items: photos, videos, files and notes. Folders and Recently Deleted don’t count, and every vault, a decoy too, is counted by itself. Every protection is included free: encryption, the decoy vault, break-in photos and the disguise.</p>` },
+  { q: 'What does Quantum Pro add?', a: `<p>One thing: it removes the ${P.freeItems}-item limit. Nothing else is held back in the free app.</p>` },
+  { q: 'Should I choose Monthly, Yearly or Lifetime?', a: `<p>All three remove the limit in the same way. Monthly (${P.monthlyLabel}) suits a vault you only need for a while. Yearly (${P.yearlyLabel}) works out to about $1.67 a month, about 16% less than paying monthly. Lifetime (${P.lifetimeLabel}) is one payment with no subscription, and costs about the same as two years of Yearly. These are US prices.</p>` },
+  { q: 'Is there a free trial?', a: `<p>No. No plan has a free trial. You don’t need one to try Quantum: the app is free for your first ${P.freeItems} items in a vault, with every protection included.</p>` },
+  { q: 'When does Quantum ask me to pay?', a: '<p>The purchase screen isn’t part of setup. It appears once after your first import, when you add to a full vault, and in <b>Settings › Quantum Pro</b>. You can always close it: tap <b>Continue with Quantum Free</b>.</p>' },
   { q: 'How do I cancel?', a: '<p>Open the <b>Settings</b> app on your iPhone, tap your name, then <b>Subscriptions</b>, and choose Quantum. Cancelling stops future charges; nothing in your vault is deleted.</p>' },
-  { q: 'What happens to my files if I stop paying?', a: '<p>Nothing is deleted. Your files stay encrypted on your device, and the purchase screen has an “Export my files” link that saves the originals to Files, Photos or anywhere you like. Subscribe again, or buy Lifetime, and the vault opens as before.</p>' },
-  { q: 'Is Lifetime really a one-time payment?', a: `<p>Yes. ${P.lifetimeLabel} once (US price) unlocks everything, with no subscription. It costs about the same as four months of the monthly plan.</p>` },
-  { q: 'I got a new iPhone. Do I have to pay again?', a: '<p>No. Quantum Pro belongs to your Apple Account. On the new device, open Quantum, enter your passcode and tap <b>Restore</b> at the bottom of the purchase screen. Your vault itself moves separately: <a href="/guides/move-photo-vault-to-new-iphone/">export and import your files</a>.</p>' },
+  { q: 'What happens to my files if I stop paying?', a: '<p>Nothing is locked, hidden or deleted. Your vault opens as before, and you can still view, edit, export and delete everything in it. Only adding new items is held back while the vault holds more than the free limit. Subscribe again, or buy Lifetime, and you can add again.</p>' },
+  { q: 'Is Lifetime really a one-time payment?', a: `<p>Yes. ${P.lifetimeLabel} once (US price) removes the limit for good, with no subscription. It costs about the same as two years of the yearly plan.</p>` },
+  { q: 'I got a new iPhone. Do I have to pay again?', a: '<p>No. Quantum Pro belongs to your Apple Account. On the new device, open Quantum and tap <b>Restore</b> on the purchase screen or in <b>Settings › Quantum Pro</b>. Your vault itself moves separately: <a href="/guides/move-photo-vault-to-new-iphone/">export and import your files</a>.</p>' },
   { q: 'How do I get a refund?', a: '<p>Apple handles all App Store payments, so refunds are requested from Apple at <a href="https://reportaproblem.apple.com" rel="noopener">reportaproblem.apple.com</a>. We never see your payment details.</p>' },
 ];
 
@@ -41,8 +43,8 @@ const jsonLd = graph(organization(), website(), mobileApp(), webPage({ path, tit
 ---
 
 <Base title={title} description={description} pageType="page" overHero jsonLd={jsonLd}>
-  <PageHero crumbs={crumbs} eyebrow="Pricing" type="page" cta={false} center lede={`Try every feature free for ${P.trialDays} days. Then keep it monthly, or pay once and own it for good. No ads, no data sold, no free tier with strings attached.`}>
-    <Fragment slot="title">One price. <span class="tint on-color">Every feature.</span></Fragment>
+  <PageHero crumbs={crumbs} eyebrow="Pricing" type="page" cta={false} center lede={`Quantum is free for your first ${P.freeItems} items in a vault, with every protection included. Quantum Pro removes the limit: monthly, yearly, or once for life. No ads, no tracking.`}>
+    <Fragment slot="title">Free to start. <span class="tint on-color">Unlimited with Pro.</span></Fragment>
   </PageHero>
 
   <section class="section plans" aria-label="Plans">
@@ -54,9 +56,9 @@ const jsonLd = graph(organization(), website(), mobileApp(), webPage({ path, tit
   <section class="section alt" aria-labelledby="inc-h">
     <div class="container wide split flip inc-split">
       <div class="copy-col">
-        <p class="eyebrow"><span class="dot"></span>Included in both plans</p>
-        <h2 id="inc-h">Everything, <span class="tint">on both plans</span>.</h2>
-        <p>There are no tiers and no add-ons. Monthly and Lifetime unlock exactly the same app.</p>
+        <p class="eyebrow"><span class="dot"></span>Included free</p>
+        <h2 id="inc-h">Every feature, <span class="tint">free or Pro</span>.</h2>
+        <p>Every feature below is in the free app. Quantum Pro changes one thing: it removes the {P.freeItems}-item limit. Monthly, Yearly and Lifetime are the same Quantum Pro.</p>
         <ul class="ticks inc">
           {included.map((i) => <li>{i}</li>)}
         </ul>

@@ -17,7 +17,7 @@ const { type = 'page', cpp } = Astro.props;
   <Image src={icon} alt="" width={44} height={44} class="icon" loading="lazy" />
   <div class="text">
     <strong>Quantum</strong>
-    <span>{APP.price.trialDays}-day free trial</span>
+    <span>Free for your first {APP.price.freeItems} items</span>
   </div>
   <a class="btn btn-primary btn-small get" href={appStoreUrl({ type, placement: 'sticky', cpp })} data-track="appstore" data-placement="sticky" rel="noopener">Get</a>
   <button class="close" type="button" aria-label="Dismiss" data-sticky-close>

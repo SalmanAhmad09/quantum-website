@@ -8,7 +8,7 @@ import { formatDate } from '../../lib/content';
 const path = '/tools/iphone-privacy-checkup/';
 const title = 'iPhone Privacy Settings Checklist (iOS 27)';
 const description = 'Go through the iPhone privacy settings that matter on iOS 27, with Apple’s steps for each. Tick them off as you go; your answers stay in your browser.';
-const updated = '2026-12-05';
+const updated = '2026-12-10';
 const capitalize = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
 const faqs = [
@@ -83,5 +83,5 @@ const faqs = [
 
   <h2 id="separate-passcode">When photos need a passcode of their own</h2>
   <p>If some photos should stay private even from people who know your iPhone passcode, they need a lock of their own, and that’s what a photo vault app adds. Quantum, our app, keeps photos and videos in a vault encrypted with AES-256 on your iPhone, behind its own passcode, inside an app that opens as a <a href="/features/calculator-vault/">working calculator</a>. It never uploads anything, and the vault stays out of iCloud Photos.</p>
-  <p>The trade-offs are deliberate. The vault’s passcode is a 4-digit PIN with no Face ID, there’s no passcode reset, and moving to a new iPhone means exporting your files and importing them again. Quantum costs {APP.price.monthlyLabel} a month after a {APP.price.trialDays}-day free trial, or {APP.price.lifetimeLabel} once (US prices). <a href="/security/">See how its encryption works</a>.</p>
+  <p>The trade-offs are deliberate. The vault’s passcode is a 4-digit PIN with no Face ID, there’s no passcode reset, and moving to a new iPhone means exporting your files and importing them again. Quantum is free for your first {APP.price.freeItems} items in a vault, and Quantum Pro removes the limit from {APP.price.monthlyLabel} a month, or {APP.price.lifetimeLabel} once (US prices). <a href="/security/">See how its encryption works</a>.</p>
 </Tool>

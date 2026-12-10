@@ -7,16 +7,16 @@ import { graph, organization, website, webPage, breadcrumbs } from '../lib/schem
 
 const path = '/privacy/';
 const title = 'Privacy Policy';
-const description = 'How this website and the Quantum app handle your information. Short version: the app collects nothing, and this site uses no tracking cookies and sells nothing.';
+const description = 'How this website and the Quantum app handle your information. The app never uploads your files and sends only anonymous usage statistics. No ads, no tracking.';
 const crumbs = [{ name: 'Home', path: '/' }, { name: 'Privacy', path }];
-const updated = 'December 5, 2026';
+const updated = 'December 10, 2026';
 const appPolicy = `${SITE.developer.site}privacy.html#quantum`;
 const analyticsName = ANALYTICS.provider === 'plausible' ? 'Plausible Analytics' : ANALYTICS.provider === 'umami' ? 'Umami' : '';
 const jsonLd = graph(organization(), website(), webPage({ path, title: `${title} · ${SITE.name}`, description }), breadcrumbs(crumbs));
 ---
 
 <Base title={title} description={description} pageType="page" overHero sticky={false} jsonLd={jsonLd}>
-  <PageHero prose crumbs={crumbs} eyebrow="Privacy" type="page" cta={false} lede="The Quantum app collects no data at all. This website collects as little as it can, uses no tracking cookies, and never sells anything about you.">
+  <PageHero prose crumbs={crumbs} eyebrow="Privacy" type="page" cta={false} lede="The Quantum app never uploads your photos or files, and the only thing it sends is anonymous usage statistics. This website collects as little as it can, uses no tracking cookies, and never sells anything about you.">
     <Fragment slot="title">Privacy, <span class="tint on-color">in plain words</span>.</Fragment>
   </PageHero>
 
@@ -25,7 +25,16 @@ const jsonLd = graph(organization(), website(), webPage({ path, title: `${title}
       <p class="updated">Last updated {updated}</p>
 
       <h2 id="app">The Quantum app</h2>
-      <p>Quantum has no account, no server, no analytics and no advertising. The photos, videos, documents and notes you put in it are encrypted on your device, and Quantum never uploads them anywhere. We can’t see, copy, recover or reset them. The app’s full privacy policy, including how purchases through Apple work, is <a href={appPolicy} rel="noopener">here</a>.</p>
+      <p>Quantum has no account, no cloud, no advertising and no tracking. The photos, videos, documents and notes you put in it are encrypted on your device, and Quantum never uploads them anywhere. No server ever holds your files. We can’t see, copy, recover or reset them, and the app works offline.</p>
+      <p>From version 2.1, the app sends anonymous usage statistics through a service called PostHog. Apart from purchases, which Apple handles, this is the only thing the app sends.</p>
+      <ul>
+        <li><strong>What is sent.</strong> Which setup screens were reached, what the purchase screen showed and what was done on it, what the App Store says is owned, and that an import happened (a rough count).</li>
+        <li><strong>What comes with each event.</strong> A random ID made on that install, the app version, device model, iOS version, language and App Store country.</li>
+        <li><strong>What is never sent.</strong> Anything inside a vault (files, names, notes, thumbnails, folders), passcodes or wrong attempts, whether a decoy exists, which vault was opened, break-in photos, or the cover or icon in use.</li>
+        <li><strong>Your choice.</strong> In the European Economic Area the app asks for your consent during setup. The choice is in <b>Settings › About</b>.</li>
+        <li><strong>App Store privacy label.</strong> The label lists Purchases (purchase history) and Usage Data (product interaction and other usage data), used for analytics, not linked to you and not used to track you.</li>
+      </ul>
+      <p>The app’s full privacy policy, including how purchases through Apple work, is <a href={appPolicy} rel="noopener">here</a>.</p>
 
       <h2 id="site">This website</h2>
       <p>This policy covers {SITE.name}’s website. We built it to work without knowing who you are.</p>
@@ -43,7 +52,7 @@ const jsonLd = graph(organization(), website(), webPage({ path, title: `${title}
       </ul>
 
       <h2 id="children">Children</h2>
-      <p>This website and the Quantum app are not directed at children under 13, and neither collects personal information from them.</p>
+      <p>This website and the Quantum app are not directed at children under 13. Neither asks for a name, an email address or an account.</p>
 
       <h2 id="rights">Your rights</h2>
       <p>Laws such as the GDPR (European Economic Area and United Kingdom) and the CCPA/CPRA (California) give you rights to access, correct and delete personal information a business holds about you, and to opt out of its sale or sharing. We hold almost nothing about visitors to this site, and we never sell or share it. To ask about anything we might hold, such as an email you sent us, contact us at the address below.</p>

@@ -43,7 +43,7 @@ const copy: Record<CtaAngle, { h: string; p: string; label: string }> = {
   },
   encryption: {
     h: 'AES-256 for your photos, on your iPhone',
-    p: 'Quantum gives every file its own 256-bit key, wraps it five layers deep and never sends anything to a server.',
+    p: 'Quantum gives every file its own 256-bit key, wraps it five layers deep and never uploads your files.',
     label: 'Get Quantum',
   },
   switch: {
@@ -62,7 +62,7 @@ const c = copy[angle];
     <p class="cta-p">{c.p}</p>
     <div class="cta-row">
       <GetAppButton type={type} placement={placement} cpp={cpp} label={c.label} size="small" />
-      <span class="cta-price">{APP.price.trialDays}-day free trial · then {APP.price.monthlyLabel}/mo or {APP.price.lifetimeLabel} once</span>
+      <span class="cta-price">Free for your first {APP.price.freeItems} items · Unlimited from {APP.price.monthlyLabel}/mo or {APP.price.lifetimeLabel} once</span>
     </div>
   </div>
 </aside>

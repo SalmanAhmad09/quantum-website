@@ -2,7 +2,7 @@
 import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/sections/PageHero.astro';
-import CalculatorDemo from '../../components/demo/CalculatorDemo.astro';
+import CoverSwitcher from '../../components/demo/CoverSwitcher.astro';
 import Screen from '../../components/ui/Screen.astro';
 import Icon from '../../components/ui/Icon.astro';
 import Path from '../../components/content/Path.astro';
@@ -33,7 +33,7 @@ const faqs = [
   { q: 'What happens if someone types a wrong code?', a: '<p>They see an ordinary calculation. Behind the scenes, a 4-digit number entered on its own and followed by = is checked as a passcode, so a wrong one counts as a failed attempt, just as it would on the lock screen. With <a href="/features/break-in-alerts/">break-in alerts</a> on, repeated wrong guesses are logged and can be photographed.</p>' },
   { q: 'Can I still use it as a normal calculator?', a: '<p>Yes. It’s a complete calculator with a scientific mode. Sums like 12 + 30 = never open anything; only your exact passcode, on its own, followed by =, does.</p>' },
   { q: 'Is a calculator vault actually secure?', a: '<p>Only if it encrypts your files. The disguise just stops people noticing the vault; encryption is what keeps them out. Quantum seals every file with AES-256 under its own key. Our guide explains <a href="/learn/calculator-vault-apps/">how to judge any calculator vault app</a>.</p>' },
-  { q: 'Is Quantum’s calculator vault free?', a: `<p>No. Quantum costs ${P.monthlyLabel} a month after a ${P.trialDays}-day free trial, or ${P.lifetimeLabel} once (US prices). Every cover and feature is included.</p>` },
+  { q: 'Is Quantum’s calculator vault free?', a: `<p>Yes, with a limit. Every cover is included free, and without Quantum Pro a vault holds ${P.freeItems} items. Quantum Pro removes the limit: ${P.monthlyLabel} a month, ${P.yearlyLabel} a year, or ${P.lifetimeLabel} once (US prices).</p>` },
 ];
 
 const jsonLd = graph(organization(), website(), mobileApp(), webPage({ path, title, description }), breadcrumbs(crumbs), faq(faqs, path));
@@ -43,7 +43,7 @@ const jsonLd = graph(organization(), website(), mobileApp(), webPage({ path, tit
   <PageHero crumbs={crumbs} eyebrow="Calculator disguise" cpp="calculator" lede="Quantum opens as a calculator that really calculates. Type your passcode and press =, and your encrypted vault opens. Anyone else just gets a calculator.">
     <Fragment slot="title">A real calculator, <span class="tint on-color">with a vault behind&nbsp;=</span></Fragment>
     <div slot="visual" class="demo-wrap">
-      <CalculatorDemo />
+      <CoverSwitcher />
     </div>
   </PageHero>
 
@@ -126,7 +126,9 @@ const jsonLd = graph(organization(), website(), mobileApp(), webPage({ path, tit
 <style>
   .demo-wrap { display: grid; gap: 1rem; justify-items: center; }
   /* Beside the copy, the live demo is sized by the screen's height too, so the whole phone shows on a laptop. */
-  @media (min-width: 960px) { .demo-wrap :global(.calc-demo) { width: min(100%, clamp(240px, calc((100svh - var(--header-h) - 8rem) * 0.46), 340px)); } }
+  /* The hero's visual column sets the width on phones; beside the copy the phone is sized by the window's height too. */
+  .demo-wrap { width: 100%; margin-inline: auto; }
+  @media (min-width: 960px) { .demo-wrap { width: min(100%, clamp(236px, calc((100svh - var(--header-h) - 14rem) * 0.46), 340px)); } }
   .cover-grid { list-style: none; padding: 0; display: grid; gap: clamp(2rem, 1.5rem + 2vw, 2.5rem) clamp(1rem, 0.5rem + 2vw, 2rem); grid-template-columns: repeat(2, minmax(0, 1fr)); }
   /* Two by two, then all four in a row: three-and-one never happens, and a phone never outgrows its column. */
   @media (min-width: 1000px) { .cover-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }

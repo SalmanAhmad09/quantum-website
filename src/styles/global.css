@@ -26,6 +26,13 @@
   :target { scroll-margin-top: 6rem; }
 }
 
+/* The aurora's five colours are registered, so a band can glide from one palette to another. */
+@property --c1 { syntax: "<color>"; inherits: true; initial-value: #b9a3ff; }
+@property --c2 { syntax: "<color>"; inherits: true; initial-value: #8fd3ff; }
+@property --c3 { syntax: "<color>"; inherits: true; initial-value: #ffc29e; }
+@property --c4 { syntax: "<color>"; inherits: true; initial-value: #ffb0d4; }
+@property --c5 { syntax: "<color>"; inherits: true; initial-value: #8ff0ee; }
+
 /* ---------- Tokens ---------- */
 @layer tokens {
   :root {
@@ -62,6 +69,17 @@
     --a-blue: #2a7bff;
     --a-teal: #0aa890;
     --a-indigo: #4f46e5;
+
+    /* Colour blocks: one clear pastel per idea (tiles, menu swatches, cover worlds). -bg is the surface,
+       -ink a readable accent on it (4.5:1 or better on the surface and on white). */
+    --lilac-bg: #ece6ff; --lilac-ink: #5a3af0;
+    --sky-bg: #dcefff; --sky-ink: #1262c4;
+    --mint-bg: #d9f6e7; --mint-ink: #08795a;
+    --butter-bg: #fff0c2; --butter-ink: #94560a;
+    --peach-bg: #ffe3d2; --peach-ink: #c2410c;
+    --rose-bg: #ffe0e8; --rose-ink: #c41d50;
+    /* The spectrum of the App Store art, for rims and fine lines */
+    --prism: #7a3bff, #e22aa8, #ff6a3d, #ffc95c, #22d3ee, #3b5bff, #7a3bff;
 
     /* The app's own UI (for "inside the app" moments) */
     --terracotta: #c0652f;
@@ -100,14 +118,16 @@
 
     /* Type */
     --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-    --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    /* Headlines: Bricolage Grotesque, self-hosted (astro.config.mjs). Body text stays the system font. */
+    --font-display: var(--font-bricolage), -apple-system, BlinkMacSystemFont, "SF Pro Display", system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --font-hand: var(--font-caveat), "Bradley Hand", "Segoe Print", cursive;
     --font-rounded: ui-rounded, "SF Pro Rounded", -apple-system, system-ui, sans-serif;
     --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
 
     --step--2: clamp(0.75rem, 0.7rem + 0.1vw, 0.78rem); /* never under 12px: eyebrows and small print on phones */
-    --step--1: clamp(0.84rem, 0.82rem + 0.12vw, 0.9rem);
-    --step-0: clamp(1rem, 0.97rem + 0.16vw, 1.075rem);
-    --step-1: clamp(1.15rem, 1.08rem + 0.36vw, 1.35rem);
+    --step--1: clamp(0.86rem, 0.82rem + 0.16vw, 0.95rem);
+    --step-0: clamp(1rem, 0.95rem + 0.24vw, 1.125rem);
+    --step-1: clamp(1.15rem, 1.06rem + 0.44vw, 1.4rem);
     --step-2: clamp(1.4rem, 1.24rem + 0.8vw, 1.85rem);
     --step-3: clamp(1.85rem, 1.42rem + 2vw, 3rem);
     --step-4: clamp(2.3rem, 1.55rem + 3.5vw, 4.4rem);
@@ -233,10 +253,13 @@
   .btn:active { transform: translateY(0) scale(0.98); }
   .btn svg { width: 1.15em; height: 1.15em; flex: none; transition: transform var(--dur-2) var(--spring); }
   .btn:hover svg:last-child { transform: translateX(2px); }
-  .btn-primary { --btn-bg: linear-gradient(120deg, #7a3bff 0%, #5b47ff 46%, #3360f0 100%); --btn-fg: #fff; background: var(--btn-bg); box-shadow: var(--glow), inset 0 1px 0 rgb(255 255 255 / 0.28), inset 0 -1px 0 rgb(0 0 0 / 0.12); }
-  .btn-primary:hover { box-shadow: 0 18px 40px -12px rgb(76 60 255 / 0.65), inset 0 1px 0 rgb(255 255 255 / 0.28), inset 0 -1px 0 rgb(0 0 0 / 0.12); }
-  .btn-primary::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(110deg, transparent 30%, rgb(255 255 255 / 0.4) 50%, transparent 70%); background-size: 250% 100%; background-position: 120% 0; transition: background-position 900ms var(--ease-out); z-index: -1; mix-blend-mode: overlay; }
-  .btn-primary:hover::after { background-position: -20% 0; }
+  /* Primary: deep ink with a rim of the App Store art's spectrum. It sits beside Apple's black badge without
+     fighting it, and stays the strongest thing on any colour wash. */
+  .btn-primary { --btn-fg: #fff; background: none; box-shadow: 0 16px 34px -14px rgb(90 58 240 / 0.6), 0 8px 20px -12px rgb(226 42 168 / 0.45); }
+  .btn-primary::before { content: ""; position: absolute; inset: 0; border-radius: inherit; z-index: -2; background: conic-gradient(from 210deg, var(--prism)); }
+  .btn-primary::after { content: ""; position: absolute; inset: 1.5px; border-radius: inherit; z-index: -1; background: linear-gradient(110deg, transparent 32%, rgb(255 255 255 / 0.16) 50%, transparent 68%) 130% 0 / 260% 100% no-repeat, linear-gradient(180deg, #2b2570, #16133a); transition: background-position 900ms var(--ease-out); }
+  .btn-primary:hover { box-shadow: 0 20px 40px -14px rgb(90 58 240 / 0.7), 0 10px 24px -12px rgb(226 42 168 / 0.55); }
+  .btn-primary:hover::after { background-position: -30% 0, 0 0; }
   .btn-dark { --btn-bg: var(--ink); --btn-fg: #fff; box-shadow: 0 12px 30px -14px rgb(22 19 58 / 0.6); }
   .btn-dark:hover { --btn-bg: #241f55; }
   /* Frosted white glass: for buttons on colourful washes. */
@@ -255,6 +278,21 @@
   /* Chips */
   .chip { display: inline-flex; align-items: center; gap: 0.4em; padding: 0.35em 0.8em; border-radius: var(--r-full); font-size: var(--step--1); font-weight: 600; background: var(--tint-violet); color: var(--ink-2); border: 1px solid var(--line); line-height: 1.2; text-decoration: none; }
   a.chip:hover { color: var(--ink); border-color: var(--line-strong); }
+
+  /* Swatch: a small pastel square holding an icon (menus, lists, cards). */
+  .swatch { --sw-bg: var(--lilac-bg); --sw-ink: var(--lilac-ink); flex: none; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 13px; background: var(--sw-bg); color: var(--sw-ink); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.6); }
+  .swatch svg { width: 21px; height: 21px; }
+  .lilac { --sw-bg: var(--lilac-bg); --sw-ink: var(--lilac-ink); --tile: var(--lilac-bg); --tile-ink: var(--lilac-ink); }
+  .sky { --sw-bg: var(--sky-bg); --sw-ink: var(--sky-ink); --tile: var(--sky-bg); --tile-ink: var(--sky-ink); }
+  .mint { --sw-bg: var(--mint-bg); --sw-ink: var(--mint-ink); --tile: var(--mint-bg); --tile-ink: var(--mint-ink); }
+  .butter { --sw-bg: var(--butter-bg); --sw-ink: var(--butter-ink); --tile: var(--butter-bg); --tile-ink: var(--butter-ink); }
+  .peach { --sw-bg: var(--peach-bg); --sw-ink: var(--peach-ink); --tile: var(--peach-bg); --tile-ink: var(--peach-ink); }
+  .rose { --sw-bg: var(--rose-bg); --sw-ink: var(--rose-ink); --tile: var(--rose-bg); --tile-ink: var(--rose-ink); }
+
+  /* Tile: a colour block. A soft highlight from the top-left keeps the flat colour from looking printed. */
+  .tile { position: relative; isolation: isolate; overflow: hidden; border-radius: var(--r-2xl); background: radial-gradient(110% 80% at 0% 0%, rgb(255 255 255 / 0.6), rgb(255 255 255 / 0) 55%), var(--tile, var(--lilac-bg)); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.7), 0 1px 2px rgb(22 19 58 / 0.04), 0 30px 60px -44px rgb(58 44 150 / 0.5); }
+  .tile .eyebrow { color: var(--tile-ink, var(--ink-2)); }
+  .tile .eyebrow .dot { background: currentColor; box-shadow: none; }
 
   /* Glass call-outs (the store screenshots' floating badges) */
   .glass {
@@ -304,35 +342,24 @@
      tall phone layouts and wide desktops alike, and they move with transform only (GPU). */
   .aurora { position: relative; isolation: isolate; overflow: clip; color: var(--ink); background: #fbfaff; --ink-3: var(--ink-2); }
   .aurora > .aurora-bg { position: absolute; inset: -8% -10%; z-index: -2; pointer-events: none; }
-  .aurora-bg .blob { position: absolute; border-radius: 50%; filter: blur(clamp(36px, 5.5vw, 90px)); will-change: transform; }
-  .aurora-bg .b1 { width: 70%; height: 62%; left: -14%; top: -14%; background: radial-gradient(closest-side, var(--c1, #b9a3ff), transparent 72%); opacity: 0.95; animation: drift1 24s var(--ease-in-out) infinite alternate; }
-  .aurora-bg .b2 { width: 62%; height: 56%; right: -16%; top: -6%; background: radial-gradient(closest-side, var(--c2, #8fd3ff), transparent 70%); opacity: 0.9; animation: drift2 28s var(--ease-in-out) infinite alternate; }
-  .aurora-bg .b3 { width: 66%; height: 52%; left: 6%; bottom: -16%; background: radial-gradient(closest-side, var(--c3, #ffc29e), transparent 68%); opacity: 0.85; animation: drift3 32s var(--ease-in-out) infinite alternate; }
-  .aurora-bg .b4 { width: 56%; height: 50%; right: -8%; bottom: -10%; background: radial-gradient(closest-side, var(--c4, #ffb0d4), transparent 70%); opacity: 0.85; animation: drift1 30s var(--ease-in-out) infinite alternate-reverse; }
-  .aurora-bg .b5 { width: 40%; height: 36%; left: 40%; top: 22%; background: radial-gradient(closest-side, var(--c5, #8ff0ee), transparent 70%); opacity: 0.6; animation: drift2 26s var(--ease-in-out) infinite alternate-reverse; }
+  /* Each wash is a radial gradient that fades to nothing by itself: no blur filter, so it is cheap to move and
+     looks the same in every browser. */
+  .aurora-bg .blob { position: absolute; border-radius: 50%; will-change: transform; background: radial-gradient(closest-side, var(--c) 0%, color-mix(in srgb, var(--c) 62%, transparent) 36%, color-mix(in srgb, var(--c) 22%, transparent) 66%, transparent 100%); }
+  .aurora-bg .b1 { --c: var(--c1); width: 82%; height: 76%; left: -20%; top: -22%; opacity: 0.95; animation: drift1 24s var(--ease-in-out) infinite alternate; }
+  .aurora-bg .b2 { --c: var(--c2); width: 74%; height: 70%; right: -22%; top: -14%; opacity: 0.9; animation: drift2 28s var(--ease-in-out) infinite alternate; }
+  .aurora-bg .b3 { --c: var(--c3); width: 78%; height: 66%; left: 0%; bottom: -24%; opacity: 0.8; animation: drift3 32s var(--ease-in-out) infinite alternate; }
+  .aurora-bg .b4 { --c: var(--c4); width: 68%; height: 64%; right: -14%; bottom: -18%; opacity: 0.8; animation: drift1 30s var(--ease-in-out) infinite alternate-reverse; }
+  .aurora-bg .b5 { --c: var(--c5); width: 52%; height: 48%; left: 34%; top: 16%; opacity: 0.5; animation: drift2 26s var(--ease-in-out) infinite alternate-reverse; }
   /* A soft white bloom keeps the words crisp where they sit. */
   .aurora > .aurora-bg::after { content: ""; position: absolute; inset: 0; background: radial-gradient(55% 60% at 32% 46%, rgb(255 255 255 / 0.58), rgb(255 255 255 / 0) 72%); }
   .aurora::after { /* fine grain: no banding, and a printed richness */
     content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: 0.32; mix-blend-mode: soft-light;
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .6 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   }
-  /* Ribbons of light: wide silk bands of colour drifting slowly through the wash. */
-  /* An <svg> doesn't stretch between opposite insets the way a div does (it took the band's full width from
-     -6%, ending short of the right edge, and a 1440:900 height that put its fades below the band), so it gets
-     an explicit box: 6% past each side and 10% past the top and bottom. By default the lines fade out just
-     above the band's bottom edge (at 91.7% of this box) instead of being cut by it; bands with their own
-     fades (.melt, the heroes) override the mask. */
-  .aurora .ribbons { position: absolute; top: -10%; left: -6%; width: 112%; height: 120%; max-width: none; /* the global svg reset caps it at 100% */ -webkit-mask-image: linear-gradient(180deg, #000 60%, transparent 90%); mask-image: linear-gradient(180deg, #000 60%, transparent 90%); z-index: -1; pointer-events: none; opacity: 0.75; filter: blur(2px); will-change: transform; animation: ribbon 26s var(--ease-in-out) infinite alternate; }
-  .aurora .threads { position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: 0.85; }
-  .aurora .threads path { fill: none; stroke-width: 1.3; stroke-linecap: round; stroke-dasharray: 3 9; animation: thread 18s linear infinite; }
-  .aurora .threads path:nth-child(2n) { animation-duration: 26s; stroke-dasharray: 2 14; }
-  .aurora .threads path:nth-child(3n) { animation-duration: 34s; animation-direction: reverse; }
-
   /* Bands in the middle of a page melt into the white above and below them. */
   .aurora.melt { background: transparent; }
   /* (The wash and ribbons overhang the band by 8% and 10%, so their fades start inside that overhang.) */
   .aurora.melt > .aurora-bg { -webkit-mask-image: linear-gradient(180deg, transparent 7%, #000 27%, #000 73%, transparent 93%); mask-image: linear-gradient(180deg, transparent 7%, #000 27%, #000 73%, transparent 93%); }
-  .aurora.melt > .ribbons { -webkit-mask-image: linear-gradient(180deg, transparent 9%, #000 29%, #000 71%, transparent 91%); mask-image: linear-gradient(180deg, transparent 9%, #000 29%, #000 71%, transparent 91%); }
   .aurora.melt::after { -webkit-mask-image: linear-gradient(180deg, transparent, #000 20%, #000 80%, transparent); mask-image: linear-gradient(180deg, transparent, #000 20%, #000 80%, transparent); }
 
   /* Palettes (each band of the site gets its own light) */
@@ -347,12 +374,8 @@
   @keyframes drift1 { from { transform: translate3d(0, 0, 0) scale(1); } to { transform: translate3d(7vw, 5vh, 0) scale(1.12); } }
   @keyframes drift2 { from { transform: translate3d(0, 0, 0) scale(1.05); } to { transform: translate3d(-6vw, 7vh, 0) scale(0.92); } }
   @keyframes drift3 { from { transform: translate3d(0, 0, 0) scale(0.95); } to { transform: translate3d(5vw, -6vh, 0) scale(1.1); } }
-  @keyframes ribbon { from { transform: translate3d(-2%, 1%, 0) rotate(-1deg); } to { transform: translate3d(2%, -2%, 0) rotate(1.5deg); } }
-  @keyframes thread { to { stroke-dashoffset: -240; } }
-  /* The threads repaint on the main thread each frame, so they start once the page has loaded and pause
-     while their section is off screen (Base.astro sets .motion-on and .is-offscreen). */
-  html:not(.motion-on) .aurora .threads path, .aurora.is-offscreen .threads path { animation-play-state: paused; }
-  .aurora.is-offscreen .blob, .aurora.is-offscreen .ribbons { animation-play-state: paused; }
+  /* Washes rest while their section is off screen (Base.astro sets .is-offscreen). */
+  .aurora.is-offscreen .blob { animation-play-state: paused; }
 
   /* ---------- Reveal on scroll ---------- */
   .reveal { opacity: 0; transform: translateY(26px); transition: opacity 900ms var(--ease-out), transform 1000ms var(--ease-out); transition-delay: var(--d, 0ms); }
@@ -378,7 +401,7 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .aurora-bg .blob, .aurora .threads path, .aurora .ribbons, .bob { animation: none !important; }
+    .aurora-bg .blob, .bob { animation: none !important; }
     .parallax { animation: none !important; translate: none !important; }
     .reveal, .reveal-scale, .reveal-pop, .reveal-group > * { opacity: 1 !important; transform: none !important; transition: none !important; }
     .btn, a.card { transition: none; }

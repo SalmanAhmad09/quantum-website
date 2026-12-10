@@ -16,10 +16,12 @@ const facts: [string, string][] = [
   ['Short name', 'Quantum'],
   ['Developer', SITE.developer.name],
   ['Released', 'November 21, 2026'],
+  ['Current version', APP.version],
   ['Platforms', `iPhone and iPad, iOS and iPadOS ${APP.minOS} or later`],
   ['Category', `${APP.category}, ${APP.secondaryCategory}`],
-  ['Price', `${P.monthlyLabel}/month with a ${P.trialDays}-day free trial, or ${P.lifetimeLabel} lifetime (US). No free version.`],
-  ['Privacy label', 'Data Not Collected'],
+  ['Price', `Free for the first ${P.freeItems} items in a vault, with every protection included. Quantum Pro removes the limit: ${P.monthlyLabel} a month, ${P.yearlyLabel} a year or ${P.lifetimeLabel} lifetime (US). No free trial.`],
+  ['Privacy label', 'Purchases and Usage Data, used for analytics. Not linked to you, and not used to track you.'],
+  ['What the app sends', 'Anonymous usage statistics only. Nothing inside a vault, no passcode and no break-in photo.'],
   ['Encryption', `${FACTS.cipher}, a separate key for every file; PBKDF2-SHA256 (${FACTS.pbkdf2Rounds} rounds); break-in records sealed with ${FACTS.pq}`],
   ['App Store', APP.storeUrl],
 ];
@@ -46,7 +48,7 @@ const jsonLd = graph(organization(), website(), mobileApp(), webPage({ path, tit
   <section class="section">
     <div class="container prose-width doc">
       <h2 id="about">In one paragraph</h2>
-      <p>Quantum (“Secret Photo Vault: Quantum” on the App Store) is an encrypted vault for photos, videos, documents and notes on iPhone and iPad. It can open as a working calculator, notebook, weather app or unit converter; a second passcode opens a decoy vault; and it can take a front-camera photo of anyone who keeps guessing the passcode. Every file is encrypted on the device with AES-256 under its own key. There is no account, no cloud and no ads, and the app’s privacy label is “Data Not Collected”. It’s made by independent iOS developer {SITE.developer.name}.</p>
+      <p>Quantum (“Secret Photo Vault: Quantum” on the App Store) is an encrypted vault for photos, videos, documents and notes on iPhone and iPad. It can open as a working calculator, notebook, weather app or unit converter; a second passcode opens a decoy vault; and it can take a front-camera photo of anyone who keeps guessing the passcode. Every file is encrypted on the device with AES-256 under its own key. There is no account, no cloud, no ads and no tracking, and photos and files are never uploaded. It’s free for the first {P.freeItems} items in a vault, and Quantum Pro removes the limit. It’s made by independent iOS developer {SITE.developer.name}.</p>
 
       <h2 id="facts">Key facts</h2>
       <table>

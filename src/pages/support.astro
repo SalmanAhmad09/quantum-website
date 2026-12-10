@@ -45,12 +45,12 @@ const tasks: Task[] = [
     'Tap an item and choose <b>Put back</b>. Deleted items are erased for good after 30 days.',
   ] },
   { id: 'restore', icon: 'download', q: 'Restore Quantum Pro on a new device', steps: [
-    'Open Quantum and enter your passcode.',
-    'Tap <b>Restore</b> at the bottom of the purchase screen, using the same Apple Account you bought it with.',
+    'Open your vault, then <span class="p">Settings › Quantum Pro</span>. Restore is on the purchase screen too.',
+    'Tap <b>Restore</b>, using the same Apple Account you bought it with.',
   ] },
   { id: 'cancel', icon: 'ban', q: 'Cancel your subscription', steps: [
     'Open the iPhone <b>Settings</b> app, tap your name, then <b>Subscriptions</b>.',
-    'Choose Quantum and cancel. Nothing in your vault is deleted. Refunds are handled by Apple at <a href="https://reportaproblem.apple.com" rel="noopener">reportaproblem.apple.com</a>.',
+    'Choose Quantum and cancel. Nothing in your vault is locked or deleted. Refunds are handled by Apple at <a href="https://reportaproblem.apple.com" rel="noopener">reportaproblem.apple.com</a>.',
   ] },
   { id: 'erase', icon: 'flame', q: 'Erase a vault, or everything', steps: [
     'Open <span class="p">Settings › Erase › Erase…</span>',
@@ -67,8 +67,9 @@ const trouble = [
 ];
 
 const faqs = [
-  { q: 'Is Quantum free?', a: `<p>No. Quantum needs Quantum Pro: ${P.monthlyLabel} a month after a ${P.trialDays}-day free trial, or ${P.lifetimeLabel} once for lifetime access (US prices). There is no free version and no ads.</p>` },
-  { q: 'Does Quantum upload my photos anywhere?', a: '<p>No. There is no account and no server. Your files are encrypted and stay on your device, Quantum works offline, and its App Store privacy label is “Data Not Collected”.</p>' },
+  { q: 'Is Quantum free?', a: `<p>Yes, with a limit. Quantum is free to download and use, and without Quantum Pro a vault holds ${P.freeItems} items: photos, videos, files and notes. Folders and Recently Deleted don’t count, and every vault, a decoy too, is counted by itself. Every protection is included free. Quantum Pro removes the limit: ${P.monthlyLabel} a month, ${P.yearlyLabel} a year, or ${P.lifetimeLabel} once (US prices). There is no free trial and there are no ads. <a href="/pricing/">Pricing details</a>.</p>` },
+  { q: 'What happens if my subscription ends?', a: '<p>Nothing is locked, hidden or deleted. Your vault opens as before, and you can still view, edit, export and delete everything in it. Only adding new items is held back while the vault holds more than the free limit.</p>' },
+  { q: 'Does Quantum upload my photos anywhere?', a: '<p>No. There is no account and no cloud, and no server ever holds your files. They are encrypted on your device, Quantum never uploads them, and it works offline. The only thing the app sends is anonymous usage statistics, never anything about your vault. <a href="/privacy/#app">See what is sent</a>.</p>' },
   { q: 'Why is there no Face ID?', a: '<p>Your passcode is part of the key that decrypts the vault, so a face or fingerprint can’t stand in for it, and nobody can open the vault by holding your iPhone up to your face.</p>' },
   { q: 'Does my vault sync between my iPhone and iPad?', a: '<p>No. Each device keeps its own vault, and Quantum never syncs or uploads your files. (If iCloud Backup is on, your iPhone’s backup includes the vault’s encrypted files, which only that iPhone can open.) Quantum Pro, though, works on every device signed in to the same Apple Account.</p>' },
   { q: 'Which devices does Quantum support?', a: `<p>iPhone and iPad with iOS or iPadOS ${APP.minOS} or later.</p>` },

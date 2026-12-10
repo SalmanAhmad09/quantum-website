@@ -60,6 +60,7 @@ sources:
     publisher: "Apple Support"
 related: ["guides/lock-apps-on-iphone", "learn/is-the-hidden-album-safe"]
 shot: home                 # optional capture from src/assets/app/iphone
+art: hide                  # optional illustration (a scene name from src/lib/art.ts); left out, it follows `cta`
 shotAlt: "…"
 changelog:
   - date: 2026-12-05
@@ -82,7 +83,8 @@ The build rejects pages that are missing required fields, have badly formed date
 - **Quantum.** Use only the facts in BRIEF §2.
   - Never write "unbreakable", "unhackable", "quantum-proof", "military-grade" or "100% secure".
   - Never invent ratings, reviews, user numbers or quotes.
-  - State the price and the 7-day trial wherever you recommend the app.
+  - State the free limit (10 items in a vault) and the Quantum Pro prices wherever you recommend the app. There is no free trial.
+  - Never write "Data Not Collected" or "collects nothing": from 2.1 the app sends anonymous usage statistics (BRIEF §2, Privacy).
 - **Uncertainty.** If you can't confirm something, leave it out or say plainly that it is unconfirmed. Never guess at a menu name.
 
 ## 6. Voice

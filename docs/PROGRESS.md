@@ -96,10 +96,12 @@ The living checklist and log. **New session? Read this file first**, then `CLAUD
 
 ## Next up
 
+0. **Get app 2.1 live.** The site has stated 2.1's prices, free tier and privacy facts since 2026-12-10 (DECISIONS D23), while the App Store still had 1.0 that day. Until 2.1 is out, visitors who install meet the old paywall.
 1. **Owner:** OWNER-TASKS 8–12. The App Store listing links are set on the next app version, which goes out with the owner's next code changes.
 2. **After launch:**
    - Verify the Smart App Banner and campaign tokens on a real iPhone. The layout has been checked in Safari on the iOS Simulator (see the log), but the Simulator has no App Store, so the banner and the hand-off to the store still need a real device.
    - Watch the first week's indexing.
+   - Guides still have no real iOS screenshots of their steps. Capturing them from the iOS Simulator (Photos, Settings, Notes on iOS 27) is the next picture task.
    - Spot-check the engine's published pages weekly; it no longer waits for review.
 3. **Mid-December:** iOS 27.3 refresh. Update `IOS.current`; the engine flags pages to re-check. The engine doesn't track tools, so also re-check the privacy checkup's steps in `src/lib/tools/privacy-checkup.ts` against the Apple pages it links, then update `CHECKED_ON` and `CHECKED_DATE`.
 
@@ -215,3 +217,26 @@ The living checklist and log. **New session? Read this file first**, then `CLAUD
   - Two scheduled engine runs (Dec 8 and Dec 10) failed at the gate with a finished, verified draft: the pull-request title was 121 characters, one over the limit, and the skill never stated a limit.
   - `scripts/engine/gate.mjs` now trims the title (first line, cut at a word to fit 120 bytes) and only fails when there is none. The skill says 100 characters.
   - **Checked:** the gate in a scratch clone with long, multi-line, non-ASCII, empty and missing titles. The full engine was not run with the fix.
+- **2026-12-10, "Colour blocks" redesign** (DECISIONS D22). The owner asked for a prettier, more premium site that shows every disguise and drives more installs.
+  - **Research first.** A look at praised light product sites (Family, Flighty, Dia, Linear, 1Password) and current guidance on INP and scroll-driven animation. What we took: one repeated call to action with the price beside it, a proof row of checkable facts in place of reviews we don't have, privacy shown as working UI, and no violet-gradient buttons or marquees.
+  - **Built:**
+    - a floating header with hover panels (Features, Guides, Free tools), a QR popover behind "Get the app" on computers, and a new phone menu with the install button pinned at the bottom;
+    - `CoverSwitcher`: one phone that opens as all four covers, on the home hero and the calculator page;
+    - the home page: proof row, "One vault. Four disguises." with every cover and all eight icons, and a guides and free tools section;
+    - colour-block tiles and swatches, an ink primary button with a spectrum rim, larger reading sizes;
+    - reading pages: the short answer as a colour block, a contents list that marks the current section, a QR card in the side column, colour-block hub cards with tabs between hubs;
+    - a "Popular guides" column in the footer, and the features page now leads with the art that shows every cover.
+  - **SEO:** every page now links to the newest guides and explainers (header panel and footer), and the home page links to guides, explainers, comparisons and tools. No new pages: articles stay the engine's job.
+  - **Checked:** `npm run check` and `npm run verify` clean on all 32 pages; the layout audit in Chrome on every page at the 39 sizes (nothing new beyond the header bar's and the scrolling cover row's intended overhang, and false alarms from hidden table headings); the cover switcher, the QR popover and the header panels by hand in Chrome; the home page, the cover switcher and the phone menu in Safari on the iOS 27 Simulator.
+  - **Not checked:** desktop Safari (the hover panels and the QR popover), a real iPhone, and Lighthouse scores after the change.
+  - Shipped with the rest of the day's work (see the next entries).
+- **2026-12-10, later the same day: Firefox fixes, app 2.1 facts, fonts and pictures** (DECISIONS D22 additions, D23).
+  - **Firefox.** The owner saw a soft, pixelated phone and a broken-looking background. Fixed by taking the flat phone out of its 3D transform, drawing its bezel with whole-pixel rings, and replacing ribbons, threads and blur filters with plain radial washes.
+  - **App 2.1 facts.** The owner asked for $1.99 monthly, $19.99 yearly and $39.99 lifetime. The app's source showed 2.1 also makes the app free for 10 items, drops the trial and adds anonymous usage statistics, so every claim was updated: BRIEF §2, `site.ts`, all pages, the 11 articles (each with a changelog line), `/privacy/`, structured data, llms.txt, the engine's skill and style guide. The pricing block is now Free plus three plans.
+  - **Design.** Bricolage Grotesque headlines and a Caveat handwritten note (self-hosted), the orbit stage behind the hero phone, the bouncing invite to try a disguise, a colour panel for the security section.
+  - **Pictures.** 15 code-drawn illustrations on article headers, hub cards, related links, the tools hub and the home page.
+  - **Checked:** `npm run check` and `npm run verify` clean; headless Firefox screenshots of the home, features, pricing and an article page; Chrome captures of the changed sections; the home page in Safari on the iOS 27 Simulator; the layout audit on all 32 pages at the 39 sizes. It caught the article header's phone capture reaching past the page at 1100 to 1180 px wide (fixed and re-audited); what remains is the intended overhang of the header bar and scrolling rows, long breadcrumb titles trimmed with an ellipsis, and false alarms from hidden table headings.
+  - **Not checked:** desktop Safari, a real iPhone, Lighthouse after the font was added.
+  - **Shipped to `main` on 2026-12-10, at the owner's go-ahead.** The owner chose to ship while the App Store still had 1.0, after being told the prices and "free to start" would be ahead of the app until 2.1 is live.
+  - **Follow-up, same day:** the labels floating over the hero phone still looked pixelated in the owner's Firefox. They are now solid, still pills centred by layout (no frosted glass, no endless bobbing, no scaling entrance, no transform centring), the phone's entrance animation lets go when it ends, and the scroll effect that shrank the phone is gone. The owner confirmed the text is sharp.
+

@@ -14,21 +14,23 @@ interface Props {
 const { class: cls = '', tilt = 0, glow = false, label } = Astro.props;
 ---
 
-<div class:list={['phone-screen', cls, { glow }]} style={tilt ? `--tilt:${tilt}deg` : undefined} role={label ? 'img' : undefined} aria-label={label}>
+<div class:list={['phone-screen', cls, { glow, tilted: tilt !== 0 }]} style={tilt ? `--tilt:${tilt}deg` : undefined} role={label ? 'img' : undefined} aria-label={label}>
   <div class="screen"><slot /></div>
 </div>
 
 <style>
-  .phone-screen { --w: 100%; position: relative; width: var(--w); aspect-ratio: 1320 / 2868; transform: perspective(1400px) rotateY(var(--tilt, 0deg)); transform-style: preserve-3d; container-type: inline-size; }
+  .phone-screen { --w: 100%; position: relative; width: var(--w); aspect-ratio: 1320 / 2868; container-type: inline-size; }
+  /* Only a tilted phone is transformed. A flat one stays an ordinary box, so browsers draw its edges and the
+     text inside at full sharpness (Firefox softened both inside the always-on 3D transform). */
+  .phone-screen.tilted { transform: perspective(1400px) rotateY(var(--tilt, 0deg)); }
   .screen {
     position: absolute; inset: 0; overflow: hidden; isolation: isolate;
     border-radius: 14.1% / 6.5%;
     background: var(--screen-bg, linear-gradient(180deg, #efeef6, #e7e6f0)); /* light while a capture loads */
     box-shadow:
-      0 0 0 1px rgb(255 255 255 / 0.16),
-      0 0 0 6.5px #0c0a1c,
-      0 0 0 8px #c9c7d6,
-      0 0 0 8.75px rgb(22 19 58 / 0.22),
+      0 0 0 7px #0c0a1c,
+      0 0 0 8px #cbc9da,
+      0 0 0 9px rgb(22 19 58 / 0.16),
       0 54px 100px -34px rgb(58 44 150 / 0.5),
       0 22px 44px -22px rgb(22 19 58 / 0.42);
   }
