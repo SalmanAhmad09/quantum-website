@@ -11,7 +11,7 @@ These steps need your accounts, money or judgment. Everything else is in the rep
 | 5 | [Google Search Console](#5-google-search-console) | 20 min | free | ☑ |
 | 6 | [Bing Webmaster Tools and IndexNow](#6-bing-webmaster-tools-and-indexnow) | 10 min | free | ☑ |
 | 7 | [Turn on the content engine](#7-turn-on-the-content-engine) | 5 min | your Claude plan | ☑ |
-| 8 | [Choose analytics](#8-choose-analytics) | 10 min | free (Umami) or $9/mo (Plausible) | ☐ |
+| 8 | [Choose analytics](#8-choose-analytics) | 10 min | free (Umami) or $9/mo (Plausible) | ☑ Umami, 2026-12-10 |
 | 9 | [App Store campaign links](#9-app-store-campaign-links) | 5 min | free | ☐ |
 | 10 | [Custom product pages](#10-custom-product-pages) | 30–60 min each | free | ☐ |
 | 11 | [Your author presence](#11-your-author-presence) | 15 min | free | ☐ |
@@ -131,6 +131,8 @@ Bing feeds Microsoft Copilot and is ChatGPT's best-known search partner, so this
 From then on it runs twice a day (01:23 and 13:23 UTC). Each run publishes at most one page, without review while `ENGINE_AUTOMERGE` is on ([DECISIONS D19](DECISIONS.md)). Settings, pausing and costs are in [engine/README.md](engine/README.md).
 
 ## 8. Choose analytics
+
+**Done 2026-12-10:** the owner chose Umami Cloud's free Hobby plan and created the website there. Its Website ID is in `src/config/analytics.ts`. The dashboard is at cloud.umami.is (the owner's account).
 
 The site measures App Store taps (`appstore_click`) by page and placement. That's how you'll see which pages sell.
 
