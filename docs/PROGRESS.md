@@ -47,7 +47,7 @@ The living checklist and log. **New session? Read this file first**, then `CLAUD
   - IndexNow key and workflow;
   - SEO lint.
 - [x] First-party analytics proxy (`worker/index.js`, [DECISIONS D8](DECISIONS.md)): visitors' browsers never contact the provider, and the provider gets a shortened IP.
-- [ ] Analytics switched on: the owner picks Umami or Plausible (OWNER-TASKS 8).
+- [x] Analytics switched on: Umami Cloud, free Hobby plan (2026-12-10, OWNER-TASKS 8).
 
 ### 2. Money pages
 - [x] Home, with the calculator demo.
@@ -239,4 +239,6 @@ The living checklist and log. **New session? Read this file first**, then `CLAUD
   - **Not checked:** desktop Safari, a real iPhone, Lighthouse after the font was added.
   - **Shipped to `main` on 2026-12-10, at the owner's go-ahead.** The owner chose to ship while the App Store still had 1.0, after being told the prices and "free to start" would be ahead of the app until 2.1 is live.
   - **Follow-up, same day:** the labels floating over the hero phone still looked pixelated in the owner's Firefox. They are now solid, still pills centred by layout (no frosted glass, no endless bobbing, no scaling entrance, no transform centring), the phone's entrance animation lets go when it ends, and the scroll effect that shrank the phone is gone. The owner confirmed the text is sharp.
+- **2026-12-10, analytics on.** The owner chose Umami Cloud (free up to 100,000 events a month) and supplied the Website ID. `src/config/analytics.ts` now names Umami; the script and events go through the site's own `/a/` proxy as designed (D8), and the Privacy page names the provider by itself.
+  - **Checked:** Umami's current script still posts to `/api/send` under `data-host-url`, which is what the proxy forwards; the live proxy already serves the script; `npm run test:worker`, `npm run check` and `npm run verify` pass.
 

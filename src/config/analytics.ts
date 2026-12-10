@@ -13,9 +13,9 @@
  */
 export const ANALYTICS = {
   /** '' (off) | 'umami' (Umami Cloud, free Hobby plan) | 'plausible' ($9/month) */
-  provider: '' as '' | 'plausible' | 'umami',
+  provider: 'umami' as '' | 'plausible' | 'umami',
   /** Umami: the Website ID from the Umami dashboard. */
-  umamiWebsiteId: '',
+  umamiWebsiteId: 'ebb0ef8b-366e-4fa9-b1c8-9fa7a34832a3',
   /** Plausible: the site's domain as registered in Plausible. */
   plausibleDomain: 'quantumlock.app',
 } as const;
