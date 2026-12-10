@@ -98,7 +98,7 @@ The living checklist and log. **New session? Read this file first**, then `CLAUD
 
 1. **Owner:** OWNER-TASKS 8–12. The App Store listing links are set on the next app version, which goes out with the owner's next code changes.
 2. **After launch:**
-   - Verify the Smart App Banner and campaign tokens on a real iPhone. Look over the layout in Safari there too: the responsive pass was checked in Chrome.
+   - Verify the Smart App Banner and campaign tokens on a real iPhone. The layout has been checked in Safari on the iOS Simulator (see the log), but the Simulator has no App Store, so the banner and the hand-off to the store still need a real device.
    - Watch the first week's indexing.
    - Spot-check the engine's published pages weekly; it no longer waits for review.
 3. **Mid-December:** iOS 27.3 refresh. Update `IOS.current`; the engine flags pages to re-check. The engine doesn't track tools, so also re-check the privacy checkup's steps in `src/lib/tools/privacy-checkup.ts` against the Apple pages it links, then update `CHECKED_ON` and `CHECKED_DATE`.
@@ -202,4 +202,16 @@ The living checklist and log. **New session? Read this file first**, then `CLAUD
     - What it still reports is intended: the breadcrumb's ellipsis, table headings hidden on phones, edge-to-edge swipe rows, and inline source links.
     - Screenshots of every changed section.
     - `npm run check` and `npm run verify` are clean, re-run on top of the engine's Hidden-album refresh (#5). Its new three-column table stacks on phones.
-    - Not yet checked in real Safari: the iOS Simulator wasn't available to the session.
+    - Checked in Safari on the iOS Simulator afterwards: see the next entry.
+- **2026-12-06, Safari check** (Safari on the iOS 27 Simulator, iPhone 17e, portrait and landscape, against a local build).
+  - Every page type looked as it does in Chrome, apart from three things only Safari does:
+    - **Headings with a tinted phrase didn't balance.** WebKit turns `text-wrap: balance` off for a heading that holds an inline box with `box-decoration-break: clone`, so headings like "The little things, done right." left one word alone on the last line. `.tint` no longer clones: a phrase that wraps now carries one gradient across its lines, in every browser. `Path`'s chips dropped the same property; they never wrap, so it did nothing.
+    - **The breadcrumb's "›" sat against the word before it.** Safari is the only browser with `hanging-punctuation` (`first last` on `html`), and it hung each "›" that starts a list item out into the gap. `.crumbs` turns it off.
+    - **On a sideways iPhone, content ran under the notch or Dynamic Island.** The viewport is `viewport-fit=cover`, but nothing used the safe-area insets. `--gutter` is now never less than `env(safe-area-inset-left/right)`, so every container and edge-to-edge row clears them, and the sticky install bar stays inside them.
+  - Left alone: a link to a fragment on the home page (such as `/#pricing`) lands short in Safari. The sections below the fold use `content-visibility: auto` with a 900 px placeholder, and Safari has no scroll anchoring to correct for their real heights once they render. Nothing links to one today. If something does, take `.below-fold` off the sections above that target.
+  - **Checked:** the fixes in Safari; the layout audit re-run in Chrome on all 32 pages at the 39 sizes, with the same findings as the responsive pass plus two source links that the Hidden-album refresh (#5) added; `npm run check` and `npm run verify` clean.
+  - Shipped to `main` on 2026-12-10, at the owner's go-ahead.
+- **2026-12-10, engine title fix** (#12).
+  - Two scheduled engine runs (Dec 8 and Dec 10) failed at the gate with a finished, verified draft: the pull-request title was 121 characters, one over the limit, and the skill never stated a limit.
+  - `scripts/engine/gate.mjs` now trims the title (first line, cut at a word to fit 120 bytes) and only fails when there is none. The skill says 100 characters.
+  - **Checked:** the gate in a scratch clone with long, multi-line, non-ASCII, empty and missing titles. The full engine was not run with the fix.

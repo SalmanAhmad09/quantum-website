@@ -15,8 +15,10 @@ const { items } = Astro.props;
 
 <style>
   /* The trail takes the width it's given and never widens its column (a long page title would otherwise
-     stretch a grid column past the screen); the current page trims to fit instead. */
-  .crumbs { contain: inline-size; }
+     stretch a grid column past the screen); the current page trims to fit instead.
+     No hanging punctuation: Safari (the only browser that has it) hung each "›" that starts an item out
+     to the left, against the word before it. */
+  .crumbs { contain: inline-size; hanging-punctuation: none; }
   .crumbs ol { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 0.35rem; font-size: var(--step--1); color: var(--ink-3); }
   .crumbs li { display: inline-flex; align-items: center; gap: 0.35rem; min-width: 0; }
   .crumbs li + li::before { content: "›"; color: var(--ink-3); }
