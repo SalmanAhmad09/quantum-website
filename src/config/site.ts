@@ -17,7 +17,7 @@ export const SITE = {
   /** Appended to page titles: "Page title · Quantum". */
   titleSuffix: ' · Quantum',
   description:
-    'Hide private photos and videos in an encrypted iPhone vault that looks like a working calculator. Decoy vault, break-in photos. No account, no cloud, no ads.',
+    'Hide private photos and videos in an encrypted iPhone vault that looks like a working calculator. Decoy vault, break-in photos. Free to start. No account, no ads.',
   tagline: 'No one can get in. Except you.',
   lang: 'en',
   locale: 'en_US',
@@ -64,16 +64,22 @@ export const APP = {
   category: 'Utilities',
   secondaryCategory: 'Photo & Video',
   released: '2026-11-21',
-  version: '1.0',
+  version: '2.1',
   languages: ['English'],
   ageRating: '4+',
-  /** US prices. Prices differ by country; always say so near a price. */
+  /**
+   * US prices for Quantum Pro. Prices differ by country; always say so near a price.
+   * The app is free for the first `freeItems` items in a vault; Quantum Pro removes the limit.
+   * There is no free trial on any plan.
+   */
   price: {
-    monthly: 4.99,
-    monthlyLabel: '$4.99',
-    trialDays: 7,
-    lifetime: 19.99,
-    lifetimeLabel: '$19.99',
+    monthly: 1.99,
+    monthlyLabel: '$1.99',
+    yearly: 19.99,
+    yearlyLabel: '$19.99',
+    lifetime: 39.99,
+    lifetimeLabel: '$39.99',
+    freeItems: 10,
     currency: 'USD',
   },
   /**

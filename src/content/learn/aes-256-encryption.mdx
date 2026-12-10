@@ -75,6 +75,8 @@ shot: seal-scan
 shotAlt: "Quantum's sealing animation turning a photo named IMG_4102.HEIC into rows of random hex bytes, captioned Scrambled. AES-256 turns it into noise. Even its name."
 changelog:
   - date: 2026-12-10
+    note: "Updated for Quantum 2.1: the app is now free for the first 10 items in a vault, and Quantum Pro costs $1.99 a month, $19.99 a year or $39.99 once. The app now sends anonymous usage statistics, so its privacy label is no longer Data Not Collected."
+  - date: 2026-12-10
     note: "Added \"Has AES-256 been cracked?\": the biclique (2011), related-key (2009), reduced-round and side-channel attacks, what each needs and why none breaks correctly used AES-256. New FAQ on AES-256-GCM; title and description now answer \"has it been cracked\"."
   - date: 2026-12-05
     note: "First published."
@@ -194,10 +196,10 @@ Quantum, the photo vault we make, seals every file with AES-256-GCM under a key 
 - **Names too.** File names, folders and thumbnails are encrypted, not just the files.
 - **Apple's crypto library, Apple's hardware.** Quantum is built on Apple's CryptoKit rather than its own AES code, and Apple's hardware encryption wraps it all.
 - **Post-quantum sealing for break-in records.** Break-in records are sealed with X-Wing, a hybrid of the post-quantum ML-KEM-768 and X25519, a long-established elliptic-curve method. Photos and files rely on AES-256, which quantum computers threaten far less than public-key cryptography.
-- **No account, no cloud.** There are no servers, it works offline, and the App Store privacy label is Data Not Collected.
+- **No account, no cloud.** No server ever holds your files, and it works offline. The only thing the app sends is anonymous usage statistics, never anything about your vault.
 
 <Shot name="explainer" alt="Quantum's Security screen listing PBKDF2-SHA256 with 600,000 rounds combined with a 256-bit key in the Keychain, AES-256-GCM with a separate key for every file, encrypted names and thumbnails, and post-quantum sealing with ML-KEM-768 and X25519">Quantum's in-app Security screen lists each layer.</Shot>
 
 The design has trade-offs we'd rather you know up front. The passcode is a 4-digit PIN, which is why the device secret matters. On the iPhone itself, Quantum makes you wait after the fifth wrong passcode in a row, from 30 seconds up to an hour per try, and you can turn on [break-in photos](/features/break-in-alerts/) and an optional erase after 10 wrong tries. There's no passcode reset and no backdoor, so a forgotten passcode can't be recovered; see [what to do if you forget a vault password](/guides/forgot-photo-vault-password/). A vault also can't be restored onto another device: to switch iPhones, you export and re-import, as our guide to [moving a vault to a new iPhone](/guides/move-photo-vault-to-new-iphone/) explains.
 
-Quantum costs $4.99 a month after a 7-day free trial, or $19.99 once (US prices; they vary by country), and there's no free version. The full design is on our [security page](/security/), and plans are on the [pricing page](/pricing/).
+Quantum is free for your first 10 items in a vault, and Quantum Pro removes the limit: $1.99 a month, $19.99 a year, or $39.99 once (US prices; they vary by country). The full design is on our [security page](/security/), and plans are on the [pricing page](/pricing/).

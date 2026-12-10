@@ -8,14 +8,14 @@
 
 Build and run the website that turns search demand into installs of **Secret Photo Vault: Quantum** (App Store id `6837414279`). Every page, feature and dollar is judged by one question:
 
-> **Does this increase App Store installs, and the trial starts and purchases they lead to?**
+> **Does this increase App Store installs, and the purchases they lead to?**
 
 Traffic that cannot plausibly become an iPhone install (vanity traffic) is worth little. Traffic from people with a real privacy problem on an iPhone or iPad is worth a lot.
 
 ## 2. The product we are selling (facts only, never embellished)
 
 - **Names.** On the App Store it is "Secret Photo Vault: Quantum". Under the icon and in the app it is "Quantum". **"QVault" is an internal working name and must never appear anywhere a visitor can read it** (pages, titles, alt text, URLs, structured data, OG images, llms.txt).
-- **What it is.** An encrypted vault for photos, videos, documents and notes that lives only on the device. iPhone and iPad, iOS/iPadOS 26 or later. English. Released 2026-11-21, version 1.0.
+- **What it is.** An encrypted vault for photos, videos, documents and notes that lives only on the device. iPhone and iPad, iOS/iPadOS 26 or later. English. First released 2026-11-21; the current version is 2.1. (Version 1.0 was a hard paywall with a 7-day free trial; 2.1 made the app free with a limit. The site describes 2.1.)
 - **What it does.**
   - Every file is sealed with AES-256-GCM under a key of its own.
   - Keys come from the passcode (PBKDF2-SHA256, 600,000 rounds) combined with a secret held in this device's Keychain.
@@ -25,12 +25,20 @@ Traffic that cannot plausibly become an iPhone install (vanity traffic) is worth
 - **Decoy vault.** A second passcode opens a harmless decoy. Eight fixed key slots mean the file never reveals how many vaults exist.
 - **Break-in alerts.** Optional: from the 2nd wrong passcode in a row, each attempt is logged with its time and, if on, a front-camera photo of whoever is trying. Optional erase after 10 wrong tries.
 - **Everyday features.** Private camera and document scanner. Encrypted video streaming with scrubbing and speed control. Folders, favourites, search and sort. It offers to remove originals from Photos after import. Auto-lock, and flip face-down to lock. Export originals at any time to Files, Photos or anywhere ("Never locked in").
-- **Privacy.** No account, no cloud, no servers, no ads, no tracking. App Store privacy label: Data Not Collected. Works offline.
+- **Privacy.** No account, no cloud, no ads, no tracking. No server ever holds your files, and photos and files are never uploaded. Works offline.
+  - **Usage statistics (from 2.1).** The app sends anonymous usage statistics through PostHog: which setup screens were reached, what the purchase screen showed and what was done on it, what the App Store says is owned, and that an import happened (a rough count). Each event carries a random ID made on that install, the app version, device model, iOS version, language and App Store country.
+  - **Never sent:** anything inside a vault (files, names, notes, thumbnails, folders), passcodes or wrong attempts, whether a decoy exists, which vault was opened, break-in photos, or the cover or icon in use.
+  - **Consent.** In the EEA the app asks for consent during setup. The choice is in Settings › About.
+  - **App Store privacy label.** No longer "Data Not Collected". It lists Purchases (purchase history) and Usage Data (product interaction, other usage data), used for analytics, **not linked to you** and **not used to track you**. Never write "Data Not Collected" or "collects nothing".
 - **Deliberate trade-offs.** These are features, explained honestly:
   - No Face ID; a 4-digit PIN.
   - No passcode reset and no backdoor.
   - A vault cannot be restored onto another device; to move, export and re-import.
-- **Price.** Hard paywall: no free version. $4.99/month with a 7-day free trial, or $19.99 lifetime (US prices; they vary by country). The website states this plainly. Visitors who install expecting "free" and bounce off the paywall hurt ratings.
+- **Price.** Free with a limit. Quantum is free to download and use. Without Quantum Pro a vault holds 10 items (photos, videos, files and notes; folders and Recently Deleted don't count; every vault, a decoy too, is counted by itself). Every protection is included free: encryption, decoy vault, break-in photos, disguise. Quantum Pro does one thing: it removes the limit.
+  - **Quantum Pro prices** (US; they vary by country): $1.99 a month, $19.99 a year, or $39.99 once (Lifetime). **No free trial on any plan.** Yearly works out to about $1.67 a month, about 16% less than paying monthly ($19.99 against $23.88); state no other savings figure. Lifetime costs about the same as two years of Yearly.
+  - **Purchase screen.** It is not part of setup. It appears once after the first import, when you add to a full vault, and in Settings › Quantum Pro. It can always be closed ("Continue with Quantum Free").
+  - The website states the limit and the prices plainly. Never write "unlimited free" or "free forever". Visitors who install expecting no limit and meet one hurt ratings.
+  - *History: until 2.1 (version 1.0) the app was a hard paywall with no free version: $4.99/month with a 7-day free trial, or $19.99 lifetime.*
 - **Verified app details** (checked in the app's source code, support page and privacy policy on 2026-12-05; safe to state):
   - **Passcode.** 4 digits, chosen at setup. Changed in Settings › Lock › Change passcode. Settings opens from the gear button at the top of the vault.
   - **Settings layout.** Lock (Change passcode; Auto-lock: Immediately, 15 seconds, 1 minute, 5 minutes; Flip face-down to lock). Protection (Decoy vault, Break-in alerts, Disguise). Your data (Export; Recently Deleted, erased after 30 days, tap an item for Put back or Erase now). Erase (Erase after 10 failed attempts; Erase… → Erase this vault or Erase everything). About (Security, Haptics, Help, Privacy policy, Terms of use, Version).
@@ -41,10 +49,10 @@ Traffic that cannot plausibly become an iPhone install (vanity traffic) is worth
   - **Decoy.** Settings › Protection › Decoy vault › Create decoy vault; the decoy passcode must differ from the main one. From the main vault you can change the decoy's passcode or remove the decoy (which deletes its contents, after a confirmation). Eight key slots always; empty ones hold random bytes and a throwaway public key; indexes are padded in 16 KiB steps so a small decoy and an empty slot are the same size.
   - **Device secret.** A 256-bit key in the Keychain, accessible only when unlocked, this device only: never synced by iCloud Keychain and never restored onto another device.
   - **Backups (verified 2026-12-05 in KeyStore.swift).** The vault lives in the app's Application Support folder and is *not* excluded from backups. Quantum itself never syncs or uploads anything, but with iCloud Backup (or a computer backup) on, the backup holds the vault's encrypted files. No other device can open them, because the device secret never leaves the iPhone. So never write "nothing goes to iCloud" or "never leaves your device"; write "never syncs or uploads" or "stays out of iCloud Photos".
-  - **Subscription ends.** The paywall comes back, but while the vault holds anything it shows an "Export my files" button, so everything can still be taken out (verified in Paywall.swift).
+  - **Subscription ends.** Nothing is locked, hidden or deleted. The vault opens as before and everything in it can be viewed, edited, exported and deleted; only adding new items is held back while the vault is over the free limit. (The "Export my files" button that 1.0 showed on the purchase screen no longer exists; don't mention it.)
   - **Private camera.** Photos and videos shot with Quantum's camera go straight into the vault and never touch the photo library (verified in ImportFlow.swift).
   - **Forgot? / moving devices.** "Forgot?" sits at the bottom of the lock screen and opens a "No reset" sheet with "Erase everything" (after a confirmation). A vault restored or transferred onto a different device shows "Made on another device": no passcode works there, and the user can erase the locked copy and start a new vault. Deleting the app deletes the vault.
-  - **Purchases.** Restore: purchase screen › Restore, with the same Apple Account. Cancel: iPhone Settings app › your name › Subscriptions › Quantum. Refunds: Apple, at reportaproblem.apple.com. Quantum Pro works on every device signed in to the same Apple Account, but each device has its own vault.
+  - **Purchases.** Restore: on the purchase screen and in Settings › Quantum Pro, with the same Apple Account. A running subscription shows "Manage subscription" in Settings › Quantum Pro. Cancel: iPhone Settings app › your name › Subscriptions › Quantum. Refunds: Apple, at reportaproblem.apple.com. Quantum Pro works on every device signed in to the same Apple Account, but each device has its own vault.
   - **Library access.** Items are chosen with the system photo picker, which doesn't give the app access to the library. Photos access is requested only to delete originals after import or to save exports back to Photos. The microphone is used only to record sound in in-vault videos.
   - **Viewing.** Photos are decrypted in memory; videos stream from the encrypted file. Built on Apple's CryptoKit.
 - **Wording rules** (from the app's own review notes):
@@ -57,7 +65,7 @@ Traffic that cannot plausibly become an iPhone install (vanity traffic) is worth
 
 | Level | Metric | Where it is measured |
 |---|---|---|
-| North star | Installs from the web, then trial starts and purchases | App Store Connect › App Analytics › Acquisition: Web Referrer + campaign links (`ct=` per page type) |
+| North star | Installs from the web, then purchases | App Store Connect › App Analytics › Acquisition: Web Referrer + campaign links (`ct=` per page type) |
 | Conversion | Click-through to the App Store per page (target ≥ 4% on guides, ≥ 12% on feature and comparison pages) | Privacy-friendly analytics, outbound-click events |
 | Reach | Indexed pages, impressions, clicks, average position | Google Search Console, Bing Webmaster Tools |
 | AI reach | Mentions or citations of Quantum in ChatGPT, Perplexity, Claude, Gemini and Google AI answers for ~30 tracked prompts | Weekly AI-visibility check |

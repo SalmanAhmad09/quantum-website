@@ -29,7 +29,7 @@ export const TOOLS: ToolInfo[] = [
     blurb: 'Go through the iPhone privacy settings that matter, with Apple’s steps for iOS 27, and tick them off as you go.',
     tag: 'iPhone',
     icon: 'shield',
-    updated: '2026-12-05',
+    updated: '2026-12-10',
   },
   {
     slug: 'encryption-crack-time',

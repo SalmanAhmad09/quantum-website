@@ -55,7 +55,7 @@ Ground rules:
 - **Links.** Include at least three internal links out, set `related`, and for a new page add a natural link to it from one or two relevant existing articles.
 - **Length.** Write what it takes to solve the problem completely, and no more. That's usually 900–1,800 words for a guide and 1,200–2,200 for an explainer or comparison. No filler, no padding to hit a length.
 - **MDX.** Use only the components in CONTENT-STYLE §9. No `import` or `export` lines, and no `{…}` expressions except plain literal props; the build's content guard rejects anything else. Write a literal brace as `\{`.
-- **The app.** Free and built-in fixes come first. Then one honest section on when a vault app helps, with facts only from BRIEF §2, the price and the free trial. Use at most one mid-article `<CtaCard>`.
+- **The app.** Free and built-in fixes come first. Then one honest section on when a vault app helps, with facts only from BRIEF §2, the free limit (10 items in a vault) and the Quantum Pro prices (there is no free trial). Use at most one mid-article `<CtaCard>`.
 
 ## 4. Check
 

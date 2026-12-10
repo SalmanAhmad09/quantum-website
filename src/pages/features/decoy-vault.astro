@@ -21,7 +21,7 @@ const faqs = [
   { q: 'Can someone tell that I have a decoy vault?', a: '<p>Not from the vault file. Quantum always keeps eight identical key slots, and unused ones are filled with random data, so the file looks the same with one vault or several. Someone who knows Quantum offers decoys could still suspect one, which is why a decoy works best when it looks lived-in.</p>' },
   { q: 'Is the decoy vault encrypted too?', a: '<p>Yes. A decoy is a full vault in its own key slot, encrypted exactly like your main one and opened only by its own passcode.</p>' },
   { q: 'What if I forget the decoy passcode?', a: '<p>Open your main vault and go to <b>Settings › Protection › Decoy vault</b>. From there you can change the decoy’s passcode, or remove the decoy.</p>' },
-  { q: 'Does the decoy vault cost extra?', a: `<p>No. It’s part of Quantum Pro, which costs ${P.monthlyLabel} a month after a ${P.trialDays}-day free trial, or ${P.lifetimeLabel} once (US prices).</p>` },
+  { q: 'Does the decoy vault cost extra?', a: `<p>No. The decoy vault is included free. Every vault, the decoy too, holds ${P.freeItems} items without Quantum Pro, and each is counted by itself. Quantum Pro removes the limit: ${P.monthlyLabel} a month, ${P.yearlyLabel} a year, or ${P.lifetimeLabel} once (US prices).</p>` },
 ];
 
 const jsonLd = graph(organization(), website(), mobileApp(), webPage({ path, title, description }), breadcrumbs(crumbs), faq(faqs, path));

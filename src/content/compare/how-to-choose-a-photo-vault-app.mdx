@@ -4,7 +4,7 @@ seoTitle: "How to Choose a Photo Vault App for iPhone"
 description: "Nine things to check before you trust a photo vault app on iPhone: real encryption, its own passcode, accounts, export, recovery, privacy label and price."
 query: "best photo vault app for iphone"
 published: 2026-12-05
-updated: 2026-12-05
+updated: 2026-12-10
 checkedOn: "27.2"
 answer: "No vault app is best for everyone, but a good one encrypts your files on the iPhone under a passcode of its own, works without an account, and lets you export every original whenever you like. Before you trust one, read its security page and App Store privacy label, and check what happens if you forget the passcode, switch phones or stop paying."
 takeaways:
@@ -14,6 +14,7 @@ takeaways:
   - "Easy recovery and strong encryption pull in opposite directions: if a company can reset your passcode, your passcode isn't the only key."
   - "The App Store listing shows the privacy label and every in-app purchase price before you install."
 cta: switch
+art: checklist
 faq:
   - q: "What is the most secure photo vault app for iPhone?"
     a: "We know of no recent independent audit of current iPhone vault apps, so be wary of any most-secure ranking, especially one published by a vault maker. Judge each app on what it publishes: its cipher and key design, whether it needs an account, whether it exports everything, and what its privacy label says."
@@ -63,9 +64,11 @@ shotAlt: "Quantum's Security screen listing how it protects the passcode, files,
 changelog:
   - date: 2026-12-05
     note: "First published."
+  - date: 2026-12-10
+    note: "Updated for Quantum 2.1 in the section on where Quantum fits: the app is now free for the first 10 items in a vault, Quantum Pro costs $1.99 a month, $19.99 a year or $39.99 once, and its privacy label is no longer Data Not Collected because the app sends anonymous usage statistics."
 ---
 
-Search the App Store for "photo vault" and dozens of apps look alike. Underneath they differ a lot, and researchers have repeatedly found vault apps that hide files without really encrypting them. Here are nine checks you can run on any app before you trust it with your photos. We make Quantum, a paid vault app, so the checks apply to ours too, and we don't rank apps here.
+Search the App Store for "photo vault" and dozens of apps look alike. Underneath they differ a lot, and researchers have repeatedly found vault apps that hide files without really encrypting them. Here are nine checks you can run on any app before you trust it with your photos. We make Quantum, a vault app that's free for the first 10 items and paid beyond that, so the checks apply to ours too, and we don't rank apps here.
 
 ## Start with who you're hiding from
 
@@ -169,7 +172,7 @@ A cloud vault can come back when you sign in on the new phone; an on-device vaul
 
 Intruder photos, disguises and decoy vaults are only worth having if they hold up when someone tries them.
 
-In the Casing the Vault study, 10 of the 20 Android apps offered a disguise such as a fake calculator, but only 7 of those worked, and 17 of the 20 gave themselves away in the phone's app list. So test the features during the free trial: a calculator cover should calculate, a few wrong passcodes in a row should leave a photo and a time, and a decoy should look like a real vault with ordinary content.
+In the Casing the Vault study, 10 of the 20 Android apps offered a disguise such as a fake calculator, but only 7 of those worked, and 17 of the 20 gave themselves away in the phone's app list. So test the features before you pay, in the free version or a free trial: a calculator cover should calculate, a few wrong passcodes in a row should leave a photo and a time, and a decoy should look like a real vault with ordinary content.
 
 Check what an alert covers, too. Quantum's, for example, cover wrong passcodes typed into Quantum, not your iPhone's Lock Screen; for that, see [how to see who tried to unlock your iPhone](/guides/see-who-tried-to-unlock-iphone/). There's more on disguises in our explainer on [calculator vault apps](/learn/calculator-vault-apps/).
 
@@ -184,10 +187,10 @@ An app's App Store listing shows its purchases in the **Information** section, u
 Quantum is our app, so here's how it measures up on this list, trade-offs included.
 
 - **Encryption:** every file is sealed with AES-256-GCM under a key of its own. Keys come from your passcode (PBKDF2-SHA256, 600,000 rounds) combined with a 256-bit secret in the device's Keychain, and names, folders and thumbnails are encrypted too. The [security page](/security/) has the full design.
-- **Passcode and privacy:** a 4-digit passcode of its own, with no Face ID by design. No account, no cloud and no ads, an App Store label of Data Not Collected, and it works offline.
-- **Export:** originals come back out at any time, to Files, Photos or anywhere else.
+- **Passcode and privacy:** a 4-digit passcode of its own, with no Face ID by design. No account, no cloud, no ads and no tracking, and it works offline. Its App Store label is not Data Not Collected: the app sends anonymous usage statistics, so the label lists Purchases and Usage Data, used for analytics, not linked to you and not used to track you. Nothing inside a vault is ever sent.
+- **Export:** originals come back out at any time, to Files, Photos or anywhere else. That still works if you stop paying: nothing is locked or deleted.
 - **Extras:** calculator, notes, weather and unit-converter covers, a [decoy vault](/features/decoy-vault/), and [break-in alerts](/features/break-in-alerts/) with an optional erase after 10 wrong tries.
-- **Trade-offs:** no passcode reset and no cloud backup, and a vault can't be restored onto another device, so you move by exporting and re-importing. There's no free version: it's $4.99 a month after a 7-day free trial, or $19.99 once (US prices; see [pricing](/pricing/)).
+- **Trade-offs:** no passcode reset and no cloud backup, and a vault can't be restored onto another device, so you move by exporting and re-importing. Without Quantum Pro, a vault holds 10 items. Quantum Pro removes the limit for $1.99 a month, $19.99 a year, or $39.99 once, with no free trial (US prices; see [pricing](/pricing/)).
 
 If you need a passcode reset or automatic cloud backup, another app will suit you better.
 

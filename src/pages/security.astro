@@ -15,7 +15,7 @@ const path = '/security/';
 const title = 'How Quantum Encrypts Your Photos (AES-256 + ML-KEM)';
 const description = 'Every file in Quantum is sealed with AES-256-GCM under its own key, five layers deep, on your iPhone. The full design, the numbers, and the honest limits.';
 const crumbs = [{ name: 'Home', path: '/' }, { name: 'Security', path }];
-const updated = '2026-12-05';
+const updated = '2026-12-10';
 
 /** Innermost first, matching the chests in the diagram. */
 const layers = [
@@ -31,7 +31,7 @@ const threats = [
   { who: 'Someone who knows your iPhone passcode', ok: 'Protected', how: 'Quantum’s passcode is separate. Knowing your iPhone’s doesn’t help.' },
   { who: 'Someone who makes you open the app', ok: 'Protected', how: 'A decoy passcode opens a separate, harmless vault.' },
   { who: 'Someone who copies the vault’s files, for example from a backup', ok: 'Protected', how: 'The files are encrypted, and the key also needs the device secret, which can’t be restored onto another device.' },
-  { who: 'A data breach at the developer', ok: 'Nothing to breach', how: 'There’s no account, server or copy. We never see your files or your key.' },
+  { who: 'A data breach at the developer', ok: 'No files to breach', how: 'There’s no account, and no server ever holds your files. We never see your files or your key.' },
   { who: 'Specialist forensic tools with your unlocked iPhone in hand', ok: 'Not the goal', how: 'A 4-digit passcode isn’t built to stop a lab that can extract your iPhone’s Keychain. There, your iPhone’s own passcode is the defence, so make it a long one.' },
 ];
 
@@ -47,7 +47,7 @@ const sources = [
 ];
 
 const faqs = [
-  { q: 'Can Quantum’s developer see my photos?', a: '<p>No. Quantum has no account, no server and no analytics, and it never uploads anything from your vault. We never have your passcode or your keys, which is also why we can’t reset a forgotten passcode.</p>' },
+  { q: 'Can Quantum’s developer see my photos?', a: '<p>No. Quantum has no account, no server ever holds your files, and it never uploads anything from your vault. The anonymous usage statistics the app sends never include anything inside a vault. We never have your passcode or your keys, which is also why we can’t reset a forgotten passcode.</p>' },
   { q: 'Is Quantum “quantum-proof”?', a: '<p>No one can honestly promise that. Your files use AES-256, which NIST expects to stay safe against quantum computers, and break-in records use X-Wing, which pairs the post-quantum ML-KEM-768 with X25519, so an attacker would have to break both.</p>' },
   { q: 'Why is there no Face ID?', a: '<p>Your passcode is part of the key that decrypts the vault. Face ID can only unlock something that’s stored on the device, so offering it would mean storing a key that opens without your passcode. Quantum doesn’t.</p>' },
   { q: 'Is a 4-digit passcode really enough?', a: '<p>Against the people most likely to try, yes. The passcode never works alone: it also needs a secret that never leaves your iPhone, every guess costs 600,000 rounds of PBKDF2, and Quantum makes you wait longer after each wrong try. It isn’t built to stop forensic labs.</p>' },
@@ -67,7 +67,7 @@ const jsonLd = graph(
 ---
 
 <Base title={title} description={description} pageType="feature" cpp="encryption" overHero jsonLd={jsonLd}>
-  <PageHero crumbs={crumbs} eyebrow="Security" cpp="encryption" palette="night" store="01-photo-vault" storeAlt="A Quantum vault of folders, photos, videos and documents, labelled Sealed. 5 locks deep., with 10 to the power 77 possible keys" lede="Quantum encrypts every photo, video, document and note on your iPhone before it’s saved. There’s no account, no server and no copy anywhere else. Here’s exactly how it works, and what it can’t do.">
+  <PageHero crumbs={crumbs} eyebrow="Security" cpp="encryption" palette="night" store="01-photo-vault" storeAlt="A Quantum vault of folders, photos, videos and documents, labelled Sealed. 5 locks deep., with 10 to the power 77 possible keys" lede="Quantum encrypts every photo, video, document and note on your iPhone before it’s saved. There’s no account, and no server ever holds your files. Here’s exactly how it works, and what it can’t do.">
     <Fragment slot="title">Sealed five chests deep. <span class="tint on-color">On your iPhone.</span></Fragment>
   </PageHero>
 

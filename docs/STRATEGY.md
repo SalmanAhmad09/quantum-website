@@ -23,8 +23,8 @@ The same evidence wins AI answers. In 2026 research, whether a page gets retriev
 1. **The search.** Someone searches a hide-or-lock question, or asks an assistant.
 2. **The page.** Our page answers it in the first two sentences and solves it with the free iOS method first.
 3. **The pitch.** Then it says exactly where Quantum does more, in one contextual card after the free method and one end card. Never more than two per article.
-4. **The tap.** The App Store link carries the price ("7-day free trial, then $4.99/month, or $19.99 once"), a campaign token for the page type and placement, and later a custom product page matched to the section.
-5. **The install.** The App Store opens on a page that matches the promise. The hard paywall makes the install effectively the purchase decision, so we pre-qualify and don't lure.
+4. **The tap.** The App Store link carries the price ("Free for your first 10 items. Unlimited from $1.99 a month, or $39.99 once"), a campaign token for the page type and placement, and later a custom product page matched to the section.
+5. **The install.** The App Store opens on a page that matches the promise. From version 2.1 the app is free for the first 10 items in a vault, and Quantum Pro removes the limit. We state the limit and the prices before the tap, so nobody installs expecting unlimited free storage.
 
 Desktop visitors get a QR code. Android visitors get the full guide and a plain "for iPhone and iPad" line, with no badge as the main ask.
 
@@ -97,7 +97,7 @@ All tools run entirely in the browser under a strict Content Security Policy, sa
 - **Smart App Banner on every page.** Safari hides it on devices that can't run the app. It carries campaign tokens once the provider token is set.
 - **Campaign tokens.** Format `w-<template>-<placement>`, ≤ 30 characters, kept coarse on purpose. Apple hides any campaign with fewer than 5 downloads.
 - **Custom product pages.** Start with three: calculator disguise, private documents, switchers.
-- **Price beside every main call to action.** At $19.99, lifetime access undercuts every one-time price found among rivals.
+- **The free limit and the price beside every main call to action.** "Free for your first 10 items. Unlimited from $1.99 a month, or $39.99 once." (The earlier note that $19.99 lifetime undercut every rival's one-time price was about version 1.0 and has not been re-checked at $39.99; don't claim it.)
 - **No invented social proof.** Stars appear only after 20 genuine ratings. Until then, use proof a reader can check: the security page, the privacy label, the developer's name, release notes.
 - **Speed is conversion.** Static HTML, near-zero JavaScript. Targets: mobile LCP < 2.0 s, CLS < 0.05, INP < 150 ms.
 

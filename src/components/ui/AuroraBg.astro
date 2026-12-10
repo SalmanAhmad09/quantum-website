@@ -1,50 +1,12 @@
 ---
 /**
- * The drifting light-wash backdrop (put inside an element with class "aurora"). Purely decorative.
- * - threads: fine dotted light lines (main-thread animation, paused until load and while off screen)
- * - ribbons: two silk bands of colour, each drawn as many fine parallel lines (one static SVG, moved by transform)
+ * The drifting light-wash backdrop (put inside an element with class "aurora"). Purely decorative: five soft
+ * colour washes, moved by transform only. `threads` and `ribbons` are accepted and ignored: the fine lines
+ * they drew looked broken in Firefox and on large screens, and were retired on 2026-12-10.
  */
 interface Props { threads?: boolean; ribbons?: boolean }
-const { threads = true, ribbons = false } = Astro.props;
-const lines = Array.from({ length: 16 }, (_, i) => i);
-const uid = `rb${Math.random().toString(36).slice(2, 7)}`;
 ---
 
 <div class="aurora-bg" aria-hidden="true">
   <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span><span class="blob b4"></span><span class="blob b5"></span>
 </div>
-{ribbons && (
-  <svg class="ribbons" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
-    <defs>
-      <linearGradient id={`${uid}a`} gradientUnits="userSpaceOnUse" x1="200" y1="900" x2="1440" y2="120">
-        <stop offset="0" stop-color="#7a3bff" />
-        <stop offset="0.45" stop-color="#3b5bff" />
-        <stop offset="0.8" stop-color="#22d3ee" />
-        <stop offset="1" stop-color="#a6f2d2" />
-      </linearGradient>
-      <linearGradient id={`${uid}b`} gradientUnits="userSpaceOnUse" x1="500" y1="400" x2="1440" y2="40">
-        <stop offset="0" stop-color="#ff6fa5" />
-        <stop offset="0.5" stop-color="#ff9a5a" />
-        <stop offset="1" stop-color="#ffd25c" />
-      </linearGradient>
-      <path id={`${uid}pa`} d="M420 980 C 700 820, 820 760, 1010 600 S 1300 300, 1560 250" />
-      <path id={`${uid}pb`} d="M640 330 C 820 250, 980 300, 1130 220 S 1380 60, 1560 70" />
-    </defs>
-    <g fill="none" stroke-linecap="round">
-      {lines.map((i) => (
-        <use href={`#${uid}pa`} stroke={`url(#${uid}a)`} stroke-width={i % 4 === 0 ? 4 : 2.2} opacity={(0.22 + 0.62 * Math.sin((Math.PI * (i + 1)) / (lines.length + 1))).toFixed(2)} transform={`translate(${i * 5} ${i * 9})`} />
-      ))}
-      {lines.slice(0, 11).map((i) => (
-        <use href={`#${uid}pb`} stroke={`url(#${uid}b)`} stroke-width={i % 4 === 0 ? 3.4 : 1.9} opacity={(0.18 + 0.56 * Math.sin((Math.PI * (i + 1)) / 12)).toFixed(2)} transform={`translate(${-i * 3} ${i * 7})`} />
-      ))}
-    </g>
-  </svg>
-)}
-{threads && (
-  <svg class="threads" viewBox="0 0 1440 900" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-    <path vector-effect="non-scaling-stroke" d="M-40 720 C 260 560, 520 820, 820 600 S 1300 380, 1500 520" stroke="rgb(255 255 255 / 0.9)" />
-    <path vector-effect="non-scaling-stroke" d="M-60 300 C 240 420, 560 180, 900 300 S 1280 520, 1500 260" stroke="rgb(122 59 255 / 0.22)" />
-    <path vector-effect="non-scaling-stroke" d="M-20 860 C 380 700, 640 900, 980 760 S 1320 640, 1480 720" stroke="rgb(255 255 255 / 0.85)" />
-    <path vector-effect="non-scaling-stroke" d="M-30 120 C 300 40, 700 260, 1020 120 S 1340 60, 1480 140" stroke="rgb(59 91 255 / 0.18)" />
-  </svg>
-)}

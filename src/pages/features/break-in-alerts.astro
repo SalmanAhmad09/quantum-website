@@ -29,7 +29,7 @@ const ladder = [
 ];
 
 const faqs = [
-  { q: 'Does Quantum send me an alert when someone tries to get in?', a: '<p>No. Quantum has no server and never goes online, so nothing is sent anywhere. You’ll see each logged attempt, with its photo, the next time you open your vault.</p>' },
+  { q: 'Does Quantum send me an alert when someone tries to get in?', a: '<p>No. Break-in records are written on your iPhone and are never sent anywhere, so there are no push alerts. You’ll see each logged attempt, with its photo, the next time you open your vault.</p>' },
   { q: 'Will the person know their photo was taken?', a: '<p>Yes. When Quantum takes a photo, the lock screen says “Photo taken”. iOS also shows its usual camera indicator while the camera is in use.</p>' },
   { q: 'Can Quantum photograph someone who tries to unlock my iPhone?', a: '<p>No. Break-in alerts cover attempts to open Quantum, not your iPhone’s Lock Screen. For your iPhone itself, see <a href="/guides/see-who-tried-to-unlock-iphone/">how to tell if someone tried to unlock your iPhone</a>.</p>' },
   { q: 'Do wrong codes typed into the calculator count?', a: '<p>Yes. A 4-digit number entered on its own and followed by = is checked as a passcode, and so is a code typed into a cover’s search box. A wrong one counts exactly like a wrong passcode on the lock screen.</p>' },
@@ -103,7 +103,7 @@ const jsonLd = graph(organization(), website(), mobileApp(), webPage({ path, tit
           <h3>What <span class="nowrap">break-in</span> alerts can’t do</h3>
           <ul class="ticks minus">
             <li><strong>They only cover Quantum.</strong> They don’t watch your iPhone’s Lock Screen or other apps.</li>
-            <li><strong>No live alert.</strong> With no server, nothing reaches you until you open your vault.</li>
+            <li><strong>No live alert.</strong> Break-in records are never sent anywhere, so nothing reaches you until you open your vault.</li>
             <li><strong>Not secret.</strong> The lock screen says “Photo taken”, and iOS shows its camera indicator.</li>
             <li><strong>One device.</strong> The log lives on this iPhone, inside the vault.</li>
           </ul>
@@ -116,7 +116,7 @@ const jsonLd = graph(organization(), website(), mobileApp(), webPage({ path, tit
     <div class="container faq-wrap">
       <h2 id="faq-h" class="faq-title">Break-in alert questions</h2>
       <Faq items={faqs} />
-      <p class="fine">Use break-in photos to protect your own vault on your own device. Rules on photographing people differ by place, so check yours. Break-in alerts are included with Quantum Pro: {P.monthlyLabel} a month after a {P.trialDays}-day free trial, or {P.lifetimeLabel} once (US prices).</p>
+      <p class="fine">Use break-in photos to protect your own vault on your own device. Rules on photographing people differ by place, so check yours. Break-in alerts are included free. Quantum is free for your first {P.freeItems} items in a vault, and Quantum Pro removes the limit from {P.monthlyLabel} a month, or {P.lifetimeLabel} once (US prices).</p>
     </div>
   </section>
 

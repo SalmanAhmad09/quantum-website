@@ -43,6 +43,9 @@ const article = z
     /** Hero image (a capture name from src/assets/app/iphone) shown beside the title. */
     shot: z.string().optional(),
     shotAlt: z.string().optional(),
+    /** Illustration for the page header, hub card and related links (a scene name from src/lib/art.ts).
+        Left out, the page gets the scene that matches its `cta`. */
+    art: z.string().optional(),
     draft: z.boolean().default(false),
     /** Drafted with AI assistance (shown in the page's "How this page was made" note). */
     assisted: z.boolean().default(true),

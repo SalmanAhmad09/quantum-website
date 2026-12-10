@@ -24,7 +24,7 @@ const second = tint ?? (heading ? undefined : 'Except you.');
   <div class="container inner">
     <QMark size={120} animate glow orbitColor="rgba(22,19,58,.16)" class="mark reveal-scale" />
     <h2 id="final-cta-heading" class="reveal"><span class="lead-line">{lead}</span>{second && <> <span class="tint">{second}</span></>}</h2>
-    <p class="reveal" style="--d: 80ms">Try every feature free for {APP.price.trialDays} days, then {APP.price.monthlyLabel} a month, or {APP.price.lifetimeLabel} once for life.</p>
+    <p class="reveal" style="--d: 80ms">Free for your first {APP.price.freeItems} items, with every protection included. Unlimited from {APP.price.monthlyLabel} a month, or {APP.price.lifetimeLabel} once for life.</p>
     <div class="ctas reveal" style="--d: 140ms">
       <GetAppButton type={type} placement="end" cpp={cpp} label="Get Quantum on the App Store" />
       <QrCode type={type} />

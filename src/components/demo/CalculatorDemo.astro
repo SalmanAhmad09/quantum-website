@@ -65,6 +65,9 @@ const keys = [
       <Picture src={vault} formats={['avif']} fallbackFormat="webp" widths={[320, 480, 660]} sizes="(min-width: 900px) 330px, 62vw" alt="The Quantum vault: folders for Travel, IDs & Cards and Private, with photos, videos, a lease PDF and a note of Wi-Fi and door codes" loading={eager ? 'eager' : 'lazy'} fetchpriority="low" />
       <button type="button" class="lock-hit" data-lock aria-label="Lock the vault again" tabindex="-1"></button>
     </div>
+
+    {/* Other covers, laid over the calculator by CoverSwitcher. */}
+    <slot name="covers" />
   </PhoneScreen>
 
   <p class="hint glass" data-hint aria-live="polite">
@@ -122,12 +125,13 @@ const keys = [
   .status { transition: opacity 260ms var(--ease-out); }
   .calc-demo.is-unlocking .status, .calc-demo.is-unlocked .status { opacity: 0; } /* the capture has its own status bar */
 
-  .hint { position: absolute; left: 50%; bottom: -1.2rem; transform: translateX(-50%); display: inline-flex; align-items: center; gap: 0.55rem; padding: 0.6rem 1rem; font-size: 0.92rem; font-weight: 550; white-space: nowrap; z-index: 6; border-radius: var(--r-full); }
+  /* Centred with margins, not a transform (a half-pixel shift makes Firefox soften the text), and a plain white pill. */
+  .hint { position: absolute; inset-inline: -5rem; bottom: -1.2rem; width: max-content; margin-inline: auto; display: inline-flex; align-items: center; gap: 0.55rem; padding: 0.6rem 1rem; font-size: 0.92rem; font-weight: 550; white-space: nowrap; z-index: 6; border-radius: var(--r-full); background: #fff; -webkit-backdrop-filter: none; backdrop-filter: none; }
   .hint b { font-weight: 750; letter-spacing: 0.04em; }
   /* The halo is a scaled, fading copy of the dot: transform and opacity only, so the GPU animates it. */
   .hint-dot { position: relative; width: 8px; height: 8px; border-radius: 50%; background: #22d3ee; }
   .hint-dot::after { content: ''; position: absolute; inset: 0; border-radius: 50%; background: rgb(34 211 238 / 0.7); animation: pulse 1.8s var(--ease-out) infinite; }
-  .relock { position: absolute; left: 50%; bottom: -1.2rem; transform: translateX(-50%); z-index: 7; }
+  .relock { position: absolute; inset-inline: -5rem; bottom: -1.2rem; width: max-content; margin-inline: auto; z-index: 7; }
   .relock[hidden] { display: none; }
   .calc-demo.is-unlocked .hint { opacity: 0; pointer-events: none; }
 

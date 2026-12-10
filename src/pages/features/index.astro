@@ -19,7 +19,7 @@ type Item = { icon: IconName; t: string; d: string; href?: string; more?: string
 const groups: { id: string; h: string; tint: string; p: string; art: StoreArt; artAlt: string; items: Item[] }[] = [
   {
     id: 'hide', h: 'Hide that it', tint: 'exists', p: 'Nothing on your Home Screen has to say “vault”.',
-    art: '06-covers', artAlt: 'Quantum’s covers: a working unit converter in front of the notebook and weather covers, above their four matching Home Screen icons',
+    art: '02-calculator-disguise', artAlt: 'Quantum disguised as a calculator showing 2,486, with a Your passcode label and a large equals key',
     items: [
       { icon: 'calculator', t: 'A working calculator cover', d: 'Quantum opens as a calculator that really calculates. Type your passcode and press = to open the vault.', href: '/features/calculator-vault/', more: 'See the calculator' },
       { icon: 'note', t: 'Or a notebook, weather or unit converter', d: 'Each cover is a small working app. Type your passcode in its search box to get in.', href: '/features/calculator-vault/#covers', more: 'See all four covers' },
@@ -38,13 +38,13 @@ const groups: { id: string; h: string; tint: string; p: string; art: StoreArt; a
     ],
   },
   {
-    id: 'encrypt', h: 'Encrypted on', tint: 'your iPhone', p: 'Your files are sealed before they’re saved, and nothing is ever uploaded.',
+    id: 'encrypt', h: 'Encrypted on', tint: 'your iPhone', p: 'Your files are sealed before they’re saved, and they are never uploaded.',
     art: '01-photo-vault', artAlt: 'A Quantum vault of folders, photos, videos and documents, labelled Sealed. 5 locks deep., with 10 to the power 77 possible keys',
     items: [
       { icon: 'key', t: 'A key for every file', d: 'Each photo, video, document and note is encrypted with AES-256-GCM under a key made for that file alone.', href: '/security/', more: 'The security design' },
       { icon: 'eyeoff', t: 'Names and thumbnails too', d: 'File names, folders, thumbnails and notes are encrypted as well, not just the pictures.' },
       { icon: 'atom', t: 'Post-quantum break-in records', d: 'Break-in records are written while the vault is locked, so they’re sealed with X-Wing (ML-KEM-768 + X25519), a post-quantum key exchange.' },
-      { icon: 'noaccount', t: 'No account, no cloud, no ads', d: 'Nothing to sign up for and no server to send anything to. Quantum works offline, and its App Store privacy label is “Data Not Collected”.' },
+      { icon: 'noaccount', t: 'No account, no cloud, no ads', d: 'Nothing to sign up for, and no server ever holds your files. Quantum works offline. The only thing it sends is anonymous usage statistics, never anything about your vault.' },
     ],
   },
   {
@@ -62,7 +62,7 @@ const groups: { id: string; h: string; tint: string; p: string; art: StoreArt; a
 ];
 
 const faqs = [
-  { q: 'Is Quantum free?', a: `<p>No. Every feature needs Quantum Pro: ${P.monthlyLabel} a month after a ${P.trialDays}-day free trial, or ${P.lifetimeLabel} once for lifetime access (US prices). There is no free version and no ads.</p>` },
+  { q: 'Is Quantum free?', a: `<p>Yes, with a limit. Every feature on this page is included free, and without Quantum Pro a vault holds ${P.freeItems} items. Quantum Pro removes the limit: ${P.monthlyLabel} a month, ${P.yearlyLabel} a year, or ${P.lifetimeLabel} once for lifetime access (US prices). There is no free trial and there are no ads.</p>` },
   { q: 'Does Quantum have Face ID?', a: '<p>No, on purpose. Your 4-digit passcode is part of the key that decrypts the vault, so a face or fingerprint can’t stand in for it, and no one can open the vault by holding your iPhone up to your face.</p>' },
   { q: 'Can Quantum back up my vault to iCloud?', a: '<p>Not in a way you can rely on. Quantum has no cloud of its own. Your iPhone’s iCloud Backup does include the vault’s encrypted files, but they open only on the iPhone that made them, so a backup won’t carry your vault to a new phone. To keep a copy, or to move to a new iPhone, export your files from <b>Settings › Export</b> and import them into Quantum on the new device.</p>' },
   { q: 'Does it work on iPad?', a: `<p>Yes. Quantum runs on iPhone and iPad with iOS or iPadOS ${APP.minOS} or later. Each device keeps its own vault.</p>` },
@@ -72,7 +72,7 @@ const jsonLd = graph(organization(), website(), mobileApp(), webPage({ path, tit
 ---
 
 <Base title={title} description={description} pageType="feature" overHero jsonLd={jsonLd}>
-  <PageHero crumbs={crumbs} eyebrow="Features" store="02-calculator-disguise" storeAlt="Quantum disguised as a calculator showing 2,486, with a Your passcode label and a large equals key" lede="Quantum hides your private photos, videos, documents and notes behind a working calculator, encrypts every file on your iPhone, and shows you who tried to get in." shot="settings" shotAlt="Quantum's settings: vault colours and theme, then Lock (change passcode, auto-lock, flip face-down to lock) and Protection (decoy vault, break-in alerts, disguise)">
+  <PageHero crumbs={crumbs} eyebrow="Features" store="06-covers" storeAlt="Quantum’s covers: a working unit converter in front of the notebook and weather covers, above their four matching Home Screen icons" lede="Quantum hides your private photos, videos, documents and notes behind a working calculator, encrypts every file on your iPhone, and shows you who tried to get in." shot="settings" shotAlt="Quantum's settings: vault colours and theme, then Lock (change passcode, auto-lock, flip face-down to lock) and Protection (decoy vault, break-in alerts, disguise)">
     <Fragment slot="title">Everything it does, <span class="tint on-color">and why</span>.</Fragment>
   </PageHero>
 
@@ -111,7 +111,7 @@ const jsonLd = graph(organization(), website(), mobileApp(), webPage({ path, tit
       <div class="copy-col">
         <p class="eyebrow"><span class="dot"></span>Never locked in</p>
         <h2 id="export-h">Your originals come back out, <span class="tint">any time</span>.</h2>
-        <p>Export everything, or just what you pick, to Files, Photos or any app that accepts files. What comes out is exactly what went in. It’s also how you move to a new iPhone, and the purchase screen keeps an “Export my files” link even if you stop paying.</p>
+        <p>Export everything, or just what you pick, to Files, Photos or any app that accepts files. What comes out is exactly what went in. It’s also how you move to a new iPhone, and it keeps working if you stop paying: nothing is locked or deleted.</p>
         <a class="btn btn-quiet" href="/guides/move-photo-vault-to-new-iphone/">How to move to a new iPhone</a>
       </div>
       <div class="art-col reveal-scale">
@@ -129,7 +129,7 @@ const jsonLd = graph(organization(), website(), mobileApp(), webPage({ path, tit
           <li><strong>No Face ID.</strong> Your 4-digit passcode is part of the encryption key, so nothing else can open the vault.</li>
           <li><strong>No passcode reset.</strong> There’s no backdoor and no copy of your key anywhere, so a forgotten passcode can’t be recovered by anyone, including us. <a href="/guides/forgot-photo-vault-password/">What to do if you forget it</a>.</li>
           <li><strong>One vault per device.</strong> A vault opens only on the iPhone or iPad that made it. To switch devices, export and import.</li>
-          <li><strong>No free version.</strong> {P.monthlyLabel} a month after a {P.trialDays}-day free trial, or {P.lifetimeLabel} once. <a href="/pricing/">Pricing details</a>.</li>
+          <li><strong>A {P.freeItems}-item limit without Quantum Pro.</strong> A vault holds {P.freeItems} items free. Quantum Pro removes the limit: {P.monthlyLabel} a month, {P.yearlyLabel} a year, or {P.lifetimeLabel} once. <a href="/pricing/">Pricing details</a>.</li>
         </ul>
       </div>
     </div>

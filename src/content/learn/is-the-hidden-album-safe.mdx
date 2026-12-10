@@ -4,7 +4,7 @@ seoTitle: "Is the iPhone Hidden Album Safe? Can It Be Hacked?"
 description: "The iPhone Hidden album stops a glance, but it can't have its own passcode. Can it be hacked, which apps can see it, and how to lock it down on iOS 27."
 query: "is the hidden album on iphone safe"
 published: 2026-12-05
-updated: 2026-12-09
+updated: 2026-12-10
 checkedOn: "27.2"
 answer: "The Hidden album is safe against a casual glance and against anyone who can't unlock your iPhone, because iOS 16 and later lock it with Face ID, Touch ID or your passcode. It doesn't stop anyone who knows that passcode or your Apple Account password, your other iCloud devices, Shared Library participants, or apps with access to all your photos."
 takeaways:
@@ -14,6 +14,7 @@ takeaways:
   - "Hidden photos leak around the lock, not through it: through your other iCloud devices, iCloud.com if someone gets your Apple Account password, and apps you've given access to all your photos."
   - "In a Shared Library, a hidden photo moves to every participant's Hidden album, where they can view or unhide it. Deleted photos stay in Recently Deleted for 30 days."
 cta: hide
+art: shield
 faq:
   - q: "Can my hidden photos be hacked?"
     a: "Not easily from a locked iPhone, because a passcode turns on data protection, which encrypts its data. Realistic leaks go around the album's lock: someone who signs in to your Apple Account and opens Hidden on iCloud.com, an app with access to all your photos, or a person who knows your passcode."
@@ -26,7 +27,7 @@ faq:
   - q: "Can people in my Shared Library see my hidden photos?"
     a: "They can see any photo you hide inside the Shared Library. Apple says it moves to the Hidden album for all participants, where they can view it or stop hiding it. Photos you hide in your Personal Library stay in your own Hidden album."
   - q: "Is the Hidden album safer than a vault app?"
-    a: "Not against someone who knows your passcode. The Hidden album is free and well locked against strangers, but it shares your iPhone's passcode and syncs with iCloud. A vault app with its own passcode, real encryption and no cloud covers those gaps, for a price."
+    a: "Not against someone who knows your passcode. The Hidden album is free and well locked against strangers, but it shares your iPhone's passcode and syncs with iCloud. A vault app with its own passcode, real encryption and no cloud covers those gaps, usually for a price."
 sources:
   - title: "Hide photos on your iPhone, iPad, Mac, or Apple Vision Pro with the Hidden album"
     url: "https://support.apple.com/en-us/104987"
@@ -96,6 +97,8 @@ changelog:
     note: "Added a section on whether the Hidden album can have its own passcode (it can't), with two free alternatives checked against Apple's pages: Face ID or Touch ID only for the Photos app with Stolen Device Protection set to Always, and a locked note with a custom password. The takeaways, FAQ and the vault section now mention them."
   - date: 2026-12-09
     note: "Added a section on whether the Hidden album can be hacked or leaked: a table of the realistic routes (a taken-over Apple Account, apps with access to all your photos, someone who knows your passcode, a stolen iPhone, Apple's servers, spyware) and what stops each, checked against Apple's support and developer pages. Two steps added to the checklist (protect your Apple Account; check which apps can see all your photos). New FAQs on hacking and on apps seeing hidden photos replace two whose answers are in the body. New SEO title and description."
+  - date: 2026-12-10
+    note: "Updated for Quantum 2.1: the app is now free for the first 10 items in a vault, and Quantum Pro costs $1.99 a month, $19.99 a year or $39.99 once."
 ---
 
 Mostly, for what it's built to do. The iPhone's **Hidden album** keeps private photos out of your library and behind Face ID, which stops a glance and anyone who can't unlock your phone. Its gaps are people who know your iPhone passcode and every other place your iCloud Photos library reaches. Here's what it protects on iOS 27, what it doesn't, whether it can be hacked, and how to close as many gaps as you can. If you haven't hidden anything yet, start with [how to hide photos on iPhone](/guides/hide-photos-on-iphone/).
@@ -186,13 +189,13 @@ No. On iPhone and iPad, the Hidden album unlocks with Face ID, Touch ID or your 
 
 So the only way to change the Hidden album's passcode is to change your iPhone's: go to <Path to="Settings > Face ID & Passcode" /> (**Touch ID & Passcode** on iPhones with Touch ID) and tap **Change Passcode**. That changes it for the whole phone, not just the album.
 
-If you want a lock that your iPhone passcode alone can't open, you have two free options and one paid one.
+If you want a lock that your iPhone passcode alone can't open, you have two free options and one that usually costs money.
 
 | What you want | Cost | What to use |
 |---|---|---|
 | Photos opens with Face ID or Touch ID only, never the passcode | Free | A locked Photos app, with Stolen Device Protection set to **Always** |
 | A few photos behind a password of their own | Free | A locked note with a custom password |
-| A whole collection, videos included, behind a passcode of its own | Paid | A photo vault app |
+| A whole collection, videos included, behind a passcode of its own | Usually paid | A photo vault app |
 
 ### Make Photos open with Face ID or Touch ID only
 
@@ -219,7 +222,7 @@ It suits a handful of photos, not an album. Locked notes can't hold videos, a lo
 
 ### Give a whole collection its own passcode
 
-For more than a few photos, or for videos, a photo vault app is the tool with a passcode of its own. It costs money and has trade-offs of its own; see [when to use something else](#when-to-use-something-else) below.
+For more than a few photos, or for videos, a photo vault app is the tool with a passcode of its own. It usually costs money and has trade-offs of its own; see [when to use something else](#when-to-use-something-else) below.
 
 ## How to make the Hidden album as safe as it can be
 
@@ -248,6 +251,6 @@ If the person you're worried about knows your iPhone passcode, shares your iClou
 
 For a whole collection, a photo vault app moves photos out of your library into a space with a separate passcode, and the good ones encrypt each file on the device and never upload anything. Not every vault app does, so our [guide to choosing a photo vault app](/compare/how-to-choose-a-photo-vault-app/) covers what to check.
 
-Quantum, the vault we make, is one option. It opens with its own 4-digit passcode, seals every file with AES-256 on your iPhone or iPad, and has no account and no cloud. It can look like a [working calculator](/features/calculator-vault/) and open a decoy vault for a second passcode. It costs $4.99 a month after a 7-day free trial, or $19.99 once (US prices). A forgotten passcode can't be reset, and moving to a new iPhone means exporting and re-importing. Our [side-by-side comparison with the Hidden album](/compare/quantum-vs-hidden-album/) shows where each one wins.
+Quantum, the vault we make, is one option. It opens with its own 4-digit passcode, seals every file with AES-256 on your iPhone or iPad, and has no account and no cloud. It can look like a [working calculator](/features/calculator-vault/) and open a decoy vault for a second passcode. It's free for your first 10 items in a vault, and Quantum Pro removes the limit: $1.99 a month, $19.99 a year, or $39.99 once (US prices). A forgotten passcode can't be reset, and moving to a new iPhone means exporting and re-importing. Our [side-by-side comparison with the Hidden album](/compare/quantum-vs-hidden-album/) shows where each one wins.
 
 <Shot name="calculator" alt="Quantum disguised as a working calculator, with 2,486 on its display">Quantum can open as a calculator that really calculates.</Shot>

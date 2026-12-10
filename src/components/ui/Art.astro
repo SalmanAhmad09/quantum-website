@@ -1,0 +1,18 @@
+---
+/**
+ * An illustration from src/lib/art.ts on a colour-block tile. Decorative (aria-hidden): the heading or link
+ * beside it says what the page is about.
+ */
+import { scene } from '../../lib/art';
+interface Props { name: string; hue?: string; class?: string }
+const { name, hue = 'lilac', class: cls = '' } = Astro.props;
+---
+
+<div class:list={['art', 'tile', hue, cls]} aria-hidden="true">
+  <svg viewBox="0 0 400 280" preserveAspectRatio="xMidYMid slice" focusable="false" set:html={scene(name)} />
+</div>
+
+<style>
+  .art { aspect-ratio: 400 / 280; border-radius: var(--r-xl); color: var(--tile-ink); }
+  .art svg { display: block; width: 100%; height: 100%; }
+</style>

@@ -107,11 +107,13 @@ Settled choices and the reasons for them, so later sessions don't re-argue them.
 - **Custom product pages:** articles pick one by their end-card angle (`CPP_FOR_ANGLE` in `src/lib/appstore.ts`) or by `cpp` in front matter.
 - **Smart App Banner:** carries tokens through the undocumented `affiliate-data` parameter. Verify on a real iPhone.
 - **Why:** These are the only attribution tools that need no SDK. The app's "Data Not Collected" label is part of what the site sells.
+- **Amended 2026-12-10 (app 2.1):** the app's label is no longer "Data Not Collected". It sends anonymous usage statistics (BRIEF §2, Privacy), so the site no longer makes that claim. The site's own attribution is unchanged.
 
 ### D10. Price before the tap (2026-12-05)
 
 - **Decision:** Every primary call to action shows the trial and both prices.
 - **Why:** Quantum has a hard paywall, so an install from someone expecting a free app is a cost: lower conversion and angry reviews. $19.99 lifetime is also the lowest one-time price among the rivals found.
+- **Amended 2026-12-10 (app 2.1):** the app is now free for the first 10 items in a vault, with no free trial. Every primary call to action shows the free limit and the Quantum Pro prices instead: "Free for your first 10 items. Unlimited from $1.99 a month, or $39.99 once." The rival-price claim was about $19.99 and is not made at $39.99.
 
 ### D11. No borrowed social proof (2026-12-05)
 
@@ -233,3 +235,33 @@ Settled choices and the reasons for them, so later sessions don't re-argue them.
   - Generic phone frames, never a drawn iPhone.
   - The accuracy rules: the 05 screenshot ("No government can break in") stays off the site's own pages. It isn't one of the owner's approved bold lines in BRIEF §2. The press kit still offers the full App Store set as files.
   - Lighthouse targets (BRIEF §8). Don't fade the hero's headline in; it is the largest paint.
+
+### D22. "Colour blocks": the second light design pass (2026-12-10)
+
+- **Decision (the owner asked for it):** keep D21's light theme and make it richer in colour, more polished, and built around every disguise, not only the calculator.
+  - **Colour blocks.** Six pastels (`--lilac/sky/mint/butter/peach/rose-bg`, each with a readable `-ink`) drive `.tile` (a colour block) and `.swatch` (a small icon square). One hue per idea: the four cover tiles, menu items, hub cards, the article's short answer.
+  - **Primary button.** Deep ink with a thin rim of the App Store art's spectrum, instead of the violet-to-blue gradient. It sits beside Apple's black badge and stays the strongest thing on any wash.
+  - **Header.** A floating bar: clear over a hero, frosted glass once the page scrolls. Features, Guides and Free tools open panels on hover or keyboard focus (plain links shown by CSS; Escape closes). The Guides panel and the footer's "Popular guides" list the most recently updated articles (`latest()` in `src/lib/content.ts`), so every page links to them. "Compare" moved from the bar into the Guides panel.
+  - **Get the app on a computer** opens a QR code (`popover`); everywhere else it is a link to the App Store. Articles show the same QR in the side column on computers.
+  - **Disguises.** `CoverSwitcher` (home hero and the calculator page) is one phone with a dock of the four cover icons. The calculator stays the live demo; the other three are real captures laid over it. On first view it runs through all four once, then rests on the calculator. The headline's last word, the call-out and the hero's wash follow the cover (`data-cover-text`, `data-cover` on `[data-cover-scope]`; the aurora colours are registered with `@property` so they glide).
+  - **Home page.** A proof row of four checkable facts, each linked to where it is shown, replaced the ticker. "One vault. Four disguises." shows every cover and all eight icons. A "Guides and free tools" section links the newest articles and the tools.
+  - **Reading pages.** Larger text, the short answer as a colour block, a contents list that marks the current section, hub cards as colour blocks with tabs between the hubs.
+- **Why:** The owner wanted a prettier, more premium site that shows every disguise and sends more visitors to the App Store. The research behind it is in the 2026-12-10 log entry.
+- **Kept:** everything under D21's "Kept", system fonts for body text, and one intent per page (no new feature pages; new articles stay the engine's job).
+- **Added the same day, after the owner saw it in Firefox and approved downloads:**
+  - **Fonts.** Headlines use Bricolage Grotesque and the handwritten note uses Caveat (both SIL Open Font Licence). The files come from the `@fontsource-variable` npm packages and are served from this site through Astro's `fonts` config, which also writes a metric-matched fallback and the preload link. No visitor's browser contacts a font service, so the "no third parties" rule holds.
+  - **No ribbons, threads or blur filters.** The striped ribbons looked broken in Firefox and on very wide screens, so `AuroraBg` now draws only the colour washes, as plain radial gradients. A flat phone is no longer inside a 3D transform (Firefox drew its edges and text soft).
+  - **The stage.** Behind the hero phone: a halo in the cover's colours and three orbits with moving dots, after the Q mark.
+  - **The invite.** A handwritten "psst… tap a disguise!" with an arrow bounces beside the dock (under it on phones) and the icons take turns hopping, until a disguise is picked.
+  - **Illustrations.** `src/lib/art.ts` draws 15 small scenes in code (`Art.astro`). Every article has one in its header, on its hub card and in related links (front matter `art`, or the scene matching its `cta`); the tools hub and the home page use them too.
+- **Rejected:** rotating the covers forever (it would pull the calculator away from someone about to try it), and a marquee of spec words (the proof row says the same with links).
+
+### D23. The site states app version 2.1's facts (2026-12-10)
+
+- **Decision (the owner asked for the new prices; the rest follows from the app's source):** every claim on the site matches app version 2.1, as recorded in the app project's `AppStore/SUBMISSION.md`, `Store.swift` and `Analytics.swift`. BRIEF §2 was updated first and is still the only source of claims.
+  - **Free with a limit.** A vault holds 10 items without Quantum Pro; every protection is included free. Pro removes the limit: $1.99 a month, $19.99 a year or $39.99 once. **No free trial.**
+  - **Privacy.** The app sends anonymous usage statistics, so the site no longer says "Data Not Collected". It says: no account, no cloud, no ads, no tracking; files are never uploaded; the label is "not linked to you" and "not used to track you". `/privacy/` lists exactly what is and isn't sent.
+  - **Subscription ends:** nothing is locked or deleted; only adding is held back above the free limit.
+- **Timing (the owner's call).** On 2026-12-10 the App Store still served version 1.0 (hard paywall, $4.99 with a trial). The owner was told the site's prices and "free to start" would be wrong for anyone who installs until 2.1 is live, and chose to ship the site that day.
+- **Amended:** D9 and D10 (call-to-action wording) carry notes pointing here.
+

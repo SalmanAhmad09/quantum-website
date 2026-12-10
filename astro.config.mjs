@@ -1,5 +1,5 @@
 // @ts-check
-import { defineConfig } from 'astro/config';
+import { defineConfig, fontProviders } from 'astro/config';
 import mdx from '@astrojs/mdx';
 import { satteri } from '@astrojs/markdown-satteri';
 import { tablesPlugin } from './src/lib/satteri-tables.mjs';
@@ -19,6 +19,25 @@ export default defineConfig({
   // Prefetch on hover/touch only for links that opt in, so we never waste a visitor's data.
   prefetch: { prefetchAll: false, defaultStrategy: 'hover' },
   image: { responsiveStyles: true },
+  // Self-hosted fonts (files come from the @fontsource-variable packages, so builds never fetch them and no
+  // visitor's browser contacts a font service). Astro writes the @font-face rules, a metric-matched
+  // fallback so text doesn't jump when the font arrives, and the preload link (see Base.astro).
+  fonts: [
+    {
+      provider: fontProviders.local(),
+      name: 'Bricolage Grotesque',
+      cssVariable: '--font-bricolage',
+      fallbacks: ['-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Arial', 'sans-serif'],
+      options: { variants: [{ src: ['@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2'], weight: '200 800', style: 'normal' }] },
+    },
+    {
+      provider: fontProviders.local(),
+      name: 'Caveat',
+      cssVariable: '--font-caveat',
+      fallbacks: ['Bradley Hand', 'Segoe Print', 'cursive'],
+      options: { variants: [{ src: ['@fontsource-variable/caveat/files/caveat-latin-wght-normal.woff2'], weight: '400 700', style: 'normal' }] },
+    },
+  ],
   devToolbar: { enabled: false },
   vite: {
     build: {

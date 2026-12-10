@@ -3,6 +3,7 @@ import Base from '../../layouts/Base.astro';
 import Breadcrumbs from '../../components/content/Breadcrumbs.astro';
 import FinalCta from '../../components/sections/FinalCta.astro';
 import Icon from '../../components/ui/Icon.astro';
+import Art from '../../components/ui/Art.astro';
 import { TOOLS, toolPath } from '../../config/tools';
 import { graph, organization, website, webPage, breadcrumbs, abs } from '../../lib/schema';
 
@@ -25,7 +26,8 @@ const jsonLd = graph(
     itemListElement: tools.map((t, i) => ({ '@type': 'ListItem', position: i + 1, url: abs(toolPath(t.slug)), name: t.name })),
   },
 );
-const icons = { scan: 'search', timer: 'timer', key: 'key', image: 'image', shield: 'shield' } as const;
+const art = { scan: 'scanner', timer: 'timer', key: 'encryption', image: 'scanner', shield: 'checklist' } as const;
+const hues = ['mint', 'sky', 'peach', 'lilac'];
 ---
 
 <Base title={title} description={description} pageType="tool" overHero jsonLd={jsonLd}>
@@ -44,7 +46,7 @@ const icons = { scan: 'search', timer: 'timer', key: 'key', image: 'image', shie
         {tools.map((t, i) => (
           <li class="reveal" style={`--d:${i * 70}ms`}>
             <a class="card tool-card" href={toolPath(t.slug)}>
-              <span class="tool-ico" aria-hidden="true"><Icon name={icons[t.icon]} size={26} /></span>
+              <Art name={art[t.icon]} hue={hues[i % hues.length]} class="tool-art" />
               <span class="tool-tag">{t.tag}</span>
               <h2>{t.name.replace(/(\w)-(\w)/g, '$1\u2011$2')}</h2>
               <p>{t.blurb}</p>
@@ -74,7 +76,7 @@ const icons = { scan: 'search', timer: 'timer', key: 'key', image: 'image', shie
   /* Three tools in two columns: the third sits centred under the pair. */
   @container (577.6px <= width < 875.2px) { .tools-grid > :last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center; width: calc(50% - 0.55rem); } }
   .tool-card { position: relative; height: 100%; display: flex; flex-direction: column; gap: 0.6rem; padding: clamp(1.3rem, 1rem + 1vw, 1.8rem); }
-  .tool-ico { width: 52px; height: 52px; border-radius: 15px; display: grid; place-items: center; color: #fff; background: var(--q-grad); box-shadow: 0 10px 24px -10px rgb(109 40 217 / 0.6); }
+  .tool-card :global(.tool-art) { margin: -0.4rem -0.4rem 0.5rem; border-radius: var(--r-m); box-shadow: none; }
   .tool-tag { position: absolute; top: 1.3rem; right: 1.3rem; font-size: var(--step--2); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); padding: 0.35em 0.7em; border-radius: var(--r-full); background: var(--bg-2); border: 1px solid var(--line); }
   .tool-card h2 { font-size: var(--step-2); letter-spacing: -0.025em; line-height: 1.15; margin-top: 0.3rem; }
   .tool-card p { color: var(--ink-2); flex: 1; }

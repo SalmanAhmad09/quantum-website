@@ -13,7 +13,7 @@ import { APP } from '../config/site';
 const P = APP.price;
 ---
 
-<Base title="Download Quantum for iPhone and iPad" description={`Get Quantum, the encrypted photo vault that hides as a calculator, on the App Store. Free for ${P.trialDays} days, then ${P.monthlyLabel}/month or ${P.lifetimeLabel} once.`} pageType="page" noindex overHero sticky={false}>
+<Base title="Download Quantum for iPhone and iPad" description={`Get Quantum, the encrypted photo vault that hides as a calculator, on the App Store. Free for your first ${P.freeItems} items. Unlimited from ${P.monthlyLabel} a month, or ${P.lifetimeLabel} once.`} pageType="page" noindex overHero sticky={false}>
   <section class="dl aurora sky" data-hide-sticky>
     <AuroraBg ribbons />
     <div class="container inner">
@@ -35,7 +35,7 @@ const P = APP.price;
 
       <p class="for-android">Quantum is an iPhone and iPad app, so it isn’t available on Android. Open this page on an iPhone or iPad to get it.</p>
 
-      <p class="price">Free for {P.trialDays} days, then {P.monthlyLabel}/month, or {P.lifetimeLabel} once for life (US prices). No account needed.</p>
+      <p class="price">Free for your first {P.freeItems} items. Unlimited from {P.monthlyLabel} a month, {P.yearlyLabel} a year, or {P.lifetimeLabel} once for life (US prices). No account needed.</p>
       <p class="more"><a href="/">What Quantum does</a> · <a href="/pricing/">Pricing</a> · <a href="/security/">Security</a></p>
     </div>
   </section>

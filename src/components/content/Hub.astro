@@ -3,7 +3,9 @@
 import Base from '../../layouts/Base.astro';
 import Breadcrumbs from './Breadcrumbs.astro';
 import FinalCta from '../sections/FinalCta.astro';
-import { KINDS, entries, urlOf, formatDate, type Kind } from '../../lib/content';
+import { KINDS, entries, urlOf, formatDate, readingMinutes, type Kind } from '../../lib/content';
+import Art from '../ui/Art.astro';
+import { artFor } from '../../lib/art';
 import { graph, organization, website, webPage, breadcrumbs } from '../../lib/schema';
 
 interface Props { kind: Kind }
@@ -17,6 +19,13 @@ const heads: Record<Kind, { title: string; h1: string; tint: string }> = {
   compare: { title: 'Photo Vault App Comparisons for iPhone', h1: 'Photo vault apps,', tint: 'compared fairly' },
 };
 const h = heads[kind];
+const hues = ['lilac', 'sky', 'mint', 'butter', 'peach', 'rose'];
+const others = [
+  { href: '/guides/', label: 'Guides', kind: 'guides' },
+  { href: '/learn/', label: 'Explained', kind: 'learn' },
+  { href: '/compare/', label: 'Compared', kind: 'compare' },
+  { href: '/tools/', label: 'Free tools', kind: 'tools' },
+];
 const crumbs = [{ name: 'Home', path: '/' }, { name: meta.name, path }];
 const jsonLd = graph(organization(), website(), webPage({ path, title: h.title, description: meta.blurb, type: 'CollectionPage' }), breadcrumbs(crumbs));
 ---
@@ -27,6 +36,9 @@ const jsonLd = graph(organization(), website(), webPage({ path, title: h.title, 
       <Breadcrumbs items={crumbs} />
       <h1>{h.h1} <span class="tint">{h.tint}</span></h1>
       <p class="lede">{meta.blurb}</p>
+      <nav class="hub-tabs" aria-label="Sections">
+        {others.map((o) => <a href={o.href} aria-current={o.kind === kind ? 'page' : undefined}>{o.label}</a>)}
+      </nav>
     </div>
   </header>
   <section class="section tight">
@@ -37,10 +49,12 @@ const jsonLd = graph(organization(), website(), webPage({ path, title: h.title, 
         <ul class="hub-grid">
           {list.map((e, i) => (
             <li class="reveal" style={`--d:${Math.min(i, 6) * 50}ms`}>
-              <a class="card hub-card" href={urlOf(kind, e.id)}>
+              <a class:list={['hub-card', 'tile', hues[i % hues.length]]} href={urlOf(kind, e.id)}>
+                <Art name={artFor(e.data.art, e.data.cta)} hue={hues[i % hues.length]} class="hub-art" />
+                <span class="hub-kind">{meta.singular} · {readingMinutes(e.body)} min</span>
                 <h2>{e.data.title}</h2>
                 <p>{e.data.description}</p>
-                <span class="hub-meta">Updated {formatDate(e.data.updated)}{e.data.checkedOn ? ` · iOS ${e.data.checkedOn}` : ''}</span>
+                <span class="hub-meta">Updated {formatDate(e.data.updated)}{e.data.checkedOn ? ` · iOS ${e.data.checkedOn}` : ''}<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 3.5 13 8l-4.5 4.5" /></svg></span>
               </a>
             </li>
           ))}
@@ -57,8 +71,21 @@ const jsonLd = graph(organization(), website(), webPage({ path, title: h.title, 
   h1 { font-size: clamp(2.4rem, 1.5rem + 3.8vw, 4.6rem); font-weight: 790; letter-spacing: -0.045em; line-height: 1; margin-top: 1rem; max-width: 18ch; }
   .lede { font-size: var(--step-1); color: var(--ink-2); margin-top: 1rem; max-width: 38rem; }
   .hub-grid { list-style: none; padding: 0; display: grid; gap: 1.1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); }
-  .hub-card { height: 100%; display: flex; flex-direction: column; gap: 0.55rem; }
-  .hub-card h2 { font-size: var(--step-1); letter-spacing: -0.015em; line-height: 1.25; }
-  .hub-card p { color: var(--ink-2); font-size: var(--step--1); flex: 1; }
-  .hub-meta { font-size: var(--step--2); color: var(--ink-3); font-weight: 600; }
+  .hub-tabs { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 1.6rem; }
+  .hub-tabs a { padding: 0.5rem 1rem; border-radius: var(--r-full); background: rgb(255 255 255 / 0.7); border: 1px solid #fff; box-shadow: 0 0 0 1px var(--line); color: var(--ink-2); text-decoration: none; font-weight: 620; font-size: var(--step--1); transition: color var(--dur-1), background var(--dur-1); }
+  .hub-tabs a:hover { color: var(--ink); background: #fff; }
+  .hub-tabs a[aria-current='page'] { background: var(--ink); color: #fff; box-shadow: none; border-color: var(--ink); }
+  .hub-card { height: 100%; display: flex; flex-direction: column; gap: 0.6rem; padding: clamp(1.3rem, 1.1rem + 0.9vw, 1.8rem); border-radius: var(--r-xl); color: var(--ink); text-decoration: none; transition: transform 500ms var(--ease-out), box-shadow 500ms var(--ease-out); }
+  .hub-card:hover { color: var(--ink); transform: translateY(-5px); }
+  /* The picture sits on a lighter panel inside the card's own colour. */
+  .hub-card :global(.hub-art) { margin: -0.5rem -0.5rem 0.6rem; border-radius: calc(var(--r-xl) - 10px); background: rgb(255 255 255 / 0.55); box-shadow: none; transition: transform 600ms var(--ease-out); }
+  .hub-card:hover :global(.hub-art svg) { transform: scale(1.04); }
+  .hub-card :global(.hub-art svg) { transition: transform 700ms var(--ease-out); }
+  .hub-kind { font-size: var(--step--2); font-weight: 750; letter-spacing: 0.1em; text-transform: uppercase; color: var(--tile-ink); }
+  .hub-card h2 { font-size: var(--step-1); letter-spacing: -0.02em; line-height: 1.22; }
+  .hub-card p { color: var(--ink-2); font-size: var(--step--1); line-height: 1.5; flex: 1; }
+  .hub-meta { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 0.4rem; font-size: var(--step--2); color: var(--ink-2); font-weight: 600; }
+  .hub-meta svg { flex: none; width: 34px; height: 34px; padding: 9px; border-radius: 50%; background: rgb(255 255 255 / 0.8); fill: none; stroke: var(--tile-ink); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform var(--dur-2) var(--spring), background var(--dur-1); }
+  .hub-card:hover .hub-meta svg { transform: translateX(3px); background: #fff; }
+  @media (prefers-reduced-motion: reduce) { .hub-card, .hub-meta svg { transition: none; } }
 </style>

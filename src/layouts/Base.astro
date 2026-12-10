@@ -4,6 +4,7 @@
  * client script that powers scroll reveals, the sticky bar and outbound-click analytics.
  */
 import '../styles/global.css';
+import { Font } from 'astro:assets';
 import Seo, { type SeoProps } from '../components/seo/Seo.astro';
 import Header from '../components/layout/Header.astro';
 import Footer from '../components/layout/Footer.astro';
@@ -41,6 +42,9 @@ const pageType = seo.pageType ?? 'page';
         w.addEventListener('load', function () { setTimeout(function () { if (!w.__q) c.remove('js'); }, 1200); });
       })(document, navigator, window);
     </script>
+    {/* The headline font is preloaded (it draws the largest text on most pages); the handwriting font loads only where it's used. */}
+    <Font cssVariable="--font-bricolage" preload />
+    <Font cssVariable="--font-caveat" />
     <Seo {...seo} />
     {/* Always light, whatever the visitor's system setting. */}
     <meta name="color-scheme" content="light only" />
