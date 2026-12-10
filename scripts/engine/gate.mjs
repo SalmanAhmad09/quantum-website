@@ -9,6 +9,7 @@
  *
  * Fails (exit 1) when the engine touched anything outside the files it may change, deleted or renamed a
  * file, set `reviewedBy` (only a person may), or changed an article without writing a PR title and body.
+ * A title that is too long or runs over one line is trimmed, not failed.
  * Sets `changed=true|false` for later workflow steps: false when no article changed (a skip day).
  */
 import { execFileSync } from 'node:child_process';
@@ -22,6 +23,7 @@ const ENGINE_MAY_CHANGE = [
   /^docs\/VERIFIED-FACTS\.md$/,
 ];
 const ARTICLE = ENGINE_MAY_CHANGE[0];
+const TITLE_MAX = 120;
 const staged = process.argv.includes('--staged');
 const git = (...args) => execFileSync('git', args, { cwd: ROOT, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
 const problems = [];
@@ -57,9 +59,26 @@ if (!problems.length && changes.length) {
 }
 
 if (articles.length && !staged) {
-  const title = fs.existsSync(path.join(ROOT, '.engine/pr-title.txt')) ? fs.readFileSync(path.join(ROOT, '.engine/pr-title.txt'), 'utf8').trim() : '';
+  // The title is tidied here, not judged: a title a few characters long used to fail the whole run and
+  // throw away a finished draft. First non-empty line, single spaces, cut at a word.
+  const titleFile = path.join(ROOT, '.engine/pr-title.txt');
+  const written = fs.existsSync(titleFile) ? fs.readFileSync(titleFile, 'utf8') : '';
+  let title = (written.split(/\r?\n/).find((l) => l.trim()) ?? '').replace(/[\u0000-\u001f\u007f]/g, ' ').replace(/\s+/g, ' ').trim();
+  // Measured in bytes, because the publish job's `cut -c1-120` counts bytes and must never split a character.
+  const bytes = (t) => Buffer.byteLength(t);
+  if (bytes(title) > TITLE_MAX) {
+    let words = title.split(' ');
+    while (words.length > 1 && bytes(words.join(' ') + '…') > TITLE_MAX) words.pop();
+    title = words.join(' ').replace(/[\s,;:(\-]+$/, '');
+    while (bytes(title + '…') > TITLE_MAX) title = [...title].slice(0, -1).join('');
+    title += '…';
+  }
+  if (title && title !== written.trim()) {
+    fs.writeFileSync(titleFile, title + '\n');
+    console.log('Tidied .engine/pr-title.txt to one line that fits.');
+  }
   const body = fs.existsSync(path.join(ROOT, '.engine/pr-body.md')) ? fs.readFileSync(path.join(ROOT, '.engine/pr-body.md'), 'utf8').trim() : '';
-  if (!title || title.includes('\n') || title.length > 120) problems.push('.engine/pr-title.txt must be one line of at most 120 characters');
+  if (!title) problems.push('.engine/pr-title.txt is missing or empty');
   if (body.length < 200) problems.push('.engine/pr-body.md is missing or too short for a reviewer to work from');
 }
 

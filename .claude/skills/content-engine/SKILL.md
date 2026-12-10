@@ -65,7 +65,7 @@ Run `npm run verify` (content guard, build, SEO lint) and fix everything it repo
 
 Write these files (they are not published):
 
-- `.engine/pr-title.txt`: one line, for example `New guide: Hide photos on iPad (iPadOS 27)` or `Refresh: is-the-hidden-album-safe (position 9.4 → aim for top 5)`.
+- `.engine/pr-title.txt`: one line of at most 100 characters (the gate cuts a longer one short), for example `New guide: Hide photos on iPad (iPadOS 27)` or `Refresh: is-the-hidden-album-safe (position 9.4 → aim for top 5)`.
 - `.engine/pr-body.md`, for the reviewer:
   1. **What and why:** the target query, the evidence (Search Console numbers, autocomplete, backlog score) and why this page beats what ranks now.
   2. **Fact-check table:** every iOS step and factual claim with its source URL. Mark anything worth trying on a device.
