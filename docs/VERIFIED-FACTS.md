@@ -207,6 +207,17 @@ Source: Apple iPhone User Guide, "Remove or delete apps from iPhone", https://su
 - Deleting an app "removes it and its data from your iPhone." Data the app stored in iCloud "isn't deleted when you delete the app."
 - Some built-in apps can be removed from the Home Screen but can't be deleted. The iOS 27 page doesn't mention offloading; don't cite it for that.
 
+## AES cryptanalysis (published attacks)
+
+Checked 2026-12-10. IACR ePrint and Springer return 403 or a login redirect to the fetcher, so the ePrint figures are confirmed from search-result abstracts plus at least one fetched secondary source each. A person should open the ePrint links once.
+
+- **Biclique, 2011.** Bogdanov, Khovratovich, Rechberger, "Biclique Cryptanalysis of the Full AES" (ASIACRYPT 2011, https://eprint.iacr.org/2011/449): the first key recovery on full AES faster than brute force, about 2^126.1 (AES-128), 2^189.7 (AES-192), 2^254.4 (AES-256). Single-key, not related-key. 1Password (https://1password.com/blog/aes-encryption-isnt-cracked, 2011-08-18) calls it impractical: a tiny gain and an enormous amount of stored data. Later refinements (Tao and Wu 2015, ePrint 2014/932) are slightly lower again; we cite only the 2011 figure.
+- **Related-key, 2009.** Biryukov, Khovratovich, "Related-key Cryptanalysis of the Full AES-192 and AES-256" (ASIACRYPT 2009, https://eprint.iacr.org/2009/317): AES-256 key recovery for all keys with 2^99.5 time and data, a related-key boomerang attack. We don't state the number of related keys (unconfirmed).
+- **Reduced rounds, 2009.** Biryukov, Dunkelman, Keller, Khovratovich, Shamir (Microsoft Research talk page, https://www.microsoft.com/en-us/research/?p=184568): 9-round AES-256 with two related keys in about 2^39 time; 10 rounds about 2^45 (related subkeys). Schneier (https://www.schneier.com/blog/archives/2009/07/another_new_aes.html, 2009-07-30) adds 11 rounds at about 2^70, says the weakness is the AES-256 key schedule and doesn't affect AES-128, and says "there is no reason to scrap AES in favor of another algorithm."
+- **Cache timing, 2005.** Osvik, Shamir, Tromer, "Cache Attacks and Countermeasures: the Case of AES" (CT-RSA 2006; ePrint 2005/271), page https://cs-people.bu.edu/tromer/cache/: full dm-crypt key after 800 writes, 65 ms; the attacker runs an unprivileged process on the same processor.
+- **Electromagnetic, 2017.** Fox-IT, reported by The Register (https://www.theregister.com/2017/06/23/aes_256_cracked_50_seconds_200_kit/, 2017-06-23): AES-256 key from a SmartFusion2 board's emissions, parts under €200, about 50 s at 30 cm and about 5 min at 1 m, lab conditions. Fox-IT's own PDF URL returned 404.
+- **AES-GCM IVs.** MDN AesGcmParams: the IV "must be unique for every encryption operation carried out with a given key", "never reuse an IV with the same key". MDN doesn't describe the consequences; don't state them from this source.
+
 ## Mac Photos
 
 Source: Apple Personal Safety User Guide, "Hide photos and videos on Apple devices",
