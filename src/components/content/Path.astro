@@ -12,6 +12,6 @@ const parts = Astro.props.to.split('>').map((p) => p.trim()).filter(Boolean);
 <span class="ios-path" aria-label={parts.join(', then ')}>{parts.map((p, i) => (i < parts.length - 1 ? <><span class="seg">{p}</span>{'\u00a0'}<span class="sep" aria-hidden="true">›</span>{' '}</> : <span class="seg">{p}</span>))}</span>
 
 <style>
-  .seg { padding: 0.08em 0.5em; border-radius: 7px; background: var(--bg-2); border: 1px solid var(--line); font-weight: 620; font-size: 0.93em; white-space: nowrap; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+  .seg { padding: 0.08em 0.5em; border-radius: 7px; background: var(--bg-2); border: 1px solid var(--line); font-weight: 620; font-size: 0.93em; white-space: nowrap; }
   .sep { color: var(--ink-3); font-weight: 700; }
 </style>

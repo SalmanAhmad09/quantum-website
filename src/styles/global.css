@@ -114,7 +114,9 @@
     --step-5: clamp(2.7rem, 1.6rem + 5.4vw, 6rem);
 
     /* Space & shape */
-    --gutter: clamp(1.1rem, 0.6rem + 2.4vw, 2rem);
+    /* Never less than the safe area: the viewport is viewport-fit=cover, so on a sideways iPhone the
+       sides would otherwise run under the notch or Dynamic Island (the insets are 0 everywhere else). */
+    --gutter: max(clamp(1.1rem, 0.6rem + 2.4vw, 2rem), env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));
     --section: clamp(4rem, 2.6rem + 5vw, 7.25rem);
     --max: 1200px;
     --max-wide: 1360px;
@@ -203,8 +205,10 @@
   .eyebrow .dot { flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--q-grad); box-shadow: 0 0 0 3px rgb(122 59 255 / 0.12), 0 0 12px rgb(59 91 255 / 0.55); }
   .on-dark { color: var(--ink-2); } /* legacy name: every band is light now */
 
-  /* Gradient-tinted phrase (one per headline, as on the store screenshots) */
-  .tint { background: var(--grad-text); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-box-decoration-break: clone; box-decoration-break: clone; padding-bottom: 0.04em; }
+  /* Gradient-tinted phrase (one per headline, as on the store screenshots). No box-decoration-break: clone:
+     Safari stops balancing a heading that holds a cloned inline box, which left one word alone on the last
+     line. A phrase that wraps carries one gradient across its lines instead. */
+  .tint { background: var(--grad-text); -webkit-background-clip: text; background-clip: text; color: transparent; padding-bottom: 0.04em; }
   .tint.warm, .warm .tint { background-image: var(--grad-text-warm); }
   .tint.cool, .cool .tint { background-image: var(--grad-text-cool); }
   .on-color .tint, .tint.on-color { background-image: var(--grad-text); }
