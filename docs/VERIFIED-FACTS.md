@@ -186,6 +186,33 @@ Source: iPhone User Guide, "Add content to an iCloud Shared Photo Library on iPh
 - **Take back a photo you added:** open it › More › Move to Personal Library.
 - Everything in a Shared Library is visible to every participant.
 
+### Leaving or deleting a Shared Library
+
+Sources, checked 2026-12-11:
+- iPhone User Guide, "Set up or join an iCloud Shared Photo Library on iPhone" (iOS 27 edition), section "Delete or leave an iCloud Shared Photo Library", https://support.apple.com/guide/iphone/set-up-or-join-an-icloud-shared-photo-library-iph28ac9ea81/ios;
+- Apple Support, "Leave iCloud Shared Photo Library" (published September 14, 2026), https://support.apple.com/en-us/111758;
+- Apple Support, "How to use iCloud Shared Photo Library on iPhone or iPad" (published September 17, 2026), https://support.apple.com/en-us/HT213248;
+- Apple Personal Safety User Guide, "Manage Photos sharing settings on Apple devices" (October 2025), https://support.apple.com/guide/personal-safety/manage-photos-sharing-settings-ips129f51353/web.
+
+- **Leave (iOS 27 guide):** Photos › Collections › your account (top right) › Manage › Leave Shared Library (participants) or Delete Shared Library (organizer). Leaving: "you can copy everything from the shared library into your own library, or just the content you contributed." The exact button labels for that choice when leaving aren't quoted on Apple's pages; don't bold them.
+- **Leave (111758):** Settings › Apps › Photos › Shared Library › Leave Shared Library (Settings › Photos on iOS 17 or earlier). Stay signed in to iCloud with iCloud Photos on "until the process is complete."
+- **Organizer:** Settings › Apps › Photos › Shared Library › tap the participant › Remove from Shared Library; or Delete Shared Library › Keep Everything or Keep Only What I Contributed. The person removed (or every participant, on delete) gets a notification. A participant can't remove other participants (Personal Safety guide).
+- **7 days:** a participant removed, or in the library when it's deleted, gets everything copied to their Personal Library if a member for more than 7 days, only what they contributed if fewer (111758, HT213248, iOS 27 guide).
+- **Not documented:** whether the photos a leaving participant contributed stay in the Shared Library for the others. Don't claim either way.
+
+### Shared Albums (iOS 27)
+
+Sources, checked 2026-12-11:
+- Apple Support, "How to use Shared Albums in Photos on your iPhone, iPad, or Apple Vision Pro" (published October 6, 2026), https://support.apple.com/108314;
+- iPhone User Guide, "Create shared albums in Photos on iPhone", https://support.apple.com/guide/iphone/create-shared-albums-iph3d2676c9/ios.
+
+- **Delete a photo (iOS 27):** open the shared album › tap the photo or video › Delete button › Delete From All Devices (iOS 26 and earlier: Trash button › Delete Photo). It's deleted from the album on all devices. The owner can delete anything; other participants can delete what they added.
+- **Sharing Options:** People You Choose or Anyone with the Link; people with a link can request access, which you approve or decline. iOS 27 lets people join on the web without an Apple Account.
+- **Remove someone (iOS 27):** tap the album › Manage Shared Album button › tap the participant › Remove Participant. Only the owner or someone with Can Manage Album and Photos.
+- **End it:** Delete Shared Album (creator) or Leave Shared Album (participant). The user guide shows the button as "…"; 108314 calls it the More button for Delete. Deleting "permanently deletes all of its photos" from everyone's devices. iOS 27 offers Make Album Temporary instead: deleted in 30 days.
+- **Saved copies:** photos saved or downloaded from a shared album "stay in your library even if the shared album is deleted."
+- **Not documented:** a way to hide one shared album from view while staying in it, or what deleting or hiding the original in your own library does to its copy in a shared album.
+
 ## Backups, Quick Start and moving to a new iPhone
 
 Sources, checked 2026-12-07:
