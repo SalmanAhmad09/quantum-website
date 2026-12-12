@@ -154,6 +154,17 @@ Sources:
 - **Data & Sensor Access** shows which apps accessed Location, Photos, Camera, Microphone, Contacts and more in the past 7 days.
 - **Change an app's access:** Settings › Privacy & Security › a category, such as Photos › the app.
 
+### App Privacy Report network activity, Data Protection defaults, privacy-label definitions
+
+Sources, checked 2026-12-12:
+- Apple Support, "About App Privacy Report" (published December 19, 2025), https://support.apple.com/en-us/102188;
+- Apple Platform Security, "Data Protection classes" (published December 19, 2024), https://support.apple.com/guide/security/data-protection-classes-secb010e978a/web;
+- Apple Developer, "App privacy details on the App Store", https://developer.apple.com/app-store/app-privacy-details/.
+
+- **App Network Activity:** "shows domains that have been contacted either directly or from content within an app." Website Network Activity shows domains contacted by websites visited within apps. Turn on: Settings › Privacy & Security › scroll down › App Privacy Report › Turn on App Privacy Report (iOS 15.2 or later).
+- **Default class for app files:** Protected Until First User Authentication (`NSFileProtectionCompleteUntilFirstUserAuthentication`) is "the default class for all third-party app data not otherwise assigned to a Data Protection class." In this class the decrypted class key "isn't removed from memory" when the device is locked; Apple compares it to desktop full-volume encryption. Complete Protection discards the key shortly after locking (10 seconds with Require Password set to Immediately).
+- **Privacy labels:** "Tracking" is linking data from the app about a user or device with third-party data for targeted advertising or advertising measurement, or sharing it with a data broker. "Collect" means transmitting data off the device so the developer or partners can access it longer than needed to serve the request in real time; data processed only on device isn't collected. Developers are "responsible for keeping your responses accurate and up to date."
+
 ### Safety Check
 
 Sources:
