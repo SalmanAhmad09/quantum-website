@@ -234,6 +234,22 @@ Source: Apple iPhone User Guide, "Remove or delete apps from iPhone", https://su
 - Deleting an app "removes it and its data from your iPhone." Data the app stored in iCloud "isn't deleted when you delete the app."
 - Some built-in apps can be removed from the Home Screen but can't be deleted. The iOS 27 page doesn't mention offloading; don't cite it for that.
 
+## Missing, offloaded and deleted apps; iCloud Backup retention
+
+Sources, checked 2026-12-12:
+- Apple Support, "If you can't find an app on the Home Screen on your iPhone" (published September 14, 2026), https://support.apple.com/en-us/120630;
+- Apple Support, "How to check the storage on your iPhone and iPad" (published October 13, 2026), https://support.apple.com/108429;
+- Apple Platform Deployment, "iCloud Backup for unmanaged iPhone and iPad devices" (published October 22, 2025), https://support.apple.com/guide/platform-support/unmanaged-iphone-ipad-icloud-backup-sup77a8281a3/web;
+- Apple iCloud User Guide, "Manage your iCloud backups", https://support.apple.com/guide/icloud/mm122d3ef202/icloud;
+- Apple Support, "How to recover deleted photos on your iPhone, iPad, Mac, or Apple Vision Pro" (published September 15, 2025), https://support.apple.com/124460;
+- Apple Support, "Restore your iPhone, iPad, or iPod touch from a backup" (published October 12, 2026), https://support.apple.com/en-us/118105.
+
+- **Find a missing app (120630):** Search: swipe down from the middle of the Home Screen and type the name. App Library: swipe left past all Home Screen pages; touch and hold an app and drag it to a page, then Done. Hidden folder: bottom of App Library, unlock with Face ID, Touch ID or the passcode; hidden apps don't appear on the Home Screen, in App Library or in Search; Settings › Apps › Hidden Apps lists them. If Search doesn't find it, "you may need to download it again."
+- **Offload vs delete (108429):** Settings › General › [device] Storage › tap an app. Offload "frees up storage used by the app, but keeps its documents and data." Delete "removes the app and its related data." "Offload Unused Apps" appears only as a recommendation in iPhone Storage (image caption). The page doesn't name a Reinstall App button or describe the offloaded icon; don't claim either.
+- **iCloud Backup:** automatic backups need Back Up This [device] on, power, Wi-Fi and a locked screen. "If you turn off iCloud Backup for a device, any backups stored in iCloud are kept for 180 days before being deleted." Backups: Settings › [your name] › iCloud › Storage or Manage Account Storage › Backups › the device; the iCloud guide gives Settings › [your name] › iCloud › iCloud Backup. Apple doesn't say whether older backups of the same device are kept.
+- **Restore (118105):** the restore screens show "the date and size of each backup". Computer: Finder on a Mac, the Apple Devices app on a PC, Restore Backup, enter the password for an encrypted backup. The page doesn't mention iTunes.
+- **Photos Recently Deleted (124460):** 30 days; also at iCloud.com › Photos › Recently Deleted in the sidebar › Recover.
+
 ## AES cryptanalysis (published attacks)
 
 Checked 2026-12-10. IACR ePrint and Springer return 403 or a login redirect to the fetcher, so the ePrint figures are confirmed from search-result abstracts plus at least one fetched secondary source each. A person should open the ePrint links once.
