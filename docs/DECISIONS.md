@@ -265,3 +265,18 @@ Settled choices and the reasons for them, so later sessions don't re-argue them.
 - **Timing (the owner's call).** On 2026-12-10 the App Store still served version 1.0 (hard paywall, $4.99 with a trial). The owner was told the site's prices and "free to start" would be wrong for anyone who installs until 2.1 is live, and chose to ship the site that day.
 - **Amended:** D9 and D10 (call-to-action wording) carry notes pointing here.
 
+### D24. More free tools, chosen for traffic as well as fit (2026-12-13)
+
+- **Decision:** The owner asked for privacy tools that drive traffic. Six were added, each tied to a real search and to the app's privacy story:
+  - password generator (passwords, passphrases, PINs);
+  - password strength checker with a leaked-password check;
+  - photo blur and redact;
+  - Wi-Fi QR code generator;
+  - browser privacy test;
+  - and the crack-time calculator got a verdict, a meter, a live "attack" and three charts.
+
+  Crypto toys (text encryption, hashes, steganography) stay skipped (D18).
+- **Server code:** the Worker now also answers `/api/*` (`wrangler.jsonc`): `/api/pwned/range/:prefix` relays a 5-hex-character SHA-1 prefix to Have I Been Pwned with padding, and `/api/whoami` echoes the visitor's own IP and Cloudflare's location for it, uncached and unlogged. Both answer only this site's pages (`Sec-Fetch-Site`). The tools' CSP is unchanged: they still talk to this site only.
+- **One model for crack times:** every tool prices random characters the same way (`src/lib/tools/crack-time.ts`), and the strength checker uses zxcvbn-ts only to find the patterns, so the tools never contradict each other.
+- **Why:** These searches are far bigger than D18's (for example "blur image" 18,100, "pixelate image" 14,800, "passphrase generator" 8,100, "password strength test" 6,600 US searches a month), every tool ends on a photo-privacy bridge to the app, and cross-links between tools (each tool page lists the others) spread whatever authority one of them earns.
+

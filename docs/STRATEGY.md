@@ -87,7 +87,13 @@ Searchers say *hide* and *lock*, not *encrypt*. Titles use their words, and encr
 | Photo Privacy Scanner (EXIF/GPS view and remove) | Built | "metadata viewer" draws 8,100; photos plus privacy fits the buyer |
 | Encryption crack-time table | Built | Linkable reference; hosts the honest post-quantum explainer |
 | iPhone Privacy Checkup | Built | "iphone privacy settings" draws 1,300; no interactive tool ranks for it |
-| Password strength with breach check | Later | Demand, but weak install intent |
+| Crack-time calculator, redesigned (verdict, meter, live attack, charts) | Built 2026-12-13 | Year-stamped "how long to crack a password" demand; linkable |
+| Password generator (passwords, passphrases, PINs) | Built 2026-12-13 | "passphrase generator" 8,100; "pin generator" 880; head term 201,000 |
+| Password strength checker + leaked-password check | Built 2026-12-13 | "password strength test" 6,600; "how secure is my password" 4,400 |
+| Photo blur and redact | Built 2026-12-13 | "blur image" 18,100; "pixelate image" 14,800; "blur face" 5,400; photos fit the buyer |
+| Wi-Fi QR code generator | Built 2026-12-13 | Large, privacy-sensitive demand (most generators see your password) |
+| Browser privacy test | Built 2026-12-13 | "browser fingerprint test", "what does my browser know about me" |
+| HEIC to JPG (with location removed) | Next | "heic to jpg" 246,000; needs a WebAssembly decoder outside Safari |
 | Text encryption, hashes, steganography | Skip | Demand without buyers |
 
 All tools run entirely in the browser under a strict Content Security Policy, say so, and explain their limits. One example: Safari strips GPS from photos uploaded on iPhone, so the scanner says that instead of declaring a photo clean.

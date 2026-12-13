@@ -78,6 +78,8 @@ const proof: { icon: IconName; hue: string; t: string; d: string; href: string }
 const [guideLinks, learnLinks, compareLinks] = await Promise.all([latest('guides', 4), latest('learn', 2), latest('compare', 1)]);
 const reading = [...guideLinks, ...learnLinks, ...compareLinks];
 const toolArt: Record<string, string> = { scan: 'scanner', timer: 'timer', key: 'encryption', image: 'scanner', shield: 'checklist' };
+// The home page shows four tools, so the tile stays the height of the guides beside it; /tools/ lists them all.
+const HOME_TOOLS = ['photo-privacy-scanner', 'blur-photo', 'password-generator', 'encryption-crack-time'].map((slug) => TOOLS.find((t) => t.slug === slug)).filter((t) => t !== undefined);
 const toolHue = ['mint', 'sky', 'peach'];
 const artHue = ['lilac', 'butter', 'rose', 'sky'];
 
@@ -376,7 +378,7 @@ const jsonLd = graph(
         <article class="tile sky help-tile reveal" style="--d: 90ms">
           <p class="eyebrow"><span class="dot"></span>Free tools, in your browser</p>
           <ul class="help-tools">
-            {TOOLS.map((t, i) => (
+            {HOME_TOOLS.map((t, i) => (
               <li><a href={toolPath(t.slug)}><Art name={toolArt[t.icon]} hue={toolHue[i % toolHue.length]} class="help-thumb" /><span class="help-tool-t"><strong>{t.name}</strong><small>{t.blurb}</small></span></a></li>
             ))}
           </ul>
