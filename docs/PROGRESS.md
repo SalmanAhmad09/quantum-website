@@ -63,7 +63,7 @@ The living checklist and log. **New session? Read this file first**, then `CLAUD
 - [x] Encryption crack-time calculator, redesigned 2026-12-13: verdict, meter, live attack, three charts, shareable settings.
 - [x] iPhone Privacy Checkup: 11 built-in settings with Apple's steps for iOS 27.2, each marked done or not for me, saved in the browser only.
 - [x] Password generator, password strength checker (with leak check), photo blur and redact, Wi-Fi QR code generator, browser privacy test (2026-12-13, DECISIONS D24).
-- [ ] Next: HEIC to JPG with location removed (STRATEGY).
+- [x] HEIC to JPG converter (2026-12-13): batch, JPG or PNG, ZIP, location removed; libheif in a Web Worker outside Safari.
 
 ### 4. Cornerstone articles (11, all fact-checked against Apple docs for iOS 27.2)
 - [x] Guides:
@@ -105,7 +105,7 @@ The living checklist and log. **New session? Read this file first**, then `CLAUD
    - Watch the first week's indexing.
    - Guides still have no real iOS screenshots of their steps. Capturing them from the iOS Simulator (Photos, Settings, Notes on iOS 27) is the next picture task.
    - Spot-check the engine's published pages weekly; it no longer waits for review.
-3. **New tools (2026-12-13):** try each on a real iPhone in Safari: the blur tool's share sheet and HEIC photos, the generator's Copy, the Wi-Fi card's print. Run Lighthouse on the six tool pages. Watch Search Console for which ones get impressions, and build HEIC to JPG next if photo tools lead.
+3. **New tools (2026-12-13):** try each on a real iPhone in Safari: the blur tool's share sheet and HEIC photos, the generator's Copy, the Wi-Fi card's print. Run Lighthouse on the six tool pages. Watch Search Console for which ones get impressions. Check the HEIC converter with real iPhone photos (48 MP, Live Photos, portrait) in Chrome on Windows and in Safari.
 4. **Mid-December:** iOS 27.3 refresh. Update `IOS.current`; the engine flags pages to re-check. The engine doesn't track tools, so also re-check the privacy checkup's steps in `src/lib/tools/privacy-checkup.ts` against the Apple pages it links, then update `CHECKED_ON` and `CHECKED_DATE`.
 
 ## Log
@@ -250,4 +250,9 @@ The living checklist and log. **New session? Read this file first**, then `CLAUD
   - **Tests:** `npm run test:tools` (new, in the Check workflow) covers every tool's logic; `npm run test:worker` covers both new routes.
   - **Checked:** each tool in Chrome at 1280 and 375 px; the leak check and the redesigned calculator on production; the blur tool's saved file (no Exif block, boxes in the pixels) and the Wi-Fi PNG (decoded back with the browser's barcode reader).
   - **Not checked:** Safari and a real iPhone (share sheet, HEIC, clipboard), Lighthouse scores for the new pages.
+- **2026-12-13, HEIC to JPG converter** (#28). The owner said yes to the follow-up.
+  - Safari decodes HEIC itself; other browsers get libheif 1.23 (libheif-js, LGPL-3.0, served unmodified as its own file and credited on the page) as WebAssembly in a Web Worker, loaded only on the first HEIC. The worker script is served from `/_astro/` without a CSP, so the tools' policy didn't change: tested by serving `dist/` with the production `/tools/*` header.
+  - Batch conversion one at a time, JPG (quality slider) or PNG, ZIP of everything (fflate), share sheet on iPhone; every copy is redrawn, so no metadata survives.
+  - New Apple facts (Most Compatible, import and sharing behaviour) logged in VERIFIED-FACTS.
+  - **Checked:** the libheif decode in Node (`npm run test:tools`, with a HEIC made by macOS `sips`), the worker path in Chromium under the production CSP, batch + ZIP names, desktop and phone layouts. **Not checked:** Safari, Firefox, real iPhone photos.
 
