@@ -59,6 +59,7 @@ related:
   - "guides/see-who-tried-to-unlock-iphone"
   - "learn/is-the-hidden-album-safe"
   - "guides/hide-photos-on-iphone"
+  - "learn/decoy-vault-explained"
 shot: calculator
 shotAlt: "Quantum's calculator cover with 2,486 on the display above a full keypad and a violet equals key"
 changelog:
@@ -138,6 +139,6 @@ You choose the cover in **Settings › Disguise**, which also offers alternate H
 
 Behind the disguise is the part that matters. Every file is sealed with AES-256-GCM under a key of its own. Keys come from your passcode (PBKDF2-SHA256, 600,000 rounds) combined with a secret held in your device's Keychain, and names, folders and thumbnails are encrypted too. There's no account and no cloud: the vault lives only on your device, works offline, and you can export your originals at any time. Our [security page](/security/) explains how it fits together.
 
-Quantum can also open a [decoy vault](/features/decoy-vault/) with a second passcode, and take [break-in photos](/features/break-in-alerts/) of anyone who keeps guessing its passcode.
+Quantum can also open a [decoy vault](/features/decoy-vault/) with a second passcode (how decoys work, and what gives one away, is in [what is a decoy vault?](/learn/decoy-vault-explained/)), and take [break-in photos](/features/break-in-alerts/) of anyone who keeps guessing its passcode.
 
 The trade-offs are deliberate: a 4-digit passcode instead of Face ID, no passcode reset and no backdoor, and no restoring a vault onto another device, so to [move to a new iPhone](/guides/move-photo-vault-to-new-iphone/) you export and re-import. Quantum is free for your first 10 items in a vault, with every cover included. Quantum Pro removes the limit: $1.99 a month, $19.99 a year, or $39.99 once (US prices). See [pricing](/pricing/), or read more about [the calculator vault](/features/calculator-vault/).

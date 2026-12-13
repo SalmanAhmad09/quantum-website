@@ -281,6 +281,21 @@ Sources, checked 2026-12-13:
 - **iOS 11 and 32-bit apps (QA1971, 2017):** "all 32-bit apps previously installed on a user's device will not launch"; the "needs to update it to work with iOS 11" message means the app "does not fully support 64-bit devices." MacRumors (2017-09-18) adds that such apps left App Store search and couldn't be reinstalled from past purchases.
 - **Not verified:** that an app removed from the App Store today can't be downloaded again (only forum reports and the 2017 32-bit case); say "may not". Apple's page for viewing crash logs on iPhone (Analytics Data) wasn't found; don't give that path.
 
+## Passcode attempts, Erase Data, and decoy or duress codes
+
+Sources, checked 2026-12-13:
+- Apple Platform Security, "Passcodes and passwords", https://support.apple.com/guide/security/sec20230a10d/web;
+- iPhone User Guide, "Set a passcode on iPhone", https://support.apple.com/guide/iphone/set-a-passcode-iph14a867ae/ios;
+- Apple Support, "How to check the storage on your iPhone and iPad" (published October 13, 2026), https://support.apple.com/108429;
+- GrapheneOS, "Features" › Duress PIN/Password, https://grapheneos.org/features;
+- VeraCrypt documentation, "Hidden Volume" and "Security Requirements and Precautions Pertaining to Hidden Volumes", https://veracrypt.io/en/Hidden%20Volume.html and https://veracrypt.io/en/Security%20Requirements%20for%20Hidden%20Volumes.html.
+
+- **Erase Data (Platform Security):** with it on, all content and settings are erased after 10 consecutive incorrect passcode attempts; repeated attempts with the same wrong passcode don't count toward the limit. Lock Screen delays on iPhone and iPad: none for attempts 1–3, then 1 min (4), 5 min (5), 15 min (6), 1 h (7), 3 h (8), 8 h (9); at 10 or more the device is locked until it connects to a Mac or PC.
+- **No decoy or duress passcode on iPhone:** neither Apple page describes a second or duress device passcode. State it as "Apple's documentation describes no second or duress passcode", not as a feature Apple has ruled out.
+- **iPhone Storage (108429):** Settings › General › [device] Storage lists apps with the storage each uses; tap one for more. The device view doesn't split "Documents & Data"; don't claim that label on iPhone.
+- **GrapheneOS duress PIN/password:** wipes the device (and installed eSIMs) when entered where device credentials are requested; "cannot be interrupted"; both a duress PIN and a duress password are needed to turn it on.
+- **VeraCrypt hidden volume:** "no part of the (unmounted) hidden volume can be distinguished from random data" when the precautions are followed. Its precautions page lists ways deniability fails: an adversary who sees the volume at several points in time can tell which sectors change, and a decoy system that is rarely used invites the inference that a hidden one exists.
+
 ## AES cryptanalysis (published attacks)
 
 Checked 2026-12-10. IACR ePrint and Springer return 403 or a login redirect to the fetcher, so the ePrint figures are confirmed from search-result abstracts plus at least one fetched secondary source each. A person should open the ePrint links once.
