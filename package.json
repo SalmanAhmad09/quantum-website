@@ -28,6 +28,9 @@
     "@astrojs/rss": "^4.0.20",
     "@fontsource-variable/bricolage-grotesque": "^5.3.1",
     "@fontsource-variable/caveat": "^5.3.1",
+    "@zxcvbn-ts/core": "^4.3.0",
+    "@zxcvbn-ts/language-common": "^4.2.0",
+    "@zxcvbn-ts/language-en": "^4.1.2",
     "astro": "^7.4.14",
     "exifreader": "^4.57.0",
     "sharp": "^0.35.6"

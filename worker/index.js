@@ -7,7 +7,7 @@
  * but the first 48 bits of IPv6). That's enough for the analytics service to tell countries apart and count
  * visitors, and not enough to identify anyone.
  *
- * Only /a/* reaches this Worker (`assets.run_worker_first` in wrangler.jsonc). Every page and file is
+ * Only /a/* and /api/* reach this Worker (`assets.run_worker_first` in wrangler.jsonc). Every page and file is
  * served as a static asset without running any code. Which service is used is set in
  * src/config/analytics.ts; this Worker serves both so switching needs no change here.
  */
@@ -23,6 +23,15 @@ export const EVENTS = {
   '/a/api/send': { url: 'https://gateway.umami.is/api/send', headers: ['x-umami-cache', 'x-umami-website-id', 'x-umami-hostname'] },
   '/a/api/event': { url: 'https://plausible.io/api/event', headers: [] },
 };
+
+/**
+ * Leaked-password check (k-anonymity). The password checker hashes the password with SHA-1 in the browser and
+ * sends only the first 5 of its 40 hex characters here. This Worker asks Have I Been Pwned for every leaked hash
+ * that starts with them (with padding, so the reply's size gives nothing away), and the browser looks for the
+ * rest of its hash in the reply. The password, and the visitor's IP address, never reach Have I Been Pwned.
+ */
+export const PWNED_PATH = /^\/api\/pwned\/range\/([0-9a-fA-F]{5})$/;
+const PWNED_UPSTREAM = 'https://api.pwnedpasswords.com/range/';
 
 const MAX_EVENT_BYTES = 16 * 1024;
 const DAY = 86400;
@@ -56,6 +65,23 @@ export default {
           'Cache-Control': `public, max-age=${DAY}`,
           'X-Content-Type-Options': 'nosniff',
         },
+      });
+    }
+
+    const range = url.pathname.match(PWNED_PATH);
+    if (range || url.pathname.startsWith('/api/pwned/')) {
+      if (!range) return plain(400, 'Send the first 5 hex characters of a SHA-1 hash.');
+      if (request.method !== 'GET') return plain(405, '', { Allow: 'GET' });
+      // Only this site's own pages may use it (browsers send Sec-Fetch-Site on every fetch).
+      const site = request.headers.get('Sec-Fetch-Site');
+      if (site && site !== 'same-origin') return plain(403);
+      const upstream = await fetch(PWNED_UPSTREAM + range[1].toUpperCase(), {
+        headers: { 'Add-Padding': 'true', 'User-Agent': 'quantumlock.app password checker' },
+        cf: { cacheTtl: DAY, cacheEverything: true },
+      });
+      if (!upstream.ok) return plain(502, 'The leak database didn’t answer. Try again in a moment.');
+      return new Response(upstream.body, {
+        headers: { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': `public, max-age=${DAY}`, 'X-Content-Type-Options': 'nosniff' },
       });
     }
 

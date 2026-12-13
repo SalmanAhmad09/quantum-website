@@ -32,6 +32,14 @@ export const TOOLS: ToolInfo[] = [
     updated: '2026-12-13',
   },
   {
+    slug: 'password-strength-checker',
+    name: 'Password strength checker',
+    blurb: 'See how long a password would hold out, what an attacker would try first, and whether it has already leaked, without it leaving your device.',
+    tag: 'Passwords',
+    icon: 'shield',
+    updated: '2026-12-13',
+  },
+  {
     slug: 'iphone-privacy-checkup',
     name: 'iPhone privacy checkup',
     blurb: 'Go through the iPhone privacy settings that matter, with Apple’s steps for iOS 27, and tick them off as you go.',
