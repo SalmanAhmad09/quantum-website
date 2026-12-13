@@ -1,0 +1,72 @@
+---
+import Tool from '../../layouts/Tool.astro';
+import BrowserPrivacy from '../../components/tools/BrowserPrivacy.astro';
+import { TEST_FONTS } from '../../lib/tools/browser-privacy';
+
+const path = '/tools/browser-privacy-test/';
+const updated = '2026-12-13';
+
+const faqs = [
+  {
+    q: 'What can websites see about me?',
+    a: '<p>Without asking, every site sees your IP address, which gives away your rough location and your internet provider, plus the browser and system you use, your language and your time zone. With a few lines of code a page can also read your screen size, graphics chip, installed fonts and how your device draws text. This test shows you all of it.</p>',
+  },
+  {
+    q: 'What is browser fingerprinting?',
+    a: '<p>It’s a way to recognise a browser without cookies. A tracking script reads dozens of details, like the ones above, and combines them into an ID. Each detail is shared by many people, but together they are often unique, and clearing cookies or using a private window doesn’t change them.</p>',
+  },
+  {
+    q: 'Does private browsing stop fingerprinting?',
+    a: '<p>Not by itself. Private browsing stops your browser keeping history and cookies after you close the window, but your screen, fonts, graphics chip and time zone stay the same. Open this page in a private window and compare the fingerprint ID to see for yourself.</p>',
+  },
+  {
+    q: 'How do I hide my IP address?',
+    a: '<p>Use a service that connects to sites on your behalf. On iPhone, iPad and Mac, iCloud Private Relay, part of iCloud+, does this for Safari: Apple says no single party, Apple included, can see both who you are and which sites you visit. A trustworthy VPN works too, for every app. Websites then see the relay’s or VPN’s address instead of yours.</p>',
+  },
+  {
+    q: 'Do you store what this test finds?',
+    a: '<p>No. The device and browser details are read and shown on your device and never sent. To show your IP address, the page asks our server what it sees, the same thing every site you visit sees, and the answer isn’t stored. The fingerprint ID is calculated on your device.</p>',
+  },
+];
+
+const sources = [
+  { title: 'About iCloud Private Relay', url: 'https://support.apple.com/en-us/102602', publisher: 'Apple Support' },
+  { title: 'Cover Your Tracks', url: 'https://coveryourtracks.eff.org/', publisher: 'Electronic Frontier Foundation' },
+  { title: 'Global Privacy Control', url: 'https://globalprivacycontrol.org/', publisher: 'GPC' },
+];
+---
+
+<Tool
+  title="Browser Privacy Test: What Websites See About You"
+  description="See what every website learns about you without asking: your IP address and rough location, your device, your browser fingerprint, and what to do about it."
+  path={path}
+  name="Browser privacy test"
+  lede="Your IP address, your rough location, your device and a fingerprint that survives private browsing: here’s what every site you visit can see, and what you can do about it."
+  updated={updated}
+  faqs={faqs}
+  sources={sources}
+  cta="hide"
+  privacy="Runs on your device. Nothing it finds is stored."
+  requirements="Requires JavaScript"
+>
+  <Fragment slot="title">What does this website <span class="tint">know about&nbsp;you?</span></Fragment>
+  <BrowserPrivacy slot="tool" />
+
+  <h2 id="how-it-works">How this test works</h2>
+  <p>It does what a tracking script does, and shows you the results instead of keeping them.</p>
+  <ul>
+    <li><strong>Your connection.</strong> The page asks our own server what your request looked like when it arrived: your IP address, and the rough location and network provider that address points to. Every site you visit gets the same, before any cookie or script runs. Our server sends it back to you and keeps nothing.</li>
+    <li><strong>Your browser and device.</strong> The page reads what browsers hand to any script: the browser and system, languages, time zone, screen size, pixel density, processor cores, touch support and the Global Privacy Control signal.</li>
+    <li><strong>How your device draws.</strong> It draws some text out of sight, reads back the pixels and hashes them; asks which graphics chip is drawing; and measures text to see which of {TEST_FONTS.length} common fonts are installed. These are the strongest fingerprinting signals.</li>
+  </ul>
+  <p>The fingerprint ID is a SHA-256 hash of the details that don’t change from visit to visit, calculated on your device. The coloured dots are a rough guide to how much each detail narrows you down, in line with what fingerprinting tests such as the EFF’s Cover Your Tracks report.</p>
+
+  <h2 id="what-to-do">How to give away less</h2>
+  <ul>
+    <li><strong>Hide your IP address.</strong> On Apple devices, iCloud Private Relay (part of iCloud+) hides it from the sites you visit in Safari. A trustworthy VPN hides it from every app. Either way, sites see the relay’s address instead of yours, and some may ask you to sign in again.</li>
+    <li><strong>Use a browser that resists fingerprinting.</strong> Some browsers add noise to canvas drawings or report common values instead of real ones. If this test says your canvas drawing “Changes each time”, yours is doing that.</li>
+    <li><strong>Block trackers.</strong> Fingerprinting needs a script to run. Content blockers stop most of the scripts that do it.</li>
+    <li><strong>Keep the browser up to date</strong> and don’t install fonts and extensions you don’t need. Unusual setups stand out.</li>
+  </ul>
+  <p>What a website can learn from your browser is one side of privacy. What’s stored on your phone is the other. Quantum, our photo vault for iPhone, keeps private photos encrypted on your device, never uploads them, and has no account to tie them to you.</p>
+</Tool>

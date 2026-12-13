@@ -85,4 +85,20 @@ await test('refuses anything but a 5-character hex prefix', async () => {
   assert.equal(calls.length, 0);
 });
 
+await test('whoami echoes the connection back, uncached, to this site only', async () => {
+  const req = new Request(SITE + '/api/whoami', { headers: { 'CF-Connecting-IP': '198.51.100.23', 'Sec-Fetch-Site': 'same-origin' } });
+  Object.defineProperty(req, 'cf', { value: { country: 'US', city: 'Portland', region: 'Oregon', asOrganization: 'Example ISP', timezone: 'America/Los_Angeles' } });
+  const r = await worker.fetch(req);
+  assert.equal(r.status, 200);
+  assert.match(r.headers.get('Cache-Control'), /no-store/);
+  const body = await r.json();
+  assert.equal(body.ip, '198.51.100.23');
+  assert.equal(body.city, 'Portland');
+  assert.equal(body.network, 'Example ISP');
+  assert.equal(body.postalCode, null);
+  assert.equal((await run('/api/whoami', { headers: { 'Sec-Fetch-Site': 'cross-site' } })).status, 403);
+  assert.equal((await run('/api/whoami', { method: 'POST', body: 'x' })).status, 405);
+  assert.equal(calls.length, 0, 'never calls out');
+});
+
 console.log(`\n${n} worker tests passed.`);

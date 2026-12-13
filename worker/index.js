@@ -33,6 +33,23 @@ export const EVENTS = {
 export const PWNED_PATH = /^\/api\/pwned\/range\/([0-9a-fA-F]{5})$/;
 const PWNED_UPSTREAM = 'https://api.pwnedpasswords.com/range/';
 
+/** What any website can tell from a visitor's connection: the IP address and what Cloudflare derives from it. */
+export function whoami(request) {
+  const cf = request.cf ?? {};
+  const pick = (v) => (typeof v === 'string' && v ? v : null);
+  return {
+    ip: pick(request.headers.get('CF-Connecting-IP')),
+    country: pick(cf.country),
+    region: pick(cf.region),
+    city: pick(cf.city),
+    postalCode: pick(cf.postalCode),
+    timezone: pick(cf.timezone),
+    network: pick(cf.asOrganization),
+    latitude: pick(cf.latitude),
+    longitude: pick(cf.longitude),
+  };
+}
+
 const MAX_EVENT_BYTES = 16 * 1024;
 const DAY = 86400;
 
@@ -65,6 +82,17 @@ export default {
           'Cache-Control': `public, max-age=${DAY}`,
           'X-Content-Type-Options': 'nosniff',
         },
+      });
+    }
+
+    // The browser privacy test: tells visitors what their own connection shows every website. Not logged,
+    // not cached, and only for this site's own pages.
+    if (url.pathname === '/api/whoami') {
+      if (request.method !== 'GET') return plain(405, '', { Allow: 'GET' });
+      const site = request.headers.get('Sec-Fetch-Site');
+      if (site && site !== 'same-origin') return plain(403);
+      return new Response(JSON.stringify(whoami(request)), {
+        headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store, private', 'X-Content-Type-Options': 'nosniff' },
       });
     }
 
