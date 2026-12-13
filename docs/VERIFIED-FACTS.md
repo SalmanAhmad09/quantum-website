@@ -261,6 +261,26 @@ Sources, checked 2026-12-12:
 - **Restore (118105):** the restore screens show "the date and size of each backup". Computer: Finder on a Mac, the Apple Devices app on a PC, Restore Backup, enter the password for an encrypted backup. The page doesn't mention iTunes.
 - **Photos Recently Deleted (124460):** 30 days; also at iCloud.com › Photos › Recently Deleted in the sidebar › Recover.
 
+## When an app won't open (iOS 27)
+
+Sources, checked 2026-12-13:
+- Apple Support, "If an app on your iPhone or iPad stops responding, closes unexpectedly, or won't open" (published March 24, 2026), https://support.apple.com/en-us/119876;
+- iPhone User Guide, "Quit and reopen an app on iPhone", https://support.apple.com/guide/iphone/quit-and-reopen-an-app-iph83bfec492/ios (its step links point to `/27/ios/27`);
+- iPhone User Guide, "Turn iPhone on or off", https://support.apple.com/guide/iphone/turn-iphone-on-or-off-iph841379c3d/ios;
+- Apple Support, "How to manually update apps from the App Store" (published September 14, 2026), https://support.apple.com/102629;
+- iPhone User Guide, "Update iOS on iPhone", https://support.apple.com/guide/iphone/update-ios-iph3e504502/ios;
+- Apple Support, "How to contact an app developer" (published September 14, 2026), https://support.apple.com/en-us/HT207959;
+- Apple Developer, Technical Q&A QA1971 (updated 2017-10-30), https://developer.apple.com/library/archive/qa/qa1971/_index.html.
+
+- **Apple's order (119876):** close and reopen the app; restart the device; check for app updates (App Store › profile › App Updates), then update iOS; delete the app and redownload it, with the warning that you "might lose data that was stored in the app"; then contact the developer for an App Store app, or request a refund for a recent purchase you no longer want. For vault apps, never repeat the delete step as advice.
+- **Quit:** "open the App Switcher, swipe right to find the app, then swipe up on the app." Reopen from the Home Screen or App Library. "If the app is still unresponsive after quitting and reopening, try restarting your iPhone."
+- **Turn off:** Face ID (and iPhone Duo) models: press and hold the side button and either volume button until the sliders appear, drag the slider. iPhone SE: press and hold the side button, drag the slider. Or Settings › General › Shut Down. **Turn on:** press and hold the side button until the Apple logo appears. "If turning it off and on doesn't fix the issue, try forcing it to restart" (links to a separate page, not checked).
+- **Update apps (102629):** App Store › My Account button or your photo › App Updates › Update (or Update All). Automatic: Settings › Apps › App Store › App Updates.
+- **Update iOS:** Settings › General › Software Update › Download and Install. The screen shows the installed iOS version. Automatic Updates is on the same screen.
+- **Contact a developer (HT207959):** App Store › search and tap the app (or My Account › Apps › My Apps › Not on this [device]) › Ratings & Reviews › App Support. If it's missing, sign in with the right Apple Account. Not confirmed on an Apple page: a "Developer Website" link; don't bold it.
+- **iOS 11 and 32-bit apps (QA1971, 2017):** "all 32-bit apps previously installed on a user's device will not launch"; the "needs to update it to work with iOS 11" message means the app "does not fully support 64-bit devices." MacRumors (2017-09-18) adds that such apps left App Store search and couldn't be reinstalled from past purchases.
+- **Not verified:** that an app removed from the App Store today can't be downloaded again (only forum reports and the 2017 32-bit case); say "may not". Apple's page for viewing crash logs on iPhone (Analytics Data) wasn't found; don't give that path.
+
 ## AES cryptanalysis (published attacks)
 
 Checked 2026-12-10. IACR ePrint and Springer return 403 or a login redirect to the fetcher, so the ePrint figures are confirmed from search-result abstracts plus at least one fetched secondary source each. A person should open the ePrint links once.
