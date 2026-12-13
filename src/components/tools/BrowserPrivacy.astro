@@ -1,0 +1,229 @@
+---
+/**
+ * Browser privacy test: what any website can see about a visitor without asking.
+ *
+ * - Connection: the visitor's IP address and what it reveals, from this site's /api/whoami (worker/index.js),
+ *   which echoes the request back and stores nothing.
+ * - Device, browser and rendering signals are read in the page, the way tracking scripts read them.
+ * - A fingerprint ID (SHA-256 of the stable signals) is computed on the device, to show that the same browser
+ *   can be recognised without cookies, in a private window too. Nothing is sent or saved.
+ * - Analytics: one `tool_use` when the test runs. Never any of the results.
+ */
+---
+
+<div class="bp" data-bp data-hide-sticky>
+  <section class="conn" aria-labelledby="bp-conn-h">
+    <div class="conn-top">
+      <h2 class="h" id="bp-conn-h">What every website sees</h2>
+      <button type="button" class="hide-btn" data-hide aria-pressed="false">Hide on screen</button>
+    </div>
+    <div class="tiles">
+      <div class="tile"><p class="t-k">Your IP address</p><p class="t-v" data-ip>Checking…</p></div>
+      <div class="tile"><p class="t-k">Rough location</p><p class="t-v" data-place>Checking…</p></div>
+      <div class="tile"><p class="t-k">Your network</p><p class="t-v" data-net>Checking…</p></div>
+    </div>
+    <p class="conn-note" data-conn-note>Sites get this from your connection, before any cookie or script. It’s how they guess your city, and how they can link visits from the same home or office.</p>
+  </section>
+
+  <section class="fp" aria-labelledby="bp-fp-h">
+    <div class="fp-main">
+      <h2 class="h" id="bp-fp-h">Your browser’s fingerprint</h2>
+      <p class="fp-id" data-fp>····-····-····</p>
+      <p class="fp-sub" data-fp-sub>Made from <span data-fp-count>the</span> details below, on this device.</p>
+    </div>
+    <div class="fp-try">
+      <p class="fp-try-h">Try this</p>
+      <p>Open this page in a private window, or clear your cookies, and look at the ID again. If it’s the same, any site could recognise this browser the same way, with no cookie at all.</p>
+    </div>
+  </section>
+
+  <section class="sig" aria-labelledby="bp-sig-h">
+    <div class="sig-top">
+      <h2 class="h" id="bp-sig-h">What a page can read, without asking</h2>
+      <p class="legend"><span><i class="w-low"></i>Shared by many</span><span><i class="w-medium"></i>Narrows you down</span><span><i class="w-high"></i>Very identifying</span></p>
+    </div>
+    <div class="groups" data-groups></div>
+  </section>
+  <noscript><p class="nojs">This test needs JavaScript, because tracking scripts do: with it off, sites see far less. They still see your IP address and the browser you use.</p></noscript>
+</div>
+
+<style>
+  .bp {
+    --w-low: #059669;
+    --w-medium: #d97706;
+    --w-high: #e11d48;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+  }
+  .bp [hidden] { display: none !important; }
+  .h { font-size: var(--step-1); letter-spacing: -0.02em; }
+  section { padding: clamp(1rem, 0.6rem + 1.6vw, 1.6rem); border-radius: var(--r-xl); border: 1px solid var(--line); background: var(--surface); box-shadow: var(--shadow-1); }
+
+  .conn { background: radial-gradient(120% 120% at 0% 0%, color-mix(in srgb, var(--q-violet) 10%, transparent), transparent 60%), radial-gradient(100% 100% at 100% 100%, color-mix(in srgb, var(--q-cyan) 10%, transparent), transparent 60%), var(--surface); box-shadow: var(--shadow-2); }
+  .conn-top, .sig-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem 1rem; }
+  .hide-btn { min-height: 38px; padding: 0 0.9rem; border-radius: var(--r-full); border: 1px solid var(--line-strong); background: var(--surface); font-size: 0.84rem; font-weight: 680; color: var(--ink-2); }
+  .tiles { display: grid; gap: 0.6rem; margin-top: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); }
+  .tile { padding: 0.9rem 1rem; border-radius: var(--r-m); background: var(--surface); border: 1px solid var(--line); min-width: 0; }
+  .t-k { font-size: var(--step--2); font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-3); }
+  .t-v { margin-top: 0.25rem; font-family: var(--font-display); font-size: clamp(1.15rem, 1rem + 0.8vw, 1.5rem); font-weight: 760; letter-spacing: -0.02em; line-height: 1.2; overflow-wrap: anywhere; transition: filter 200ms; }
+  .bp.hiding .t-v { filter: blur(9px); }
+  .conn-note { margin-top: 0.9rem; font-size: var(--step--1); color: var(--ink-2); }
+
+  .fp { display: grid; gap: 1rem; }
+  @media (min-width: 760px) { .fp { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; } }
+  .fp-id { margin-top: 0.4rem; font-family: var(--font-mono); font-size: clamp(1.6rem, 1.2rem + 2vw, 2.4rem); font-weight: 760; letter-spacing: 0.04em; background: var(--q-grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .fp-sub { font-size: var(--step--1); color: var(--ink-2); }
+  .fp-try { padding: 0.9rem 1rem; border-radius: var(--r-m); background: var(--tint-violet); font-size: var(--step--1); color: var(--ink-2); line-height: 1.55; }
+  .fp-try-h { font-weight: 760; color: var(--ink); margin-bottom: 0.2rem; }
+
+  .legend { display: flex; flex-wrap: wrap; gap: 0.3rem 0.9rem; font-size: 0.78rem; font-weight: 620; color: var(--ink-3); }
+  .legend span { display: inline-flex; align-items: center; gap: 0.35rem; }
+  .legend i { width: 9px; height: 9px; border-radius: 50%; }
+  .w-low { background: var(--w-low); } .w-medium { background: var(--w-medium); } .w-high { background: var(--w-high); }
+  .groups { display: grid; gap: 1.2rem; margin-top: 1rem; }
+  @media (min-width: 900px) { .groups { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .groups :global(h3) { font-size: var(--step-0); margin-bottom: 0.4rem; }
+  .groups :global(dl) { display: grid; }
+  .groups :global(.row) { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0.1rem 0.7rem; padding: 0.6rem 0; border-top: 1px solid var(--line); }
+  .groups :global(.row:first-child) { border-top: 0; }
+  .groups :global(dt) { display: flex; align-items: center; gap: 0.5rem; font-weight: 660; font-size: var(--step--1); }
+  .groups :global(dt i) { flex: none; width: 9px; height: 9px; border-radius: 50%; }
+  .groups :global(dd) { margin: 0; text-align: right; font-size: var(--step--1); font-weight: 650; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+  .groups :global(.note) { grid-column: 1 / -1; font-size: 0.8rem; color: var(--ink-3); line-height: 1.45; }
+  .nojs { color: var(--ink-3); font-size: var(--step--1); }
+  @media (prefers-reduced-motion: reduce) { .t-v { transition: none; } }
+</style>
+
+<script>
+  import { nameAgent, fingerprintId, shortHash, placeName, TEST_FONTS, type Signal, type Weight } from '../../lib/tools/browser-privacy';
+
+  type Track = { qtrack?: (e: string, p?: Record<string, string>) => void };
+  type Nav = Navigator & { deviceMemory?: number; globalPrivacyControl?: boolean; userAgentData?: { platform?: string } };
+  const root = document.querySelector<HTMLElement>('[data-bp]');
+  if (root) run(root);
+
+  async function run(root: HTMLElement) {
+    const $ = <T extends HTMLElement = HTMLElement>(s: string) => root.querySelector<T>(s)!;
+    const nav = navigator as Nav;
+    (window as unknown as Track).qtrack?.('tool_use', { tool: 'browser-privacy' });
+
+    const hideBtn = $<HTMLButtonElement>('[data-hide]');
+    hideBtn.addEventListener('click', () => {
+      const on = !root.classList.contains('hiding');
+      root.classList.toggle('hiding', on);
+      hideBtn.textContent = on ? 'Show' : 'Hide on screen';
+      hideBtn.setAttribute('aria-pressed', String(on));
+    });
+
+    const signals: Signal[] = [];
+    const add = (s: Signal) => signals.push(s);
+
+    // ---- connection
+    let conn: Record<string, string | null> = {};
+    try {
+      const res = await fetch('/api/whoami', { cache: 'no-store' });
+      if (res.ok) conn = await res.json();
+    } catch { /* offline or blocked: say so below */ }
+    $('[data-ip]').textContent = conn.ip ?? 'Not available';
+    $('[data-place]').textContent = placeName(conn) ?? 'Not available';
+    $('[data-net]').textContent = conn.network ?? 'Not available';
+    if (!conn.ip) $('[data-conn-note]').textContent = 'This page couldn’t reach its own server just now, so it can’t show your connection. Websites you visit still see it.';
+    if (conn.timezone) add({ id: 'iptz', group: 'connection', label: 'Time zone from your IP', value: conn.timezone, weight: 'medium', note: 'If it differs from your device’s time zone, a site can tell you’re using a VPN or relay.', stable: false });
+
+    // ---- browser
+    const ua = navigator.userAgent;
+    const named = nameAgent(ua);
+    add({ id: 'browser', group: 'browser', label: 'Browser', value: named.browser, weight: 'medium', note: 'Sent with every request, along with its version.', stable: true });
+    add({ id: 'os', group: 'browser', label: 'System', value: named.os, weight: 'low', note: 'Also in every request.', stable: true });
+    add({ id: 'ua', group: 'browser', label: 'User-agent string', value: `${ua.length} characters`, weight: 'medium', note: 'The full browser and system description, sent with every request.', stable: true });
+    const langs = [...(navigator.languages ?? [navigator.language])].join(', ');
+    add({ id: 'lang', group: 'browser', label: 'Languages', value: langs, weight: 'medium', note: 'Your language preferences, in order. Unusual combinations stand out.', stable: true });
+    const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
+    add({ id: 'tz', group: 'browser', label: 'Time zone', value: tz, weight: 'medium', note: 'From your device’s clock, so a VPN doesn’t change it.', stable: true });
+    add({ id: 'cookies', group: 'browser', label: 'Cookies', value: navigator.cookieEnabled ? 'On' : 'Off', weight: 'low', note: 'Most browsers allow them, at least for the site you’re on.', stable: true });
+    const gpc = nav.globalPrivacyControl === true;
+    add({ id: 'gpc', group: 'browser', label: 'Global Privacy Control', value: gpc ? 'Sent' : 'Not sent', weight: 'low', note: 'A signal asking sites not to sell or share your data. Some laws require sites to honour it.', stable: true });
+    add({ id: 'dnt', group: 'browser', label: 'Do Not Track', value: navigator.doNotTrack === '1' ? 'On' : 'Off', weight: 'low', note: 'An older request that most sites ignore. Turning it on can even make you stand out.', stable: true });
+
+    // ---- device
+    const scr = `${screen.width} × ${screen.height}`;
+    add({ id: 'screen', group: 'device', label: 'Screen', value: `${scr}, ${screen.colorDepth}-bit colour`, weight: 'medium', note: 'Your display’s size and colour depth.', stable: true });
+    add({ id: 'dpr', group: 'device', label: 'Pixel density', value: `${Math.round(devicePixelRatio * 100) / 100}×`, weight: 'low', note: 'Retina and other high-density screens report 2× or 3×.', stable: true });
+    add({ id: 'window', group: 'device', label: 'Window size', value: `${innerWidth} × ${innerHeight}`, weight: 'low', note: 'Changes when you resize, so it’s left out of the fingerprint ID.', stable: false });
+    if (navigator.hardwareConcurrency) add({ id: 'cores', group: 'device', label: 'Processor cores', value: String(navigator.hardwareConcurrency), weight: 'low', note: 'How many tasks your device can run at once.', stable: true });
+    if (nav.deviceMemory) add({ id: 'memory', group: 'device', label: 'Memory', value: `About ${nav.deviceMemory} GB`, weight: 'low', note: 'Rounded on purpose by the browser, but it still adds up.', stable: true });
+    add({ id: 'touch', group: 'device', label: 'Touch points', value: String(navigator.maxTouchPoints ?? 0), weight: 'low', note: 'Tells a phone or tablet from a computer.', stable: true });
+
+    // ---- rendering
+    try {
+      const c = document.createElement('canvas');
+      c.width = 280;
+      c.height = 60;
+      const x = c.getContext('2d')!;
+      x.textBaseline = 'top';
+      x.font = '16px "Times New Roman", serif';
+      x.fillStyle = '#f60';
+      x.fillRect(120, 5, 70, 22);
+      x.fillStyle = '#069';
+      x.fillText('Quantum fingerprint, 1.0 ✓', 4, 8);
+      x.fillStyle = 'rgba(102, 204, 0, 0.7)';
+      x.font = '18px Arial, sans-serif';
+      x.fillText('Quantum fingerprint, 1.0 ✓', 6, 30);
+      const h = await shortHash(c.toDataURL());
+      const again = await shortHash(c.toDataURL());
+      add({ id: 'canvas', group: 'rendering', label: 'Canvas drawing', value: h === again ? h : 'Changes each time', weight: h === again ? 'high' : 'low', note: h === again ? 'The page drew some text out of sight. Tiny differences in graphics hardware and fonts make the result close to unique.' : 'Your browser adds noise to drawings like this, which defeats this check.', stable: h === again });
+    } catch { /* canvas blocked */ }
+    try {
+      const gl = document.createElement('canvas').getContext('webgl');
+      const ext = gl?.getExtension('WEBGL_debug_renderer_info');
+      const gpu = gl && ext ? String(gl.getParameter(ext.UNMASKED_RENDERER_WEBGL)) : gl ? String(gl.getParameter(gl.RENDERER)) : '';
+      if (gpu) add({ id: 'gpu', group: 'rendering', label: 'Graphics chip', value: gpu, weight: 'high', note: 'Your graphics hardware, often down to the model.', stable: true });
+    } catch { /* WebGL off */ }
+    const fonts = detectFonts();
+    add({ id: 'fonts', group: 'rendering', label: 'Fonts installed', value: `${fonts.length} of ${TEST_FONTS.length} checked`, weight: fonts.length > 25 ? 'high' : 'medium', note: fonts.length ? `Found: ${fonts.slice(0, 8).join(', ')}${fonts.length > 8 ? '…' : ''}. Fonts that came with apps make a set nearly as personal as a signature.` : 'No test fonts found. Your browser may be hiding them.', stable: true });
+
+    // ---- show
+    const id = await fingerprintId(signals.map((s) => (s.id === 'fonts' ? { ...s, value: fonts.join('|') } : s)));
+    $('[data-fp]').textContent = id;
+    $('[data-fp-count]').textContent = String(signals.filter((s) => s.stable).length);
+
+    const groups: [Signal['group'], string][] = [['browser', 'Your browser'], ['device', 'Your device'], ['rendering', 'How it draws'], ['connection', 'Your connection']];
+    const colour: Record<Weight, string> = { low: 'var(--w-low)', medium: 'var(--w-medium)', high: 'var(--w-high)' };
+    $('[data-groups]').replaceChildren(
+      ...groups
+        .filter(([g]) => signals.some((s) => s.group === g))
+        .map(([g, title]) => {
+          const wrap = document.createElement('div');
+          wrap.append(Object.assign(document.createElement('h3'), { textContent: title }));
+          const dl = document.createElement('dl');
+          for (const s of signals.filter((x) => x.group === g)) {
+            const row = document.createElement('div');
+            row.className = 'row';
+            const dt = document.createElement('dt');
+            const dot = document.createElement('i');
+            dot.style.background = colour[s.weight];
+            dot.title = s.weight;
+            dt.append(dot, s.label, Object.assign(document.createElement('span'), { className: 'sr-only', textContent: ` (${s.weight === 'low' ? 'shared by many' : s.weight === 'medium' ? 'narrows you down' : 'very identifying'})` }));
+            const dd = Object.assign(document.createElement('dd'), { textContent: s.value });
+            const note = Object.assign(document.createElement('p'), { className: 'note', textContent: s.note });
+            row.append(dt, dd, note);
+            dl.append(row);
+          }
+          wrap.append(dl);
+          return wrap;
+        }),
+    );
+  }
+
+  /** Which test fonts are installed: text set in each is measured against the generic fallbacks. */
+  function detectFonts(): string[] {
+    const c = document.createElement('canvas').getContext('2d');
+    if (!c) return [];
+    const sample = 'mmmmmmmmmmlli WwQq 0123 ÆØå';
+    const bases = ['monospace', 'sans-serif', 'serif'];
+    const width = (font: string) => { c.font = `72px ${font}`; return c.measureText(sample).width; };
+    const baseW = bases.map(width);
+    return TEST_FONTS.filter((f) => bases.some((b, i) => width(`"${f}", ${b}`) !== baseW[i]));
+  }
+</script>

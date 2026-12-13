@@ -56,6 +56,14 @@ export const TOOLS: ToolInfo[] = [
     updated: '2026-12-13',
   },
   {
+    slug: 'browser-privacy-test',
+    name: 'Browser privacy test',
+    blurb: 'See what every website learns about you without asking: your IP address, rough location, device and a fingerprint that survives private browsing.',
+    tag: 'Browser',
+    icon: 'shield',
+    updated: '2026-12-13',
+  },
+  {
     slug: 'iphone-privacy-checkup',
     name: 'iPhone privacy checkup',
     blurb: 'Go through the iPhone privacy settings that matter, with Apple’s steps for iOS 27, and tick them off as you go.',
