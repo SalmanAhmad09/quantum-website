@@ -24,6 +24,14 @@ export const TOOLS: ToolInfo[] = [
     updated: '2026-12-05',
   },
   {
+    slug: 'heic-to-jpg',
+    name: 'HEIC to JPG converter',
+    blurb: 'Turn iPhone HEIC photos into JPGs or PNGs, as many as you like, without uploading them and without their location data.',
+    tag: 'Photos',
+    icon: 'image',
+    updated: '2026-12-13',
+  },
+  {
     slug: 'blur-photo',
     name: 'Photo blur and redact',
     blurb: 'Blur faces, pixelate plates and black out names and numbers in a photo or screenshot, then save a clean copy with no location data.',

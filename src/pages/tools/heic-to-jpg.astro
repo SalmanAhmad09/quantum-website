@@ -1,0 +1,72 @@
+---
+import Tool from '../../layouts/Tool.astro';
+import HeicConverter from '../../components/tools/HeicConverter.astro';
+
+const path = '/tools/heic-to-jpg/';
+const updated = '2026-12-13';
+
+const faqs = [
+  {
+    q: 'How do I convert HEIC to JPG for free?',
+    a: '<p>Drop your HEIC photos on the box above, or tap <strong>Choose photos</strong>. Each one is converted to a JPG on your device, and you can download it, download them all as a ZIP, or on iPhone save them straight to Photos. There’s no limit, no sign-up and no watermark.</p>',
+  },
+  {
+    q: 'Is it safe to convert HEIC photos online?',
+    a: '<p>With most converters you upload your photos to someone else’s server. This one converts them in your browser: the page’s security policy only lets it talk to this site, and it never sends your photos. Once the page has loaded you can turn on Airplane Mode and it keeps working.</p>',
+  },
+  {
+    q: 'Does converting keep the photo’s location?',
+    a: '<p>No. Each JPG is a brand-new file drawn from the picture itself, so the location, date, camera and other hidden details in the original are left behind. That makes it a quick way to share iPhone photos without giving away where they were taken. If you need the metadata, keep the original HEIC too.</p>',
+  },
+  {
+    q: 'How do I stop my iPhone taking HEIC photos?',
+    a: '<p>Open Settings, tap Camera, tap Formats, then tap Most Compatible. Apple says new photos will then use JPEG instead of HEIF. They’ll take more space, which is why High Efficiency (HEIF) is the default.</p>',
+  },
+  {
+    q: 'Will I lose quality converting HEIC to JPG?',
+    a: '<p>A little, as with any JPG, but at the default 90% quality the difference is very hard to see. Choose 100% for the most detail, or PNG for no further compression at all, at the cost of much bigger files.</p>',
+  },
+];
+
+const sources = [
+  { title: 'Using HEIF or HEVC media on Apple devices', url: 'https://support.apple.com/en-us/116944', publisher: 'Apple Support' },
+  { title: 'libheif: HEIF and AVIF decoder (LGPL-3.0), used here through libheif-js', url: 'https://github.com/strukturag/libheif', publisher: 'struktur AG' },
+  { title: 'libheif-js: libheif for the browser', url: 'https://github.com/catdad-experiments/libheif-js', publisher: 'GitHub' },
+];
+---
+
+<Tool
+  title="HEIC to JPG Converter: Free, Private, No Uploads"
+  description="Convert iPhone HEIC photos to JPG or PNG in your browser, as many as you like. Nothing is uploaded, and the location is removed from every copy."
+  path={path}
+  name="HEIC to JPG converter"
+  lede="Turn iPhone HEIC photos into JPGs that open anywhere. They’re converted on your device, never uploaded, and saved without the location and camera details hidden in the original."
+  updated={updated}
+  faqs={faqs}
+  sources={sources}
+  cta="hide"
+  privacy="Converted on your device. Your photos are never uploaded."
+  requirements="Requires JavaScript"
+>
+  <Fragment slot="title">HEIC to JPG, without <span class="tint">uploading&nbsp;anything.</span></Fragment>
+  <HeicConverter slot="tool" />
+
+  <h2 id="how-it-works">How to convert HEIC to JPG</h2>
+  <ol>
+    <li><strong>Add your photos.</strong> Drop them on the box or tap <strong>Choose photos</strong>. Pick as many as you like; they’re converted one after another.</li>
+    <li><strong>Choose JPG or PNG.</strong> JPG at 90% quality suits almost everything. PNG keeps every detail and makes much larger files.</li>
+    <li><strong>Save them.</strong> Download one at a time, or all at once as a ZIP. On iPhone and iPad, <strong>Save to Photos</strong> opens the share sheet so you can put them straight into your library.</li>
+  </ol>
+  <p>Safari opens HEIC photos itself. Other browsers, like Chrome, Edge and Firefox, can’t, so the first HEIC photo loads libheif, the open-source HEIF decoder, built for the browser (about 400 KB). It runs in the background on your device. Every result is a new file drawn from the picture, so the original’s location, date and camera details are not carried over.</p>
+
+  <h2 id="what-is-heic">What is a HEIC file?</h2>
+  <p>HEIC is how iPhones save photos by default. It’s a High Efficiency Image File (HEIF) format, and it stores the same picture in roughly half the space of a JPG. The catch is support: some Windows PCs, websites, upload forms and older apps still don’t accept it.</p>
+  <p>Your iPhone often converts for you. Apple says that when you share by AirDrop, Messages or email and the other device doesn’t support HEIF, the photo might be sent as a JPEG instead, and photos imported over USB into Photos, Image Capture or a PC might be converted too. To keep the originals when importing, go to <strong>Settings › Apps › Photos</strong> and tap <strong>Keep Originals</strong>.</p>
+
+  <h2 id="shoot-jpg">How to make your iPhone take JPG photos</h2>
+  <p>Open <strong>Settings</strong>, tap <strong>Camera</strong>, tap <strong>Formats</strong>, then tap <strong>Most Compatible</strong>. New photos will use JPEG (and videos H.264), and take more space. To go back, choose <strong>High Efficiency</strong>.</p>
+
+  <h2 id="private">Converting is also a privacy step</h2>
+  <p>An iPhone photo usually records where it was taken, often down to the street. Converting here leaves that behind, so the JPGs are safe to post or send. To see what a photo is carrying first, try our <a href="/tools/photo-privacy-scanner/">photo privacy scanner</a>, and to hide faces or text in it, our <a href="/tools/blur-photo/">photo blur tool</a>.</p>
+  <p>And for the photos you’d rather nobody saw, Quantum, our photo vault for iPhone, keeps them encrypted behind a passcode of their own, inside an app that looks like a calculator.</p>
+</Tool>

@@ -326,3 +326,24 @@ Sources, checked 2026-12-05:
   - The menu isn't offered to apps with full photo-library access, which can read everything.
 - **Photos taken with the camera from a web page** are converted to JPEG and lose their location. Bug 263192 was reopened in 2023, and an Apple engineer says WebKit is involved.
 - **What we tell readers:** what a website receives depends on the picker's Options. Never promise that a website will or won't receive location.
+
+## HEIF/HEVC on iPhone (HEIC to JPG converter)
+
+Source: Apple Support, "Using HEIF or HEVC media on Apple devices", https://support.apple.com/en-us/116944 (published 2025-12-05), checked 2026-12-13.
+
+- **Shoot JPEG:** Settings › Camera › Formats › Most Compatible. "All new photos and videos will now use JPEG or H.264 format." High Efficiency switches back. Only on devices that can capture HEIF/HEVC.
+- **Importing over USB** into Photos, Image Capture or a PC, media "might be converted to JPEG or H.264". To avoid it: Settings › Apps › Photos › Keep Originals. The page doesn't name an "Automatic" option; don't describe one.
+- **Sharing** by AirDrop, Messages or email to a device without HEIF support: media "might automatically be shared in a more compatible format". Say "might", not "will". iCloud Photos keeps the original format.
+
+## Wi-Fi QR codes and iPhone
+
+Source: iPhone User Guide, "Scan a QR code with your iPhone camera", https://support.apple.com/guide/iphone/scan-a-qr-code-iphe8bda8762/ios, checked 2026-12-13 (read partly as a summary).
+
+- Steps: open Camera, position the code in the frame, tap what appears on screen. The page doesn't mention Wi-Fi, so the site only says "point your camera at the code, then tap the prompt". The Passwords app's Wi-Fi QR code feature was not verified; don't mention it.
+
+## iCloud Private Relay (browser privacy test)
+
+Source: Apple Support, "About iCloud Private Relay", https://support.apple.com/en-us/102602, checked 2026-12-13.
+
+- Part of iCloud+; for browsing in Safari "no single party — not even Apple — can see both who you are and what sites you're visiting." Some sites may need extra steps to sign in. Not available in all countries or regions.
+- Apple's "Advanced Tracking and Fingerprinting Protection" wording and defaults were not verified; the site doesn't name the setting.
