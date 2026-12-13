@@ -1,0 +1,73 @@
+---
+import Tool from '../../layouts/Tool.astro';
+import PhotoRedact from '../../components/tools/PhotoRedact.astro';
+
+const path = '/tools/blur-photo/';
+const updated = '2026-12-13';
+
+const faqs = [
+  {
+    q: 'How do I blur a face in a photo for free?',
+    a: '<p>Open the photo above, keep <strong>Blur</strong> selected, pick the oval shape and drag across the face. Turn the strength up until the face can’t be recognised, then tap <strong>Save the photo</strong>. It works in the browser on iPhone, Android and computers, with no app or account, and the photo never leaves your device.</p>',
+  },
+  {
+    q: 'Is blurring or pixelating enough to hide text?',
+    a: '<p>Not always. Researchers have recovered pixelated text from screenshots (the Depix tool does it when the font is known), and a 2016 study showed that machine learning could identify faces behind pixelation and YouTube-style blur. For card numbers, passwords, addresses and anything else in text, use <strong>Black box</strong>: a solid block replaces the pixels, so there is nothing left to recover. For faces, use a strong blur or large pixels.</p>',
+  },
+  {
+    q: 'Does the saved photo keep its location and other metadata?',
+    a: '<p>No. The tool saves a brand-new image drawn from the pixels you see, so the original’s location, date, camera and other EXIF details are left behind. To check a photo before you share it, use our <a href="/tools/photo-privacy-scanner/">photo privacy scanner</a>.</p>',
+  },
+  {
+    q: 'Is my photo uploaded?',
+    a: '<p>No. The photo is opened, edited and saved entirely in your browser. The page’s security policy only lets it talk to this site, and it never sends the photo anywhere. You can turn on Airplane Mode once the page has loaded and it keeps working.</p>',
+  },
+  {
+    q: 'How do I save the blurred photo to my iPhone’s Photos?',
+    a: '<p>Tap <strong>Share or save to Photos</strong>, then <strong>Save Image</strong> in the share sheet. If you tap <strong>Save the photo</strong> instead, Safari saves it to the Downloads folder in the Files app.</p>',
+  },
+];
+
+const sources = [
+  { title: 'Defeating Image Obfuscation with Deep Learning (McPherson, Shokri and Shmatikov, 2016)', url: 'https://arxiv.org/abs/1609.00408', publisher: 'arXiv' },
+  { title: 'Depix: recovering plaintext from pixelized screenshots', url: 'https://codeberg.org/spipm/Depixelization_poc', publisher: 'Codeberg' },
+  { title: 'HTMLCanvasElement: toBlob() method', url: 'https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/toBlob', publisher: 'MDN' },
+];
+---
+
+<Tool
+  title="Blur Faces and Text in a Photo, Free and Private"
+  description="Blur, pixelate or black out faces, names, addresses and numbers in a photo or screenshot. Free, no sign-up, and your photo never leaves your device."
+  path={path}
+  name="Photo blur and redact"
+  lede="Blur a face, pixelate a licence plate or black out a card number before you share a photo or a screenshot. The saved copy keeps none of the original’s location data."
+  updated={updated}
+  faqs={faqs}
+  sources={sources}
+  cta="hide"
+  privacy="Edited on your device. Your photo is never uploaded."
+  requirements="Requires JavaScript and the Canvas API"
+>
+  <Fragment slot="title">Blur what you don’t want <span class="tint">to&nbsp;share.</span></Fragment>
+  <PhotoRedact slot="tool" />
+
+  <h2 id="how-it-works">How to blur part of a photo</h2>
+  <ol>
+    <li><strong>Open a photo.</strong> Choose one, drop it on the box, or paste a screenshot. JPEG, PNG and screenshots work everywhere; HEIC works in Safari.</li>
+    <li><strong>Pick an effect.</strong> <strong>Blur</strong> for faces and backgrounds, <strong>Pixelate</strong> for the classic mosaic, <strong>Black box</strong> for text and numbers. The oval suits faces.</li>
+    <li><strong>Drag across what you want hidden.</strong> Add as many areas as you like. Drag an area to move it, drag its corners to resize it, and use the strength slider until nothing can be made out.</li>
+    <li><strong>Save it.</strong> You get a new JPEG (or PNG, for screenshots) at full size. On iPhone, <strong>Share or save to Photos</strong> puts it straight into your library.</li>
+  </ol>
+  <p>Everything happens in your browser. Blur and pixelate rebuild each area from a shrunken copy of it, so the detail is gone from the saved file, not just covered over, and the new file carries none of the original’s metadata: no location, date or camera.</p>
+
+  <h2 id="which-effect">Blur, pixelate or black box?</h2>
+  <ul>
+    <li><strong>Black box for anything written:</strong> card and account numbers, passwords, addresses, names, boarding-pass codes. Researchers have recovered pixelated text from screenshots, and the open-source Depix tool does it when it knows the font. A solid box leaves nothing to recover.</li>
+    <li><strong>Strong blur or large pixels for faces and plates.</strong> In a 2016 study, researchers showed that machine learning could identify faces hidden by mosaics and by YouTube’s face blur. Light blurring hides a face from people, not from software, so turn the strength up.</li>
+    <li><strong>Hide more than you think.</strong> Reflections, name badges, house numbers, the screen behind someone and the corner of a document all give things away.</li>
+  </ul>
+
+  <h2 id="before-you-share">Before you share a photo</h2>
+  <p>Blurring handles what’s visible. Photos also carry hidden details: an iPhone photo usually records where it was taken, down to the street. This tool’s saved copies drop all of that, and our <a href="/tools/photo-privacy-scanner/">photo privacy scanner</a> shows what any other photo is carrying before you send it.</p>
+  <p>For the photos you’d never share, like IDs, documents and private pictures, the safest place is not your camera roll. Quantum, our photo vault for iPhone, keeps them encrypted behind a passcode of their own, inside an app that looks like a calculator. Here’s <a href="/guides/hide-passport-and-id-photos-on-iphone/">how to keep ID photos out of your camera roll</a>.</p>
+</Tool>
