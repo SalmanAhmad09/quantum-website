@@ -69,4 +69,20 @@ await test('anything else under /a/ is a 404 and touches no upstream', async () 
   assert.equal(calls.length, 0);
 });
 
+await test('looks up a leaked-password range with padding, from this site only', async () => {
+  const r = await run('/api/pwned/range/5baa6', { headers: { 'Sec-Fetch-Site': 'same-origin' } });
+  assert.equal(r.status, 200);
+  assert.equal(calls[0].url, 'https://api.pwnedpasswords.com/range/5BAA6');
+  assert.equal(calls[0].init.headers['Add-Padding'], 'true');
+  assert.equal((await run('/api/pwned/range/5BAA6', { headers: { 'Sec-Fetch-Site': 'cross-site' } })).status, 403);
+});
+
+await test('refuses anything but a 5-character hex prefix', async () => {
+  for (const p of ['/api/pwned/range/5BAA', '/api/pwned/range/5BAA61', '/api/pwned/range/GGGGG', '/api/pwned/password/abc', '/api/pwned/']) {
+    assert.equal((await run(p)).status, 400, p);
+  }
+  assert.equal((await run('/api/pwned/range/5BAA6', { method: 'POST', body: 'x' })).status, 405);
+  assert.equal(calls.length, 0);
+});
+
 console.log(`\n${n} worker tests passed.`);
