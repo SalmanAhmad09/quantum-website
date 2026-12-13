@@ -1,0 +1,299 @@
+---
+/**
+ * Wi-Fi QR code generator. Guests scan the code with their phone's camera to join, without typing the password.
+ *
+ * - The code is made in the browser (the `qrcode` library, SVG output); the network name and password are never
+ *   sent anywhere. Nothing is stored.
+ * - The card can be printed (print CSS shows only the card) or saved as a PNG (drawn on a canvas) or an SVG.
+ * - Analytics: one `tool_use` on first use, one `wifi_qr_export` per page view. Never the name or password.
+ */
+---
+
+<div class="wq edge" data-wifi data-hide-sticky>
+  <form class="form" data-form autocomplete="off" onsubmit="return false">
+    <div class="f">
+      <label for="wq-ssid">Network name</label>
+      <input id="wq-ssid" type="text" maxlength="64" spellcheck="false" autocapitalize="off" autocorrect="off" placeholder="My Home WiFi" data-1p-ignore data-lpignore="true" />
+      <p class="hint">Exactly as it appears in the Wi-Fi list, capitals included.</p>
+    </div>
+    <div class="f" data-pass-field>
+      <label for="wq-pass">Password</label>
+      <div class="pass">
+        <input id="wq-pass" type="password" maxlength="64" spellcheck="false" autocapitalize="off" autocorrect="off" data-1p-ignore data-lpignore="true" />
+        <button type="button" class="show" data-show aria-pressed="false">Show</button>
+      </div>
+    </div>
+    <div class="f">
+      <p class="f-h" id="wq-sec">Security</p>
+      <div class="seg" role="radiogroup" aria-labelledby="wq-sec" data-group="security">
+        <button type="button" role="radio" aria-checked="true" tabindex="0" data-value="WPA">WPA2 / WPA3</button>
+        <button type="button" role="radio" aria-checked="false" tabindex="-1" data-value="WEP">WEP</button>
+        <button type="button" role="radio" aria-checked="false" tabindex="-1" data-value="nopass">None</button>
+      </div>
+      <p class="hint">Most home routers use WPA2 or WPA3. Check the router’s label if you’re unsure.</p>
+    </div>
+    <label class="toggle">
+      <input type="checkbox" role="switch" data-hidden />
+      <span class="t-text"><strong>Hidden network</strong><span>Only if the network doesn’t show up in the Wi-Fi list.</span></span>
+      <span class="sw-track" aria-hidden="true"><span class="sw-thumb"></span></span>
+    </label>
+
+    <details class="card-opts">
+      <summary>Card options</summary>
+      <div class="f">
+        <label for="wq-title">Heading</label>
+        <input id="wq-title" type="text" maxlength="40" value="Scan to join our Wi-Fi" />
+      </div>
+      <label class="toggle">
+        <input type="checkbox" role="switch" data-print-pass />
+        <span class="t-text"><strong>Print the password too</strong><span>For phones that can’t scan. Anyone who sees the card can read it.</span></span>
+        <span class="sw-track" aria-hidden="true"><span class="sw-thumb"></span></span>
+      </label>
+    </details>
+    <ul class="warn" data-warn aria-live="polite"></ul>
+  </form>
+
+  <div class="out">
+    <div class="card" data-card>
+      <p class="c-title" data-c-title>Scan to join our Wi-Fi</p>
+      <div class="c-qr" data-qr role="img" aria-label="Wi-Fi QR code"><span class="c-empty">Type your network name to make the code</span></div>
+      <p class="c-ssid"><span class="c-k">Network</span><span data-c-ssid>—</span></p>
+      <p class="c-pass" data-c-pass-row hidden><span class="c-k">Password</span><span data-c-pass></span></p>
+      <p class="c-foot">Point your phone’s camera at the code, then tap the prompt to join.</p>
+    </div>
+    <div class="actions">
+      <button type="button" class="btn btn-primary" data-png disabled>Save as PNG</button>
+      <button type="button" class="btn btn-quiet" data-svg disabled>SVG</button>
+      <button type="button" class="btn btn-quiet" data-print disabled>Print</button>
+    </div>
+    <p class="private"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2"/></svg>Made on this device. Your password isn’t sent anywhere.</p>
+  </div>
+  <p class="sr-only" aria-live="polite" data-announce></p>
+  <noscript><p class="nojs">Making the code needs JavaScript: it’s made on your device, so your password is never sent to a server.</p></noscript>
+</div>
+
+<style>
+  .wq {
+    --track: color-mix(in srgb, var(--ink) 6%, var(--surface));
+    --thumb-shadow: 0 1px 2px rgb(16 12 40 / 0.14), 0 3px 10px -2px rgb(16 12 40 / 0.12);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(1.5rem, 1rem + 2vw, 2.5rem);
+    padding: clamp(0.9rem, 0.4rem + 2.2vw, 2rem);
+    border-radius: var(--r-xl);
+    border: 1px solid var(--line);
+    background: var(--surface);
+    box-shadow: var(--shadow-2);
+  }
+  @media (min-width: 860px) { .wq { grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr); align-items: start; } }
+  .wq [hidden] { display: none !important; }
+
+  .form { display: grid; gap: 1.1rem; min-width: 0; }
+  .f { display: grid; gap: 0.4rem; }
+  .f label, .f-h { font-weight: 700; }
+  .f input[type='text'], .f input[type='password'], .pass { width: 100%; min-height: 50px; padding: 0 0.95rem; border-radius: 14px; border: 1.5px solid var(--line-strong); background: var(--surface); font-size: 1.05rem; }
+  .f input:focus-visible { outline: none; border-color: var(--q-violet); box-shadow: 0 0 0 4px color-mix(in srgb, var(--q-violet) 16%, transparent); }
+  .pass { display: flex; align-items: center; gap: 0.4rem; padding: 0.3rem 0.3rem 0.3rem 0; }
+  .pass:focus-within { border-color: var(--q-violet); box-shadow: 0 0 0 4px color-mix(in srgb, var(--q-violet) 16%, transparent); }
+  .f .pass input { flex: 1; min-width: 0; height: 42px; padding: 0 0.95rem; border: 0; background: none; font-size: 1.05rem; font-family: var(--font-mono); outline: none; }
+  .show { flex: none; min-height: 40px; padding: 0 0.9rem; border-radius: 10px; background: var(--track); font-weight: 680; font-size: var(--step--1); color: var(--ink-2); }
+  .hint { font-size: 0.84rem; color: var(--ink-3); }
+  .seg { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3px; padding: 3px; border-radius: 14px; background: var(--track); }
+  .seg button { min-height: 44px; padding: 0 0.4rem; border-radius: 11px; font-size: var(--step--1); font-weight: 660; color: var(--ink-2); transition: background-color var(--dur-1), color var(--dur-1), box-shadow var(--dur-1); }
+  .seg button[aria-checked='true'] { background: var(--surface); color: var(--ink); box-shadow: var(--thumb-shadow); }
+
+  .toggle { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.8rem 0.95rem; border-radius: 14px; border: 1px solid var(--line); cursor: pointer; }
+  .t-text { display: grid; gap: 0.15rem; font-size: var(--step--1); line-height: 1.4; }
+  .t-text span { color: var(--ink-3); font-size: 0.84rem; }
+  .toggle input { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+  .sw-track { position: relative; flex: none; width: 51px; height: 31px; border-radius: var(--r-full); background: color-mix(in srgb, var(--ink) 15%, var(--surface)); transition: background-color var(--dur-2) var(--ease-out); }
+  .sw-thumb { position: absolute; top: 2px; left: 2px; width: 27px; height: 27px; border-radius: 50%; background: #fff; box-shadow: 0 3px 8px rgb(0 0 0 / 0.15), 0 1px 1px rgb(0 0 0 / 0.16); transition: transform var(--dur-2) var(--spring); }
+  .toggle input:checked ~ .sw-track { background: var(--q-violet); }
+  .toggle input:checked ~ .sw-track .sw-thumb { transform: translateX(20px); }
+  .toggle:has(input:focus-visible) { outline: 2.5px solid var(--q-violet); outline-offset: 2px; }
+  .card-opts { display: grid; gap: 0.8rem; }
+  .card-opts summary { width: fit-content; min-height: 40px; display: flex; align-items: center; font-weight: 680; color: var(--link); cursor: pointer; }
+  .card-opts[open] summary { margin-bottom: 0.6rem; }
+  .card-opts .f { margin-bottom: 0.8rem; }
+  .warn { list-style: none; padding: 0; display: grid; gap: 0.4rem; }
+  .warn :global(li) { padding: 0.6rem 0.8rem; border-radius: 10px; background: var(--tint-amber); color: #7c3d06; font-size: 0.86rem; line-height: 1.45; }
+
+  .out { display: grid; gap: 1rem; justify-items: center; min-width: 0; }
+  @media (min-width: 860px) { .out { position: sticky; top: calc(var(--header-h) + 1rem); } }
+  .card { width: min(100%, 360px); display: grid; justify-items: center; gap: 0.7rem; padding: 1.6rem 1.5rem 1.4rem; border-radius: 26px; background: #fff; border: 1px solid var(--line); box-shadow: 0 30px 60px -30px rgb(58 44 150 / 0.45), 0 8px 20px -10px rgb(22 19 58 / 0.18); text-align: center; color: #16133a; }
+  .c-title { font-family: var(--font-display); font-weight: 800; font-size: 1.45rem; letter-spacing: -0.02em; line-height: 1.15; overflow-wrap: anywhere; }
+  .c-qr { display: grid; place-items: center; width: 100%; aspect-ratio: 1; padding: 0.9rem; border-radius: 18px; background: #fff; border: 1.5px solid #ece9fb; }
+  .c-qr :global(svg) { width: 100%; height: 100%; display: block; }
+  .c-empty { font-size: 0.9rem; color: var(--ink-3); max-width: 14rem; }
+  .c-ssid, .c-pass { display: grid; gap: 0.05rem; font-weight: 750; font-size: 1.05rem; overflow-wrap: anywhere; }
+  .c-pass span:last-child { font-family: var(--font-mono); }
+  .c-k { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #6b6886; }
+  .c-foot { font-size: 0.78rem; color: #4a4766; line-height: 1.4; }
+  .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; }
+  .private { display: flex; align-items: center; gap: 0.45rem; font-size: 0.84rem; font-weight: 600; color: #0b6b4f; }
+  .nojs { color: var(--ink-3); font-size: var(--step--1); }
+
+  @media (prefers-reduced-motion: reduce) { .seg button, .sw-track, .sw-thumb { transition: none; } }
+
+  /* Printing: only the card, centred, at a size that scans from across a room. */
+  @media print {
+    :global(html.wq-printing body *) { visibility: hidden !important; }
+    :global(html.wq-printing) .card, :global(html.wq-printing) .card * { visibility: visible !important; }
+    :global(html.wq-printing) .card { position: fixed; top: 1.5cm; left: 50%; translate: -50% 0; width: 12cm; box-shadow: none; border: 1.5px solid #ccc; }
+  }
+</style>
+
+<script>
+  import QRCode from 'qrcode';
+  import { wifiPayload, warnings, fileStem, type Security, type Wifi } from '../../lib/tools/wifi-qr';
+
+  type Track = { qtrack?: (e: string, p?: Record<string, string>) => void };
+  const root = document.querySelector<HTMLElement>('[data-wifi]');
+  if (root) init(root);
+
+  function init(root: HTMLElement) {
+    const $ = <T extends HTMLElement = HTMLElement>(s: string) => root.querySelector<T>(s)!;
+    const ssid = $<HTMLInputElement>('#wq-ssid');
+    const pass = $<HTMLInputElement>('#wq-pass');
+    const passField = $('[data-pass-field]');
+    const show = $<HTMLButtonElement>('[data-show]');
+    const hidden = $<HTMLInputElement>('[data-hidden]');
+    const title = $<HTMLInputElement>('#wq-title');
+    const printPass = $<HTMLInputElement>('[data-print-pass]');
+    const warnEl = $('[data-warn]');
+    const qr = $('[data-qr]');
+    const cTitle = $('[data-c-title]');
+    const cSsid = $('[data-c-ssid]');
+    const cPassRow = $('[data-c-pass-row]');
+    const cPass = $('[data-c-pass]');
+    const pngBtn = $<HTMLButtonElement>('[data-png]');
+    const svgBtn = $<HTMLButtonElement>('[data-svg]');
+    const printBtn = $<HTMLButtonElement>('[data-print]');
+    const announce = $('[data-announce]');
+    const empty = qr.innerHTML;
+
+    let security: Security = 'WPA';
+    let svg = '';
+    let used = false;
+    let exported = false;
+    const touched = () => { if (used) return; used = true; (window as unknown as Track).qtrack?.('tool_use', { tool: 'wifi-qr' }); };
+    const tracked = (kind: string) => { if (exported) return; exported = true; (window as unknown as Track).qtrack?.('wifi_qr_export', { kind }); };
+
+    const state = (): Wifi => ({ ssid: ssid.value, password: pass.value, security, hidden: hidden.checked });
+
+    let seq = 0;
+    async function render() {
+      const w = state();
+      passField.hidden = security === 'nopass';
+      cTitle.textContent = title.value.trim() || 'Scan to join our Wi-Fi';
+      cSsid.textContent = w.ssid || '—';
+      cPassRow.hidden = !printPass.checked || security === 'nopass' || !w.password;
+      cPass.textContent = w.password;
+      warnEl.replaceChildren(...(w.ssid || w.password ? warnings(w) : []).map((t) => Object.assign(document.createElement('li'), { textContent: t })));
+      const ready = !!w.ssid;
+      for (const b of [pngBtn, svgBtn, printBtn]) b.disabled = !ready;
+      if (!ready) { qr.innerHTML = empty; svg = ''; return; }
+      const mine = ++seq;
+      const out = await QRCode.toString(wifiPayload(w), { type: 'svg', errorCorrectionLevel: 'M', margin: 0, color: { dark: '#16133a', light: '#ffffff' } });
+      if (mine !== seq) return;
+      svg = out;
+      // The library's own SVG output (paths only), not anything the visitor typed.
+      qr.innerHTML = svg;
+      qr.setAttribute('aria-label', `Wi-Fi QR code for the network ${w.ssid}`);
+    }
+
+    for (const el of [ssid, pass, title]) el.addEventListener('input', () => { touched(); render(); });
+    for (const el of [hidden, printPass]) el.addEventListener('change', () => { touched(); render(); });
+    show.addEventListener('click', () => {
+      const s = pass.type === 'password';
+      pass.type = s ? 'text' : 'password';
+      show.textContent = s ? 'Hide' : 'Show';
+      show.setAttribute('aria-pressed', String(s));
+    });
+
+    const group = $('[data-group="security"]');
+    const items = [...group.querySelectorAll<HTMLButtonElement>('[role="radio"]')];
+    const pick = (btn: HTMLButtonElement, focus: boolean) => {
+      for (const b of items) { const on = b === btn; b.setAttribute('aria-checked', String(on)); b.tabIndex = on ? 0 : -1; }
+      if (focus) btn.focus();
+      security = btn.dataset.value as Security;
+      touched();
+      render();
+    };
+    group.addEventListener('click', (e) => { const b = (e.target as Element).closest<HTMLButtonElement>('[role="radio"]'); if (b) pick(b, false); });
+    group.addEventListener('keydown', (e) => {
+      const i = items.indexOf(document.activeElement as HTMLButtonElement);
+      const moves: Record<string, number> = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: items.length - 1 };
+      if (i < 0 || moves[e.key] === undefined) return;
+      e.preventDefault();
+      pick(items[(moves[e.key] + items.length) % items.length], true);
+    });
+
+    function download(blob: Blob, name: string) {
+      const url = URL.createObjectURL(blob);
+      const a = Object.assign(document.createElement('a'), { href: url, download: name });
+      document.body.append(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 30_000);
+      announce.textContent = `Saved ${name}`;
+    }
+
+    svgBtn.addEventListener('click', () => {
+      if (!svg) return;
+      download(new Blob([svg], { type: 'image/svg+xml' }), `${fileStem(ssid.value)}.svg`);
+      tracked('svg');
+    });
+
+    /** The card as a PNG: drawn on a canvas, 1200 × 1600, so it prints sharply. */
+    pngBtn.addEventListener('click', async () => {
+      if (!svg) return;
+      const W = 1200, H = cPassRow.hidden ? 1500 : 1680;
+      const c = document.createElement('canvas');
+      c.width = W;
+      c.height = H;
+      const x = c.getContext('2d')!;
+      x.fillStyle = '#ffffff';
+      x.fillRect(0, 0, W, H);
+      const ink = '#16133a', soft = '#6b6886';
+      const font = getComputedStyle(document.body).fontFamily;
+      const text = (t: string, y: number, size: number, weight: number, color: string, maxW = W - 160) => {
+        x.fillStyle = color;
+        x.textAlign = 'center';
+        let s = size;
+        do { x.font = `${weight} ${s}px ${font}`; s -= 2; } while (x.measureText(t).width > maxW && s > 20);
+        x.fillText(t, W / 2, y);
+      };
+      text(cTitle.textContent ?? '', 150, 76, 800, ink);
+      const img = new Image();
+      img.src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
+      await img.decode();
+      const q = 860;
+      x.imageSmoothingEnabled = false;
+      x.drawImage(img, (W - q) / 2, 230, q, q);
+      text('NETWORK', 1190, 30, 700, soft);
+      text(ssid.value, 1250, 52, 750, ink);
+      let y = 1250;
+      if (!cPassRow.hidden) {
+        text('PASSWORD', 1340, 30, 700, soft);
+        text(pass.value, 1400, 52, 700, ink);
+        y = 1400;
+      }
+      text('Point your phone’s camera at the code, then tap the prompt to join.', y + 110, 32, 500, soft);
+      const blob = await new Promise<Blob | null>((res) => c.toBlob(res, 'image/png'));
+      if (blob) { download(blob, `${fileStem(ssid.value)}.png`); tracked('png'); }
+    });
+
+    printBtn.addEventListener('click', () => {
+      if (!svg) return;
+      document.documentElement.classList.add('wq-printing');
+      const done = () => { document.documentElement.classList.remove('wq-printing'); window.removeEventListener('afterprint', done); };
+      window.addEventListener('afterprint', done);
+      tracked('print');
+      window.print();
+      setTimeout(done, 1000);
+    });
+
+    render();
+  }
+</script>

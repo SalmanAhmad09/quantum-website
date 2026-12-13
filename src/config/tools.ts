@@ -48,6 +48,14 @@ export const TOOLS: ToolInfo[] = [
     updated: '2026-12-13',
   },
   {
+    slug: 'wifi-qr-code-generator',
+    name: 'Wi-Fi QR code generator',
+    blurb: 'Make a QR code that joins your Wi-Fi in one scan, then print the card or save it. Your password never leaves your device.',
+    tag: 'Wi-Fi',
+    icon: 'scan',
+    updated: '2026-12-13',
+  },
+  {
     slug: 'iphone-privacy-checkup',
     name: 'iPhone privacy checkup',
     blurb: 'Go through the iPhone privacy settings that matter, with Apple’s steps for iOS 27, and tick them off as you go.',

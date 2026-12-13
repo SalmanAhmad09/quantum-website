@@ -1,0 +1,70 @@
+---
+import Tool from '../../layouts/Tool.astro';
+import WifiQr from '../../components/tools/WifiQr.astro';
+
+const path = '/tools/wifi-qr-code-generator/';
+const updated = '2026-12-13';
+
+const faqs = [
+  {
+    q: 'Is it safe to make a Wi-Fi QR code online?',
+    a: '<p>It depends on the site. To make the code, a generator needs your Wi-Fi password, and many send it to their server. This one makes the code in your browser: the page’s security policy only lets it talk to this site, and it never sends what you type. You can turn on Airplane Mode once the page has loaded and it still works.</p>',
+  },
+  {
+    q: 'How do I scan a Wi-Fi QR code on an iPhone?',
+    a: '<p>Open the Camera app and point it at the code so it appears on screen, then tap the prompt that appears to join the network. Most Android phones work the same way from the camera, or from the QR scanner in their Wi-Fi settings.</p>',
+  },
+  {
+    q: 'Does the QR code stop working if I change my Wi-Fi password?',
+    a: '<p>Yes. The password is inside the code, so a new password needs a new code. The code never expires on its own, which is also why it should be treated like the password: anyone who can photograph it can join your network.</p>',
+  },
+  {
+    q: 'Which security type should I choose?',
+    a: '<p>WPA2 / WPA3 for almost every home and office router made in the last 15 years; the code calls this WPA, which phones use for WPA, WPA2 and WPA3. Choose WEP only for a very old router, and None for an open network with no password. If you’re not sure, it’s on your router’s label or in its settings.</p>',
+  },
+  {
+    q: 'Is it safe to put a Wi-Fi QR code on the wall?',
+    a: '<p>It’s as safe as writing the password on the wall: anyone who can scan it can join. For visitors, the safest option is a guest network, which most routers offer, so guests never share a network with your computers, cameras and smart-home devices. Put the guest network’s code on the wall.</p>',
+  },
+];
+
+const sources = [
+  { title: 'Scan a QR code with your iPhone camera', url: 'https://support.apple.com/guide/iphone/scan-a-qr-code-iphe8bda8762/ios', publisher: 'iPhone User Guide' },
+  { title: 'node-qrcode: QR code generator', url: 'https://github.com/soldair/node-qrcode', publisher: 'GitHub' },
+];
+---
+
+<Tool
+  title="Wi-Fi QR Code Generator: Private and Printable"
+  description="Make a QR code that joins your Wi-Fi in one scan, and print it or save it as an image. Made on your device, so your Wi-Fi password is never sent anywhere."
+  path={path}
+  name="Wi-Fi QR code generator"
+  lede="Guests point their camera at the code and they’re on your Wi-Fi, without you spelling out the password. Print the card or save it as an image."
+  updated={updated}
+  faqs={faqs}
+  sources={sources}
+  cta="hide"
+  privacy="Made on your device. Your Wi-Fi password is never sent."
+  requirements="Requires JavaScript"
+>
+  <Fragment slot="title">Share your Wi-Fi with <span class="tint">one&nbsp;scan.</span></Fragment>
+  <WifiQr slot="tool" />
+
+  <h2 id="how-it-works">How to make a Wi-Fi QR code</h2>
+  <ol>
+    <li><strong>Type the network name</strong> exactly as it shows in your phone’s Wi-Fi list, capitals and spaces included.</li>
+    <li><strong>Type the password</strong> and pick the security type. Almost every router today uses WPA2 or WPA3.</li>
+    <li><strong>Test it</strong> by pointing your phone’s camera at the screen. If the prompt to join appears, the code is right.</li>
+    <li><strong>Print the card or save it</strong> as a PNG or an SVG for a frame, a fridge or a holiday-rental welcome book.</li>
+  </ol>
+  <p>The code holds the standard Wi-Fi format that iPhone and Android cameras recognise: the security type, the network name and the password, with any special characters escaped so names like “Café; Guest” still work. It’s made with the open-source node-qrcode library in your browser, and nothing you type is sent or saved.</p>
+
+  <h2 id="keep-it-safe">Keep your Wi-Fi safe when you share it</h2>
+  <ul>
+    <li><strong>Share a guest network.</strong> Most routers can run one, which keeps visitors off the network your computers and cameras use. Make the code for that one.</li>
+    <li><strong>Treat the card like the password.</strong> Anyone who photographs it can join. Don’t post it where strangers can see it or share photos of it online.</li>
+    <li><strong>Change the password now and then</strong>, and print a new code when you do. The old one stops working.</li>
+    <li><strong>Use a strong password.</strong> With a QR code nobody has to type it, so there’s no reason not to. Our <a href="/tools/password-generator/">password generator</a> makes one.</li>
+  </ul>
+  <p>Your Wi-Fi password is one of the few secrets you hand out. The photos on your phone shouldn’t be: Quantum, our photo vault for iPhone, keeps private photos encrypted behind a passcode of their own, inside an app that looks like a calculator.</p>
+</Tool>
