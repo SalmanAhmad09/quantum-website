@@ -49,12 +49,12 @@ const glance = [
 ---
 
 <Tool
-  title="Encryption Crack Time Calculator (AES-256, PINs)"
-  description="How long would it take to crack AES-256, a 4-digit PIN or a password? See brute-force times for any attacker, with key stretching and quantum computers."
+  title="Password & Encryption Crack Time Calculator"
+  description="How long would it take to crack a password, a 4-digit PIN or AES-256? See brute-force times on a timeline, against every attacker, with stretching and quantum."
   path="/tools/encryption-crack-time/"
   name="Encryption crack-time calculator"
-  lede="Choose what’s being guessed and how fast the attacker is, and see how long a brute-force search would take on average, from a 4-digit PIN to an AES-256 key."
-  updated="2026-12-05"
+  lede="Choose what’s being guessed and how fast the attacker is. See how long a brute-force search would take, what that means in plain words, and how it compares, from a 4-digit PIN to an AES-256 key."
+  updated="2026-12-13"
   faqs={faqs}
   sources={sources}
   cta="encryption"
@@ -62,12 +62,22 @@ const glance = [
   <Fragment slot="title">How long would it take to <span class="tint">crack this?</span></Fragment>
   <CrackTime slot="tool" />
 
+  <h2 id="reading-it">How to read the results</h2>
+  <ul>
+    <li><strong>The verdict</strong> puts the expected time in words, from “Cracked instantly” to “Outlasts the universe”, and the meter under it shows where that lands between a day, a year, 100 years and the age of the universe.</li>
+    <li><strong>Watch the attack</strong> runs the search live from the moment you change a setting: how many guesses the attacker has made, and what share of every possibility that covers. That share is also the chance they’ve found it by now.</li>
+    <li><strong>Every attacker</strong> sets the same secret against a laptop, a GPU rig, a botnet and every computer on Earth, plus a quantum computer if you turn it on.</li>
+    <li><strong>Other secrets</strong> sets your choice beside common ones, from a 4-digit PIN to an AES-256 key, at the speed you chose.</li>
+    <li><strong>Length</strong> (or <strong>Key size</strong>) shows how the time grows with each extra character, word, digit or bit. For passwords it draws four character sets side by side, so you can see length beat complexity.</li>
+  </ul>
+  <p>The charts use a log scale: each landmark on the axis, from a second to the age of the universe, is many times longer than the one before it. Shaded zones mark under a day, under a year and under 100 years. Every chart has <strong>Show the numbers</strong> for the exact figures, and the address bar keeps your settings, so you can share a scenario by copying the link.</p>
+
   <h2 id="how-it-works">How this calculator works</h2>
   <p>It counts every possible answer, assumes the attacker finds the right one halfway through on average, and divides by how fast they can guess.</p>
   <ul>
     <li><strong>Possibilities.</strong> A 4-digit PIN has 10⁴ = 10,000. A random password multiplies its character set once per character, so 12 characters from all 95 letters, digits and symbols give 95¹² ≈ 5.4 × 10²³. A Diceware passphrase multiplies by 7,776 per word, and an AES key doubles with every bit.</li>
     <li><strong>Expected time</strong> is half the possibilities divided by the guesses a second. If the answer is the very last one tried, it takes twice as long.</li>
-    <li><strong>Key stretching</strong> divides the attacker’s speed by 600,000.</li>
+    <li><strong>Key stretching</strong> divides the attacker’s speed by the number of rounds you pick, from 10,000 to 10 million. The default, 600,000, is the minimum OWASP recommends for PBKDF2-SHA256.</li>
     <li><strong>Grover’s algorithm</strong> needs about √N steps to search N possibilities. The calculator lets each step run as fast as one ordinary guess, which flatters a quantum attacker.</li>
   </ul>
   <p>The assumptions: the answer was picked at random; the attacker knows its format (the length and character types, or the word list) but nothing else; and nothing slows them down, with no lockouts or waits between tries. A year is 365.25 days, and the universe is about 13.8 billion years old. Everything runs in your browser, and the calculator never asks for a real password.</p>
