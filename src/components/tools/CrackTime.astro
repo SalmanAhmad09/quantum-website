@@ -1,16 +1,19 @@
 ---
 /**
- * "How long would it take to crack this?" An honest brute-force calculator.
+ * "How long would it take to crack this?" An honest brute-force calculator, with pictures.
  *
  * - Runs entirely in the browser: no requests, no storage, and nothing the visitor enters is sent.
- * - All maths is done in log10 space, and exact counts with BigInt, so 2²⁵⁶ or 95⁶⁴ never overflow.
- * - The server renders the default answer (an AES-256 key at 10¹⁸ guesses a second), so a result
- *   shows before the script runs. The script redraws an element only when its spoken text
- *   (data-say) changes, so the first run leaves the server's markup alone.
+ * - The maths lives in src/lib/tools/crack-time.ts (tested by `npm run test:tools`), all in log10 space.
+ * - The server renders the default answer (an AES-256 key at 10¹⁸ guesses a second), its verdict and its
+ *   place on the meter, so a result shows before the script runs. The script redraws an element only when
+ *   its spoken text (data-say) changes, so the first run leaves the server's markup alone.
+ * - Charts are inline SVG drawn by the script at the width they're shown at. Each has a text summary for
+ *   screen readers and a table with every number.
+ * - The settings are kept in the address (#t=password&len=12...), so a scenario can be shared.
  * - Analytics: one `tool_use` event on the first interaction, never the inputs.
- *
- * The pure maths sits between the "maths" markers in the script so it can be tested in Node.
  */
+import { crack, verdict, meterPos, METER_LABELS, METER_SHORT, SPEEDS, ROUND_CHOICES, DEFAULT_ROUNDS } from '../../lib/tools/crack-time';
+
 const targets = [
   { id: 'aes128', label: 'AES-128 key' },
   { id: 'aes256', label: 'AES-256 key' },
@@ -19,20 +22,18 @@ const targets = [
   { id: 'password', label: 'Password' },
   { id: 'passphrase', label: 'Passphrase' },
 ];
-const speeds = [
-  { exp: 9, name: 'One laptop', say: '1 billion' },
-  { exp: 12, name: 'A GPU rig', say: '1 trillion' },
-  { exp: 15, name: 'A large botnet', say: '1 quadrillion' },
-  { exp: 18, name: 'Every computer on Earth, generously', say: '1 quintillion' },
-];
 const sets = [
   { size: 26, label: 'a–z', name: 'Lowercase a–z' },
   { size: 26, label: 'A–Z', name: 'Uppercase A–Z' },
   { size: 10, label: '0–9', name: 'Digits 0–9' },
   { size: 33, label: 'Symbols', name: 'Symbols' },
 ];
+const roundLabel = (n: number) => (n >= 1e6 ? `${n / 1e6}M` : `${n / 1e3}K`);
 const startTarget = 'aes256';
 const startSpeed = 18;
+const start = crack({ target: startTarget, length: 12, charset: 95, words: 6, speed: startSpeed, customLog: startSpeed, stretch: false, rounds: DEFAULT_ROUNDS, quantum: false });
+const v = verdict(start.logSec);
+const pos = meterPos(start.logSec);
 ---
 
 <div class="ct edge" data-crack-time data-hide-sticky>
@@ -60,9 +61,9 @@ const startSpeed = 18;
             <fieldset class="sets">
               <legend>Characters it can use</legend>
               <div class="chips">
-                {sets.map((s) => (
+                {sets.map((s, i) => (
                   <label class="set">
-                    <input type="checkbox" checked data-set={s.size} aria-label={`${s.name}, ${s.size} characters`} autocomplete="off" />
+                    <input type="checkbox" checked data-set={s.size} data-bit={i} aria-label={`${s.name}, ${s.size} characters`} autocomplete="off" />
                     <span>{s.label}</span>
                     <span class="set-n" aria-hidden="true">{s.size}</span>
                   </label>
@@ -91,7 +92,7 @@ const startSpeed = 18;
       <div class="group">
         <p class="group-h" id="ct-speed"><span class="n" aria-hidden="true">2</span>How fast the attacker guesses</p>
         <div class="list" role="radiogroup" aria-labelledby="ct-speed" data-group="speed">
-          {speeds.map((s) => (
+          {SPEEDS.map((s) => (
             <button type="button" role="radio" class="row" aria-checked={s.exp === startSpeed ? 'true' : 'false'} tabindex={s.exp === startSpeed ? 0 : -1} data-value={String(s.exp)} aria-label={`${s.name}, ${s.say} guesses a second`}>
               <span class="row-name">{s.name}</span>
               <span class="row-rate" aria-hidden="true">10<sup>{s.exp}</sup>/s</span>
@@ -116,9 +117,9 @@ const startSpeed = 18;
         <div class="list" role="group" aria-labelledby="ct-more">
           <div class="sw-row">
             <div class="sw-text">
-              <label for="ct-stretch">Stretched with PBKDF2-SHA256, 600,000 rounds</label>
+              <label for="ct-stretch">Key stretching (PBKDF2-SHA256)</label>
               <span class="sw-note" id="ct-stretch-note">
-                <span data-stretch-note="on" hidden>Each guess first runs 600,000 rounds of HMAC-SHA256, so the attacker guesses 600,000 times more slowly.</span>
+                <span data-stretch-note="on" hidden>Each guess first runs the password through thousands of rounds of HMAC-SHA256, so the attacker guesses that many times more slowly.</span>
                 <span data-stretch-note="off">Raw AES keys aren’t stretched: they’re random already, so attackers guess the key itself.</span>
               </span>
             </div>
@@ -126,6 +127,15 @@ const startSpeed = 18;
               <input type="checkbox" role="switch" id="ct-stretch" aria-describedby="ct-stretch-note" autocomplete="off" disabled />
               <span class="sw-track" aria-hidden="true"><span class="sw-thumb"></span></span>
             </span>
+          </div>
+          <div class="rounds" data-rounds hidden>
+            <p class="rounds-h" id="ct-rounds">Rounds</p>
+            <div class="seg seg-5" role="radiogroup" aria-labelledby="ct-rounds" data-group="rounds">
+              {ROUND_CHOICES.map((n) => (
+                <button type="button" role="radio" aria-checked={n === DEFAULT_ROUNDS ? 'true' : 'false'} tabindex={n === DEFAULT_ROUNDS ? 0 : -1} data-value={String(n)} aria-label={`${n.toLocaleString('en-US')} rounds`}>{roundLabel(n)}</button>
+              ))}
+            </div>
+            <p class="sw-note">600K is the minimum OWASP recommends for PBKDF2-SHA256, and what Quantum uses.</p>
           </div>
           <div class="sw-row">
             <div class="sw-text">
@@ -144,6 +154,13 @@ const startSpeed = 18;
     <div class="ct-result">
       <div class="r-card">
         <output class="r-live" data-live aria-live="polite" aria-atomic="true">
+          <span class="verdict" data-verdict data-level={v.level} data-say={v.title}>
+            <span class="v-icon" aria-hidden="true">
+              <svg class="i-bad" viewBox="0 0 20 20"><path d="M10 6v5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="10" cy="14.4" r="1.25" fill="currentColor"/></svg>
+              <svg class="i-ok" viewBox="0 0 20 20"><path d="m5.5 10.4 3 3 6-6.6" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <span class="v-text"><span class="v-title" data-v-title>{v.title}</span><span class="v-detail" data-v-detail>{v.detail}</span></span>
+          </span>
           <span class="r-block">
             <span class="r-label">Expected time to find it</span>
             <span class="big" data-time data-say="1.8 times 10 to the power of 51 years"><span aria-hidden="true">1.8&nbsp;×&nbsp;10<sup>51</sup><span class="unit">&nbsp;years</span></span><span class="sr-only">1.8 times 10 to the power of 51 years</span></span>
@@ -156,6 +173,18 @@ const startSpeed = 18;
           </span>
         </output>
 
+        <div class="meter" aria-hidden="true">
+          <div class="m-track">
+            <span class="m-zone z-critical"></span><span class="m-zone z-serious"></span><span class="m-zone z-warning"></span><span class="m-zone z-good"></span><span class="m-zone z-beyond"></span>
+            <span class="m-pin" data-pin data-level={v.level} style={`--x:${pos}`}></span>
+            <span class="m-pin m-q" data-qpin hidden style="--x:0"></span>
+          </div>
+          <div class="m-labels">
+            {METER_LABELS.map((l, i) => <span style={`--x:${(i + 1) / 5}`}><span class="m-long">{l}</span><span class="m-short">{METER_SHORT[i]}</span></span>)}
+          </div>
+          <div class="m-ends"><span>Instantly</span><span>Never, in practice</span></div>
+        </div>
+
         <dl class="r-work">
           <div><dt>Average guesses</dt><dd data-avg data-say="5.8 times 10 to the power of 76"><span aria-hidden="true">5.8&nbsp;×&nbsp;10<sup>76</sup></span><span class="sr-only">5.8 times 10 to the power of 76</span></dd></div>
           <div><dt>Guess rate</dt><dd data-rate data-say="10 to the power of 18 a second"><span aria-hidden="true">10<sup>18</sup> a second</span><span class="sr-only">10 to the power of 18 a second</span></dd></div>
@@ -163,6 +192,20 @@ const startSpeed = 18;
         </dl>
 
         <p class="caveat" data-caveat hidden><strong>Theory only.</strong> Grover’s algorithm needs error-corrected quantum computers far beyond today’s, and it parallelizes poorly: its steps must run one after another. This assumes each step is as fast as one guess above, which is generous. NIST says it will likely give “little or no advantage” against AES.</p>
+      </div>
+
+      <div class="race" data-race>
+        <div class="race-top">
+          <p class="race-h">Watch the attack <span>since your last change</span></p>
+          <button type="button" class="race-btn" data-race-restart>Restart</button>
+        </div>
+        <div class="race-bar" aria-hidden="true"><span data-race-fill></span></div>
+        <dl class="race-stats">
+          <div><dt data-race-time-label>Running for</dt><dd data-race-time>0 seconds</dd></div>
+          <div><dt>Guesses tried</dt><dd data-race-tried>0</dd></div>
+          <div><dt>Searched so far</dt><dd data-race-pct>0%</dd></div>
+        </dl>
+        <p class="race-note" data-race-note>The bar is the share of every possibility tried, which is also the chance the attacker has found it by now.</p>
       </div>
 
       <div class="note">
@@ -174,7 +217,31 @@ const startSpeed = 18;
       </div>
     </div>
   </div>
-  <noscript><p class="nojs">Changing the inputs needs JavaScript. The answer shown is for a random AES-256 key at 10<sup>18</sup> guesses a second.</p></noscript>
+
+  <section class="viz" aria-labelledby="ct-viz-h">
+    <div class="viz-head">
+      <h2 class="viz-h" id="ct-viz-h">See it in perspective</h2>
+      <div class="tabs" role="tablist" aria-label="Charts" data-tabs>
+        <button type="button" role="tab" id="ct-tab-attackers" aria-controls="ct-panel" aria-selected="true" tabindex="0" data-tab="attackers">Every attacker</button>
+        <button type="button" role="tab" id="ct-tab-secrets" aria-controls="ct-panel" aria-selected="false" tabindex="-1" data-tab="secrets">Other secrets</button>
+        <button type="button" role="tab" id="ct-tab-length" aria-controls="ct-panel" aria-selected="false" tabindex="-1" data-tab="length"><span data-length-tab>Key size</span></button>
+      </div>
+    </div>
+    <div class="panel" id="ct-panel" role="tabpanel" aria-labelledby="ct-tab-attackers" data-panel>
+      <p class="viz-sub" data-viz-sub>The same secret against every attacker. Each step right is ten times longer, or more.</p>
+      <div class="legend" data-legend></div>
+      <div class="chart" data-chart></div>
+      <div class="tip" data-tip hidden></div>
+      <div class="bands" aria-hidden="true" data-bands>
+        <span><i class="b-critical"></i>Under a day</span><span><i class="b-serious"></i>Under a year</span><span><i class="b-warning"></i>Under 100 years</span>
+      </div>
+      <details class="numbers">
+        <summary>Show the numbers</summary>
+        <div class="numbers-wrap" data-table></div>
+      </details>
+    </div>
+  </section>
+  <noscript><p class="nojs">Changing the inputs and the charts need JavaScript. The answer shown is for a random AES-256 key at 10<sup>18</sup> guesses a second.</p></noscript>
 </div>
 
 <style>
@@ -183,6 +250,22 @@ const startSpeed = 18;
     --thumb: var(--surface);
     --thumb-shadow: 0 1px 2px rgb(16 12 40 / 0.14), 0 3px 10px -2px rgb(16 12 40 / 0.12);
     --sw-off: color-mix(in srgb, var(--ink) 15%, var(--surface));
+    /* Status: what a time means. Always shown with an icon and words, never colour alone. */
+    --s-critical: #be123c;
+    --s-serious: #c2410c;
+    --s-warning: #b45309;
+    --s-good: #047857;
+    --b-critical: #ffe4ea;
+    --b-serious: #ffeadc;
+    --b-warning: #fff3d4;
+    --b-good: #dff5ea;
+    --b-beyond: #e9e3ff;
+    /* Series: validated with the dataviz palette checker (adjacent CVD ΔE ≥ 12.6); lines carry direct labels. */
+    --c1: #257de0;
+    --c2: #f47230;
+    --c3: #00b894;
+    --c4: #6a4ce2;
+    --grid: color-mix(in srgb, var(--ink) 9%, var(--surface));
     background: var(--surface);
     border: 1px solid var(--line);
     border-radius: var(--r-xl);
@@ -195,7 +278,7 @@ const startSpeed = 18;
   @media (min-width: 920px) {
     .ct-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
   }
-  @media (min-width: 920px) and (min-height: 700px) {
+  @media (min-width: 920px) and (min-height: 760px) {
     .ct-result { position: sticky; top: calc(var(--header-h) + 1rem); }
   }
 
@@ -207,8 +290,9 @@ const startSpeed = 18;
 
   /* Segmented control: iOS track with a raised thumb on the chosen segment */
   .seg { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3px; padding: 3px; border-radius: 15px; background: var(--track); }
-  @media (max-width: 379px) { .seg { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  .seg button { min-height: 44px; padding: 0.45rem 0.35rem; border-radius: 12px; font-size: var(--step--1); font-weight: 640; line-height: 1.2; color: var(--ink-2); transition: background-color var(--dur-1) var(--ease-out), color var(--dur-1), box-shadow var(--dur-1); -webkit-tap-highlight-color: transparent; }
+  .seg-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  @media (max-width: 379px) { .seg:not(.seg-5) { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .seg button { min-height: 44px; padding: 0.45rem 0.35rem; border-radius: 12px; font-size: var(--step--1); font-weight: 640; line-height: 1.2; color: var(--ink-2); transition: background-color var(--dur-1) var(--ease-out), color var(--dur-1), box-shadow var(--dur-1); -webkit-tap-highlight-color: transparent; font-variant-numeric: tabular-nums; }
   .seg button:hover { color: var(--ink); }
   .seg button[aria-checked='true'] { background: var(--thumb); color: var(--ink); box-shadow: var(--thumb-shadow); }
   .seg button:focus-visible { outline-offset: 1px; border-radius: 12px; }
@@ -262,7 +346,7 @@ const startSpeed = 18;
   .hint.bad { color: var(--danger); }
 
   .sw-row { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.85rem 0.95rem; }
-  .sw-row + .sw-row { border-top: 1px solid var(--line); }
+  .list > * + * { border-top: 1px solid var(--line); }
   .sw-text { display: grid; gap: 0.2rem; min-width: 0; }
   .sw-text label { font-size: var(--step--1); font-weight: 650; line-height: 1.3; cursor: pointer; }
   .sw-row:has(input:disabled) label { color: var(--ink-3); cursor: default; }
@@ -276,26 +360,65 @@ const startSpeed = 18;
   .sw input:checked + .sw-track .sw-thumb { transform: translateX(20px); }
   .sw input:focus-visible + .sw-track { outline: 2.5px solid var(--q-violet); outline-offset: 3px; }
   .sw input:disabled + .sw-track { opacity: 0.4; }
+  .rounds { display: grid; gap: 0.5rem; padding: 0.8rem 0.95rem 0.95rem; }
+  .rounds-h { font-size: var(--step--1); font-weight: 650; }
+  .rounds .seg button { min-height: 40px; padding-inline: 0.15rem; }
 
   /* ---- Result ---- */
   .ct-result { display: grid; gap: 1rem; align-content: start; min-width: 0; container-type: inline-size; }
   .r-card { overflow: hidden; padding: clamp(1.15rem, 0.8rem + 1.5vw, 1.75rem); border-radius: var(--r-l); border: 1px solid var(--line); background: radial-gradient(120% 90% at 0% 0%, color-mix(in srgb, var(--q-violet) 13%, transparent), transparent 62%), radial-gradient(110% 90% at 100% 100%, color-mix(in srgb, var(--q-cyan) 11%, transparent), transparent 60%), var(--surface-2); }
-  .r-live { display: grid; gap: 1.25rem; }
+  .r-live { display: grid; gap: 1.1rem; }
   .r-block { display: grid; gap: 0.45rem; min-width: 0; container-type: inline-size; }
   .r-quantum { padding-top: 1.15rem; border-top: 1px solid var(--line); }
   @container (min-width: 36rem) {
     .r-live.has-q { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .has-q .verdict { grid-column: 1 / -1; }
     .has-q .r-quantum { padding: 0 0 0 1.25rem; border-top: 0; border-left: 1px solid var(--line); }
   }
   .r-label { font-size: var(--step--2); font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-3); }
-  .big { width: fit-content; max-width: 100%; font-family: var(--font-display); font-size: clamp(1.9rem, 15cqi, 4.6rem); font-weight: 820; letter-spacing: -0.045em; line-height: 1.08; white-space: nowrap; font-variant-numeric: tabular-nums; background: var(--q-grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .big { width: fit-content; max-width: 100%; font-family: var(--font-display); font-size: clamp(1.9rem, 15cqi, 4.6rem); font-weight: 820; letter-spacing: -0.045em; line-height: 1.08; white-space: nowrap; background: var(--q-grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
   .big :global(sup) { font-size: 0.5em; vertical-align: super; line-height: 0; letter-spacing: -0.01em; }
   .big :global(.unit) { font-size: 0.42em; font-weight: 750; letter-spacing: -0.015em; }
   .q-big { font-size: clamp(1.6rem, 11cqi, 3.2rem); }
   .r-context { min-height: calc(2 * 1.45em); font-size: var(--step--1); line-height: 1.45; color: var(--ink-2); font-variant-numeric: tabular-nums; }
   .r-context :global(sup) { font-size: 0.7em; }
 
-  .r-work { display: grid; gap: 0.4rem; margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid var(--line); font-size: var(--step--1); }
+  /* The verdict: a plain answer first, in words, with an icon and a status colour. */
+  .verdict { --s: var(--s-good); display: flex; align-items: center; gap: 0.7rem; width: fit-content; max-width: 100%; padding: 0.55rem 1rem 0.55rem 0.6rem; border-radius: 16px; background: color-mix(in srgb, var(--s) 9%, var(--surface)); border: 1px solid color-mix(in srgb, var(--s) 26%, transparent); }
+  .verdict[data-level='critical'] { --s: var(--s-critical); }
+  .verdict[data-level='serious'] { --s: var(--s-serious); }
+  .verdict[data-level='warning'] { --s: var(--s-warning); }
+  .v-icon { display: grid; place-items: center; flex: none; width: 2rem; height: 2rem; border-radius: 50%; background: var(--s); color: #fff; }
+  .v-icon svg { width: 20px; height: 20px; grid-area: 1 / 1; }
+  .verdict[data-level='good'] .i-bad, .verdict:not([data-level='good']) .i-ok { display: none; }
+  .v-text { display: grid; line-height: 1.25; }
+  .v-title { font-weight: 760; font-size: var(--step-0); color: var(--ink); letter-spacing: -0.01em; }
+  .v-detail { font-size: var(--step--1); color: var(--ink-2); }
+
+  /* The meter: five equal zones from "instantly" to "never". */
+  .meter { margin-top: 1.25rem; }
+  .m-track { position: relative; display: grid; grid-template-columns: repeat(5, 1fr); gap: 2px; height: 10px; }
+  .m-zone { border-radius: 2px; }
+  .m-zone:first-child { border-radius: 99px 2px 2px 99px; }
+  .m-zone:nth-child(5) { border-radius: 2px 99px 99px 2px; }
+  .z-critical { background: var(--b-critical); }
+  .z-serious { background: var(--b-serious); }
+  .z-warning { background: var(--b-warning); }
+  .z-good { background: var(--b-good); }
+  .z-beyond { background: var(--b-beyond); }
+  .m-pin { --c: var(--s-good); position: absolute; top: 50%; left: calc(var(--x) * 100%); width: 20px; height: 20px; margin: -10px 0 0 -10px; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 3px var(--surface), 0 4px 12px -2px rgb(22 19 58 / 0.35); transition: left 420ms var(--ease-out), background-color 300ms; }
+  .m-pin[data-level='critical'] { --c: var(--s-critical); }
+  .m-pin[data-level='serious'] { --c: var(--s-serious); }
+  .m-pin[data-level='warning'] { --c: var(--s-warning); }
+  .m-q { width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 3px; rotate: 45deg; background: var(--surface); box-shadow: inset 0 0 0 2.5px var(--ink), 0 0 0 2px var(--surface); }
+  .m-labels { position: relative; height: 2.2em; margin-top: 0.45rem; font-size: 0.72rem; font-weight: 650; color: var(--ink-3); }
+  .m-labels > span { position: absolute; left: calc(var(--x) * 100%); translate: -50% 0; max-width: 5.6em; text-align: center; line-height: 1.15; }
+  .m-short { display: none; }
+  @container (max-width: 26rem) { .m-long { display: none; } .m-short { display: inline; } }
+  .m-labels > span::before { content: ''; position: absolute; left: 50%; top: -0.55rem; width: 1px; height: 0.35rem; background: var(--line-strong); }
+  .m-ends { display: flex; justify-content: space-between; margin-top: 0.1rem; font-size: 0.72rem; font-weight: 700; color: var(--ink-2); }
+
+  .r-work { display: grid; gap: 0.4rem; margin-top: 1.1rem; padding-top: 1rem; border-top: 1px solid var(--line); font-size: var(--step--1); }
   .r-work > div { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
   .r-work dt { color: var(--ink-3); }
   .r-work dd { margin: 0; font-weight: 660; text-align: right; font-variant-numeric: tabular-nums; }
@@ -303,221 +426,97 @@ const startSpeed = 18;
   .caveat { margin-top: 1rem; font-size: 0.84rem; line-height: 1.5; color: var(--ink-2); }
   .caveat strong { color: var(--ink); }
 
+  /* The live race */
+  .race { display: grid; gap: 0.7rem; padding: 1rem 1.1rem; border-radius: var(--r-m); border: 1px solid var(--line); background: var(--surface); }
+  .race-top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+  .race-h { font-weight: 720; font-size: var(--step--1); line-height: 1.3; }
+  .race-h span { display: block; font-weight: 560; color: var(--ink-3); font-size: 0.8rem; }
+  .race-btn { flex: none; min-height: 36px; padding: 0 0.9rem; border-radius: var(--r-full); border: 1px solid var(--line-strong); font-size: 0.82rem; font-weight: 650; color: var(--ink-2); }
+  .race-btn:hover { color: var(--ink); background: var(--bg-2); }
+  .race-bar { position: relative; height: 8px; border-radius: 99px; background: var(--track); overflow: hidden; }
+  .race-bar span { position: absolute; inset: 0 auto 0 0; width: calc(var(--p, 0) * 100%); min-width: 0; border-radius: 99px; background: var(--q-grad); }
+  .race-bar span.found { background: var(--s-critical); }
+  .race-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; }
+  .race-stats div { display: grid; gap: 0.1rem; min-width: 0; }
+  .race-stats dt { font-size: 0.72rem; font-weight: 650; color: var(--ink-3); }
+  .race-stats dd { margin: 0; font-size: var(--step--1); font-weight: 700; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+  .race-note { font-size: 0.8rem; line-height: 1.45; color: var(--ink-3); }
+  .race-note strong { color: var(--s-critical); }
+
   .note { display: flex; gap: 0.75rem; padding: 1rem 1.1rem; border-radius: var(--r-m); border: 1px solid var(--line); background: var(--surface-2); font-size: var(--step--1); line-height: 1.55; color: var(--ink-2); }
   .note svg { flex: none; width: 20px; height: 20px; margin-top: 0.1rem; color: var(--q-violet); }
   .note strong { color: var(--ink); }
   .note a { font-weight: 650; }
 
+  /* ---- Charts ---- */
+  .viz { margin-top: clamp(1.75rem, 1rem + 2.5vw, 2.75rem); padding-top: clamp(1.5rem, 1rem + 1.5vw, 2rem); border-top: 1px solid var(--line); }
+  .viz-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.9rem 1.5rem; }
+  .viz-h { font-size: var(--step-1); letter-spacing: -0.02em; }
+  .tabs { display: flex; gap: 3px; padding: 3px; border-radius: 15px; background: var(--track); max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+  .tabs button { flex: none; min-height: 40px; padding: 0.4rem 0.9rem; border-radius: 12px; font-size: var(--step--1); font-weight: 650; color: var(--ink-2); white-space: nowrap; transition: background-color var(--dur-1), color var(--dur-1), box-shadow var(--dur-1); }
+  .tabs button[aria-selected='true'] { background: var(--thumb); color: var(--ink); box-shadow: var(--thumb-shadow); }
+  .tabs button:focus-visible { outline-offset: 1px; }
+  @media (max-width: 559px) {
+    .viz-head { display: grid; }
+    .tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .tabs button { padding-inline: 0.3rem; font-size: 0.84rem; white-space: normal; line-height: 1.2; }
+  }
+  .panel { position: relative; margin-top: 1rem; }
+  .viz-sub { font-size: var(--step--1); color: var(--ink-2); max-width: 46rem; }
+  .legend { display: flex; flex-wrap: wrap; gap: 0.4rem 1rem; margin-top: 0.7rem; font-size: 0.82rem; font-weight: 600; color: var(--ink-2); }
+  .legend:empty { display: none; }
+  .legend :global(span) { display: inline-flex; align-items: center; gap: 0.4rem; }
+  .legend :global(i) { width: 14px; height: 3px; border-radius: 2px; background: var(--k); }
+  .legend :global(i.dot) { width: 10px; height: 10px; border-radius: 50%; }
+  .chart { position: relative; min-height: 300px; margin-top: 0.75rem; }
+  .chart:has(svg) { min-height: 0; }
+  .chart :global(svg) { display: block; width: 100%; height: auto; overflow: visible; font-family: var(--font); }
+  .chart :global(svg:focus-visible) { outline: 2.5px solid var(--q-violet); outline-offset: 4px; border-radius: 6px; }
+  .chart :global(.t-axis) { font-size: 11.5px; font-weight: 600; fill: var(--ink-3); }
+  .chart :global(.t-name) { font-size: 13px; font-weight: 620; fill: var(--ink-2); }
+  .chart :global(.t-name.cur) { font-weight: 780; fill: var(--ink); }
+  .chart :global(.t-val) { font-size: 13px; font-weight: 700; fill: var(--ink); font-variant-numeric: tabular-nums; }
+  .chart :global(.t-val.dim) { font-weight: 600; fill: var(--ink-2); }
+  .chart :global(.t-end) { font-size: 12px; font-weight: 700; fill: var(--ink-2); }
+  .chart :global(.t-you) { font-size: 12.5px; font-weight: 780; fill: var(--ink); }
+  .chart :global(.hit) { fill: transparent; cursor: default; }
+  .chart :global(.row-hl) { fill: color-mix(in srgb, var(--q-violet) 7%, transparent); }
+  .tip { position: absolute; z-index: 3; pointer-events: none; min-width: 9rem; max-width: 17rem; padding: 0.55rem 0.75rem; border-radius: 12px; background: var(--ink); color: #fff; font-size: 0.8rem; line-height: 1.45; box-shadow: 0 10px 30px -10px rgb(22 19 58 / 0.5); }
+  .tip :global(b) { display: block; margin-bottom: 0.15rem; font-weight: 720; }
+  .tip :global(.tr) { display: flex; align-items: center; gap: 0.45rem; font-variant-numeric: tabular-nums; }
+  .tip :global(.tr i) { flex: none; width: 9px; height: 9px; border-radius: 50%; background: var(--k); box-shadow: 0 0 0 1.5px #fff; }
+  .tip :global(.tr span) { margin-left: auto; padding-left: 0.75rem; font-weight: 700; }
+  .bands { display: flex; flex-wrap: wrap; gap: 0.3rem 1rem; margin-top: 0.6rem; font-size: 0.76rem; font-weight: 600; color: var(--ink-3); }
+  .bands span { display: inline-flex; align-items: center; gap: 0.35rem; }
+  .bands i { width: 12px; height: 12px; border-radius: 3px; }
+  .b-critical { background: var(--b-critical); }
+  .b-serious { background: var(--b-serious); }
+  .b-warning { background: var(--b-warning); }
+  .numbers { margin-top: 0.9rem; font-size: var(--step--1); }
+  .numbers summary { width: fit-content; min-height: 40px; display: flex; align-items: center; font-weight: 680; color: var(--link); cursor: pointer; }
+  .numbers-wrap { overflow-x: auto; margin-top: 0.4rem; }
+  .numbers-wrap :global(table) { width: 100%; font-size: var(--step--1); }
+  .numbers-wrap :global(th), .numbers-wrap :global(td) { padding: 0.45rem 0.6rem; border-bottom: 1px solid var(--line); text-align: left; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .numbers-wrap :global(td) { text-align: right; }
+  .numbers-wrap :global(thead th:not(:first-child)) { text-align: right; }
+  .numbers-wrap :global(tr.cur th), .numbers-wrap :global(tr.cur td) { font-weight: 760; background: color-mix(in srgb, var(--q-violet) 7%, transparent); }
+
   .nojs { margin-top: 1rem; font-size: var(--step--1); color: var(--ink-3); }
 
   @media (prefers-reduced-motion: reduce) {
-    .seg button, .row, .set, .check, .sw-track, .sw-thumb { transition: none; }
+    .seg button, .row, .set, .check, .sw-track, .sw-thumb, .m-pin, .tabs button { transition: none; }
   }
 </style>
 
 <script>
-  // ---- maths: pure functions, no DOM. Everything is in log10, exact counts in BigInt. ----
-  type Tok = string | { sup: string } | { unit: string };
-  interface Rich { toks: Tok[]; say: string }
-  type Kind = 'instant' | 'short' | 'years' | 'sci';
-  interface Dur extends Rich { kind: Kind }
-  type Target = 'aes128' | 'aes256' | 'pin4' | 'pin6' | 'password' | 'passphrase';
-  interface State {
-    target: Target;
-    length: number;
-    /** Size of the password's character set (sum of the ticked sets). */
-    charset: number;
-    words: number;
-    /** log10 of a preset's guesses a second, or 'custom'. */
-    speed: number | 'custom';
-    customLog: number;
-    stretch: boolean;
-    quantum: boolean;
-  }
+  import {
+    type Rich, type State, type Target, type Row,
+    crack, duration, context, possibilities, bits, count, rate, parseRate, verdict, meterPos,
+    attackerRows, secretRows, lengthChart, timeTicks, fitTicks, shortTime, progress, percent, plain, sci,
+    RATE_MIN, RATE_MAX, DEFAULT_ROUNDS, ROUND_CHOICES, LOG_DAY, LOG_YEAR, LOG_UNIVERSE,
+  } from '../../lib/tools/crack-time';
 
-  const LOG2 = Math.log10(2);
-  const LOG_YEAR = Math.log10(365.25 * 86400);
-  const LOG_UNIVERSE = Math.log10(13.8e9);
-  const STRETCH_ROUNDS = 600_000;
-  const LOG_STRETCH = Math.log10(STRETCH_ROUNDS);
-  const DICEWARE_WORDS = 7776;
-  /** Custom speeds outside this range (log10 of guesses a second) are refused. */
-  const RATE_MIN = -12;
-  const RATE_MAX = 60;
-  const NB = ' ';
-  const TIMES = `${NB}×${NB}`;
-  const f2 = new Intl.NumberFormat('en-US', { maximumSignificantDigits: 2 });
-  const f3 = new Intl.NumberFormat('en-US', { maximumSignificantDigits: 3 });
-  const fInt = new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 });
-  const UNITS: [number, string, string, number][] = [
-    [1, 'second', 'seconds', 60],
-    [60, 'minute', 'minutes', 60],
-    [3600, 'hour', 'hours', 24],
-    [86400, 'day', 'days', 365],
-  ];
-  const TINY: [number, string][] = [[-3, 'millisecond'], [-6, 'microsecond'], [-9, 'nanosecond']];
-
-  const sig = (x: number, d: number) => Number(x.toPrecision(d));
-  const text = (s: string): Rich => ({ toks: [s], say: s });
-  const supText = (e: number) => (e < 0 ? `−${-e}` : String(e));
-  const supSay = (e: number) => (e < 0 ? `minus ${-e}` : String(e));
-  const flat = (toks: Tok[]): Tok[] => toks.map((t) => (typeof t === 'object' && 'unit' in t ? NB + t.unit : t));
-
-  /** m × 10^e with d significant figures, from a log10 value. */
-  function sci(log: number, d: number): Rich {
-    let e = Math.floor(log);
-    let m = sig(10 ** (log - e), d);
-    if (m >= 10) { m = sig(m / 10, d); e += 1; }
-    return { toks: [`${m}${TIMES}10`, { sup: supText(e) }], say: `${m} times 10 to the power of ${supSay(e)}` };
-  }
-
-  /** base^power, exactly below 10¹³, otherwise to three significant figures from the exact digits. */
-  function possibilities(base: number, power: number): Rich {
-    const b = fInt.format(base);
-    const head: Tok[] = [b, { sup: String(power) }];
-    const said = `${b} to the power of ${power}`;
-    const digits = (BigInt(base) ** BigInt(power)).toString();
-    if (digits.length <= 13) {
-      const v = fInt.format(Number(digits));
-      return { toks: [...head, ` = ${v}`], say: `${said}, ${v}` };
-    }
-    let lead = Math.round(Number(digits.slice(0, 4)) / 10);
-    let e = digits.length - 1;
-    if (lead >= 1000) { lead = 100; e += 1; }
-    const m = lead / 100;
-    return { toks: [...head, ` ≈ ${m}${TIMES}10`, { sup: String(e) }], say: `${said}, about ${m} times 10 to the power of ${e}` };
-  }
-
-  function bits(power: number, base: number): Rich {
-    const b = power * Math.log2(base);
-    if (Math.abs(b - Math.round(b)) < 1e-9) return text(`${Math.round(b)} bits`);
-    return { toks: [`≈ ${b.toFixed(1)} bits`], say: `about ${b.toFixed(1)} bits` };
-  }
-
-  /** A count (average guesses, Grover steps): plain below a million, m × 10^e above. */
-  function count(log: number): Rich {
-    return log < 6 ? text(f3.format(10 ** log)) : sci(log, 2);
-  }
-
-  /** Guesses a second. Exact powers of ten stay as 10ⁿ. */
-  function rate(log: number): Rich {
-    const n = Math.round(log);
-    if (Math.abs(log - n) < 1e-9) {
-      if (n >= 0 && n <= 5) return text(fInt.format(10 ** n));
-      return { toks: ['10', { sup: supText(n) }], say: `10 to the power of ${supSay(n)}` };
-    }
-    if (log >= 6 || log < -3) return sci(log, 3);
-    const v = 10 ** log;
-    return text(v >= 1000 ? fInt.format(v) : f3.format(v));
-  }
-
-  /** Seconds (as log10) → "Instantly", "3 seconds", "8,600 years" or "1.8 × 10⁵¹ years". */
-  function duration(logSec: number): Dur {
-    if (logSec < 0) return { toks: ['Instantly'], say: 'Instantly', kind: 'instant' };
-    if (logSec < LOG_YEAR) {
-      const t = 10 ** logSec;
-      for (const [secs, one, many, next] of UNITS) {
-        // Reaching a bigger unit means the smaller one rounded up to it, so 59.6 seconds is "1 minute", not "0.99 minutes".
-        const v = Math.max(1, sig(t / secs, 2));
-        if (v < next) {
-          const u = v === 1 ? one : many;
-          return { toks: [f2.format(v), { unit: u }], say: `${f2.format(v)} ${u}`, kind: 'short' };
-        }
-      }
-    }
-    const ly = logSec - LOG_YEAR;
-    if (ly < 6) {
-      const v = Math.max(1, sig(10 ** ly, 2));
-      if (v < 1e6) {
-        const u = v === 1 ? 'year' : 'years';
-        return { toks: [f2.format(v), { unit: u }], say: `${f2.format(v)} ${u}`, kind: 'years' };
-      }
-    }
-    const n = sci(ly, 2);
-    return { toks: [...n.toks, { unit: 'years' }], say: `${n.say} years`, kind: 'sci' };
-  }
-
-  /** How far under a second. */
-  function subSecond(logSec: number): Rich {
-    for (let i = 0; i < TINY.length; i++) {
-      const [p, name] = TINY[i];
-      if (logSec < p) continue;
-      const v = sig(10 ** (logSec - p), 2);
-      if (v >= 1000) return text(i === 0 ? 'just under a second' : `about 1 ${TINY[i - 1][1]}`);
-      return text(`about ${f2.format(v)} ${name}${v === 1 ? '' : 's'}`);
-    }
-    return text('less than a billionth of a second');
-  }
-
-  /** Years (as log10) against the age of the universe, 13.8 billion years. */
-  function universe(ly: number): Rich {
-    const r = ly - LOG_UNIVERSE;
-    const tail = ' times the age of the universe';
-    if (r >= 6) {
-      let e = Math.floor(r);
-      let m = Math.round(10 ** (r - e));
-      if (m >= 10) { m = 1; e += 1; }
-      return m === 1
-        ? { toks: ['about 10', { sup: String(e) }, tail], say: `about 10 to the power of ${e}${tail}` }
-        : { toks: [`about ${m}${TIMES}10`, { sup: String(e) }, tail], say: `about ${m} times 10 to the power of ${e}${tail}` };
-    }
-    const x = 10 ** r;
-    if (x >= 1.5) return text(`about ${f2.format(x)}${tail}`);
-    if (x > 1 / 1.5) return text('about the age of the universe');
-    if (x >= 0.1) return text(`about ${f2.format(x * 100)}% of the age of the universe`);
-    const parts = f2.format(1 / x);
-    return { toks: [`about 1/${parts} of the age of the universe`], say: `about one ${parts}th of the age of the universe` };
-  }
-
-  /** The line under a time: a sub-second figure, the worst case, or the universe comparison. */
-  function context(d: Dur, logSec: number, quantum: boolean): Rich {
-    if (d.kind === 'instant') return subSecond(logSec);
-    if (d.kind === 'sci') return universe(logSec - LOG_YEAR);
-    if (quantum) return text('on a quantum computer that doesn’t exist yet');
-    const worst = duration(logSec + LOG2);
-    return { toks: ['or up to ', ...flat(worst.toks), ' if it’s the last one tried'], say: `or up to ${worst.say} if it’s the last one tried` };
-  }
-
-  function searchSpace(s: State): { base: number; power: number } {
-    switch (s.target) {
-      case 'aes128': return { base: 2, power: 128 };
-      case 'aes256': return { base: 2, power: 256 };
-      case 'pin4': return { base: 10, power: 4 };
-      case 'pin6': return { base: 10, power: 6 };
-      case 'password': return { base: s.charset, power: s.length };
-      case 'passphrase': return { base: DICEWARE_WORDS, power: s.words };
-    }
-  }
-
-  /** Expected time = half the possibilities ÷ guesses a second; Grover needs about √N steps. */
-  function crack(s: State) {
-    const { base, power } = searchSpace(s);
-    const isKey = s.target === 'aes128' || s.target === 'aes256';
-    const stretched = s.stretch && !isKey;
-    const logN = power * Math.log10(base);
-    const logRate = (s.speed === 'custom' ? s.customLog : s.speed) - (stretched ? LOG_STRETCH : 0);
-    return {
-      base, power, isKey, stretched, logN, logRate,
-      logAvg: logN - LOG2,
-      logSec: logN - LOG2 - logRate,
-      logSteps: logN / 2,
-      logQSec: logN / 2 - logRate,
-    };
-  }
-
-  /** "250000", "2e12", "10^20", "2×10^12", "5 billion" → log10, or null. */
-  function parseRate(raw: string): number | null {
-    const s = raw.toLowerCase().replace(/[\s,_]/g, '').replace(/(guesses)?(\/s|\/sec|persecond|asecond)$/, '');
-    const words: Record<string, number> = { thousand: 3, million: 6, billion: 9, trillion: 12, quadrillion: 15, quintillion: 18 };
-    let m: RegExpMatchArray | null;
-    let log: number | null = null;
-    if ((m = s.match(/^(\d*\.?\d+)(?:e([+-]?\d+))?$/))) log = Math.log10(Number(m[1])) + Number(m[2] ?? 0);
-    else if ((m = s.match(/^(?:(\d*\.?\d+)[x×*])?10(?:\^|\*\*)([+-]?\d+(?:\.\d+)?)$/))) log = Math.log10(Number(m[1] ?? 1)) + Number(m[2]);
-    else if ((m = s.match(/^(\d*\.?\d+)(thousand|million|billion|trillion|quadrillion|quintillion)$/))) log = Math.log10(Number(m[1])) + words[m[2]];
-    return log !== null && Number.isFinite(log) ? log : null;
-  }
-  // ---- end maths ----
-
+  const NB = ' ';
   const root = document.querySelector<HTMLElement>('[data-crack-time]');
   if (root) init(root);
 
@@ -527,6 +526,7 @@ const startSpeed = 18;
 
     const targetGroup = $('[data-group="target"]');
     const speedGroup = $('[data-group="speed"]');
+    const roundsGroup = $('[data-group="rounds"]');
     const descs = $$('[data-desc]');
     const lenInput = $<HTMLInputElement>('#ct-len');
     const wordsInput = $<HTMLInputElement>('#ct-words');
@@ -536,15 +536,17 @@ const startSpeed = 18;
     const customHelp = $('[data-custom-help]');
     const customRate = $('[data-custom-rate]');
     const stretchInput = $<HTMLInputElement>('#ct-stretch');
+    const roundsWrap = $('[data-rounds]');
     const quantumInput = $<HTMLInputElement>('#ct-quantum');
     const live = $('[data-live]');
-    const qParts = $$('[data-q], [data-q-row], [data-caveat]');
+    const qParts = $$('[data-q], [data-q-row], [data-caveat], [data-qpin]');
     const notes = $$('[data-note]');
     const out = {
       len: $('[data-len-out]'), words: $('[data-words-out]'), space: $('[data-space]'), bits: $('[data-bits]'),
       time: $('[data-time]'), context: $('[data-context]'), avg: $('[data-avg]'), rate: $('[data-rate]'),
       qtime: $('[data-qtime]'), qcontext: $('[data-qcontext]'), steps: $('[data-steps]'), aes: $('[data-aes-name]'),
       stretchOn: $('[data-stretch-note="on"]'), stretchOff: $('[data-stretch-note="off"]'),
+      verdict: $('[data-verdict]'), vTitle: $('[data-v-title]'), vDetail: $('[data-v-detail]'), pin: $('[data-pin]'), qpin: $('[data-qpin]'),
     };
     const hintText = customHelp.textContent ?? '';
 
@@ -562,6 +564,7 @@ const startSpeed = 18;
       speed: speedOf(chosen(speedGroup)),
       customLog: 18,
       stretch: false,
+      rounds: DEFAULT_ROUNDS,
       quantum: quantumInput.checked,
     };
 
@@ -596,15 +599,18 @@ const startSpeed = 18;
     const join = (r: Rich, tail: string): Rich => ({ toks: [...r.toks, tail], say: r.say + tail });
 
     function render() {
+      // Stretching applies to secrets people choose, not to random keys.
+      const keyTarget = state.target === 'aes128' || state.target === 'aes256';
+      state.stretch = !keyTarget && stretchWanted;
       const r = crack(state);
       for (const el of descs) el.hidden = el.dataset.desc !== state.target;
       const noteKind = r.isKey ? 'aes' : state.target === 'pin4' || state.target === 'pin6' ? 'pin' : state.target;
       for (const el of notes) el.hidden = el.dataset.note !== noteKind;
       if (r.isKey) out.aes.textContent = state.target === 'aes128' ? 'AES-128' : 'AES-256';
 
-      // Stretching applies to secrets people choose, not to random keys.
       stretchInput.disabled = r.isKey;
-      stretchInput.checked = !r.isKey && stretchWanted;
+      stretchInput.checked = state.stretch;
+      roundsWrap.hidden = !state.stretch;
       out.stretchOn.hidden = r.isKey;
       out.stretchOff.hidden = !r.isKey;
 
@@ -615,6 +621,16 @@ const startSpeed = 18;
 
       draw(out.space, join(possibilities(r.base, r.power), ' possibilities'));
       draw(out.bits, bits(r.power, r.base));
+
+      const v = verdict(r.logSec);
+      if (out.verdict.dataset.say !== v.title) {
+        out.verdict.dataset.say = v.title;
+        out.verdict.dataset.level = v.level;
+        out.vTitle.textContent = v.title;
+        out.vDetail.textContent = v.detail;
+      }
+      out.pin.dataset.level = v.level;
+      out.pin.style.setProperty('--x', String(meterPos(r.logSec)));
 
       const d = duration(r.logSec);
       draw(out.time, d);
@@ -629,7 +645,421 @@ const startSpeed = 18;
         draw(out.qtime, q);
         draw(out.qcontext, context(q, r.logQSec, true));
         draw(out.steps, count(r.logSteps));
+        out.qpin.style.setProperty('--x', String(meterPos(r.logQSec)));
       }
+
+      race.reset(r.logN, r.logRate);
+      charts.render();
+      saveHash();
+    }
+
+    // ---------------------------------------------------------------- the live race
+    const race = (() => {
+      const fill = $('[data-race-fill]');
+      const tEl = $('[data-race-time]');
+      const tLabel = $('[data-race-time-label]');
+      const triedEl = $('[data-race-tried]');
+      const pctEl = $('[data-race-pct]');
+      const note = $('[data-race-note]');
+      const noteText = note.textContent ?? '';
+      const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let t0 = performance.now();
+      let logN = 0;
+      let logRate = 0;
+      let raf = 0;
+      let last = 0;
+      let visible = true;
+      let finished = false;
+
+      const tick = (now: number) => {
+        raf = 0;
+        if (!visible || finished) return;
+        if (now - last >= (reduce ? 1000 : 100)) {
+          last = now;
+          paint((now - t0) / 1000);
+        }
+        raf = requestAnimationFrame(tick);
+      };
+      const run = () => { if (!raf && visible && !finished) raf = requestAnimationFrame(tick); };
+
+      function paint(elapsed: number) {
+        const p = progress(logN, logRate, elapsed);
+        const secs = elapsed < 60 ? `${Math.floor(elapsed)} second${Math.floor(elapsed) === 1 ? '' : 's'}` : `${Math.floor(elapsed / 60)} min ${Math.floor(elapsed % 60)} s`;
+        if (p.done) {
+          finished = true;
+          // The whole search fits in the time that passed: say how long it actually took.
+          const allSec = logN - logRate;
+          fill.style.setProperty('--p', '1');
+          fill.classList.add('found');
+          tLabel.textContent = 'Took';
+          tEl.textContent = shortTime(allSec);
+          triedEl.textContent = plain(count(logN));
+          pctEl.textContent = '100%';
+          note.innerHTML = '';
+          const s = document.createElement('strong');
+          s.textContent = 'Every possibility tried';
+          note.append(s, ` in ${shortTime(allSec)}. However it was chosen, it’s found.`);
+          return;
+        }
+        fill.classList.remove('found');
+        tLabel.textContent = 'Running for';
+        fill.style.setProperty('--p', String(10 ** p.logFraction));
+        tEl.textContent = secs;
+        triedEl.textContent = plain(count(p.logTried));
+        pctEl.textContent = plain(percent(p.logFraction));
+        if (note.textContent !== noteText) note.textContent = noteText;
+      }
+
+      new IntersectionObserver(([e]) => { visible = e.isIntersecting; run(); }).observe($('[data-race]'));
+      $('[data-race-restart]').addEventListener('click', () => { touched(); reset(logN, logRate, true); });
+
+      function reset(n: number, r: number, force = false) {
+        if (!force && n === logN && r === logRate) return;
+        logN = n;
+        logRate = r;
+        t0 = performance.now();
+        finished = false;
+        last = 0;
+        paint(0.000001);
+        run();
+      }
+      return { reset };
+    })();
+
+    // ---------------------------------------------------------------- charts
+    const charts = (() => {
+      const tabs = $$<HTMLButtonElement>('[role="tab"]');
+      const panel = $('[data-panel]');
+      const chartEl = $('[data-chart]');
+      const tip = $('[data-tip]');
+      const legendEl = $('[data-legend]');
+      const tableEl = $('[data-table]');
+      const sub = $('[data-viz-sub]');
+      const lengthTab = $('[data-length-tab]');
+      const bandsKey = $('[data-bands]');
+      let banded = false;
+      let tab: 'attackers' | 'secrets' | 'length' = 'attackers';
+      let width = 0;
+      const svgNS = 'http://www.w3.org/2000/svg';
+      const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
+      // A rough width for 11.5–13 px system text; labels are culled with a margin, so this needn't be exact.
+      const textW = (s: string, px = 11.5) => s.length * px * 0.56;
+      /** Shortens a label to fit a width, with an ellipsis. The full name stays in the tooltip and the table. */
+      const fit = (s: string, max: number, px = 13) => {
+        if (textW(s, px) <= max) return s;
+        const n = Math.max(4, Math.floor(max / (px * 0.56)) - 1);
+        return `${s.slice(0, n).trimEnd()}…`;
+      };
+      const BANDS: [number, number, string][] = [[-Infinity, LOG_DAY, 'var(--b-critical)'], [LOG_DAY, LOG_YEAR, 'var(--b-serious)'], [LOG_YEAR, LOG_YEAR + 2, 'var(--b-warning)']];
+      const COLORS: Record<string, string> = { digits: 'var(--c1)', lower: 'var(--c2)', letters: 'var(--c3)', all: 'var(--c4)', words: 'var(--c4)', bits: 'var(--c4)' };
+
+      function domain(values: number[], minSpan = 6): [number, number] {
+        let lo = Math.min(...values), hi = Math.max(...values);
+        if (hi - lo < minSpan) { const mid = (lo + hi) / 2; lo = mid - minSpan / 2; hi = mid + minSpan / 2; }
+        const pad = (hi - lo) * 0.06;
+        return [lo - pad, hi + pad];
+      }
+
+      function tooltip(html: string, x: number, y: number) {
+        tip.innerHTML = html;
+        tip.hidden = false;
+        const pw = panel.clientWidth;
+        const tw = tip.offsetWidth;
+        const left = Math.min(Math.max(0, x - tw / 2), pw - tw);
+        tip.style.left = `${left}px`;
+        tip.style.top = `${y - tip.offsetHeight - 12}px`;
+      }
+      const hideTip = () => { tip.hidden = true; };
+
+      function table(head: string[], rows: { cells: string[]; cur?: boolean }[]) {
+        tableEl.innerHTML = `<table><thead><tr>${head.map((h) => `<th scope="col">${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows
+          .map((r) => `<tr${r.cur ? ' class="cur"' : ''}><th scope="row">${esc(r.cells[0])}</th>${r.cells.slice(1).map((c) => `<td>${esc(c)}</td>`).join('')}</tr>`)
+          .join('')}</tbody></table>`;
+      }
+
+      /** One row per item, a dot at its time on a shared log axis, its time printed at the right. */
+      function dotPlot(rows: Row[], label: string) {
+        const W = width;
+        const narrow = W < 560;
+        const valW = narrow ? 0 : 150;
+        const x0 = 6, x1 = W - valW - 10;
+        const rowH = narrow ? 50 : 40;
+        const top = 6;
+        const H = top + rows.length * rowH + 40;
+        const [lo, hi] = domain(rows.map((r) => r.logSec));
+        const X = (v: number) => Math.min(x1, Math.max(x0, x0 + ((v - lo) / (hi - lo)) * (x1 - x0)));
+        const ticks = fitTicks(timeTicks(lo, hi), (t) => X(t.logSec), (t) => textW(t.label), 10);
+        let s = `<svg xmlns="${svgNS}" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" tabindex="0" aria-label="${esc(label)}">`;
+        // Status bands, then gridlines at the landmarks.
+        for (const [a, b, fill] of BANDS) {
+          if (b <= lo || a >= hi) continue;
+          banded = true;
+          const xa = X(Math.max(a, lo)), xb = X(Math.min(b, hi));
+          s += `<rect x="${xa}" y="${top}" width="${Math.max(0, xb - xa)}" height="${rows.length * rowH}" fill="${fill}" rx="4"/>`;
+        }
+        for (const t of ticks) {
+          const x = X(t.logSec);
+          s += `<line x1="${x}" x2="${x}" y1="${top}" y2="${top + rows.length * rowH + 6}" stroke="var(--grid)" stroke-width="1"/>`;
+          s += `<text class="t-axis" x="${x}" y="${top + rows.length * rowH + 22}" text-anchor="middle">${esc(t.label)}</text>`;
+        }
+        rows.forEach((r, i) => {
+          const yTop = top + i * rowH;
+          const cy = narrow ? yTop + 34 : yTop + rowH / 2;
+          const x = X(r.logSec);
+          const val = shortTime(r.logSec);
+          if (r.current) s += `<rect class="row-hl" x="0" y="${yTop + 2}" width="${W}" height="${rowH - 4}" rx="8"/>`;
+          s += `<line x1="${x0}" x2="${x1}" y1="${cy}" y2="${cy}" stroke="var(--grid)" stroke-width="1"/>`;
+          if (narrow) {
+            s += `<text class="t-name${r.current ? ' cur' : ''}" x="${x0 + 4}" y="${yTop + 17}">${esc(fit(r.name, W - textW(val, 13) - 28))}</text>`;
+            s += `<text class="t-val${r.current ? '' : ' dim'}" x="${W - 6}" y="${yTop + 17}" text-anchor="end">${esc(val)}</text>`;
+          } else {
+            const left = x < x0 + textW(r.name, 13) + 30;
+            s += `<text class="t-name${r.current ? ' cur' : ''}" x="${left ? x + 14 : x - 14}" y="${cy + 4.5}" text-anchor="${left ? 'start' : 'end'}">${esc(r.name)}</text>`;
+            s += `<text class="t-val${r.current ? '' : ' dim'}" x="${W - 4}" y="${cy + 4.5}" text-anchor="end">${esc(val)}</text>`;
+          }
+          const fill = r.current ? 'var(--q-violet)' : r.quantum ? 'var(--surface)' : 'var(--ink-3)';
+          s += r.quantum
+            ? `<rect x="${x - 6}" y="${cy - 6}" width="12" height="12" rx="2" transform="rotate(45 ${x} ${cy})" fill="${fill}" stroke="var(--ink)" stroke-width="2.2"/>`
+            : `<circle cx="${x}" cy="${cy}" r="${r.current ? 7 : 5.5}" fill="${fill}" stroke="var(--surface)" stroke-width="2"/>`;
+          s += `<rect class="hit" data-i="${i}" x="0" y="${yTop}" width="${W}" height="${rowH}"/>`;
+        });
+        s += '</svg>';
+        chartEl.innerHTML = s;
+        const svg = chartEl.querySelector('svg')!;
+        svg.addEventListener('pointermove', (e) => {
+          const hit = (e.target as Element).closest<SVGElement>('.hit');
+          if (!hit) return hideTip();
+          const r = rows[Number(hit.dataset.i)];
+          const box = chartEl.getBoundingClientRect();
+          const pbox = panel.getBoundingClientRect();
+          const cy = Number(hit.getAttribute('y'));
+          tooltip(`<b>${esc(r.name)}</b>${esc(shortTime(r.logSec))} on average<br>${esc(shortTime(r.logSec + Math.log10(2)))} at most`, X(r.logSec) + box.left - pbox.left, cy + box.top - pbox.top + 6);
+        });
+        svg.addEventListener('pointerleave', hideTip);
+        table(['', 'Expected time', 'Worst case'], rows.map((r) => ({ cells: [r.name, shortTime(r.logSec), shortTime(r.logSec + Math.log10(2))], cur: r.current })));
+      }
+
+      /** Time against length, one line per character set (or one line), with the visitor's point marked. */
+      function lineChart() {
+        const c = lengthChart(state);
+        const W = width;
+        const narrow = W < 560;
+        const endW = narrow || c.series.length === 1 ? 14 : 132;
+        const H = Math.round(Math.min(400, Math.max(280, W * 0.5)));
+        const m = { l: 8, r: endW, t: 14, b: 44 };
+        // Show from about 10 microseconds to a little past the age of the universe (or past the visitor's point),
+        // so the landmarks people know get the room. Lines that leave the range are clipped; the legend names them.
+        const all = c.series.flatMap((s) => s.points.map((p) => p.logSec)).concat(c.current.logSec, ...c.marks.map((k) => k.logSec));
+        const dataLo = Math.min(...all), dataHi = Math.max(...all);
+        const [lo, hi] = domain([Math.max(dataLo, Math.min(-5, c.current.logSec - 4)), Math.min(dataHi, Math.max(LOG_UNIVERSE + 6, c.current.logSec + 6))], 8);
+        const xMin = c.xs[0], xMax = c.xs[c.xs.length - 1];
+        const X = (v: number) => m.l + ((v - xMin) / (xMax - xMin)) * (W - m.l - m.r);
+        const Y = (v: number) => H - m.b - ((v - lo) / (hi - lo)) * (H - m.t - m.b);
+        const yTicks = fitTicks(timeTicks(lo, hi), (t) => Y(t.logSec), () => 12, 6);
+        const step = c.xs.length > 20 ? 4 : c.xs.length > 12 ? 2 : 1;
+        const xStep = c.series[0].id === 'bits' ? 32 : step;
+        let s = `<svg xmlns="${svgNS}" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" tabindex="0" aria-label="${esc(`Expected time to crack, by ${c.xName.toLowerCase()}. ${c.current.name}: ${shortTime(c.current.logSec)}.`)}">`;
+        for (const [a, b, fill] of BANDS) {
+          if (b <= lo || a >= hi) continue;
+          banded = true;
+          const ya = Y(Math.max(a, lo)), yb = Y(Math.min(b, hi));
+          s += `<rect x="${m.l}" y="${yb}" width="${W - m.l - m.r}" height="${Math.max(0, ya - yb)}" fill="${fill}"/>`;
+        }
+        for (const t of yTicks) {
+          const y = Y(t.logSec);
+          s += `<line x1="${m.l}" x2="${W - m.r}" y1="${y}" y2="${y}" stroke="var(--grid)" stroke-width="1"/>`;
+        }
+        s += `<line x1="${m.l}" x2="${W - m.r}" y1="${H - m.b}" y2="${H - m.b}" stroke="var(--line-strong)" stroke-width="1"/>`;
+        for (const x of c.xs) {
+          if ((x - xMin) % xStep !== 0) continue;
+          s += `<text class="t-axis" x="${X(x)}" y="${H - m.b + 17}" text-anchor="middle">${x}</text>`;
+        }
+        s += `<text class="t-axis" x="${(m.l + W - m.r) / 2}" y="${H - 6}" text-anchor="middle">${esc(c.xName)}</text>`;
+        // Lines (clipped to the plot), then end labels for the lines that end inside it, where they don't collide.
+        s += `<clipPath id="ct-clip"><rect x="${m.l}" y="${m.t - 2}" width="${W - m.l - m.r}" height="${H - m.t - m.b + 4}"/></clipPath><g clip-path="url(#ct-clip)">`;
+        const ends: { y: number; name: string; id: string }[] = [];
+        for (const se of c.series) {
+          const d = se.points.map((p, i) => `${i ? 'L' : 'M'}${X(p.x).toFixed(1)} ${Y(p.logSec).toFixed(1)}`).join('');
+          s += `<path d="${d}" fill="none" stroke="${COLORS[se.id]}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`;
+          const lastP = se.points[se.points.length - 1];
+          if (lastP.logSec <= hi && lastP.logSec >= lo) ends.push({ y: Y(lastP.logSec), name: se.name, id: se.id });
+        }
+        s += '</g>';
+        // Landmark names go over the lines, with a halo, so a line never strikes through one.
+        for (const t of yTicks) s += `<text class="t-axis" x="${m.l + 4}" y="${Y(t.logSec) - 5}" paint-order="stroke" stroke="var(--surface)" stroke-width="3.5" stroke-linejoin="round">${esc(t.label)}</text>`;
+        if (!narrow && c.series.length > 1) {
+          const sorted = [...ends].sort((a, b) => a.y - b.y);
+          if (sorted.every((e, i) => i === 0 || e.y - sorted[i - 1].y >= 15)) {
+            for (const e of ends) s += `<text class="t-end" x="${W - m.r + 8}" y="${e.y + 4}">${esc(e.name)}</text>`;
+          }
+        }
+        for (const mk of c.marks) {
+          const x = X(mk.x), y = Y(mk.logSec);
+          s += `<circle cx="${x}" cy="${y}" r="4.5" fill="var(--ink-3)" stroke="var(--surface)" stroke-width="2"/>`;
+          s += `<text class="t-end" x="${x + 9}" y="${y + 16}">${esc(mk.name)}</text>`;
+        }
+        const cx = X(c.current.x), cy = Y(c.current.logSec);
+        const youLeft = cx > (m.l + W - m.r) / 2;
+        const room = youLeft ? cx - m.l - 14 : W - cx - 16;
+        const fullYou = `${c.current.name.replace(/^Yours: /, 'You: ')} · ${shortTime(c.current.logSec)}`;
+        const youLabel = textW(fullYou, 12.5) <= room ? fullYou : `You · ${shortTime(c.current.logSec)}`;
+        s += `<circle cx="${cx}" cy="${cy}" r="7" fill="var(--ink)" stroke="var(--surface)" stroke-width="2.5"/>`;
+        s += `<text class="t-you" x="${youLeft ? cx - 12 : cx + 12}" y="${cy - 10}" text-anchor="${youLeft ? 'end' : 'start'}" paint-order="stroke" stroke="var(--surface)" stroke-width="4" stroke-linejoin="round">${esc(youLabel)}</text>`;
+        s += `<line data-cross x1="0" x2="0" y1="${m.t}" y2="${H - m.b}" stroke="var(--ink-3)" stroke-width="1" visibility="hidden"/>`;
+        s += `<rect class="hit" x="${m.l}" y="${m.t}" width="${W - m.l - m.r}" height="${H - m.t - m.b}"/>`;
+        s += '</svg>';
+        chartEl.innerHTML = s;
+
+        legendEl.innerHTML = (c.series.length > 1 ? c.series.map((se) => `<span><i style="--k:${COLORS[se.id]}"></i>${esc(se.name)}</span>`).join('') : '') + `<span><i class="dot" style="--k:var(--ink)"></i>Your setting</span>`;
+
+        const svg = chartEl.querySelector('svg')!;
+        const cross = svg.querySelector<SVGLineElement>('[data-cross]')!;
+        let at = c.current.x;
+        const show = (x: number) => {
+          at = x;
+          const px = X(x);
+          cross.setAttribute('x1', String(px));
+          cross.setAttribute('x2', String(px));
+          cross.setAttribute('visibility', 'visible');
+          const rowsHtml = c.series
+            .map((se) => ({ se, p: se.points.find((p) => p.x === x)! }))
+            .sort((a, b) => b.p.logSec - a.p.logSec)
+            .map(({ se, p }) => `<span class="tr"><i style="--k:${COLORS[se.id]}"></i>${esc(se.name)}<span>${esc(shortTime(p.logSec))}</span></span>`)
+            .join('');
+          const box = chartEl.getBoundingClientRect();
+          const pbox = panel.getBoundingClientRect();
+          tooltip(`<b>${esc(c.unit(x))}</b>${rowsHtml}`, px + box.left - pbox.left, m.t + box.top - pbox.top + 40);
+        };
+        const hide = () => { cross.setAttribute('visibility', 'hidden'); hideTip(); };
+        svg.addEventListener('pointermove', (e) => {
+          const b = svg.getBoundingClientRect();
+          const v = xMin + ((e.clientX - b.left - m.l) / (W - m.l - m.r)) * (xMax - xMin);
+          const near = c.xs.reduce((a, x) => (Math.abs(x - v) < Math.abs(a - v) ? x : a), c.xs[0]);
+          show(near);
+        });
+        svg.addEventListener('pointerleave', hide);
+        svg.addEventListener('blur', hide);
+        svg.addEventListener('keydown', (e) => {
+          const i = c.xs.indexOf(at);
+          const next = e.key === 'ArrowRight' ? i + 1 : e.key === 'ArrowLeft' ? i - 1 : e.key === 'Home' ? 0 : e.key === 'End' ? c.xs.length - 1 : null;
+          if (next === null) return;
+          e.preventDefault();
+          show(c.xs[Math.max(0, Math.min(c.xs.length - 1, next))]);
+        });
+
+        const head = [c.xName.replace(/ \(.*\)/, ''), ...c.series.map((se) => se.name)];
+        table(head, c.xs.map((x) => ({ cells: [c.unit(x), ...c.series.map((se) => shortTime(se.points.find((p) => p.x === x)!.logSec))], cur: x === c.current.x })));
+      }
+
+      function render() {
+        width = chartEl.clientWidth;
+        if (!width) return;
+        hideTip();
+        banded = false;
+        const isKey = state.target === 'aes128' || state.target === 'aes256';
+        lengthTab.textContent = isKey ? 'Key size' : 'Length';
+        const what = state.target === 'password' ? 'password' : state.target === 'passphrase' ? 'passphrase' : isKey ? 'key' : 'PIN';
+        if (tab !== 'length') legendEl.innerHTML = '';
+        if (tab === 'attackers') {
+          sub.textContent = `The same ${what} against every attacker. Each landmark is far longer than the one before it.`;
+          const rows = attackerRows(state);
+          dotPlot(rows, `Expected time to crack this ${what}, by attacker: ${rows.map((r) => `${r.name}, ${shortTime(r.logSec)}`).join('; ')}.`);
+        } else if (tab === 'secrets') {
+          sub.textContent = 'Your setting against common secrets, at the attacker speed you chose.';
+          const rows = secretRows(state);
+          dotPlot(rows, `Expected time to crack common secrets at this speed: ${rows.map((r) => `${r.name}, ${shortTime(r.logSec)}`).join('; ')}.`);
+        } else {
+          sub.textContent = isKey
+            ? 'Every extra bit doubles the work. The line climbs steadily, and AES keys sit far above anything an attacker can reach.'
+            : state.target === 'password'
+              ? 'Each extra character multiplies the work. Length beats complexity: compare a long lowercase password with a short one using all 95 characters.'
+              : state.target === 'passphrase' ? 'Each extra random word multiplies the work by 7,776.' : 'Each extra digit multiplies the work by ten.';
+          lineChart();
+        }
+        bandsKey.hidden = !banded;
+      }
+
+      function select(next: HTMLButtonElement, focus: boolean) {
+        for (const t of tabs) {
+          const on = t === next;
+          t.setAttribute('aria-selected', String(on));
+          t.tabIndex = on ? 0 : -1;
+        }
+        panel.setAttribute('aria-labelledby', next.id);
+        tab = next.dataset.tab as typeof tab;
+        if (focus) next.focus();
+        touched();
+        render();
+      }
+      for (const t of tabs) t.addEventListener('click', () => select(t, false));
+      $('[data-tabs]').addEventListener('keydown', (e) => {
+        const i = tabs.indexOf(document.activeElement as HTMLButtonElement);
+        if (i < 0) return;
+        const moves: Record<string, number> = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 };
+        const n = moves[e.key];
+        if (n === undefined) return;
+        e.preventDefault();
+        select(tabs[(n + tabs.length) % tabs.length], true);
+      });
+
+      let lastW = 0;
+      new ResizeObserver(() => {
+        if (chartEl.clientWidth !== lastW) { lastW = chartEl.clientWidth; render(); }
+      }).observe(chartEl);
+      return { render };
+    })();
+
+    // ---------------------------------------------------------------- settings in the address
+    const SPEED_CODES = ['9', '12', '15', '18'];
+    function saveHash() {
+      const p = new URLSearchParams();
+      p.set('t', state.target);
+      if (state.target === 'password') {
+        p.set('len', String(state.length));
+        p.set('sets', setInputs.map((c) => (c.checked ? '1' : '0')).join(''));
+      }
+      if (state.target === 'passphrase') p.set('w', String(state.words));
+      p.set('s', state.speed === 'custom' ? `c${Math.round(state.customLog * 1000) / 1000}` : String(state.speed));
+      if (state.stretch) p.set('k', String(state.rounds));
+      if (state.quantum) p.set('q', '1');
+      const hash = `#${p.toString()}`;
+      const isDefault = hash === '#t=aes256&s=18';
+      if (!isDefault || location.hash) history.replaceState(null, '', isDefault ? location.pathname + location.search : hash);
+    }
+
+    function loadHash() {
+      if (!location.hash.includes('t=')) return;
+      const p = new URLSearchParams(location.hash.slice(1));
+      const t = p.get('t') as Target | null;
+      const pick = (group: HTMLElement, value: string) => {
+        for (const b of group.querySelectorAll<HTMLElement>('[role="radio"]')) {
+          const on = b.dataset.value === value;
+          b.setAttribute('aria-checked', String(on));
+          b.tabIndex = on ? 0 : -1;
+        }
+      };
+      if (t && ['aes128', 'aes256', 'pin4', 'pin6', 'password', 'passphrase'].includes(t)) { state.target = t; pick(targetGroup, t); }
+      const len = Number(p.get('len'));
+      if (len >= 4 && len <= 64) { state.length = len; lenInput.value = String(len); }
+      const sets = p.get('sets');
+      if (sets && /^[01]{4}$/.test(sets) && sets.includes('1')) { setInputs.forEach((c, i) => (c.checked = sets[i] === '1')); state.charset = charset(); }
+      const w = Number(p.get('w'));
+      if (w >= 3 && w <= 10) { state.words = w; wordsInput.value = String(w); }
+      const s = p.get('s') ?? '';
+      if (SPEED_CODES.includes(s)) { state.speed = Number(s); pick(speedGroup, s); }
+      else if (s.startsWith('c')) {
+        const log = Number(s.slice(1));
+        if (Number.isFinite(log) && log >= RATE_MIN && log <= RATE_MAX) {
+          state.speed = 'custom';
+          state.customLog = log;
+          pick(speedGroup, 'custom');
+          customInput.value = plain(sci(log, 3)).replace(/ × 10(.+)/, (_, e: string) => `e${e.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]/g, (c) => '0123456789-'['⁰¹²³⁴⁵⁶⁷⁸⁹⁻'.indexOf(c)])}`);
+          lastGood = customInput.value;
+        }
+      }
+      const k = Number(p.get('k'));
+      if (ROUND_CHOICES.includes(k)) { stretchWanted = true; state.rounds = k; pick(roundsGroup, String(k)); }
+      if (p.get('q') === '1') { state.quantum = true; quantumInput.checked = true; }
     }
 
     /** ARIA radio group: roving tabindex, arrow keys move and select, Home/End jump. */
@@ -675,6 +1105,11 @@ const startSpeed = 18;
         lastGood = customInput.value;
         state.customLog = from;
       }
+      render();
+    });
+
+    radioGroup(roundsGroup, (v) => {
+      state.rounds = Number(v);
       render();
     });
 
@@ -730,7 +1165,6 @@ const startSpeed = 18;
     stretchInput.addEventListener('change', () => {
       touched();
       stretchWanted = stretchInput.checked;
-      state.stretch = stretchWanted;
       render();
     });
     quantumInput.addEventListener('change', () => {
@@ -739,6 +1173,7 @@ const startSpeed = 18;
       render();
     });
 
+    loadHash();
     render();
   }
 </script>

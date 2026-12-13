@@ -34,10 +34,10 @@ export const TOOLS: ToolInfo[] = [
   {
     slug: 'encryption-crack-time',
     name: 'Encryption crack-time calculator',
-    blurb: 'How long would it take to guess a passcode, a password or an AES key? See the numbers, and what actually slows an attacker down.',
+    blurb: 'How long would it take to guess a passcode, a password or an AES key? See it on a timeline, against every attacker, and what slows them down.',
     tag: 'Encryption',
     icon: 'timer',
-    updated: '2026-12-05',
+    updated: '2026-12-13',
   },
 ];
 

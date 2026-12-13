@@ -18,6 +18,7 @@
     "astro": "astro",
     "check:content": "node scripts/check-content.mjs",
     "test:worker": "node scripts/test-worker.mjs",
+    "test:tools": "node scripts/test-tools.mjs",
     "engine:discover": "node scripts/engine/discover.mjs",
     "engine:suggest": "node scripts/engine/suggest.mjs"
   },

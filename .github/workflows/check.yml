@@ -36,5 +36,8 @@ jobs:
       - name: Analytics proxy tests
         run: npm run test:worker
 
+      - name: Free tools' logic tests
+        run: npm run test:tools
+
       - name: Content guard, build and SEO lint
         run: npm run verify
