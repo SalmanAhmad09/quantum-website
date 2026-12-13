@@ -24,6 +24,14 @@ export const TOOLS: ToolInfo[] = [
     updated: '2026-12-05',
   },
   {
+    slug: 'password-generator',
+    name: 'Password generator',
+    blurb: 'Make a strong random password, a passphrase you can remember or a PIN nobody else picks, with how long each would take to crack.',
+    tag: 'Passwords',
+    icon: 'key',
+    updated: '2026-12-13',
+  },
+  {
     slug: 'iphone-privacy-checkup',
     name: 'iPhone privacy checkup',
     blurb: 'Go through the iPhone privacy settings that matter, with Apple’s steps for iOS 27, and tick them off as you go.',
