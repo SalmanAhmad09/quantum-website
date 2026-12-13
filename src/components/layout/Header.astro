@@ -224,7 +224,9 @@ const qr: string = await QRCode.toString(appStoreUrl({ type: pageType, placement
   .panel::before { content: ""; position: absolute; inset: -12px 0 auto; height: 12px; } /* bridges the gap under the bar */
   .has-panel:hover > .panel, .has-panel:focus-within > .panel { visibility: visible; opacity: 1; transform: translate(-50%, 0); z-index: 3; transition-delay: 0s, 0s, 0s; }
   .panel-features { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr); gap: 0.5rem; }
-  .panel-tools { width: min(30rem, 100vw - var(--gutter) * 2); }
+  /* Eight tools: two columns, so the panel stays short enough for a laptop screen. */
+  .panel-tools { width: min(44rem, 100vw - var(--gutter) * 2); }
+  .panel-tools .rich { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 0.25rem; }
   .rich { list-style: none; padding: 0; display: grid; gap: 0.15rem; align-content: start; }
   .rich a, .m-list a { display: flex; align-items: center; gap: 0.85rem; padding: 0.65rem 0.7rem; border-radius: 18px; color: var(--ink); text-decoration: none; transition: background var(--dur-1); }
   .rich a:hover { background: var(--bg-2); color: var(--ink); }

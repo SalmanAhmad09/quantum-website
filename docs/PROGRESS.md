@@ -60,8 +60,10 @@ The living checklist and log. **New session? Read this file first**, then `CLAUD
 ### 3. Free tools
 - [x] Calculator-disguise demo (home page).
 - [x] Photo Privacy Scanner: view and remove EXIF/GPS, in the browser.
-- [x] Encryption crack-time table.
+- [x] Encryption crack-time calculator, redesigned 2026-12-13: verdict, meter, live attack, three charts, shareable settings.
 - [x] iPhone Privacy Checkup: 11 built-in settings with Apple's steps for iOS 27.2, each marked done or not for me, saved in the browser only.
+- [x] Password generator, password strength checker (with leak check), photo blur and redact, Wi-Fi QR code generator, browser privacy test (2026-12-13, DECISIONS D24).
+- [ ] Next: HEIC to JPG with location removed (STRATEGY).
 
 ### 4. Cornerstone articles (11, all fact-checked against Apple docs for iOS 27.2)
 - [x] Guides:
@@ -103,7 +105,8 @@ The living checklist and log. **New session? Read this file first**, then `CLAUD
    - Watch the first week's indexing.
    - Guides still have no real iOS screenshots of their steps. Capturing them from the iOS Simulator (Photos, Settings, Notes on iOS 27) is the next picture task.
    - Spot-check the engine's published pages weekly; it no longer waits for review.
-3. **Mid-December:** iOS 27.3 refresh. Update `IOS.current`; the engine flags pages to re-check. The engine doesn't track tools, so also re-check the privacy checkup's steps in `src/lib/tools/privacy-checkup.ts` against the Apple pages it links, then update `CHECKED_ON` and `CHECKED_DATE`.
+3. **New tools (2026-12-13):** try each on a real iPhone in Safari: the blur tool's share sheet and HEIC photos, the generator's Copy, the Wi-Fi card's print. Run Lighthouse on the six tool pages. Watch Search Console for which ones get impressions, and build HEIC to JPG next if photo tools lead.
+4. **Mid-December:** iOS 27.3 refresh. Update `IOS.current`; the engine flags pages to re-check. The engine doesn't track tools, so also re-check the privacy checkup's steps in `src/lib/tools/privacy-checkup.ts` against the Apple pages it links, then update `CHECKED_ON` and `CHECKED_DATE`.
 
 ## Log
 
@@ -241,4 +244,10 @@ The living checklist and log. **New session? Read this file first**, then `CLAUD
   - **Follow-up, same day:** the labels floating over the hero phone still looked pixelated in the owner's Firefox. They are now solid, still pills centred by layout (no frosted glass, no endless bobbing, no scaling entrance, no transform centring), the phone's entrance animation lets go when it ends, and the scroll effect that shrank the phone is gone. The owner confirmed the text is sharp.
 - **2026-12-10, analytics on.** The owner chose Umami Cloud (free up to 100,000 events a month) and supplied the Website ID. `src/config/analytics.ts` now names Umami; the script and events go through the site's own `/a/` proxy as designed (D8), and the Privacy page names the provider by itself.
   - **Checked:** Umami's current script still posts to `/api/send` under `data-host-url`, which is what the proxy forwards; the live proxy already serves the script; `npm run test:worker`, `npm run check` and `npm run verify` pass.
+- **2026-12-13, five new tools and a redesigned crack-time calculator** (DECISIONS D24). The owner asked for new privacy tools that drive traffic, better visuals on the crack-time tool for experts and beginners alike, and a check that the content engine runs on schedule.
+  - **Engine:** healthy. 16 scheduled runs from 12-05 to 12-13; GitHub starts them 1–8 hours late and dropped one (12-07 evening). The only failures (12-08, 12-10) were the PR-title length bug fixed in #12. Four new pages went live this week (#17–#20). Cosmetic: the Check workflow shows a red X on every engine PR because the branch is merged and deleted within seconds; the engine already runs `npm run verify` itself.
+  - **Shipped, one PR each:** #21 crack-time redesign; #22 password generator; #23 password strength checker and `/api/pwned/range/`; #24 photo blur and redact; #25 Wi-Fi QR code generator; #26 browser privacy test and `/api/whoami`; then a two-column tools menu, four tools on the home page and a "More free privacy tools" list on every tool page.
+  - **Tests:** `npm run test:tools` (new, in the Check workflow) covers every tool's logic; `npm run test:worker` covers both new routes.
+  - **Checked:** each tool in Chrome at 1280 and 375 px; the leak check and the redesigned calculator on production; the blur tool's saved file (no Exif block, boxes in the pixels) and the Wi-Fi PNG (decoded back with the browser's barcode reader).
+  - **Not checked:** Safari and a real iPhone (share sheet, HEIC, clipboard), Lighthouse scores for the new pages.
 
