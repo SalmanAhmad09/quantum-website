@@ -1,0 +1,601 @@
+---
+/**
+ * Blur, pixelate or black out parts of a photo or screenshot, in the browser.
+ *
+ * - The photo is decoded with createImageBitmap (orientation applied), edited on a canvas and saved as a new
+ *   JPEG or PNG, which carries none of the original's metadata (location, date, device). Nothing is uploaded.
+ * - Regions live in the photo's pixels (src/lib/tools/photo-redact.ts), so the preview and the full-size copy
+ *   hide the same area. Blur and pixelate both rebuild the area from a shrunken copy, so the original detail
+ *   is gone from the saved file, not just covered.
+ * - Pointer: drag to add, drag inside to move, drag a corner to resize. Keyboard: Add a box, then arrow keys
+ *   move it (Shift for bigger steps), Alt+arrows resize, Delete removes. Undo keeps 50 steps.
+ * - Analytics: one `tool_use` on first use, one `redact_save` per page view. Never the photo.
+ */
+---
+
+<div class="pr" data-redact data-hide-sticky>
+  <div class="drop" data-drop>
+    <input id="pr-file" class="sr-only" type="file" accept="image/*,.heic,.heif" data-input />
+    <svg class="drop-art" viewBox="0 0 120 96" width="120" height="96" aria-hidden="true">
+      <defs>
+        <linearGradient id="pr-g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8b5cf6" /><stop offset="1" stop-color="#22d3ee" /></linearGradient>
+        <pattern id="pr-px" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#c4b0ff" /><rect width="4" height="4" fill="#a78bfa" /><rect x="4" y="4" width="4" height="4" fill="#ddd2ff" /></pattern>
+      </defs>
+      <rect x="10" y="12" width="84" height="66" rx="11" fill="#eef2ff" stroke="#c7d2fe" stroke-width="2" />
+      <circle cx="40" cy="38" r="12" fill="url(#pr-px)" />
+      <path d="M20 70c3-12 13-18 20-18s17 6 20 18z" fill="url(#pr-px)" />
+      <rect x="64" y="30" width="22" height="6" rx="3" fill="#16133a" />
+      <rect x="64" y="42" width="16" height="6" rx="3" fill="#16133a" />
+      <rect x="64" y="54" width="20" height="6" rx="3" fill="#cbd5e1" />
+      <g class="drop-brush"><rect x="74" y="58" width="38" height="26" rx="7" fill="none" stroke="url(#pr-g1)" stroke-width="4" stroke-dasharray="7 5" /></g>
+    </svg>
+    <p class="drop-title">Hide faces, names and numbers in a photo</p>
+    <p class="drop-sub">JPEG, PNG, HEIC or a screenshot. Edited on this device and never uploaded.</p>
+    <div class="drop-actions">
+      <label for="pr-file" class="btn btn-primary">Choose a photo</label>
+      <button type="button" class="btn btn-quiet" data-sample>Try a sample screenshot</button>
+    </div>
+    <p class="drop-hint">You can also drop a photo here, or paste a screenshot.</p>
+  </div>
+
+  <div class="editor" data-editor hidden>
+    <div class="bar" role="toolbar" aria-label="Redaction options">
+      <div class="seg seg-3" role="radiogroup" aria-label="Effect" data-group="effect">
+        <button type="button" role="radio" aria-checked="true" tabindex="0" data-value="blur">Blur</button>
+        <button type="button" role="radio" aria-checked="false" tabindex="-1" data-value="pixelate">Pixelate</button>
+        <button type="button" role="radio" aria-checked="false" tabindex="-1" data-value="box">Black box</button>
+      </div>
+      <div class="seg seg-2" role="radiogroup" aria-label="Shape" data-group="shape">
+        <button type="button" role="radio" aria-checked="true" tabindex="0" data-value="rect" aria-label="Rectangle"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="5" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2" /></svg></button>
+        <button type="button" role="radio" aria-checked="false" tabindex="-1" data-value="oval" aria-label="Oval"><svg viewBox="0 0 20 20" aria-hidden="true"><ellipse cx="10" cy="10" rx="7" ry="6" fill="none" stroke="currentColor" stroke-width="2" /></svg></button>
+      </div>
+      <div class="strength" data-strength-wrap>
+        <label for="pr-strength">Strength</label>
+        <input type="range" id="pr-strength" min="1" max="10" value="6" autocomplete="off" />
+      </div>
+    </div>
+    <p class="tip-text" data-tip>Drag across anything you want hidden. Drag a box to move it, or its corners to resize. Effect and strength apply to the selected box.</p>
+
+    <div class="stage" data-stage>
+      <canvas class="view" data-view tabindex="0" role="img" aria-label="Your photo. Drag to hide part of it."></canvas>
+    </div>
+
+    <div class="row">
+      <div class="row-left">
+        <button type="button" class="btn btn-quiet btn-small" data-add>Add a box</button>
+        <button type="button" class="btn btn-quiet btn-small" data-undo disabled>Undo</button>
+        <button type="button" class="btn btn-quiet btn-small" data-remove disabled>Remove selected</button>
+        <button type="button" class="btn btn-quiet btn-small" data-clear disabled>Remove all</button>
+      </div>
+      <p class="count" data-count aria-live="polite">Nothing hidden yet</p>
+    </div>
+
+    <div class="save">
+      <div class="save-text">
+        <p class="save-title">Save the edited copy</p>
+        <p class="save-sub" data-save-sub>A new file, without the original’s location, date or camera details.</p>
+      </div>
+      <div class="save-actions">
+        <button type="button" class="btn btn-primary" data-save>Save the photo</button>
+        <button type="button" class="btn btn-quiet" data-share hidden>Share or save to Photos</button>
+        <button type="button" class="btn btn-quiet" data-new>New photo</button>
+      </div>
+    </div>
+  </div>
+
+  <p class="error" role="alert" data-error hidden></p>
+  <p class="sr-only" aria-live="polite" data-announce></p>
+  <noscript><p class="nojs">Editing photos needs JavaScript: everything happens on your device, so there’s nothing to upload.</p></noscript>
+</div>
+
+<style>
+  .pr {
+    --track: color-mix(in srgb, var(--ink) 6%, var(--surface));
+    --thumb-shadow: 0 1px 2px rgb(16 12 40 / 0.14), 0 3px 10px -2px rgb(16 12 40 / 0.12);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+  }
+  .pr [hidden] { display: none !important; }
+
+  .drop { position: relative; display: grid; justify-items: center; gap: 0.6rem; padding: clamp(1.5rem, 1rem + 3vw, 3rem) 1.25rem; border-radius: var(--r-xl); border: 2px dashed color-mix(in srgb, var(--q-violet) 35%, var(--line-strong)); background: var(--surface); box-shadow: var(--shadow-2); text-align: center; transition: transform var(--dur-2) var(--ease-out), border-color var(--dur-1), background-color var(--dur-1); }
+  .drop.is-over { transform: scale(1.012); border-style: solid; border-color: var(--q-violet); background: color-mix(in srgb, var(--q-violet) 5%, var(--surface)); }
+  .drop-art { filter: drop-shadow(0 14px 22px rgb(76 29 149 / 0.2)); }
+  .drop-brush { animation: brush 2.8s var(--ease-out) infinite alternate; transform-origin: 93px 71px; }
+  @keyframes brush { from { translate: -26px -8px; } to { translate: 0 0; } }
+  .drop-title { font-size: var(--step-1); font-weight: 760; letter-spacing: -0.015em; }
+  .drop-sub, .drop-hint { color: var(--ink-2); font-size: var(--step--1); }
+  .drop-hint { color: var(--ink-3); }
+  .drop-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6rem; margin-top: 0.4rem; }
+
+  .editor { display: grid; gap: 0.9rem; padding: clamp(0.8rem, 0.4rem + 1.6vw, 1.5rem); border-radius: var(--r-xl); border: 1px solid var(--line); background: var(--surface); box-shadow: var(--shadow-2); }
+  .bar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 0.9rem; }
+  .seg { display: grid; gap: 3px; padding: 3px; border-radius: 14px; background: var(--track); }
+  .seg-3 { grid-template-columns: repeat(3, auto); }
+  .seg-2 { grid-template-columns: repeat(2, auto); }
+  .seg button { display: grid; place-items: center; min-height: 42px; min-width: 44px; padding: 0 0.85rem; border-radius: 11px; font-size: var(--step--1); font-weight: 660; color: var(--ink-2); transition: background-color var(--dur-1), color var(--dur-1), box-shadow var(--dur-1); }
+  .seg button svg { width: 20px; height: 20px; }
+  .seg button[aria-checked='true'] { background: var(--surface); color: var(--ink); box-shadow: var(--thumb-shadow); }
+  .strength { display: flex; align-items: center; gap: 0.6rem; flex: 1 1 12rem; min-width: 10rem; }
+  .strength label { font-size: var(--step--1); font-weight: 660; }
+  .strength input { flex: 1; min-width: 0; height: 30px; accent-color: var(--q-violet); }
+  .tip-text { font-size: var(--step--1); color: var(--ink-2); }
+  .tip-text :global(strong) { color: var(--ink); }
+
+  .stage { position: relative; display: grid; place-items: center; padding: 0.5rem; border-radius: var(--r-l); background: repeating-conic-gradient(#f1f1f6 0% 25%, #fafafd 0% 50%) 0 0 / 22px 22px; overflow: hidden; }
+  .view { display: block; max-width: 100%; max-height: min(70vh, 760px); width: auto; height: auto; border-radius: 6px; box-shadow: 0 8px 30px -12px rgb(22 19 58 / 0.4); touch-action: none; cursor: crosshair; }
+  .view:focus-visible { outline: 3px solid var(--q-violet); outline-offset: 3px; }
+
+  .row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem; }
+  .row-left { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+  .row :global(.btn-small) { min-height: 40px; }
+  .count { font-size: var(--step--1); font-weight: 650; color: var(--ink-2); }
+
+  .save { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.9rem 1.5rem; padding: 1rem 1.1rem; border-radius: var(--r-m); background: color-mix(in srgb, var(--q-violet) 6%, var(--surface-2)); border: 1px solid var(--line); }
+  .save-title { font-weight: 740; }
+  .save-sub { font-size: var(--step--1); color: var(--ink-2); }
+  .save-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+
+  .error { padding: 0.8rem 1rem; border-radius: var(--r-m); background: var(--tint-rose); color: var(--danger); font-weight: 600; font-size: var(--step--1); }
+  .nojs { color: var(--ink-3); font-size: var(--step--1); }
+  @media (prefers-reduced-motion: reduce) { .drop-brush { animation: none; } .drop, .seg button { transition: none; } }
+</style>
+
+<script>
+  import { type Effect, type Shape, type Region, type Handle, type Point, fromCorners, centred, hitTest, moved, resized, effectSize, fitScale, savedName } from '../../lib/tools/photo-redact';
+
+  type Track = { qtrack?: (e: string, p?: Record<string, string>) => void };
+  const root = document.querySelector<HTMLElement>('[data-redact]');
+  if (root) init(root);
+
+  function init(root: HTMLElement) {
+    const $ = <T extends HTMLElement = HTMLElement>(s: string) => root.querySelector<T>(s)!;
+    const drop = $('[data-drop]');
+    const input = $<HTMLInputElement>('[data-input]');
+    const editor = $('[data-editor]');
+    const view = $<HTMLCanvasElement>('[data-view]');
+    const ctx = view.getContext('2d')!;
+    const strength = $<HTMLInputElement>('#pr-strength');
+    const strengthWrap = $('[data-strength-wrap]');
+    const tip = $('[data-tip]');
+    const addBtn = $<HTMLButtonElement>('[data-add]');
+    const undoBtn = $<HTMLButtonElement>('[data-undo]');
+    const removeBtn = $<HTMLButtonElement>('[data-remove]');
+    const clearBtn = $<HTMLButtonElement>('[data-clear]');
+    const countEl = $('[data-count]');
+    const saveBtn = $<HTMLButtonElement>('[data-save]');
+    const shareBtn = $<HTMLButtonElement>('[data-share]');
+    const newBtn = $<HTMLButtonElement>('[data-new]');
+    const saveSub = $('[data-save-sub]');
+    const errorEl = $('[data-error]');
+    const announce = $('[data-announce]');
+    const tipText = tip.textContent ?? '';
+
+    let photo: ImageBitmap | null = null;
+    let size = { w: 0, h: 0 };          // the photo, in its own pixels (after any downscale for the canvas limit)
+    let fileName = 'photo.jpg';
+    let outType: 'image/jpeg' | 'image/png' = 'image/jpeg';
+    let regions: Region[] = [];
+    let selected: number | null = null;
+    let nextId = 1;
+    let effect: Effect = 'blur';
+    let shape: Shape = 'rect';
+    let history: string[] = [];
+    let viewScale = 1;                  // view pixels per photo pixel
+    let base: HTMLCanvasElement | null = null; // the photo at view size, redrawn only when the view size changes
+
+    let used = false;
+    const touched = () => { if (used) return; used = true; (window as unknown as Track).qtrack?.('tool_use', { tool: 'photo-redact' }); };
+    let savedOnce = false;
+
+    const showError = (msg: string) => { errorEl.textContent = msg; errorEl.hidden = !msg; };
+
+    // ---------------------------------------------------------------- loading
+    async function load(file: Blob, name: string) {
+      touched();
+      showError('');
+      let bmp: ImageBitmap;
+      try {
+        bmp = await createImageBitmap(file, { imageOrientation: 'from-image' });
+      } catch {
+        const heic = /\.(heic|heif)$/i.test(name) || /heic|heif/i.test(file.type);
+        return showError(heic
+          ? 'This browser can’t open HEIC photos. Safari on iPhone, iPad and Mac can; elsewhere, save the photo as a JPEG first.'
+          : 'That file couldn’t be opened as a photo. Try a JPEG, PNG or screenshot.');
+      }
+      const s = fitScale({ w: bmp.width, h: bmp.height });
+      if (s < 1) {
+        // Bigger than browsers can draw: work on a copy just under the limit.
+        const c = document.createElement('canvas');
+        c.width = Math.floor(bmp.width * s);
+        c.height = Math.floor(bmp.height * s);
+        c.getContext('2d')!.drawImage(bmp, 0, 0, c.width, c.height);
+        bmp.close();
+        bmp = await createImageBitmap(c);
+      }
+      photo?.close();
+      photo = bmp;
+      size = { w: bmp.width, h: bmp.height };
+      fileName = name;
+      outType = /png/i.test(file.type) || /\.png$/i.test(name) ? 'image/png' : 'image/jpeg';
+      regions = [];
+      selected = null;
+      history = [];
+      drop.hidden = true;
+      editor.hidden = false;
+      saveSub.textContent = `A new ${outType === 'image/png' ? 'PNG' : 'JPEG'}, ${size.w.toLocaleString('en-US')} × ${size.h.toLocaleString('en-US')}, without the original’s location, date or camera details.`;
+      layout();
+      update();
+      view.focus({ preventScroll: true });
+      editor.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+    }
+
+    input.addEventListener('change', () => { const f = input.files?.[0]; if (f) load(f, f.name); input.value = ''; });
+    $('[data-sample]').addEventListener('click', async () => {
+      const res = await fetch('/tools/sample-redact.jpg');
+      load(await res.blob(), 'sample-screenshot.jpg');
+    });
+    const hasFiles = (e: DragEvent) => [...(e.dataTransfer?.types ?? [])].includes('Files');
+    drop.addEventListener('dragenter', (e) => { if (hasFiles(e)) { e.preventDefault(); drop.classList.add('is-over'); } });
+    drop.addEventListener('dragover', (e) => { if (hasFiles(e)) { e.preventDefault(); e.dataTransfer!.dropEffect = 'copy'; } });
+    drop.addEventListener('dragleave', (e) => { if (!drop.contains(e.relatedTarget as Node | null)) drop.classList.remove('is-over'); });
+    window.addEventListener('dragover', (e) => { if (hasFiles(e)) e.preventDefault(); });
+    window.addEventListener('drop', (e) => {
+      if (!hasFiles(e)) return;
+      e.preventDefault();
+      drop.classList.remove('is-over');
+      const f = e.dataTransfer!.files[0];
+      if (f) load(f, f.name);
+    });
+    window.addEventListener('paste', (e) => {
+      const item = [...(e.clipboardData?.items ?? [])].find((i) => i.type.startsWith('image/'));
+      const f = item?.getAsFile();
+      if (!f) return;
+      e.preventDefault();
+      load(f, f.name && f.name !== 'image.png' ? f.name : 'screenshot.png');
+    });
+
+    // ---------------------------------------------------------------- drawing
+    function layout() {
+      if (!photo) return;
+      const stage = $('[data-stage]');
+      const maxW = Math.max(200, stage.clientWidth - 16);
+      const maxH = Math.max(240, Math.min(window.innerHeight * 0.7, 760));
+      const cssScale = Math.min(1, maxW / size.w, maxH / size.h);
+      const dpr = Math.min(2, window.devicePixelRatio || 1);
+      viewScale = cssScale * dpr;
+      view.width = Math.max(1, Math.round(size.w * viewScale));
+      view.height = Math.max(1, Math.round(size.h * viewScale));
+      view.style.width = `${Math.round(size.w * cssScale)}px`;
+      view.style.height = `${Math.round(size.h * cssScale)}px`;
+      base = document.createElement('canvas');
+      base.width = view.width;
+      base.height = view.height;
+      const b = base.getContext('2d')!;
+      b.imageSmoothingQuality = 'high';
+      b.drawImage(photo, 0, 0, view.width, view.height);
+    }
+
+    /** Applies one region's effect onto `c`, whose pixels are `scale` × the photo's. Reads from `src`. */
+    function applyEffect(c: CanvasRenderingContext2D, src: CanvasImageSource, r: Region, scale: number) {
+      const x = r.x * scale, y = r.y * scale, w = r.w * scale, h = r.h * scale;
+      if (w < 1 || h < 1) return;
+      c.save();
+      c.beginPath();
+      if (r.shape === 'oval') c.ellipse(x + w / 2, y + h / 2, w / 2, h / 2, 0, 0, Math.PI * 2);
+      else c.rect(x, y, w, h);
+      c.clip();
+      const fx = r.effect ?? effect;
+      if (fx === 'box') {
+        c.fillStyle = '#000';
+        c.fillRect(x - 1, y - 1, w + 2, h + 2);
+      } else {
+        const k = Math.max(2, effectSize(fx, r.strength ?? Number(strength.value), size) * scale);
+        // Sample a little beyond the region so a blur fades in from its surroundings rather than from black.
+        const pad = fx === 'blur' ? k * 2 : 0;
+        const sx = Math.max(0, x - pad), sy = Math.max(0, y - pad);
+        const sw = Math.min(c.canvas.width - sx, w + pad * 2), sh = Math.min(c.canvas.height - sy, h + pad * 2);
+        const tw = Math.max(1, Math.round(sw / k)), th = Math.max(1, Math.round(sh / k));
+        const tmp = document.createElement('canvas');
+        tmp.width = tw;
+        tmp.height = th;
+        const t = tmp.getContext('2d')!;
+        t.imageSmoothingEnabled = true;
+        t.imageSmoothingQuality = 'high';
+        t.drawImage(src, sx, sy, sw, sh, 0, 0, tw, th);
+        if (fx === 'pixelate') {
+          c.imageSmoothingEnabled = false;
+          c.drawImage(tmp, 0, 0, tw, th, sx, sy, sw, sh);
+        } else {
+          // Blur: shrink, then grow back smoothly, twice, so no detail smaller than the blur survives.
+          const t2 = document.createElement('canvas');
+          t2.width = Math.max(1, Math.round(tw / 2));
+          t2.height = Math.max(1, Math.round(th / 2));
+          const u = t2.getContext('2d')!;
+          u.imageSmoothingQuality = 'high';
+          u.drawImage(tmp, 0, 0, t2.width, t2.height);
+          t.clearRect(0, 0, tw, th);
+          t.drawImage(t2, 0, 0, tw, th);
+          c.imageSmoothingEnabled = true;
+          c.imageSmoothingQuality = 'high';
+          c.drawImage(tmp, 0, 0, tw, th, sx, sy, sw, sh);
+        }
+      }
+      c.restore();
+    }
+
+    function draw() {
+      if (!base) return;
+      ctx.clearRect(0, 0, view.width, view.height);
+      ctx.drawImage(base, 0, 0);
+      for (const r of regions) applyEffect(ctx, base, r, viewScale);
+      // Selection: a dashed outline and four corner handles.
+      const sel = regions.find((r) => r.id === selected);
+      for (const r of regions) {
+        const x = r.x * viewScale, y = r.y * viewScale, w = r.w * viewScale, h = r.h * viewScale;
+        const isSel = r === sel;
+        ctx.save();
+        ctx.lineWidth = Math.max(1.5, 2 * (window.devicePixelRatio || 1));
+        ctx.setLineDash(isSel ? [] : [6, 5]);
+        ctx.strokeStyle = isSel ? '#7a3bff' : 'rgba(255,255,255,.85)';
+        ctx.shadowColor = 'rgba(0,0,0,.35)';
+        ctx.shadowBlur = 4;
+        ctx.beginPath();
+        if (r.shape === 'oval') ctx.ellipse(x + w / 2, y + h / 2, w / 2, h / 2, 0, 0, Math.PI * 2);
+        else ctx.rect(x, y, w, h);
+        ctx.stroke();
+        if (isSel) {
+          const hs = handlePx();
+          ctx.setLineDash([]);
+          for (const [cx, cy] of [[x, y], [x + w, y], [x, y + h], [x + w, y + h]]) {
+            ctx.fillStyle = '#fff';
+            ctx.beginPath();
+            ctx.arc(cx, cy, hs / 2, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+          }
+        }
+        ctx.restore();
+      }
+    }
+    const handlePx = () => 14 * Math.min(2, window.devicePixelRatio || 1);
+
+    function update() {
+      draw();
+      const n = regions.length;
+      countEl.textContent = n ? `${n} area${n === 1 ? '' : 's'} hidden` : 'Nothing hidden yet';
+      undoBtn.disabled = history.length === 0;
+      removeBtn.disabled = selected === null;
+      clearBtn.disabled = n === 0;
+      const sel = regions.find((x) => x.id === selected);
+      strengthWrap.hidden = (sel?.effect ?? effect) === 'box';
+    }
+    /** A new area takes the current effect and strength. */
+    const stamp = (r: Region): Region => ({ ...r, effect, strength: Number(strength.value) });
+
+    /** Selecting an area shows its own effect, shape and strength in the toolbar. */
+    function syncBar() {
+      const r = regions.find((x) => x.id === selected);
+      if (!r) return;
+      effect = r.effect ?? effect;
+      shape = r.shape;
+      strength.value = String(r.strength ?? strength.value);
+      for (const [group, value] of [['effect', effect], ['shape', shape]] as const) {
+        for (const b of root.querySelectorAll<HTMLButtonElement>(`[data-group="${group}"] [role="radio"]`)) {
+          const on = b.dataset.value === value;
+          b.setAttribute('aria-checked', String(on));
+          b.tabIndex = on ? 0 : -1;
+        }
+      }
+    }
+    const snapshot = () => { history.push(JSON.stringify({ regions, selected })); if (history.length > 50) history.shift(); };
+
+    // ---------------------------------------------------------------- pointer editing
+    const toPhoto = (e: PointerEvent): Point => {
+      const b = view.getBoundingClientRect();
+      return { x: ((e.clientX - b.left) / b.width) * size.w, y: ((e.clientY - b.top) / b.height) * size.h };
+    };
+    let drag: { kind: 'new' | 'move' | 'resize'; start: Point; orig?: Region; handle?: Handle; id?: number; changed: boolean } | null = null;
+
+    view.addEventListener('pointerdown', (e) => {
+      if (!photo || e.button > 0) return;
+      touched();
+      e.preventDefault();
+      view.setPointerCapture(e.pointerId);
+      const p = toPhoto(e);
+      const tol = (handlePx() * 1.2) / viewScale;
+      const hit = hitTest(regions, selected, p, tol);
+      snapshot();
+      if (hit?.handle) drag = { kind: 'resize', start: p, orig: regions.find((r) => r.id === hit.id), handle: hit.handle, changed: false };
+      else if (hit) { selected = hit.id; drag = { kind: 'move', start: p, orig: regions.find((r) => r.id === hit.id), changed: false }; }
+      else { const id = nextId++; drag = { kind: 'new', start: p, id, changed: false }; selected = id; regions.push(stamp(fromCorners(p, p, size, id, shape))); }
+      syncBar();
+      update();
+    });
+    view.addEventListener('pointermove', (e) => {
+      if (!drag) {
+        // Cursor hints.
+        if (!photo) return;
+        const hit = hitTest(regions, selected, toPhoto(e), (handlePx() * 1.2) / viewScale);
+        view.style.cursor = hit?.handle ? (hit.handle === 'nw' || hit.handle === 'se' ? 'nwse-resize' : 'nesw-resize') : hit ? 'move' : 'crosshair';
+        return;
+      }
+      const p = toPhoto(e);
+      const min = 6 / viewScale;
+      drag.changed = true;
+      regions = regions.map((r) => {
+        if (drag!.kind === 'new' && r.id === drag!.id) return stamp(fromCorners(drag!.start, p, size, r.id, shape));
+        if (drag!.kind === 'move' && r.id === drag!.orig!.id) return moved(drag!.orig!, p.x - drag!.start.x, p.y - drag!.start.y, size);
+        if (drag!.kind === 'resize' && r.id === drag!.orig!.id) return resized(drag!.orig!, drag!.handle!, p, size, min);
+        return r;
+      });
+      draw();
+    });
+    const endDrag = () => {
+      if (!drag) return;
+      if (drag.kind === 'new') {
+        const r = regions.find((x) => x.id === drag!.id)!;
+        // A tap, not a drag: deselect instead of leaving a speck.
+        if (r.w * viewScale < 8 || r.h * viewScale < 8) { regions = regions.filter((x) => x.id !== r.id); selected = null; history.pop(); }
+      } else if (!drag.changed) history.pop();
+      drag = null;
+      update();
+      announce.textContent = countEl.textContent ?? '';
+    };
+    view.addEventListener('pointerup', endDrag);
+    view.addEventListener('pointercancel', endDrag);
+
+    // ---------------------------------------------------------------- keyboard and buttons
+    view.addEventListener('keydown', (e) => {
+      const r = regions.find((x) => x.id === selected);
+      if ((e.key === 'Delete' || e.key === 'Backspace') && r) { e.preventDefault(); removeSelected(); return; }
+      if (e.key === 'Escape') { selected = null; update(); return; }
+      const dirs: Record<string, [number, number]> = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] };
+      const d = dirs[e.key];
+      if (!d || !r) return;
+      e.preventDefault();
+      const step = Math.max(1, Math.round(Math.min(size.w, size.h) * (e.shiftKey ? 0.05 : 0.01)));
+      snapshot();
+      regions = regions.map((x) => {
+        if (x.id !== r.id) return x;
+        if (e.altKey) return resized(x, 'se', { x: x.x + x.w + d[0] * step, y: x.y + x.h + d[1] * step }, size, step);
+        return moved(x, d[0] * step, d[1] * step, size);
+      });
+      update();
+    });
+    addBtn.addEventListener('click', () => {
+      if (!photo) return;
+      touched();
+      snapshot();
+      const r = stamp(centred(size, nextId++, shape));
+      regions.push(r);
+      selected = r.id;
+      update();
+      view.focus();
+      announce.textContent = 'Box added in the middle. Move it with the arrow keys; Alt and arrows resize it.';
+    });
+    function removeSelected() {
+      if (selected === null) return;
+      snapshot();
+      regions = regions.filter((r) => r.id !== selected);
+      selected = null;
+      update();
+    }
+    removeBtn.addEventListener('click', removeSelected);
+    clearBtn.addEventListener('click', () => { snapshot(); regions = []; selected = null; update(); });
+    undoBtn.addEventListener('click', () => {
+      const last = history.pop();
+      if (!last) return;
+      ({ regions, selected } = JSON.parse(last));
+      syncBar();
+      update();
+    });
+    newBtn.addEventListener('click', () => {
+      photo?.close();
+      photo = null;
+      base = null;
+      regions = [];
+      editor.hidden = true;
+      drop.hidden = false;
+      showError('');
+    });
+
+    function radioGroup(group: HTMLElement, onPick: (v: string) => void) {
+      const items = [...group.querySelectorAll<HTMLButtonElement>('[role="radio"]')];
+      const pick = (btn: HTMLButtonElement, focus: boolean) => {
+        for (const b of items) { const on = b === btn; b.setAttribute('aria-checked', String(on)); b.tabIndex = on ? 0 : -1; }
+        if (focus) btn.focus();
+        touched();
+        onPick(btn.dataset.value!);
+      };
+      group.addEventListener('click', (e) => { const b = (e.target as Element).closest<HTMLButtonElement>('[role="radio"]'); if (b) pick(b, false); });
+      group.addEventListener('keydown', (e) => {
+        const i = items.indexOf(document.activeElement as HTMLButtonElement);
+        const moves: Record<string, number> = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: items.length - 1 };
+        if (i < 0 || moves[e.key] === undefined) return;
+        e.preventDefault();
+        pick(items[(moves[e.key] + items.length) % items.length], true);
+      });
+    }
+    radioGroup($('[data-group="effect"]'), (v) => {
+      effect = v as Effect;
+      if (selected !== null) { snapshot(); regions = regions.map((r) => (r.id === selected ? { ...r, effect } : r)); }
+      if (effect === 'box') tip.replaceChildren(Object.assign(document.createElement('strong'), { textContent: 'Best for text and numbers. ' }), 'Pixelated or lightly blurred text can sometimes be read back; a solid box can’t.');
+      else tip.textContent = tipText;
+      update();
+    });
+    radioGroup($('[data-group="shape"]'), (v) => {
+      shape = v as Shape;
+      // Changing shape reshapes the selected area too.
+      if (selected !== null) { snapshot(); regions = regions.map((r) => (r.id === selected ? { ...r, shape } : r)); update(); }
+    });
+    strength.addEventListener('pointerdown', () => { if (selected !== null) snapshot(); });
+    strength.addEventListener('input', () => {
+      touched();
+      if (selected !== null) regions = regions.map((r) => (r.id === selected ? { ...r, strength: Number(strength.value) } : r));
+      draw();
+    });
+
+    let resizeTimer = 0;
+    new ResizeObserver(() => { clearTimeout(resizeTimer); resizeTimer = window.setTimeout(() => { if (photo) { layout(); draw(); } }, 80); }).observe($('[data-stage]'));
+
+    // ---------------------------------------------------------------- saving
+    async function render(): Promise<File> {
+      const c = document.createElement('canvas');
+      c.width = size.w;
+      c.height = size.h;
+      const x = c.getContext('2d')!;
+      if (outType === 'image/jpeg') { x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); }
+      x.drawImage(photo!, 0, 0);
+      // Effects read from an untouched copy, so overlapping areas don't blur each other's results.
+      const src = document.createElement('canvas');
+      src.width = c.width;
+      src.height = c.height;
+      src.getContext('2d')!.drawImage(c, 0, 0);
+      for (const r of regions) applyEffect(x, src, r, 1);
+      const blob = await new Promise<Blob | null>((res) => c.toBlob(res, outType, 0.92));
+      if (!blob) throw new Error('encode');
+      return new File([blob], savedName(fileName, outType), { type: outType });
+    }
+
+    function track() {
+      if (savedOnce) return;
+      savedOnce = true;
+      (window as unknown as Track).qtrack?.('redact_save', { effect });
+    }
+
+    saveBtn.addEventListener('click', async () => {
+      if (!photo) return;
+      saveBtn.disabled = true;
+      try {
+        const file = await render();
+        const url = URL.createObjectURL(file);
+        const a = Object.assign(document.createElement('a'), { href: url, download: file.name });
+        document.body.append(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 30_000);
+        track();
+        announce.textContent = `Saved ${file.name}`;
+      } catch {
+        showError('The photo couldn’t be saved. It may be too large for this browser; try a smaller one.');
+      } finally {
+        saveBtn.disabled = false;
+      }
+    });
+
+    // On iPhone and iPad, the share sheet is the way to put the result straight into Photos.
+    const canShareFiles = typeof navigator.canShare === 'function' && navigator.canShare({ files: [new File([''], 'x.jpg', { type: 'image/jpeg' })] });
+    shareBtn.hidden = !canShareFiles;
+    shareBtn.addEventListener('click', async () => {
+      if (!photo) return;
+      try {
+        const file = await render();
+        await navigator.share({ files: [file] });
+        track();
+      } catch (err) {
+        if ((err as DOMException)?.name !== 'AbortError') showError('Sharing didn’t work here. Use “Save the photo” instead.');
+      }
+    });
+  }
+</script>

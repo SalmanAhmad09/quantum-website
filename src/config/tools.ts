@@ -24,6 +24,14 @@ export const TOOLS: ToolInfo[] = [
     updated: '2026-12-05',
   },
   {
+    slug: 'blur-photo',
+    name: 'Photo blur and redact',
+    blurb: 'Blur faces, pixelate plates and black out names and numbers in a photo or screenshot, then save a clean copy with no location data.',
+    tag: 'Photos',
+    icon: 'image',
+    updated: '2026-12-13',
+  },
+  {
     slug: 'password-generator',
     name: 'Password generator',
     blurb: 'Make a strong random password, a passphrase you can remember or a PIN nobody else picks, with how long each would take to crack.',
