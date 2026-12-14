@@ -1,0 +1,196 @@
+---
+title: "Are iPhone Photos Encrypted? On Your Phone, in iCloud and in Messages"
+seoTitle: "Are iPhone Photos Encrypted? Who Holds the Keys"
+description: "Yes, but who holds the key depends on where the photo is. Your iPhone, iCloud, hidden photos, Messages and backups on iOS 27, and how to encrypt more."
+query: "are iphone photos encrypted"
+published: 2026-12-14
+updated: 2026-12-14
+checkedOn: "27.2"
+answer: "Yes: a passcode turns on data protection, which encrypts the photos stored on your iPhone, and iCloud Photos is encrypted in transit and on Apple's servers. Under iCloud's default setting, though, Apple holds the keys to your iCloud photos; only Advanced Data Protection makes them end-to-end encrypted, so only your trusted devices can decrypt them."
+takeaways:
+  - "On your iPhone, setting a passcode turns on data protection, which encrypts your iPhone's data, photos included, with AES and a key of its own for every file."
+  - "iCloud Photos is encrypted in transit and on Apple's servers, but under standard data protection, the default, Apple holds the keys. Advanced Data Protection makes it end-to-end encrypted."
+  - "Hidden photos get no extra encryption that Apple describes. The Hidden album adds a Face ID, Touch ID or passcode lock, and hidden photos sync to iCloud like the rest of your library."
+  - "Shared Albums aren't end-to-end encrypted even with Advanced Data Protection, SMS and MMS photos aren't end-to-end encrypted, and backups to a computer aren't encrypted unless you turn that on."
+  - "Encryption protects photos from people who can't unlock your phone or your Apple Account. It doesn't stop someone who knows your passcode."
+cta: encryption
+faq:
+  - q: "Are hidden photos on iPhone encrypted?"
+    a: "They're encrypted the same way as every other photo: on your iPhone by data protection, and in iCloud under whichever protection your account uses. Apple's pages describe no extra encryption for the Hidden album. Hiding moves a photo out of your Library and puts it behind Face ID, Touch ID or your passcode."
+  - q: "Can Apple see my iCloud photos?"
+    a: "Under standard data protection, the default, Apple holds the encryption keys for iCloud Photos, so it can decrypt them, for example to help you recover your data. With Advanced Data Protection on, iCloud Photos is end-to-end encrypted and only your trusted devices hold the keys. Some metadata, such as dates and a checksum of each photo, stays under Apple's keys either way."
+  - q: "Are photos sent in iMessage encrypted?"
+    a: "Yes. iMessage conversations, the blue bubbles, are end-to-end encrypted. RCS messages can be too from iOS 26.5, in beta, when every participant's carrier supports it; Messages then shows Encrypted with a lock icon. SMS and MMS messages aren't end-to-end encrypted."
+  - q: "Does Advanced Data Protection encrypt the photos on my iPhone?"
+    a: "No. It changes who holds the keys to your data in iCloud. Photos stored on your iPhone are protected by data protection, which your passcode turns on. Advanced Data Protection matters for the copies in iCloud Photos and iCloud Backup."
+  - q: "Can you encrypt individual photos on iPhone?"
+    a: "Yes, with a locked note in the Notes app: with a custom password, Apple encrypts the note and its images with a key made from that password. It suits a few photos, not videos. For a whole collection, use a photo vault app that encrypts each file under a passcode of its own."
+sources:
+  - title: "Set a passcode on iPhone"
+    url: "https://support.apple.com/guide/iphone/set-a-passcode-iph14a867ae/ios"
+    publisher: "Apple iPhone User Guide"
+  - title: "Data Protection overview (published August 3, 2026)"
+    url: "https://support.apple.com/guide/security/data-protection-overview-secf6276da8a/web"
+    publisher: "Apple Platform Security"
+  - title: "iCloud data security overview (published January 5, 2026)"
+    url: "https://support.apple.com/en-us/102651"
+    publisher: "Apple Support"
+  - title: "How to turn on Advanced Data Protection for iCloud (published April 17, 2026)"
+    url: "https://support.apple.com/en-us/108756"
+    publisher: "Apple Support"
+  - title: "Apple can no longer offer Advanced Data Protection in the United Kingdom to new users (published September 23, 2025)"
+    url: "https://support.apple.com/en-gb/122234"
+    publisher: "Apple Support"
+  - title: "Hide photos on your iPhone, iPad, Mac, or Apple Vision Pro with the Hidden album (published March 16, 2026)"
+    url: "https://support.apple.com/en-us/104987"
+    publisher: "Apple Support"
+  - title: "Delete or hide photos and videos on iPhone"
+    url: "https://support.apple.com/guide/iphone/delete-or-hide-photos-and-videos-iphb4defbde9/27/ios/27"
+    publisher: "Apple iPhone User Guide"
+  - title: "What is the difference between iMessage, RCS, and SMS/MMS? (published May 11, 2026)"
+    url: "https://support.apple.com/en-us/104972"
+    publisher: "Apple Support"
+  - title: "End-to-end encrypted RCS messaging begins rolling out today in beta (May 11, 2026)"
+    url: "https://www.apple.com/newsroom/2026/05/end-to-end-encrypted-rcs-messaging-begins-rolling-out-today-in-beta/"
+    publisher: "Apple Newsroom"
+  - title: "About encrypted backups on your iPhone, iPad, or iPod touch (published September 21, 2026)"
+    url: "https://support.apple.com/en-us/108353"
+    publisher: "Apple Support"
+  - title: "Lock your notes on iPhone"
+    url: "https://support.apple.com/guide/iphone/lock-notes-iphf177bb154/27/ios/27"
+    publisher: "Apple iPhone User Guide"
+  - title: "Secure features in the Notes app"
+    url: "https://support.apple.com/guide/security/secure-features-in-the-notes-app-sec1782bcab1/web"
+    publisher: "Apple Platform Security"
+  - title: "includeHiddenAssets (PHFetchOptions)"
+    url: "https://developer.apple.com/documentation/photos/phfetchoptions/includehiddenassets"
+    publisher: "Apple Developer Documentation"
+  - title: "Surveillance Self-Defense: How to Encrypt Your iPhone (last reviewed February 25, 2025)"
+    url: "https://ssd.eff.org/module/iphone"
+    publisher: "Electronic Frontier Foundation"
+related:
+  - "learn/is-the-hidden-album-safe"
+  - "learn/aes-256-encryption"
+  - "guides/hide-photos-on-iphone"
+  - "guides/hide-passport-and-id-photos-on-iphone"
+changelog:
+  - date: 2026-12-14
+    note: "First published."
+---
+
+Yes, but "encrypted" means something different in each place a photo can be. On your iPhone, your passcode turns on encryption that guards your photos from anyone who can't unlock the phone. In iCloud, your photos are encrypted too, but under the default setting Apple keeps the keys. Here's where your photos are encrypted on iOS 27, who can decrypt each copy, and how to close the gaps for the photos that matter.
+
+## Where your photos are encrypted, and who holds the key
+
+Every copy of a photo is encrypted somewhere; what changes is who holds the key that can unlock it. That's the question that decides who could ever see the photo.
+
+| Where the photo is | Encrypted? | Who can decrypt it |
+|---|---|---|
+| On your iPhone, with a passcode set | Yes, by data protection | Anyone who can unlock your iPhone |
+| iCloud Photos, standard data protection (the default) | In transit and on Apple's servers | Apple, and you |
+| iCloud Photos, Advanced Data Protection on | End-to-end | Only your trusted devices |
+| iCloud Backup | Standard: on Apple's servers. Advanced: end-to-end | Standard: Apple. Advanced: your trusted devices |
+| Shared Albums | On Apple's servers, never end-to-end | Apple, and everyone in the album |
+| iCloud Shared Photo Library | End-to-end only if every participant has Advanced Data Protection on | Every participant, plus Apple otherwise |
+| Sent by iMessage (blue bubbles) | End-to-end | You and the people in the conversation |
+| Sent by SMS or MMS | Not end-to-end | Others could read it on the way |
+| Backup on a Mac or PC | Only if you turn on **Encrypt local backup** | Anyone with the backup file, if it's unencrypted |
+
+End-to-end encryption means the data is encrypted on your device with keys that only your devices hold, so the company storing it can't read it. Everything else in this table is encrypted too, but by someone else's key as well as yours.
+
+## On your iPhone: encrypted once you set a passcode
+
+Apple says setting a passcode turns on data protection, which encrypts your iPhone's data with 256-bit AES. Photos is one of the system apps Apple lists as using data protection by default.
+
+Under the hood, Apple's Platform Security guide says every new file gets its own 256-bit key, and a hardware encryption engine encrypts the file as it's written to storage. On devices with an A14 chip or later, that's AES-256 in XTS mode; A9 through A13 chips use AES-128 in XTS mode. Our [explainer on AES-256](/learn/aes-256-encryption/) covers why nobody breaks this by brute force.
+
+What this protects: a lost or stolen iPhone that's locked. What it doesn't: anyone who can unlock it. Once your iPhone is unlocked, iOS decrypts photos to show them, so a person holding your unlocked phone, or someone who knows your passcode, sees your photos as you do. That's why the passcode matters more than the cipher. To change yours, go to <Path to="Settings > Face ID & Passcode" /> (**Touch ID & Passcode** on iPhones with Touch ID) and tap **Change Passcode**; **Passcode Options** lists the formats, and Apple says "the most secure options are Custom Alphanumeric Code and Custom Numeric Code."
+
+## In iCloud: encrypted, but Apple holds the keys by default
+
+iCloud Photos is always encrypted in transit and on Apple's servers. The question is whose key it's under, and that depends on which of Apple's two protection levels your account uses.
+
+- **Standard data protection** is the default. Apple says the keys from your devices "are secured in Apple data centers," so Apple can decrypt your data for you, for example to recover it if you lose your password. That also means anyone who gets into your Apple Account can open your photos on iCloud.com.
+- **Advanced Data Protection** makes iCloud Photos, iCloud Backup, iCloud Drive, Notes and more end-to-end encrypted. Only your trusted devices hold the keys, and Apple can't help you recover the data if you lose access. Web access at iCloud.com is turned off unless you allow it for a while.
+
+A few things stay under Apple's keys even with Advanced Data Protection on. Apple lists metadata such as the dates and times a file was modified and "the raw byte checksum of the photo or video." These are encrypted, but Apple stores their keys. They aren't the photo itself.
+
+<Callout type="note" title="Not available to new users in the UK">Apple's support page says it can no longer offer Advanced Data Protection to new users in the United Kingdom, and that UK users who already had it will need to turn it off to keep using their iCloud account. iMessage and FaceTime stay end-to-end encrypted there, as do the iCloud categories that are end-to-end encrypted by default, such as iCloud Keychain and Health.</Callout>
+
+### How to turn on Advanced Data Protection
+
+You need two-factor authentication, a passcode on your device, iOS 16.2 or later, and up-to-date software on every device signed in to your Apple Account. Managed and child accounts can't turn it on.
+
+<Steps>
+1. Open <Path to="Settings > [your name] > iCloud" />.
+2. Scroll down and tap **Advanced Data Protection**.
+3. Tap **Turn on Advanced Data Protection** and follow the steps to set up a recovery contact or a recovery key.
+</Steps>
+
+Keep that recovery key or contact up to date. With Advanced Data Protection on, a lost password and no recovery method means your iCloud photos are gone for good. Our [guide to passport and ID photos](/guides/hide-passport-and-id-photos-on-iphone/#turn-on-advanced-data-protection-for-icloud) has the full list of trade-offs.
+
+## Are hidden photos encrypted?
+
+Hidden photos are encrypted exactly like the rest of your library, and no more. Apple's pages describe the Hidden album as a place photos move to, locked with Face ID, Touch ID or your passcode; none describes any extra encryption for hidden photos.
+
+That has three consequences:
+
+- **The lock is your iPhone passcode.** The album has no password of its own, so anyone who knows your passcode can open it.
+- **They sync with iCloud.** With iCloud Photos on, a photo you hide is hidden on every device that uses your library, and it's stored in iCloud under your account's protection level, standard or advanced.
+- **Apps can be allowed to read them.** Apple's Photos framework lets an app with access to all your photos include hidden ones when it reads your library. Apps limited to selected photos can't.
+
+So hiding is about keeping photos out of sight, not about stronger encryption. Our article on [whether the Hidden album is safe](/learn/is-the-hidden-album-safe/) goes through every way hidden photos can leak.
+
+## Photos you send or share
+
+A photo you share leaves your library's protection and takes on the protection of the way you shared it.
+
+- **iMessage** (blue bubbles) is end-to-end encrypted, including photos. Messages in iCloud is end-to-end encrypted too, but under standard data protection your iCloud Backup holds a copy of its key; with Advanced Data Protection, that key is end-to-end encrypted as well.
+- **RCS** (green bubbles, the newer carrier standard that sends high-resolution photos) can be end-to-end encrypted from iOS 26.5, in beta, when every participant's carrier supports it. Apple says to look for **Encrypted** and a lock icon at the top of the conversation; without them, the messages aren't protected in transit.
+- **SMS and MMS** aren't end-to-end encrypted. Apple says third parties may be able to read them as they're sent.
+- **Shared Albums** don't support Advanced Data Protection, so photos in them are never end-to-end encrypted, and everyone in the album can see them.
+- **An iCloud Shared Photo Library** stays end-to-end encrypted only while every participant has Advanced Data Protection on, and every participant sees everything in it. Our guide to [keeping photos out of a Shared Library](/guides/hide-photos-from-shared-library/) shows how.
+
+## Backups on a computer aren't encrypted by default
+
+Apple says of a backup to a Mac or PC: "Your backup isn't encrypted by default." Whatever an unencrypted backup holds is open to anyone who can get to that computer's files, so turn on encryption once and leave it on.
+
+<Steps>
+1. Connect your iPhone to your Mac with a USB cable and open the **Finder** (on Windows, open the **Apple Devices** app).
+2. Select your iPhone.
+3. On the **General** or **Summary** tab, under **Backups**, select **Encrypt local backup**, then create a password.
+</Steps>
+
+From then on, every backup of that iPhone is encrypted. Write the password down somewhere safe: if you forget it, you can't use your earlier encrypted backups. Backups to iCloud are encrypted by Apple; who holds the key depends on Advanced Data Protection, as above.
+
+## What encryption doesn't stop
+
+Encryption keeps your photos from anyone who can't unlock the device or account they're on. It doesn't help against people and apps that can.
+
+- **Someone who knows your iPhone passcode.** They can open Photos and the Hidden album. Change your passcode if anyone else knows it, and consider [locking the Photos app](/guides/lock-apps-on-iphone/) with Face ID.
+- **Someone who gets into your Apple Account.** Under standard data protection, they can see your iCloud photos on iCloud.com, hidden ones included. Use a unique password and two-factor authentication.
+- **Apps with access to all your photos.** Check them in <Path to="Settings > Privacy & Security > Photos" />, and keep full access only for apps you trust with every photo.
+- **Everyone you share with.** Encryption in transit protects a photo on the way, not on the other person's phone.
+
+## How to encrypt specific photos on iPhone
+
+There's no setting to encrypt one photo in the Photos app. For a few photos or a whole collection, these are the ways to give them encryption under a password of their own, free options first.
+
+| What you want | Use | Cost |
+|---|---|---|
+| Apple can't read your iCloud photos | Advanced Data Protection (above) | Free |
+| A few photos behind their own password | A locked note in Notes | Free |
+| Your computer backup protected | **Encrypt local backup** (above) | Free |
+| A whole collection, videos too, under its own passcode | A photo vault app | Often paid |
+
+**A locked note** is the only free, built-in way to put photos under a password that isn't your iPhone passcode. Turn on **Use Custom Password** in <Path to="Settings > Apps > Notes > Password" />, add the photos to a note, then tap the **Note Actions** button and **Lock**. Apple's Platform Security guide says a locked note and its images are encrypted with AES-GCM under a key derived from your password. The limits: a locked note can't hold videos, its title stays visible in the notes list, and if you forget the password and can't use Face ID or Touch ID, Apple can't get you back in. Then delete the originals from Photos and from **Recently Deleted**. Our [guide to hiding photos](/guides/hide-photos-on-iphone/#put-photos-behind-their-own-password-with-a-locked-note) has the full steps.
+
+## When a vault app is the better fix
+
+A photo vault app fits when the risk is someone who knows your iPhone passcode, or when you want private photos out of iCloud Photos altogether. A good one encrypts every file on your iPhone under its own passcode, so unlocking the phone isn't enough to see them. Not every vault app does this; our article on [whether a photo vault app is safe](/learn/is-photo-vault-safe/) shows how to check the one you use.
+
+<CtaCard angle="encryption" />
+
+Quantum, the vault we make, seals every file with AES-256-GCM under a key of its own. Keys come from your passcode combined with a secret held in your iPhone's Keychain, and names, folders and thumbnails are encrypted too. Quantum never uploads anything, has no account, and keeps your vault out of iCloud Photos. If your iPhone backs up to iCloud or a computer, the backup holds the vault's encrypted files, which no other device can open. The [security page](/security/) explains the design.
+
+The trade-offs: the passcode is a 4-digit PIN, it can't be reset, and moving to a new iPhone means exporting and re-importing. Quantum is free for your first 10 items in a vault; Quantum Pro removes the limit for $1.99 a month, $19.99 a year or $39.99 once (US prices). There's no free trial. Our [comparison with the Hidden album](/compare/quantum-vs-hidden-album/) shows where each one wins.

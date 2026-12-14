@@ -168,6 +168,26 @@ Source: Apple Support, "How to turn on Advanced Data Protection for iCloud" (pub
 - Apple can't help recover end-to-end encrypted data. iCloud Backup, Photos and Notes are among the data it end-to-end encrypts. Web access to the data at iCloud.com is turned off, and can be allowed for a short time.
 - **Sharing:** a Shared Library stays end-to-end encrypted only if every participant has Advanced Data Protection on. Shared Albums and "anyone with the link" sharing aren't covered.
 
+### Where iPhone photos are encrypted (device, iCloud, Messages, backups)
+
+Sources, checked 2026-12-14:
+- Apple Support, "iCloud data security overview" (published January 5, 2026), https://support.apple.com/en-us/102651;
+- Apple Platform Security, "Data Protection overview" (published August 3, 2026), https://support.apple.com/guide/security/data-protection-overview-secf6276da8a/web (read through the fetcher's summary with quotes);
+- Apple Support, "Apple can no longer offer Advanced Data Protection in the United Kingdom to new users" (published September 23, 2025), https://support.apple.com/en-gb/122234;
+- Apple Support, "What is the difference between iMessage, RCS, and SMS/MMS?" (published May 11, 2026), https://support.apple.com/en-us/104972;
+- Apple Newsroom, "End-to-end encrypted RCS messaging begins rolling out today in beta" (May 11, 2026);
+- Apple Support, "About encrypted backups on your iPhone, iPad, or iPod touch" (published September 21, 2026), https://support.apple.com/en-us/108353.
+
+- **Standard data protection (102651):** keys "are secured in Apple data centers"; Apple "can decrypt your data on your behalf". Photos, iCloud Backup, iCloud Drive, Notes: "In transit & on server", keys held by Apple. With Advanced Data Protection: "End-to-end", keys on trusted devices.
+- **Messages in iCloud (102651):** end-to-end under both levels, but under standard protection "your backup includes a copy of the Messages in iCloud encryption key"; with Advanced Data Protection that key is end-to-end encrypted inside iCloud Backup.
+- **Metadata (102651):** even with Advanced Data Protection, items such as "dates and times when a file or object was modified" and "The raw byte checksum of the photo or video" are encrypted with keys Apple stores.
+- **iCloud.com (102651):** with Advanced Data Protection on, web access "is disabled by default".
+- **Device (Data Protection overview):** each new file gets a new 256-bit per-file key, used by the hardware AES Engine as the file is written to flash. A14 and later (and M1 or later): AES-256 in XTS mode; A9 through A13 (and S5 or later): AES-128 in XTS mode. "Certain system apps (such as Calendar, Contacts, Mail, Messages, Photos) use Data Protection by default." The page doesn't say what happens with no passcode set; don't claim either way.
+- **Hidden album:** no Apple page describes extra encryption for hidden photos; the album is a lock (Face ID, Touch ID or passcode). State it as "Apple's pages describe none".
+- **UK (122234):** Apple can no longer offer Advanced Data Protection to new UK users; existing UK users "will be given a period of time to disable the feature themselves to keep using their iCloud account". iMessage and FaceTime "remain end-to-end encrypted globally, including in the UK", as do the iCloud categories end-to-end encrypted by default (examples: iCloud Keychain, Health).
+- **Messages (104972):** iMessage is "encrypted end-to-end". "SMS/MMS messages aren't end-to-end encrypted." RCS: from iOS 26.5, end-to-end encrypted RCS (Beta) with supported carriers, "when all participants have carriers that support encryption"; encrypted conversations show "Encrypted" with a lock icon. Newsroom: "Encryption is on by default". No settings path given; don't name one.
+- **Computer backups (108353):** "Your backup isn't encrypted by default." Finder (Mac) or Apple Devices app (Windows) › the device › General or Summary tab › Backups › Encrypt local backup › create a password. Forgotten password: "You won't be able to use previous encrypted backups." iCloud backups: "You can also make a backup in iCloud, which encrypts your information."
+
 ### App Privacy Report
 
 Sources:
