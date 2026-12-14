@@ -10,6 +10,15 @@ One entry per run, newest first. The engine appends here; people can too. Keep e
 - Follow-ups: ideas added to the backlog, things the reviewer should check
 ```
 
+## 2026-12-14 · new (second run)
+- Query: "are iphone photos encrypted" → /learn/are-iphone-photos-encrypted/ (new explainer)
+- Why: the cap allows a new page (5 of 7). Search Console (219 impressions, 91 queries) again lists only AES-256 crack-time queries, which /learn/aes-256-encryption/ and the crack-time tool answer, plus navigational ones. The higher-scored `todo` rows overlap existing pages (passport storage, "can you lock photos") or need a larger fact pass (the two compare rows). "Are iphone photos encrypted" is an uncovered `todo` row in the encryption cluster with today's second-largest autocomplete set (about 15 phrasings: "are iphone photos encrypted / secure / end to end encrypted", "are iphone hidden photos encrypted", "can you encrypt photos on iphone", "are icloud photos encrypted", "are iphones encrypted"). Existing pages answer pieces of it (ADP in the passport guide and the Hidden album explainer) but none answers it head-on. The pages ranking now are the EFF's iPhone guide (reviewed February 2025), an app-promoting blog, a 2014 news story and Proton marketing. None covers Messages (iMessage, RCS encryption from iOS 26.5, SMS), Shared Albums, the ADP metadata exception or the UK.
+- Result: "New explainer: Are iPhone photos encrypted? On your phone, in iCloud and in Messages"
+- Follow-ups: the lock-apps row is now `done` (#29). is-the-hidden-album-safe and aes-256-encryption now link to the new page (body and `related`; no fact changed, so `updated` is unchanged). VERIFIED-FACTS gains "Where iPhone photos are encrypted". Reviewer checks:
+  - Open Apple's Data Protection overview and confirm the A14 / A9–A13 AES-256 vs AES-128 XTS line and "Photos use Data Protection by default". The fetcher returned a summary with quotes.
+  - Check that Apple's UK notice (122234) is still current.
+  - On a device, check the Advanced Data Protection path under Settings › [your name] › iCloud on iOS 27.2.
+
 ## 2026-12-14 · new
 - Query: "how to lock apps on iphone" → /guides/lock-apps-on-iphone/ (new guide, covering lock and hide as one intent)
 - Why: the cap allows a new page (4 of 7). Search Console (219 impressions, 91 queries) again lists only AES-256 crack-time queries, which /learn/aes-256-encryption/ and the crack-time tool answer, plus navigational ones. The higher-scored `todo` rows overlap existing pages (passport storage, "can you lock photos") or need a larger fact pass (the two compare rows). "How to lock apps on iphone" is a STRATEGY hub page and has today's largest uncovered autocomplete set (about 50 lock/hide/hidden-apps phrasings). The pages ranking now are Apple's Personal Safety page and 2024 third-party guides. None says there's no per-app passcode or what to do instead, and none lists where a hidden app still shows up.

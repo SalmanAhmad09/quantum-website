@@ -71,6 +71,7 @@ related:
   - "guides/move-photo-vault-to-new-iphone"
   - "compare/how-to-choose-a-photo-vault-app"
   - "learn/is-the-hidden-album-safe"
+  - "learn/are-iphone-photos-encrypted"
 shot: seal-scan
 shotAlt: "Quantum's sealing animation turning a photo named IMG_4102.HEIC into rows of random hex bytes, captioned Scrambled. AES-256 turns it into noise. Even its name."
 changelog:
@@ -163,7 +164,7 @@ Because guessing the key is hopeless, attackers go after what produces it or hol
 
 When encryption is protected by a password or passcode, the key is derived from it, so guessing the password is enough, and that's a far smaller search. Hive Systems' 2026 password table gives a sense of scale. With 16 rented RTX 5090 graphics cards attacking passwords stored with bcrypt, a deliberately slow password hash, a random 8-character password using numbers, upper- and lowercase letters and symbols could take up to about 132 years. But a password that only looks random, `o#mA24ft`, fell in about three seconds on a single card once the attacker tried predictable guesses first.
 
-Devices are the other way in. Someone who knows your passcode, or finds your phone unlocked, doesn't need to break anything.
+Devices are the other way in. Someone who knows your passcode, or finds your phone unlocked, doesn't need to break anything. That's true of the photos on your iPhone too: our explainer [are iPhone photos encrypted?](/learn/are-iphone-photos-encrypted/) shows where they're encrypted and who holds each key.
 
 ### Key stretching and device-bound secrets
 
