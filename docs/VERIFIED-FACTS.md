@@ -25,6 +25,31 @@ Source: Apple iPhone User Guide, iOS 27 editions (URLs ending `/27/ios/27`), che
   - A locked app's content stays out of search, notifications, Siri suggestions, CarPlay and call history.
   - The lock doesn't sync through iCloud. Preinstalled apps can't be hidden. Children under 13 in Family Sharing can't lock or hide apps.
 
+### Locking and hiding apps: details and limits (iOS 27)
+
+Sources, checked 2026-12-14:
+- iPhone User Guide, "Lock or hide an app on iPhone" (iOS 27; links use `/27/ios/27`), https://support.apple.com/guide/iphone/lock-or-hide-an-app-iph00f208d05/ios (read as a summary through the fetcher, not word for word);
+- Apple Personal Safety User Guide, "Lock or hide apps on your iPhone" (October 2025), https://support.apple.com/guide/personal-safety/ipsd0be4c185/web;
+- iPhone User Guide, "Remove or delete apps from iPhone" (iOS 27), https://support.apple.com/guide/iphone/remove-or-delete-apps-iph248b543ca/27/ios/27;
+- Apple Support, "Hide and unhide apps in your App Store purchase list" (published September 17, 2026), https://support.apple.com/en-us/108091;
+- iPhone User Guide, "Set up Screen Time for yourself on iPhone" (iOS 27), https://support.apple.com/guide/iphone/set-up-screen-time-for-yourself-iphbfa595995/ios;
+- Apple Newsroom, "Apple extends its privacy leadership with new updates across its platforms" (June 10, 2024).
+
+- **Open a locked app:** tap it and authenticate; it relocks after you quit it. Locked-app content stays out of CarPlay, notification previews, search, Siri suggestions and call history.
+- **Remove the lock:** touch and hold › Don't Require Face ID (or Touch ID / Passcode) › authenticate.
+- **Find a hidden app:** App Library › Hidden folder at the bottom › authenticate › tap the app › authenticate again. Settings › Apps › Hidden Apps lists them (behind authentication, per the Personal Safety guide).
+- **Unhide:** open the Hidden folder, authenticate, touch and hold the app › Don't Require Face ID (or Touch ID / Passcode) › authenticate. It returns near the top of App Library.
+- **Can't be hidden:** preinstalled apps (only App Store apps can be hidden); an app set as the default web browser; in the EU, an app set as the default app marketplace.
+- **Can't be locked (Personal Safety guide, October 2025):** Calculator, Camera, Clock, Contacts, Find My, Maps, Shortcuts, Settings. Not re-checked against an iOS 27 page.
+- **Family Sharing:** under 13 can't lock or hide apps; 13–17 can, but a parent or guardian can still see downloads and usage time and restrict with Screen Time. Ages vary by country or region.
+- **Where a hidden app's name can still appear (Personal Safety guide, October 2025):** Settings › Apps › Hidden Apps; Screen Time; Settings › Battery › Battery Health & Charging; App Store purchase history. Not re-checked against iOS 27 menu names; don't put the Screen Time or Battery paths in a `<Path>`.
+- **Remove from Home Screen (iOS 27):** touch and hold › Remove App › Remove from Home Screen; "it moves to App Library—it isn't deleted."
+- **Hide an App Store purchase (108091):** App Store › photo, initials or My Account › Apps & Purchase History › Your Apps › swipe left › Hide. Unhide: photo or initials › your name › Hidden Purchases › Unhide. It still appears in the full purchase history in Settings, and isn't deleted from any device.
+- **Newsroom (2024):** "Users can lock an app to protect its contents from view, or hide an app to help prevent others from seeing it." Authentication is Face ID, Touch ID or a passcode.
+- **No per-app passcode:** no Apple page describes a passcode for one app separate from the device passcode.
+- **Screen Time in iOS 27:** the user guide is organized around Screen Time Schedule and Time Allowances ("use Time Allowances to balance time across entertainment, games, and social media apps"). The old App Limits + Screen Time passcode "lock one app" workaround was not found in Apple's iOS 27 pages; don't give steps for it.
+- **Not verified:** whether the Hidden folder appears when no app is hidden; whether hidden apps deliver notifications or calls at all (only third-party iOS 18 reports); hiding Home Screen pages on iOS 27 (the guide mentions the feature but the steps weren't read).
+
 ### Finding hidden photos, and when they seem to vanish
 
 Sources, checked 2026-12-09:

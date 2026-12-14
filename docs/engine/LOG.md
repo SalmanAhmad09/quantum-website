@@ -10,6 +10,16 @@ One entry per run, newest first. The engine appends here; people can too. Keep e
 - Follow-ups: ideas added to the backlog, things the reviewer should check
 ```
 
+## 2026-12-14 · new
+- Query: "how to lock apps on iphone" → /guides/lock-apps-on-iphone/ (new guide, covering lock and hide as one intent)
+- Why: the cap allows a new page (4 of 7). Search Console (219 impressions, 91 queries) again lists only AES-256 crack-time queries, which /learn/aes-256-encryption/ and the crack-time tool answer, plus navigational ones. The higher-scored `todo` rows overlap existing pages (passport storage, "can you lock photos") or need a larger fact pass (the two compare rows). "How to lock apps on iphone" is a STRATEGY hub page and has today's largest uncovered autocomplete set (about 50 lock/hide/hidden-apps phrasings). The pages ranking now are Apple's Personal Safety page and 2024 third-party guides. None says there's no per-app passcode or what to do instead, and none lists where a hidden app still shows up.
+- Result: "New guide: How to lock and hide apps on iPhone (iOS 27), and find them again"
+- Follow-ups: decoy-vault row is now `done` (#20). hide-photos-on-iphone and calculator-vault-apps now link to the new guide (body and `related`; no fact changed, so `updated` is unchanged). VERIFIED-FACTS gains "Locking and hiding apps: details and limits (iOS 27)". Reviewer checks:
+  - Open Apple's iOS 27 lock/hide page and confirm the default-browser and EU-marketplace limits. The fetcher returned only a summary.
+  - The can't-lock list and the "where a hidden app still shows" list come from the October 2025 Personal Safety guide.
+  - On a device, check whether a locked Messages app hides message text on the Lock Screen.
+  - If Apple's iOS 27 Time Allowances page turns up, consider a short section on it.
+
 ## 2026-12-13 · new (second run)
 - Query: "decoy vault" → /learn/decoy-vault-explained/ (new explainer)
 - Why: the cap allows a new page (3 of 7 this week). Search Console (171 impressions, 71 queries) again lists only AES-256 crack-time queries, which /learn/aes-256-encryption/ and the crack-time tool answer, plus navigational ones; nothing there needs a page. The higher-scored `todo` rows overlap existing pages (passport storage, "can you lock photos", per earlier notes), and the two compare rows need a larger fact pass. "Decoy vault and decoy password explained" (50) is a listed good target in CONTENT-STYLE §2, and no page covers it: /features/decoy-vault/ sells Quantum's decoy but doesn't explain decoys in general or their limits. Autocomplete: "decoy vault meaning / apps", "keepsafe decoy vault", "photo vault decoy", "decoy password meaning", "duress password iphone". The pages ranking now are App Store listings and a parent-monitoring blog; none explains how a decoy can be discovered, separates decoy from duress, or says the iPhone has neither.
