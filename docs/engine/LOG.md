@@ -10,6 +10,18 @@ One entry per run, newest first. The engine appends here; people can too. Keep e
 - Follow-ups: ideas added to the backlog, things the reviewer should check
 ```
 
+## 2026-12-15 · refresh
+- Query: "how long would it take a quantum computer to crack aes-256" → /learn/aes-256-encryption/ (refresh)
+- Why: the weekly cap is reached (7 of 7), so the run had to be a refresh. Search Console (257 impressions, 99 queries) shows quantum crack-time queries with 0 clicks: "quantum computer password cracking time" (6 impressions, position 9.3), "how long would it take a quantum computer to crack aes-256" (5, 8.2) and "… 256 bit encryption" (4, 12.8). Neither the page nor the tool turned Grover's 2¹²⁸ steps into a time. Today's autocomplete adds "how fast can a quantum computer crack aes 256", "… 128-bit encryption" and "… my password". The shared-album queries are already answered by hide-photos-from-shared-library (its 2026-12-11 refresh).
+- Result: "Refresh: aes-256-encryption (how long a quantum computer would take to crack AES-256)"
+- Follow-ups:
+  - The tool's `later` row (title and description) is still open, and it's a hand edit.
+  - Reviewer checks:
+    - NIST's 2²⁹⁸ / 2¹⁷⁰ ÷ MAXDEPTH figures: the fetcher lost the superscripts.
+    - The AES-128 "about 7 months with a million machines" cell, which is honest under the stated assumptions but striking.
+    - Gidney's Google Quantum AI affiliation.
+  - Two sources couldn't be read: NIST's "On the practical cost of Grover" PDF (no PDF reader in CI) and IACR ePrint, which returned 403.
+
 ## 2026-12-15 · new
 - Query: "how to hide photos in messages on iphone" → /guides/hide-photos-in-messages-on-iphone/ (new guide)
 - Why: the cap allows a new page (6 of 7). Search Console (257 impressions, 99 queries) again lists mostly AES-256 crack-time and "has it been cracked" queries, which /learn/aes-256-encryption/ (refreshed 2026-12-10 for exactly this) and the crack-time tool answer; a further pass would be fake freshness. A later backlog row now tracks a possible title fix for the tool. The higher-scored `todo` rows still overlap existing pages or need a larger fact pass. "Hide photos in messages on iphone" is a `todo` row in the hiding cluster, with eight autocomplete phrasings today, and no page covers it: hide-photos-on-iphone is about the library, lock-apps-on-iphone about the app lock. The pages ranking now (PopSci, April 2024; TechRadar; OSXDaily) are about hiding text conversations or contact photos, and none mentions Shared with You putting texted photos in the Photos library, or Messages' own Recently Deleted.
