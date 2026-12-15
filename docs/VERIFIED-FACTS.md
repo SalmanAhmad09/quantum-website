@@ -159,6 +159,29 @@ Source: iPhone User Guide, "Change notification settings on iPhone", https://sup
 - **One app:** tap the app below Notification Style, then Show Previews, where the app offers it.
 - Previews can include text from Messages and Mail, and the details of Calendar invitations.
 
+### Photos in Messages: Shared with You, deleting attachments, effects, Sensitive Content Warning (iOS 27)
+
+Sources, checked 2026-12-15 (user-guide pages read through the fetcher past the navigation; their links use `/27/ios/27`, the pages don't print a version):
+- Apple Support, "Use Shared with You on your iPhone and iPad" (published September 2026), https://support.apple.com/102197;
+- iPhone User Guide, "Share content in Messages on iPhone", https://support.apple.com/guide/iphone/share-content-iphb66cfeaad/ios;
+- iPhone User Guide, "Sort and filter the photo library on iPhone" and "Browse your photo library", https://support.apple.com/guide/iphone/sort-and-filter-the-photo-library-iph2e66e2f2c/ios;
+- iPhone User Guide, "Delete messages and attachments", https://support.apple.com/guide/iphone/delete-messages-and-attachments-iph2c9c4bfcb/ios, and "Recover deleted messages", https://support.apple.com/guide/iphone/recover-deleted-messages-iph16ecebf48/ios;
+- iPhone User Guide, "Unsend or edit messages", https://support.apple.com/guide/iphone/unsend-or-edit-messages-iphe67195653/ios;
+- iPhone User Guide, "Format text and animate messages", https://support.apple.com/guide/iphone/format-text-and-animate-messages-iphe5c5af4d4/ios;
+- Apple Support, "About Sensitive Content Warning on Apple devices" (published September 14, 2026), https://support.apple.com/105071.
+
+- **Shared with You:** content sent in Messages appears in a Shared with You section of Music, Apple TV, News, Photos, Podcasts and Safari, only from senders in your contacts. Photos can be saved to the library (Save Photo button beside the photo or its stack) but not pinned.
+- **In the Photos library:** Shared with You photos and videos appear in the library by default. Hide them: Photos › Sort and Filter button › View Options › Shared with You (tap again to show). Same menu: Screenshots, From My Mac, Shared Library Badge.
+- **Turn off:** Settings › Apps › Messages › Shared with You › Automatic Sharing, or a single app. Per person: conversation › contact or group icon › Info › Show in Shared with You (102197's name; the user guide says "turn off Shared with You"). Mac: Messages › Settings › Shared with You › Turn Off, or deselect apps. With it off you can still pin content.
+- **All photos in a chat:** conversation › contact or group icon › a category such as Photos; Filter button › Screenshots, Videos or Photos. Delete: Edit › Select › tap items › Delete button › confirm the count. One item: touch and hold › More › select › Delete button.
+- **Delete a conversation:** swipe left › Delete button, or touch and hold › Delete. With Messages in iCloud, deleting on iPhone "deletes it from all your devices where Messages in iCloud is turned on."
+- **Recently Deleted (Messages):** conversation list › Filter button › Recently Deleted; recoverable "for up to 30 days"; select › Recover › Recover Messages. You "can't recover messages, attachments, and conversations on anyone else's device." The iOS 27 page doesn't describe emptying the list; don't name that button.
+- **Keep Messages:** Settings › Apps › Messages › Keep Messages (below Message History); 30 days or 1 year instead of Forever removes older conversations automatically.
+- **Undo Send:** up to 2 minutes after sending; iMessage with iOS 16, iPadOS 16.1, macOS 13, visionOS 1 or later; "You can't edit or unsend SMS, MMS, or RCS text messages." On older recipient software the message stays. The page doesn't say whether photos can be unsent.
+- **Bubble effects:** add text or a photo, touch and hold Send, choose a bubble effect, Send. Apple's illustration shows a photo sent with Invisible Ink. Everyone must use iMessage; "Otherwise, messages appear in plain text."
+- **Sensitive Content Warning (105071):** Settings › Privacy & Security › Sensitive Content Warning. Blurs nudity (iOS 17 or later) and gore and violence (iOS 27 or later) before viewing, in Messages, AirDrop, Contact Posters, FaceTime video messages, shared photo albums and some third-party apps. Analysis on device; Apple doesn't get access to the content, except nudity reported in an iMessage or FaceTime video call. The page doesn't say whether it's on by default for adults.
+- **Not verified:** whether a Lock Screen notification shows a photo thumbnail; whether Messages search can find objects inside photos (the page names only the "Photo" filter); whether Hidden album photos appear in the Messages photo picker (forum reports conflict).
+
 ### Advanced Data Protection for iCloud
 
 Source: Apple Support, "How to turn on Advanced Data Protection for iCloud" (published April 17, 2026), https://support.apple.com/en-us/108756.
