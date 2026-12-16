@@ -10,6 +10,14 @@ One entry per run, newest first. The engine appends here; people can too. Keep e
 - Follow-ups: ideas added to the backlog, things the reviewer should check
 ```
 
+## 2026-12-16 · refresh
+- Query: "can you lock photos on iphone" (and "show someone one photo without them swiping") → /guides/hide-photos-on-iphone/ (refresh)
+- Why: the weekly cap is reached (7 of 7), so the run had to be a refresh. Search Console (293 impressions, 106 queries) is again mostly AES-256 crack-time queries; learn/aes-256-encryption was refreshed yesterday (#32), so another pass would be fake freshness. The shared-album queries (9 impressions) are answered by hide-photos-from-shared-library. The highest-scored `todo` row, "can you lock photos on iphone" (score 60), says itself that it belongs on hide-photos-on-iphone, and the Guided Access row says the same. Today's autocomplete adds "can you lock certain / all / hidden photos", "… photos folder", "… google photos", "lock iphone photos album". The pages ranking now (MakeUseOf, February 2025; iPhone Life, June 2024, iOS 16/17) give Screen Time or Shortcuts workarounds or just repeat the Hidden album; none says plainly that iOS has no per-photo or per-album lock, and none covers Guided Access for showing one photo.
+- Result: "Refresh: hide-photos-on-iphone (can you lock individual photos? + Guided Access for one photo)"
+- Follow-ups: the hide-photos-in-messages and aes-256 rows are now `done` (#31, #32). VERIFIED-FACTS gains "Locking photos and albums (iOS 27)" and a Guided Access re-check. Search Console shows "can a user see who i locked their iphones" (8 impressions, position 4.9) on see-who-tried-to-unlock-iphone; the wording is unclear and may be about someone else's phone, so it wasn't acted on. Reviewer checks:
+  - On an iOS 27 device: is the Guided Access menu called **Options** or **Session Settings**? Apple's page gives both, and so does the guide.
+  - The seoTitle drops "(and Find)" to fit 60 characters with the suffix; the H1 and description still say "find".
+
 ## 2026-12-15 · refresh
 - Query: "how long would it take a quantum computer to crack aes-256" → /learn/aes-256-encryption/ (refresh)
 - Why: the weekly cap is reached (7 of 7), so the run had to be a refresh. Search Console (257 impressions, 99 queries) shows quantum crack-time queries with 0 clicks: "quantum computer password cracking time" (6 impressions, position 9.3), "how long would it take a quantum computer to crack aes-256" (5, 8.2) and "… 256 bit encryption" (4, 12.8). Neither the page nor the tool turned Grover's 2¹²⁸ steps into a time. Today's autocomplete adds "how fast can a quantum computer crack aes 256", "… 128-bit encryption" and "… my password". The shared-album queries are already answered by hide-photos-from-shared-library (its 2026-12-11 refresh).
