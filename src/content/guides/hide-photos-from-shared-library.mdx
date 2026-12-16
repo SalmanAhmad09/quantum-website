@@ -1,10 +1,10 @@
 ---
 title: "How to Hide Photos From Family in an iCloud Shared Library"
 seoTitle: "Hide Photos From a Shared Library on iPhone"
-description: "In an iCloud Shared Library, hiding a photo hides it for everyone. What works on iOS 27: your Personal Library, Camera settings, leaving, and a vault."
+description: "In an iCloud Shared Library, hiding a photo hides it for everyone; in a shared album, you delete it instead. What works on iOS 27, step by step."
 query: "hide photos from shared library iphone"
 published: 2026-12-05
-updated: 2026-12-11
+updated: 2026-12-16
 checkedOn: "27.2"
 answer: "You can't hide a photo from the other people in an iCloud Shared Photo Library: Apple says hiding it moves it to the Hidden album for every participant, and any of them can view or unhide it. Keep private photos in your Personal Library instead: move photos you added back with More › Move to Personal Library, and turn off Sharing from Camera so new photos don't land in the Shared Library."
 takeaways:
@@ -12,7 +12,7 @@ takeaways:
   - "Your Personal Library is the only part other participants can't see. You can move photos you added back to it, but not photos someone else added."
   - "The Camera saves to your Personal Library by default, but the Shared Library button, Sharing from Camera, Share Automatically and Share When At Home can send new photos to the Shared Library."
   - "You can leave a Shared Library at any time, but move private photos to your Personal Library first: anyone in it for more than 7 days keeps a copy of everything when they're removed or it's deleted."
-  - "A shared album is a different feature: to take a photo out of one, delete it from the album with Delete From All Devices."
+  - "A shared album is a different feature, and Apple documents no way to hide one or the photos in it: delete a photo with Delete From All Devices, or leave the album."
 cta: hide
 art: shared
 faq:
@@ -20,10 +20,10 @@ faq:
     a: "Yes, if the photos are in the Shared Library. Apple says hiding a shared photo moves it to the Hidden album for all participants, and any of them can view or unhide it. Photos in your Personal Library, hidden or not, aren't shared with the other participants."
   - q: "How do I stop my iPhone camera from saving to the Shared Library?"
     a: "Go to Settings › Apps › Photos › Shared Library › Sharing from Camera and turn it off. If you keep it on, check the Shared Library button at the top of the Camera screen before you take a photo, and avoid Share Automatically and Share When At Home."
-  - q: "Can I take back a photo after sharing it?"
-    a: "Yes, if you added it. Open it, tap More, then tap Move to Personal Library. That can't undo copies made while it was shared: anyone who leaves a Shared Library can copy everything in it into their own library."
-  - q: "Can I delete a photo someone else added to our Shared Library?"
-    a: "Yes, but not quietly. Everyone sees the deletion, the person who added the photo is notified unless they've turned notifications off, and they can move it from Recently Deleted back to their own library within 30 days. Only they can delete it permanently, so asking them to move it is usually simpler."
+  - q: "If I hide a photo in a shared album, will it disappear?"
+    a: "Not reliably. Apple's Shared Albums pages describe no Hide for album photos, or what hiding your own copy does to the album. To remove a photo for everyone, delete it in the album with Delete From All Devices (your own photos, or any if you own the album). In a Shared Library, hiding moves it to every participant's Hidden album."
+  - q: "Can I hide a shared album on iPhone?"
+    a: "Apple's iOS 27 pages describe no way to hide one shared album while staying in it. You can leave it (More › Leave Shared Album), or, if you created it, delete it or make it temporary so it's deleted in 30 days. To keep an album you own private, choose People You Choose and leave Access Requests off."
   - q: "What happens to my photos if I leave a Shared Library?"
     a: "You choose whether to copy everything from the Shared Library into your Personal Library, or only what you contributed. Apple doesn't say the photos you added leave the library for everyone else, so move private ones to your Personal Library before you leave."
   - q: "Does Advanced Data Protection hide photos from my family?"
@@ -62,6 +62,12 @@ sources:
   - title: "Create shared albums in Photos on iPhone"
     url: "https://support.apple.com/guide/iphone/create-shared-albums-iph3d2676c9/ios"
     publisher: "Apple iPhone User Guide"
+  - title: "Shared Albums limits"
+    url: "https://support.apple.com/148868"
+    publisher: "Apple Support"
+  - title: "Manage location metadata in Photos"
+    url: "https://support.apple.com/guide/personal-safety/manage-location-metadata-in-photos-ips0d7a5df82/web"
+    publisher: "Apple Personal Safety User Guide"
   - title: "Manage Photos sharing settings on Apple devices"
     url: "https://support.apple.com/guide/personal-safety/manage-photos-sharing-settings-ips129f51353/web"
     publisher: "Apple Personal Safety User Guide"
@@ -88,6 +94,8 @@ changelog:
     note: "Updated for Quantum 2.1: the app is now free for the first 10 items in a vault, and Quantum Pro costs $1.99 a month, $19.99 a year or $39.99 once."
   - date: 2026-12-11
     note: "Added how to leave a Shared Library (and, for organizers, remove someone or delete it) with what each person keeps, and a section on Shared Albums: how they differ, and how to take a photo out of one on iOS 27."
+  - date: 2026-12-16
+    note: "Added \"Can you hide a shared album, or the photos in it?\" (what hiding does and doesn't do there, and what to do instead). Corrected Sharing Options: with People You Choose, Access Requests is what lets people with the link ask to join. Added Apple's iOS 27 changes to Shared Albums: full-resolution originals on the owner's iCloud storage, up to 100 people, joining on the web without an Apple Account, and removing a photo's location before you add it."
 ---
 
 An iCloud Shared Photo Library is built for sharing, so it has no way to keep a photo from the people in it, and hiding doesn't change that. What works is keeping private photos out of the Shared Library in the first place: in your Personal Library, away from the Camera's sharing settings, off shared family devices, or in a separate vault. If you want out altogether, you can leave the Shared Library. Here's how each works on iOS 27, and how Shared Albums, a separate feature, differ.
@@ -186,10 +194,11 @@ Either way, the others keep copies. A person who is removed, or who is in the li
 
 A shared album holds only the photos you choose to put in it, while a Shared Library is a second library that everyone adds to. People often mix them up, and the fixes are different. Hiding a photo, or moving it to your Personal Library, is about the Shared Library; to take a photo out of a shared album, you delete it from the album.
 
-| | iCloud Shared Photo Library | Shared album |
+| | iCloud Shared Photo Library | Shared album (made on iOS 27) |
 |---|---|---|
 | What's shared | A whole second library that everyone adds to | Only the photos put in that album |
-| Who's in it | The organizer and up to 5 others | People you invite; with **Anyone with the Link**, anyone who has the link can ask to join |
+| Who's in it | The organizer and up to 5 others | Up to 100 people, you included: people you invite, or anyone with the link if you choose **Anyone with the Link** |
+| Whose iCloud storage | The organizer's | The owner's, for everything in it, including what others add; a temporary album uses none |
 | Taking a photo back | **Move to Personal Library** (photos you added) | Delete it from the album |
 | Ending it | Leave it, or delete it if you're the organizer | Leave it, or delete it if you created it |
 
@@ -202,13 +211,36 @@ To take a photo out of a shared album on iOS 27:
 
 It's removed from the album on your devices and everyone else's. You can delete anything you added; the album's owner can delete anything in it. Three more controls matter for privacy:
 
-- **Who can get in.** The album's **Sharing Options** are either **People You Choose** or **Anyone with the Link**. With a link, other people can ask for access, and you approve or decline each request. Choose **People You Choose** for anything personal.
+- **Who can get in.** The album's **Sharing Options** are **People You Choose** or **Anyone with the Link**. **Anyone with the Link** shares the album with whoever has the link, and on iOS 27 people can join and add photos on the web, even without an Apple Account or an Apple device. With **People You Choose**, only the people you invite get in, unless you turn on **Access Requests**, which lets anyone with the link ask to join; you approve or decline each request. For anything personal, choose **People You Choose** and leave **Access Requests** off.
 - **Remove someone.** On iOS 27, open the album, tap the **Manage Shared Album** button, tap the person, then tap **Remove Participant**. Only the owner, or someone allowed to manage the album, can do this.
 - **End the album.** Tap the **More** button in the album, then **Delete Shared Album** if you created it, or **Leave Shared Album** if you were invited. Deleting it permanently deletes all its photos from everyone's devices; iOS 27 also offers **Make Album Temporary**, which deletes it after 30 days.
 
 One limit applies to both features: Apple says photos someone saved from a shared album stay in their library even after the album is deleted. Removing a photo stops future viewing, not copies already made.
 
-Apple's iOS 27 pages don't describe a way to hide one shared album from view while staying in it. If you don't want an album on your iPhone, leave it.
+### What iOS 27 changed about shared albums
+
+Shared albums you create on iOS 27 keep photos and videos in their original formats at full resolution, stored in the owner's iCloud storage. Three things follow:
+
+- **You're sharing the full photo.** Apple calls it full-resolution sharing, so treat anything you add as a full-quality copy you're handing over. Albums created on iOS 26 or earlier hold photos reduced to 2,048 pixels on the long edge, which don't count toward iCloud storage.
+- **Its location may go with it.** Apple's Personal Safety guide says people you share a photo with may be able to see where it was taken, and Apple's Shared Albums pages don't say location is removed. Before you add a photo, open it, tap the **More** button, then **Adjust Info › Adjust Location › No Location**.
+- **iCloud Photos must be on.** On iOS 27, a shared album needs iCloud Photos turned on, except a temporary one. Turn Shared Albums on or off in <Path to="Settings > [your name] > iCloud > Photos" />, under **Shared Albums**.
+
+## Can you hide a shared album, or the photos in it?
+
+Not in the way you can hide photos in your library: Apple's iOS 27 pages describe no way to hide a shared album, or a photo in one, from the people in it or from your own view. What works is removing the photo from the album, leaving the album, or changing who can see it.
+
+| What you want | What to do |
+|---|---|
+| A photo gone from a shared album for everyone | Open it in the album, tap **Delete**, then **Delete From All Devices** (photos you added, or any photo if you own the album) |
+| A photo someone else added gone | Ask them or the album's owner to delete it |
+| A shared album off your iPhone | **More › Leave Shared Album**, or **Delete Shared Album** if you created it |
+| A shared album that ends on its own | **Make Album Temporary** (owner, iOS 27): it's deleted after 30 days |
+| A shared album only invited people can see | **Sharing Options › People You Choose**, with **Access Requests** off |
+| A photo hidden in a Shared Library | Hiding hides it for every participant; **Move to Personal Library** instead |
+
+**If you hide a photo in your own library, does it disappear from the shared album?** Apple doesn't say what hiding, or deleting, the original in your library does to the album. Its Shared Albums article says only that on iOS 26 or earlier, shared albums upload a copy of your data, and it's silent about albums made on iOS 27. Don't rely on hiding either way: delete the photo from the album. If you try deleting the original and keeping the album photo, check the album before you empty **Recently Deleted**, which keeps deleted photos for 30 days.
+
+In a Shared Library, the answer is different: hiding a photo does take it out of everyone's main library view, but it moves to every participant's Hidden album, where any of them can open or unhide it.
 
 ## Keep shared family devices out of your library
 
@@ -256,6 +288,6 @@ There's also no passcode reset, and a vault can't be restored onto another devic
 | You're not sure what your family can see | **Sort and Filter › Shared Library** |
 | A relative added a photo you want gone | Ask them to move it to their Personal Library |
 | You want out of the Shared Library for good | Move private photos back, then **Leave Shared Library** |
-| The photo is in a shared album, not the Shared Library | **Delete From All Devices** in the album |
+| The photo is in a shared album, not the Shared Library | **Delete From All Devices** in the album; hiding isn't the fix |
 | A family iPad uses your Apple Account | Give it its own account, or turn off iCloud Photos on it |
 | Nobody else should be able to open it | A **vault app** with its own passcode |
