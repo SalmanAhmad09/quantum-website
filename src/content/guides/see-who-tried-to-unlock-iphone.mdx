@@ -1,20 +1,22 @@
 ---
 title: "How to See Who Tried to Unlock Your iPhone (and Your Private Apps)"
 seoTitle: "How to See Who Tried to Unlock Your iPhone"
-description: "Apple doesn't document a way to see who tried your iPhone passcode. Here's what to turn on instead, and what vault break-in photos can and can't catch."
+description: "Apple doesn't log who tried your iPhone passcode. Here are the signs your iPhone does show, what to turn on, and what vault break-in photos can catch."
 query: "see who tried to unlock my iphone"
 published: 2026-12-05
-updated: 2026-12-10
+updated: 2026-12-16
 checkedOn: "27.2"
-answer: "Apple doesn't document any way to see who tried to unlock your iPhone, such as a log of failed passcode attempts or a photo of the person. Instead, turn on Stolen Device Protection and lock private apps with Face ID, and for a record of attempts use a vault app with break-in photos, which catch wrong guesses at that app but not at your iPhone's Lock Screen."
+answer: "Apple doesn't document any way to see who tried to unlock your iPhone: no log of failed passcode attempts, no photo, just an iPhone Unavailable screen with a wait after several wrong passcodes in a row. Turn on Stolen Device Protection and lock private apps with Face ID; a vault app's break-in photos record wrong guesses at that app, not at your Lock Screen."
 takeaways:
-  - "Apple doesn't document a log of failed iPhone passcode attempts, or any photo of the person who made them."
+  - "Apple doesn't document a log of failed iPhone passcode attempts or a photo of who made them. The clearest sign is iPhone Unavailable, which comes with a wait from the fourth wrong passcode in a row."
   - "Stolen Device Protection (iOS 17.3 and later) makes sensitive actions, including opening a locked app, need Face ID or Touch ID away from familiar places like home and work."
   - "Choose Always under Require Security Delay and those protections apply at home too, which matters if someone close to you knows your passcode."
   - "Locking an app with Require Face ID keeps what's inside out of notification previews, search and Siri suggestions."
   - "Vault apps' intruder photos only catch wrong passcodes typed into that app. Quantum's break-in alerts cover Quantum, not your iPhone's Lock Screen."
 cta: breakins
 faq:
+  - q: "How can I tell if someone tried to unlock my iPhone?"
+    a: "Look for the iPhone Unavailable screen with a wait, which appears after several wrong passcodes in a row, or Face ID asking for your passcode, which can follow five failed face matches. Neither says who it was or when, and Apple documents no log of failed attempts you can view afterward."
   - q: "Can my iPhone take a photo of someone who enters the wrong passcode?"
     a: "Apple doesn't document any feature that does this. Vault apps with intruder photos, including Quantum, photograph people who keep entering wrong passcodes into that app, not into your iPhone's Lock Screen. Be wary of any app that promises more."
   - q: "Does my iPhone keep a log of failed unlock attempts?"
@@ -35,6 +37,21 @@ sources:
   - title: "Use Guided Access on iPhone or iPad"
     url: "https://support.apple.com/en-us/111795"
     publisher: "Apple Support"
+  - title: "Passcodes and passwords"
+    url: "https://support.apple.com/guide/security/passcodes-and-passwords-sec20230a10d/web"
+    publisher: "Apple Platform Security"
+  - title: "If you forgot your iPhone, iPad, or Apple Vision Pro passcode, reset your device without a computer"
+    url: "https://support.apple.com/en-us/105090"
+    publisher: "Apple Support"
+  - title: "About Face ID advanced technology"
+    url: "https://support.apple.com/en-us/102381"
+    publisher: "Apple Support"
+  - title: "Set up Screen Time for yourself on iPhone"
+    url: "https://support.apple.com/guide/iphone/set-up-screen-time-iphbfa595995/ios"
+    publisher: "Apple iPhone User Guide"
+  - title: "Get a verification code and sign in with two-factor authentication"
+    url: "https://support.apple.com/en-us/102606"
+    publisher: "Apple Support"
 related:
   - "learn/calculator-vault-apps"
   - "guides/forgot-photo-vault-password"
@@ -47,6 +64,8 @@ changelog:
     note: "First published."
   - date: 2026-12-10
     note: "Updated for Quantum 2.1: the app is now free for the first 10 items in a vault, and Quantum Pro costs $1.99 a month, $19.99 a year or $39.99 once."
+  - date: 2026-12-16
+    note: "Added \"Signs someone tried to unlock your iPhone\": the iPhone Unavailable screen and its waits, Face ID asking for the passcode, Screen Time Pickups and Apple Account sign-in requests, with what each can't tell you. New FAQ on telling whether someone tried."
 ---
 
 If you think someone has been trying your passcode, you'll want to know who. Your best tools are protections that make a known passcode far less useful, plus a vault that records wrong guesses at your most private files. Here's how each one works on iOS 27, and what each one can't do.
@@ -62,6 +81,25 @@ What Apple does document are protections that make a guessed or overheard passco
 - **Guided Access** keeps a borrowed iPhone inside one app.
 
 For your most private files, a vault app with intruder photos can record wrong guesses at the vault itself. Each option is covered below.
+
+## Signs someone tried to unlock your iPhone
+
+Your iPhone does show a few signs of wrong guesses, but none of them tells you who made them or when. Here's what each one means.
+
+| What you notice | What it tells you | What it doesn't |
+|---|---|---|
+| **iPhone Unavailable**, with a wait before you can try again | Wrong passcodes were entered several times in a row. Apple's security guide puts the first wait (1 minute) after the fourth wrong passcode | Who typed them, or when. Apple documents no record you can view once the wait is over |
+| Face ID asks for your passcode when you pick up your iPhone | Possibly five failed face matches, one of six reasons Apple lists | Much on its own. A restart, or 48 hours without unlocking, has the same result |
+| More **Pickups** in Screen Time than you remember | How many times your devices were picked up, if Screen Time is on | Whether anyone unlocked it or got a passcode wrong |
+| An Apple Account sign-in request you didn't start | Someone is trying your Apple Account password, not your iPhone passcode | Who it is. The request may show a map of the approximate location |
+
+The first sign is the clearest. From the fourth wrong passcode in a row, the waits grow: 1 minute, 5 minutes, 15 minutes, 1 hour, 3 hours and 8 hours. At 10, the iPhone locks until it's connected to a Mac or PC, or it erases itself if you've turned on **Erase Data**. Restarting doesn't end a wait that has started. Entering the same wrong passcode again doesn't count as a new attempt, so the number of tries can be higher than the wait suggests. On iOS 17 and later, if Find My is on, the screen also offers **Forgot Passcode?**, which erases the iPhone after you enter your Apple Account password.
+
+To check Pickups, open <Path to="Settings > Screen Time" />, tap **Daily Average**, choose **Week** or **Day**, and scroll down to **Pickups**. It only counts how often the phone was picked up, so use it as a rough check, not as proof.
+
+If a sign-in request you didn't start appears on your iPhone, don't tap **Allow**, because that shows the verification code. Then change your Apple Account password.
+
+If you see these signs and suspect someone close to you, the steps below matter more than the signs: change your passcode, turn on Stolen Device Protection with **Always**, and [lock the apps that hold private things](/guides/lock-apps-on-iphone/).
 
 ## Make a known passcode less useful with Stolen Device Protection
 
@@ -138,6 +176,7 @@ Match the fix to what you're worried about.
 | Your situation | Best fit |
 |---|---|
 | You want to know who tried your iPhone passcode | Apple doesn't document a way, so focus on the protections above |
+| You found **iPhone Unavailable** and it wasn't you | Change your passcode, then turn on **Stolen Device Protection** with **Always** |
 | Someone at home may know your passcode | Change it, turn on **Stolen Device Protection** with **Always**, and **lock private apps** |
 | You lend your phone to family or friends | **Lock the apps that matter**, or use **Guided Access** |
 | Your iPhone could be stolen | **Stolen Device Protection** |
