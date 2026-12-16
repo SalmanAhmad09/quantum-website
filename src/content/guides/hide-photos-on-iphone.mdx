@@ -1,17 +1,17 @@
 ---
-title: "How to Hide Photos on iPhone and Find Them Again (iOS 27): Every Method"
-seoTitle: "How to Hide (and Find) Photos on iPhone (iOS 27)"
-description: "Hide photos on iPhone with the Hidden album, a locked note, a locked Photos app or a vault app, and find them again if the album goes missing. iOS 27 steps."
+title: "How to Hide and Lock Photos on iPhone, and Find Them Again (iOS 27)"
+seoTitle: "How to Hide and Lock Photos on iPhone (iOS 27)"
+description: "Hide or lock photos on iPhone with the Hidden album, a locked note, a locked Photos app or a vault app, and find them again. iOS 27 steps and limits."
 query: "how to hide photos on iphone"
 published: 2026-12-05
-updated: 2026-12-10
+updated: 2026-12-16
 checkedOn: "27.2"
 answer: "Open a photo, tap the More button, then tap Hide, and it moves to the Hidden album, which iOS locks with Face ID, Touch ID or your passcode by default. Because anyone who knows your iPhone passcode can open the Hidden album, put a few photos in a locked note with its own password, or move them into an encrypted vault app with its own passcode."
 takeaways:
   - "Hidden photos live only in Photos › Collections › Hidden, below Utilities. The album is free and locked by default, but it opens with your iPhone's own Face ID, Touch ID or passcode. If it seems to have vanished, Show Hidden Album is usually turned off."
   - "A locked note with a custom password is the only free, built-in way to put photos behind a password your iPhone doesn't share. It takes photos but not videos, and Apple can't recover a forgotten password."
   - "With iCloud Photos on, hidden photos stay in iCloud and on every device signed in to your Apple Account. In a Shared Library, every participant can see them."
-  - "Locking the Photos app (iOS 18 and later) puts Face ID in front of the whole app, not just one album."
+  - "iOS can't lock a single photo or an album you made. Only the Hidden and Recently Deleted collections lock, and locking the Photos app (iOS 18 and later) puts Face ID in front of the whole app."
   - "A vault app adds a passcode of its own and keeps photos out of iCloud Photos and off your other devices."
 cta: hide
 faq:
@@ -21,8 +21,8 @@ faq:
     a: "Yes. With iCloud Photos turned on, hidden photos stay in your iCloud library and are hidden on every device that uses it. They are end-to-end encrypted only if you have turned on Advanced Data Protection; otherwise Apple holds the keys."
   - q: "Where are hidden photos on iPhone, and why can't I find the Hidden album?"
     a: "In Photos, tap Collections, scroll to Utilities and tap Hidden, then View Album. If Hidden isn't there, go to Settings › Apps › Photos and turn on Show Hidden Album. Photos hidden on another device only appear if this iPhone has iCloud Photos on with the same Apple Account."
-  - q: "Why does my Hidden album open without Face ID?"
-    a: "The lock can be switched off. Go to Settings › Apps › Photos and turn on Use Face ID (or Use Touch ID or Use Passcode on iPhones without Face ID). The Hidden and Recently Deleted albums then need authentication again."
+  - q: "Can you lock individual photos or albums on iPhone?"
+    a: "No. iOS 27 has no lock for a single photo or for an album you created. Only the Hidden and Recently Deleted collections lock. To lock a photo, hide it; to lock everything, lock the Photos app; for a password your iPhone doesn't share, use a locked note or a vault app."
   - q: "How do I see hidden photos without Face ID?"
     a: "Use your iPhone passcode. Apple says the Hidden album unlocks with Face ID, Touch ID or your passcode, so if Face ID doesn't recognize you, enter the passcode instead. One exception: if the Photos app itself is locked and Stolen Device Protection is on, opening Photos away from familiar places takes Face ID or Touch ID, with no passcode fallback."
   - q: "Can I password-protect photos on iPhone without an app?"
@@ -67,6 +67,12 @@ sources:
   - title: "Use locked apps with Stolen Device Protection"
     url: "https://support.apple.com/en-us/125690"
     publisher: "Apple Support"
+  - title: "Use Guided Access on iPhone or iPad"
+    url: "https://support.apple.com/en-us/111795"
+    publisher: "Apple Support"
+  - title: "Hide sensitive photos & videos in Locked Folders (iPhone & iPad)"
+    url: "https://support.google.com/photos/answer/10694388?co=GENIE.Platform%3DiOS"
+    publisher: "Google Photos Help"
   - title: "What's New in the iOS 27 Photos App"
     url: "https://www.macrumors.com/guide/ios-27-photos-app/"
     publisher: "MacRumors"
@@ -88,9 +94,33 @@ changelog:
     note: "Added a section on finding your hidden photos again: where the Hidden album is on iOS 27, six reasons it can seem to vanish (Show Hidden Album, iCloud Photos off on this device, unhidden, deleted, the Recovered collection, a Mac), and how to open it without Face ID. Checked against Apple's iOS 27 guide and support pages. Two FAQ answers replaced to match, and the vault section now states the price and free trial."
   - date: 2026-12-10
     note: "Updated for Quantum 2.1: the app is now free for the first 10 items in a vault, and Quantum Pro costs $1.99 a month, $19.99 a year or $39.99 once."
+  - date: 2026-12-16
+    note: "Added a section answering whether you can lock individual photos or albums (you can't on iOS 27: only the Hidden and Recently Deleted collections lock), with a table of the closest options and a note on Google Photos' Locked Folder. Added steps for showing someone one photo without letting them swipe, using Guided Access with Touch turned off. Checked against Apple's iOS 27 guide, Apple Support (Guided Access, July 2026) and Google's help page. New title, takeaway, FAQ and table row to match; the vault section now says there is no free trial."
 ---
 
 There are five ways to hide photos on an iPhone, and they protect you from very different things. The built-in **Hidden album** keeps photos out of your library at a glance. **Hiding the album itself** stops it from showing up at all. **Locking the Photos app** puts Face ID in front of everything. A **locked note** puts a few photos behind a password of their own, for free. A **vault app** gives a whole collection, videos included, a separate passcode and can keep it off iCloud. Here's how to use each one on iOS 27, and what each one does *not* protect. Already hidden some photos and can't find them? Go straight to [finding your hidden photos again](#find-your-hidden-photos-again).
+
+## Can you lock individual photos on iPhone?
+
+No. iOS 27 has no lock for a single photo, and none for an album you created. Apple's iOS 27 guide describes a lock for exactly two places in Photos: the **Hidden** and **Recently Deleted** collections, which open with Face ID, Touch ID or your passcode. So the way to "lock" one photo on an iPhone is to hide it, and the way to lock everything is to lock the Photos app.
+
+Pick the option by what you want locked and who you're keeping out:
+
+| What you want to lock | Closest option | What opens it |
+|---|---|---|
+| One photo, or a few | Hide them: the [Hidden album](#hide-photos-with-the-hidden-album) | Your iPhone's Face ID, Touch ID or passcode |
+| An album you made | No album lock; hide its photos instead (hidden photos don't show in any other album) | Your iPhone's Face ID, Touch ID or passcode |
+| Your whole photo library | [Lock the Photos app](#lock-the-whole-photos-app-with-face-id) | Your iPhone's Face ID, Touch ID or passcode |
+| A few photos, with a password of their own | A [locked note](#put-photos-behind-their-own-password-with-a-locked-note) | Your Notes password |
+| Photos and videos, with a passcode of their own | A [vault app](#when-a-vault-app-is-the-better-fix) | The app's own passcode |
+| The photo on screen while someone else holds your phone | [Guided Access](#show-someone-one-photo-without-letting-them-swipe) | Your Guided Access passcode, Face ID or Touch ID |
+
+The first three share one key: anyone who knows your iPhone passcode can open them. Only a locked note with a custom password or a vault app adds a second one.
+
+Two more things you'll see recommended:
+
+- **Google Photos' Locked Folder.** If you use Google Photos, it has a **Locked** folder under **Collections**. Google says it unlocks with your iPhone's Face ID, Touch ID or passcode, so it doesn't add a separate password. Unless you turn on its backup, the items are saved only on this iPhone, and Google says they're lost if you uninstall Google Photos.
+- **Screen Time limits and Shortcuts automations.** Older guides use these to block the Photos app. Since iOS 18, **Require Face ID** does that job directly, so you don't need a workaround.
 
 ## Hide photos with the Hidden album
 
@@ -165,6 +195,28 @@ Since iOS 18 you can require Face ID (or Touch ID or your passcode) to open an a
 
 A locked app's content also stays out of notification previews, search, Siri suggestions and CarPlay. Two limits are worth knowing: apps that come with your iPhone, like Photos, can be locked but not hidden, and the lock doesn't sync to your other devices through iCloud. If you turn on **Stolen Device Protection**, opening a locked app away from familiar places requires Face ID or Touch ID with no passcode fallback. The same menu locks or hides any other app; see [how to lock and hide apps on iPhone](/guides/lock-apps-on-iphone/).
 
+## Show someone one photo without letting them swipe
+
+To hand your phone over with one photo on screen, use **Guided Access** with **Touch** turned off. Guided Access is an accessibility feature that keeps the iPhone in one app, and with Touch off the screen ignores every tap and swipe, so nobody can scroll to the next photo. Getting out takes a passcode you choose, or your Face ID or Touch ID.
+
+Set it up once:
+
+<Steps>
+1. Go to <Path to="Settings > Accessibility > Guided Access" /> and turn on **Guided Access**.
+2. Tap **Passcode Settings** and set a Guided Access passcode. You can also turn on Face ID or Touch ID for ending a session.
+</Steps>
+
+Then, each time you show a photo:
+
+<Steps>
+1. Open the photo in **Photos** so it fills the screen.
+2. Triple-click the side button (the Home button on iPhones that have one). If the Accessibility Shortcuts menu appears, tap **Guided Access**.
+3. Tap **Session Settings** or **Options** (Apple's page gives both names), turn off **Touch**, then tap **Start**.
+4. Hand over your phone. To finish, triple-click the side button again, enter your Guided Access passcode or use Face ID or Touch ID, then tap **End**.
+</Steps>
+
+With Touch off, the person can't zoom in either. Apple says that next time, Guided Access starts in Photos with the settings you used last. Apple also notes that Crash Detection and Emergency Services aren't available during a session. For lending your phone to show something in another app, see [how to lock and hide apps on iPhone](/guides/lock-apps-on-iphone/#hand-over-your-phone-locked-to-one-app).
+
 ## Put photos behind their own password with a locked note
 
 A locked note in Apple's **Notes** app is the only built-in way to give photos a password that isn't your iPhone passcode. It's free and suits a handful of photos, such as a few screenshots or a document photo. It can't hold videos.
@@ -231,7 +283,7 @@ This is how it works in Quantum, the vault we make. Other vault apps work in a s
 
 <Shot name="home" alt="An open Quantum vault with Travel, IDs and Cards, and Private folders above a grid of photos and notes">Inside the vault: folders, photos, videos and notes, each encrypted with its own key.</Shot>
 
-Quantum seals each file with AES-256 under a key of its own, encrypts the names and thumbnails too, and works offline with no account. You can read exactly how on our [security page](/security/). It can also open a [decoy vault](/features/decoy-vault/) for a second passcode and take [break-in photos](/features/break-in-alerts/) of anyone who keeps guessing. It opens with its 4-digit passcode, not Face ID. Quantum is free for your first 10 items in a vault, and Quantum Pro removes the limit: $1.99 a month, $19.99 a year, or $39.99 once (US prices; they vary by country).
+Quantum seals each file with AES-256 under a key of its own, encrypts the names and thumbnails too, and works offline with no account. You can read exactly how on our [security page](/security/). It can also open a [decoy vault](/features/decoy-vault/) for a second passcode and take [break-in photos](/features/break-in-alerts/) of anyone who keeps guessing. It opens with its 4-digit passcode, not Face ID. Quantum is free for your first 10 items in a vault, and Quantum Pro removes the limit: $1.99 a month, $19.99 a year, or $39.99 once (US prices; they vary by country). There's no free trial.
 
 ## Which method should you use?
 
@@ -240,6 +292,7 @@ Quantum seals each file with AES-256 under a key of its own, encrypts the names 
 | You just want a few photos out of the main grid | **Hidden album** |
 | You don't want anyone to know hidden photos exist | **Hidden album** with **Show Hidden Album** turned off |
 | People borrow your unlocked phone | **Lock the Photos app** |
+| You're showing someone one photo | **Guided Access** with **Touch** turned off |
 | Someone else knows your iPhone passcode, and it's a few photos | A **locked note** with a custom password |
 | Someone else knows your iPhone passcode, and it's many photos or videos | A **vault app** with its own passcode |
 | You share an iCloud Shared Library or a family iPad | A **vault app** that keeps photos out of iCloud Photos |

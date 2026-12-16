@@ -255,6 +255,17 @@ Sources:
 - **Start:** open the app and triple-click the side button (the Home button on iPhones that have one). If the Accessibility Shortcuts menu appears, tap Guided Access. Circle parts of the screen to disable them, or turn off Touch in Options, then tap Start.
 - **End:** triple-click the side button (or Home button), enter the Guided Access passcode or use Face ID or Touch ID, then tap End.
 - Crash Detection and Emergency Services aren't available during a session.
+- **Re-checked 2026-12-16 (111795, published July 24, 2026):** the session menu is called "Session Settings (or Options)" on Apple's page. Its switches: Side/Top/Home Button, Volume Buttons, Motion, Software Keyboards, **Touch** ("ignores all screen touches") and Time Limit. If Guided Access was set up for an app before, the next session there starts with the previous settings. Setup also has Time Limits, Accessibility Shortcut and Display Auto-Lock. The page says "on iOS 18, iPadOS 18, or earlier, double-click instead" for pausing; on iOS 27 it's a triple-click.
+
+### Locking photos and albums (iOS 27)
+
+Sources, checked 2026-12-16:
+- iPhone User Guide, "Delete or hide photos and videos on iPhone" (iOS 27), https://support.apple.com/guide/iphone/delete-or-hide-photos-and-videos-iphb4defbde9/27/ios/27;
+- Google Photos Help, "Hide sensitive photos & videos in Locked Folders" (iPhone & iPad), https://support.google.com/photos/answer/10694388?co=GENIE.Platform%3DiOS;
+- MacRumors, "What's New in the iOS 27 Photos App" (August 4, 2026), https://www.macrumors.com/guide/ios-27-photos-app/.
+
+- **No per-photo or per-album lock:** Apple's iOS 27 page says "The Recently Deleted and Hidden collections are locked by default" and describes no lock for any single photo or other album. MacRumors' iOS 27 Photos round-up lists no new lock feature.
+- **Google Photos Locked Folder on iPhone:** Collections › Locked › Set up Locked Folder; needs iOS 15 or later. "People who have access to the Face ID, Touch ID, or device passcode can unlock Locked Folder" (no separate password). Backup is optional; without it, items are saved only on that device and are lost if you uninstall Google Photos.
 
 ### iCloud Shared Photo Library and the Camera
 
