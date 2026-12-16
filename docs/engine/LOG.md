@@ -10,6 +10,15 @@ One entry per run, newest first. The engine appends here; people can too. Keep e
 - Follow-ups: ideas added to the backlog, things the reviewer should check
 ```
 
+## 2026-12-16 · refresh (third run)
+- Query: "can you tell if someone tried to unlock your iphone" → /guides/see-who-tried-to-unlock-iphone/ (refresh)
+- Why: the weekly cap is reached (7 of 7), so the run had to be a refresh. The AES-256 and shared-album pages were refreshed in the last two days, so touching them again would be fake freshness. Search Console shows "can a user see who i locked their iphones" (8 impressions, position 4.9, 0 clicks) on this page. Earlier runs skipped it as ambiguous, but today's autocomplete has the owner's version of the question in several wordings: "can you tell / see if someone tried to unlock your iphone", "how to know if someone tried to open my iphone". The page said only that there's no log. The ranking pages (Apple Community threads; Certo, October 2026; Clario, January 2026, both selling anti-spy apps) never mention the iPhone Unavailable waits or Face ID asking for the passcode.
+- Result: "Refresh: see-who-tried-to-unlock-iphone (signs someone tried: iPhone Unavailable, Face ID, Pickups)"
+- Follow-ups: the "Passcode attempts" section of VERIFIED-FACTS gains the iPhone Unavailable screen (105090), when Face ID needs the passcode (102381), Screen Time Pickups (iOS 27 guide) and the sign-in request (102606). The reverse reading ("will someone know you tried to unlock their iphone") stays out under the Never list. Reviewer checks:
+  - On an iOS 27.2 device: do 4 wrong passcodes show "iPhone Unavailable" with a 1-minute wait?
+  - Is the Pickups path Settings › Screen Time › **Daily Average**?
+  - Confirm on the Platform Security page that "restarting doesn't reset an active delay"; the fetcher paraphrased it.
+
 ## 2026-12-16 · refresh (second run)
 - Query: "if i hide the pictures in the shared album will it disappear" and "can i hide a shared album" → /guides/hide-photos-from-shared-library/ (refresh)
 - Why: the weekly cap is reached (7 of 7), so the run had to be a refresh. Search Console (293 impressions, 106 queries) is again mostly AES-256 crack-time queries; learn/aes-256-encryption was refreshed yesterday (#32), so another pass would be fake freshness. The next-largest uncovered set is the shared-album one: "if i hide the pictures in the shared album will it dissapear?" (5 impressions, position 10.2) and "can i hide a shared album" (4, 9.8), both shown with this page. Today's autocomplete adds "can i hide photos in a shared album", "can you hide a shared album", "hide shared album iphone", "can you make a shared album private on iphone" and "can you delete photos from camera roll but keep in shared album". Apple republished its Shared Albums article (108314) and limits page (148868) on 2026-12-14 for iOS 27, and the iOS 27 user guide shows the page had Access Requests wrong. The ranking answers are Apple Community threads saying a shared album holds a separate copy, which Apple now documents only for iOS 26 and earlier.
