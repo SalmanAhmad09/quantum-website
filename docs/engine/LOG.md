@@ -10,6 +10,14 @@ One entry per run, newest first. The engine appends here; people can too. Keep e
 - Follow-ups: ideas added to the backlog, things the reviewer should check
 ```
 
+## 2026-12-17 · refresh
+- Query: "do hidden photos transfer to new iphone" (and "… without icloud", "… to mac / pc") → /guides/move-photo-vault-to-new-iphone/ (refresh)
+- Why: the weekly cap is reached (7 of 7), so the run had to be a refresh. Search Console (299 impressions, 108 queries) is again mostly AES-256 "cracked" and crack-time queries; learn/aes-256-encryption already answers both (refreshed 2026-12-10 and 12-15), so a third pass would be fake freshness. The other Search Console sets were refreshed yesterday (#34, #35). Today's autocomplete has an uncovered set, "will hidden photos transfer to new iphone without icloud", and the expanded suggestions add "will / do hidden photos transfer to new iphone / phone / mac / pc / icloud" and "will locked photos transfer to new phone". The move guide answered it in one table row. The ranking pages are vendor posts selling transfer tools or vaults, plus Apple Community threads; none mentions that macOS 15.4 and later won't import hidden photos while the album is locked.
+- Result: "Refresh: move-photo-vault-to-new-iphone (do hidden photos transfer? without iCloud, Mac, PC)"
+- Follow-ups: VERIFIED-FACTS gains "Hidden photos on a new iPhone, and importing to a Mac or PC". The shared-library and see-who-tried rows are now `done` (#34, #35). hide-photos-on-iphone now links to the new section (body only; no fact changed, so `updated` is unchanged). Reviewer checks:
+  - On a device: after Quick Start straight from the old iPhone (iCloud Photos off), are hidden photos still hidden, and are Show Hidden Album and Use Face ID carried over?
+  - On a Mac with macOS 15.4 or later: with Use Face ID on, does an import really skip hidden photos?
+
 ## 2026-12-16 · refresh (third run)
 - Query: "can you tell if someone tried to unlock your iphone" → /guides/see-who-tried-to-unlock-iphone/ (refresh)
 - Why: the weekly cap is reached (7 of 7), so the run had to be a refresh. The AES-256 and shared-album pages were refreshed in the last two days, so touching them again would be fake freshness. Search Console shows "can a user see who i locked their iphones" (8 impressions, position 4.9, 0 clicks) on this page. Earlier runs skipped it as ambiguous, but today's autocomplete has the owner's version of the question in several wordings: "can you tell / see if someone tried to unlock your iphone", "how to know if someone tried to open my iphone". The page said only that there's no log. The ranking pages (Apple Community threads; Certo, October 2026; Clario, January 2026, both selling anti-spy apps) never mention the iPhone Unavailable waits or Face ID asking for the passcode.

@@ -1,14 +1,14 @@
 ---
 title: "Will Your Photo Vault Transfer to a New iPhone? How to Move It Safely"
 seoTitle: "Will a Photo Vault Transfer to a New iPhone?"
-description: "The vault app transfers to a new iPhone, but the photos inside may not. What each kind of vault does, and how to move yours without losing anything."
+description: "The vault app transfers to a new iPhone, but the photos inside may not. What each vault does, whether hidden photos transfer, and how to move them safely."
 query: "move photo vault to new iphone"
 published: 2026-12-05
-updated: 2026-12-10
+updated: 2026-12-17
 checkedOn: "27.2"
 answer: "The vault app usually transfers to a new iPhone, but the photos inside it may not: a backup or Quick Start can bring the app across without your files, or without the key that opens them. Export your photos on the old iPhone, import them into the app on the new one, and keep the old phone untouched until every file opens."
 takeaways:
-  - "A backup or Quick Start can bring a vault app to your new iPhone without the photos inside it, or without a way to open them."
+  - "A backup or Quick Start can bring a vault app to your new iPhone without the photos inside it, or without a way to open them. Photos in the Hidden album are different: they move with your Photos library, even without iCloud."
   - "Export a copy of everything before you erase the old iPhone, even if your vault app has a cloud backup."
   - "If the app uses an account, make sure you know the login and any separate backup password, and that uploads have finished."
   - "Keep the old iPhone until every photo and video opens on the new one."
@@ -23,8 +23,8 @@ faq:
     a: "Some vaults tie part of their key to the iPhone that created them, so a copy restored onto another phone can't be opened with any passcode. Quantum works this way. If you still have the old iPhone, export your files there and import them into a new vault on the new one."
   - q: "Can I move a photo vault without the old iPhone?"
     a: "Only if the app kept your files in an account or cloud, they survived a backup you restored, or you exported a copy earlier. If the files lived only on the old iPhone and it has been erased, they can't be recovered. With iCloud Photos on, also check Recently Deleted for originals you removed from Photos in the last 30 days."
-  - q: "Can I export from Quantum after my subscription ends?"
-    a: "Yes. When a subscription ends, nothing is locked, hidden or deleted. The vault opens as before and Settings › Export still saves your originals, so you can move them to a new iPhone. Only adding new items is held back while the vault holds more than the free limit of 10."
+  - q: "Do hidden photos transfer to a new iPhone without iCloud?"
+    a: "Yes. Transfer straight from the old iPhone, with Quick Start or a cable, or restore the new iPhone from a computer backup. If iCloud Photos is on, your library is stored in iCloud instead, so sign the new iPhone in to the same Apple Account. Then open Collections › Hidden to check."
   - q: "Are files exported from Quantum still encrypted?"
     a: "No. Quantum exports your original files, readable anywhere, which is what lets you import them into a new vault or another app. Keep them somewhere you control and delete them once they're back inside a vault. If they pass through iCloud, Apple holds the keys unless Advanced Data Protection is on."
 sources:
@@ -37,6 +37,33 @@ sources:
   - title: "Restore your iPhone, iPad, or iPod touch from a backup"
     url: "https://support.apple.com/en-us/118105"
     publisher: "Apple Support"
+  - title: "Use a wired connection to transfer data to a new iPhone or iPad"
+    url: "https://support.apple.com/en-us/117383"
+    publisher: "Apple Support"
+  - title: "Resolve issues during iPhone or iPad setup"
+    url: "https://support.apple.com/guide/platform-support/supde0ebbba6/web"
+    publisher: "Apple Platform Support"
+  - title: "Backup methods for iPhone or iPad"
+    url: "https://support.apple.com/ht204136"
+    publisher: "Apple Support"
+  - title: "About encrypted backups on your iPhone, iPad, or iPod touch"
+    url: "https://support.apple.com/en-us/108353"
+    publisher: "Apple Support"
+  - title: "Set up iCloud Photos on all your devices"
+    url: "https://support.apple.com/guide/icloud/mm7e90c1ba48"
+    publisher: "Apple iCloud User Guide"
+  - title: "Import from a camera or phone in Photos on Mac"
+    url: "https://support.apple.com/guide/photos/pht6c803201/mac"
+    publisher: "Apple Photos User Guide for Mac"
+  - title: "Image Capture User Guide for Mac"
+    url: "https://support.apple.com/guide/image-capture/imgcp1003/mac"
+    publisher: "Apple Support"
+  - title: "Transfer photos from your iPhone or iPad"
+    url: "https://support.apple.com/en-us/120267"
+    publisher: "Apple Support"
+  - title: "Hide photos and videos on Apple devices"
+    url: "https://support.apple.com/guide/personal-safety/hide-photos-and-videos-ipsb4de8251c/web"
+    publisher: "Apple Personal Safety User Guide"
   - title: "Keychain data protection"
     url: "https://support.apple.com/guide/security/secb0694df1a/web"
     publisher: "Apple Platform Security"
@@ -71,9 +98,12 @@ related:
   - "learn/calculator-vault-apps"
   - "learn/is-the-hidden-album-safe"
   - "guides/hide-photos-on-iphone"
+  - "learn/are-iphone-photos-encrypted"
 shot: export-done
 shotAlt: "Quantum screen reading Never locked in: export everything, or only the photos, videos or files you pick, with Files, Photos and Share options"
 changelog:
+  - date: 2026-12-17
+    note: "Added “Do hidden photos transfer to a new iPhone?”: what each setup method does with the Hidden album, how to move hidden photos without iCloud (Quick Start straight from the old iPhone, or an encrypted computer backup), what to check on the new iPhone, and why a Mac on macOS 15.4 or later won't import hidden photos while the album is locked. Checked against Apple's iOS 27 and macOS pages. One FAQ replaced (exporting after a subscription ends is still answered in the Quantum section) with one on moving hidden photos without iCloud."
   - date: 2026-12-10
     note: "Updated for Quantum 2.1: the app is now free for the first 10 items in a vault, Quantum Pro costs $1.99 a month, $19.99 a year or $39.99 once, and a vault stays open for export after a subscription ends. Added where to restore Quantum Pro on the new iPhone."
   - date: 2026-12-07
@@ -82,7 +112,7 @@ changelog:
     note: "First published."
 ---
 
-When you set up a new iPhone from an iCloud backup or with Quick Start (setting up the new phone from your old one), your other apps come across. A photo vault may not: it can arrive without your photos, or with photos it can't open. The method that works for every vault app is simple: export your files on the old iPhone, import them on the new one, and keep the old phone until you've checked. Here's what transfers and what doesn't, a checklist for any vault app, how it works in Quantum, and what to try if the old phone is already erased.
+When you set up a new iPhone from an iCloud backup or with Quick Start (setting up the new phone from your old one), your other apps come across. A photo vault may not: it can arrive without your photos, or with photos it can't open. The method that works for every vault app is simple: export your files on the old iPhone, import them on the new one, and keep the old phone until you've checked. Here's what transfers and what doesn't, what happens to the Hidden album, a checklist for any vault app, how it works in Quantum, and what to try if the old phone is already erased.
 
 ## Will your photo vault transfer to a new iPhone?
 
@@ -90,7 +120,7 @@ The app usually transfers; whether your photos come with it depends on where the
 
 | Where the vault keeps your photos | Do they come across in a backup or Quick Start? | What to do before you switch |
 |---|---|---|
-| The **Hidden album** in Photos | Yes. Hidden photos are part of your Photos library, which moves through iCloud Photos, the backup or the transfer | Check the Hidden album after setup |
+| The **Hidden album** in Photos | Yes. Hidden photos are part of your Photos library, which moves through iCloud Photos, the backup or the transfer ([details below](#do-hidden-photos-transfer-to-a-new-iphone)) | Check the Hidden album after setup |
 | A vault with an account or its own cloud | Only after you sign in, and only what finished uploading | Confirm the upload, know every password, and export a copy too |
 | A vault that keeps files only on the iPhone, with no backup of its own turned on | Maybe. The files may be in the backup, but the app may not open them | Export everything, or turn on the app's own backup |
 | A vault that ties its key to the iPhone, like Quantum | No, by design. The encrypted files may come across, but they won't open on another iPhone | Export on the old iPhone, import on the new one |
@@ -107,7 +137,52 @@ A well-made vault is designed so that a copy of your phone isn't enough to open 
 
 For vaults that tie their key to the device, that's deliberate: a copy of your phone's data can't open the vault anywhere else.
 
-The iPhone's built-in **Hidden album** is different, because it's part of your Photos library. With iCloud Photos on, photos you hide on one device are hidden on your other devices too, including a new iPhone signed in to the same Apple Account. Our explainer on [whether the Hidden album is safe](/learn/is-the-hidden-album-safe/) covers how private that is.
+The iPhone's built-in **Hidden album** is different, because it's part of your Photos library. The next section explains how it moves.
+
+## Do hidden photos transfer to a new iPhone?
+
+Yes. Photos in the **Hidden album** are part of your Photos library, and Apple says each of its setup methods (Quick Start, an iCloud backup and a computer backup) "preserves apps, photos, messages, and settings." What decides how they arrive is whether **iCloud Photos** is on.
+
+| How you set up the new iPhone | Do your hidden photos come across? |
+|---|---|
+| **iCloud Photos on,** with any setup method | Yes, from iCloud Photos rather than from a backup. Apple says photos you hide are "hidden on all your devices," so they arrive hidden. The new iPhone must be signed in to the same Apple Account with iCloud Photos turned on. |
+| **Quick Start or a cable,** transferring straight from the old iPhone, with iCloud Photos off | Yes, with the rest of your library, and without going through iCloud. |
+| **iCloud Backup,** with iCloud Photos off | Usually. Apple says the backup "may include" your photos when iCloud Photos is off. |
+| **Computer backup** (the Finder on a Mac, the Apple Devices app on Windows) | Yes, if iCloud Photos was off. Apple says a computer backup includes "almost all" your data, leaving out what's already stored in iCloud, such as iCloud Photos. |
+
+Apple's pages don't mention the Hidden album by name for any of these methods, so open it on the new iPhone and check before you erase the old one.
+
+### Move hidden photos without iCloud
+
+Two of Apple's methods keep your library out of iCloud, as long as iCloud Photos is off on the old iPhone:
+
+- **Straight from the old iPhone.** With Quick Start, when the new iPhone offers to download your data from iCloud or transfer it from your old iPhone, choose the old iPhone. Keep both phones close together and plugged in, and wait for the transfer to finish on both. Apple also documents a transfer over a cable: it says two iPhone 15 or later models need only a USB-C charge cable, and an iPhone 14 or earlier needs a USB-C to Lightning cable to reach an iPhone 15 or later.
+- **A computer backup.** Back up the old iPhone in the Finder or the Apple Devices app, then restore the new iPhone from that backup. Turn on **Encrypt local backup** first: Apple says a computer backup "isn't encrypted by default," and that your Keychain and Health data are left out unless it is. Our explainer on [whether iPhone photos are encrypted](/learn/are-iphone-photos-encrypted/) has the steps.
+
+If iCloud Photos is on, there's no way around iCloud: your library, hidden photos included, is already stored there, and a computer backup leaves it out. Sign the new iPhone in to the same Apple Account and turn on iCloud Photos, and the hidden photos download with everything else.
+
+### Check the Hidden album on the new iPhone
+
+Do this before you erase the old iPhone:
+
+<Steps>
+1. Open **Photos**, tap **Collections**, scroll to **Utilities** and tap **Hidden**. Tap **View Album**, then unlock with Face ID, Touch ID or your passcode.
+2. If **Hidden** isn't there, go to <Path to="Settings > Apps > Photos" /> and turn on **Show Hidden Album**.
+3. On the same screen, check that **Use Face ID** (or **Use Touch ID** or **Use Passcode**) is on, so the Hidden and Recently Deleted collections stay locked.
+4. Compare the number of hidden items with the old iPhone. With iCloud Photos, a large library can take a while to finish downloading.
+</Steps>
+
+Apple doesn't say whether the **Show Hidden Album** and **Use Face ID** settings carry over, which is why steps 2 and 3 are worth the minute. Apple describes no extra encryption for hidden photos, only the lock; our explainer on [whether the Hidden album is safe](/learn/is-the-hidden-album-safe/) covers how private they are, and [how to hide photos on iPhone](/guides/hide-photos-on-iphone/) covers the other places they can seem to vanish.
+
+### Copying hidden photos to a Mac or PC
+
+On a Mac with macOS 15.4 or later, hidden photos stay on the iPhone when you import over a cable while the Hidden album is locked. Apple's Photos and Image Capture guides both say photos in the Hidden album "won't be imported to your Mac if the album is locked."
+
+- **To import them on purpose,** go to <Path to="Settings > Apps > Photos" />, turn off **Use Face ID** (or **Use Touch ID** or **Use Passcode**), import, then turn it back on. While it's off, anyone holding your unlocked iPhone can open Hidden and Recently Deleted.
+- **On a Windows PC,** Apple's instructions for importing with the Apple Devices app and the Windows Photos app don't mention the Hidden album, so don't count on the lock keeping hidden photos out. Look at what's selected before you import.
+- **With iCloud Photos on the Mac,** there's nothing to import: hidden photos sync to the Mac's own Hidden album, which Apple says is "locked and hidden from view" by default.
+
+Apple doesn't say whether photos imported over a cable stay hidden on the computer. Once they're in a folder on a PC, they're ordinary files anyone using that account can open, so put them somewhere private or delete them when you're done.
 
 ## A safe checklist for moving any vault app
 
