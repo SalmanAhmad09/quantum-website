@@ -323,6 +323,25 @@ Sources, checked 2026-12-07:
 - **Restoring a backup:** "If you already set up your device, erase it before you follow these steps." For iCloud: at the Hello screen, continue to the **Transfer Your Apps & Data** screen and tap **From iCloud Backup**.
 - **"This device only" Keychain items:** "always protected with the UID when being copied from the device during a backup, rendering it useless if it's restored to a different device." Don't describe Quick Start's handling of these items: Apple's page doesn't, and developer-forum reports conflict.
 
+### Hidden photos on a new iPhone, and importing to a Mac or PC
+
+Sources, checked 2026-12-17:
+- Apple Platform Support, "Resolve issues during iPhone or iPad setup" (published October 22, 2025), https://support.apple.com/guide/platform-support/supde0ebbba6/web;
+- Apple Support, "Backup methods for iPhone or iPad" (published October 20, 2026), https://support.apple.com/ht204136;
+- Apple Support, "Use Quick Start to transfer data to a new iPhone or iPad" (published November 17, 2026), https://support.apple.com/en-us/102659;
+- Apple Support, "Use a wired connection to transfer data to a new iPhone or iPad" (published November 6, 2025), https://support.apple.com/en-us/117383;
+- Apple Support, "Transfer photos from your iPhone or iPad" (published September 14, 2026), https://support.apple.com/en-us/120267;
+- Photos User Guide for Mac, "Import from a camera or phone in Photos on Mac" (version selector tops out at macOS 27), https://support.apple.com/guide/photos/pht6c803201/mac;
+- Image Capture User Guide for Mac (links use `8.0` and `/mac/27`), https://support.apple.com/guide/image-capture/imgcp1003/mac.
+
+- **Setup methods:** "Each method preserves apps, photos, messages, and settings" (Quick Start, iCloud Backup, a computer backup; supde0ebbba6). No Apple page names the Hidden album for any method; tell readers to check it after setup.
+- **Computer backup (ht204136):** "includes almost all of your device's data and settings." Excludes content synced from a computer, and "Data already synced and stored in iCloud, like iCloud Photos, iMessages, and SMS and MMS messages." Encryption is "off by default"; Activity, Health and Keychain data are left out unless the backup is encrypted.
+- **Quick Start (102659):** download from iCloud ("download in the background") or transfer directly (wait on both devices); keep the devices near each other and plugged in. The page doesn't name the buttons or list what transfers directly. A cable transfer is a separate method (117383), not described as Quick Start.
+- **Cables (117383):** iPhone 15 or later ↔ iPhone 15 or later: USB-C Charge Cable. iPhone 14 or earlier → iPhone 15 or later: USB-C to Lightning Cable. iPhone 14 or earlier ↔ 14 or earlier: Lightning to USB 3 Camera Adapter, Lightning to USB Cable and a 12W or higher power adapter.
+- **Mac import of hidden photos:** "With macOS 15.4 or later, photos and videos in the Hidden album on your iPhone or iPad won't be imported to your Mac if the album is locked" (both the Photos and Image Capture guides). Their fix: Settings › Apps › Photos › turn off Use Face ID, Use Touch ID or Use Passcode.
+- **Windows (120267):** install the Apple Devices app, connect, unlock, Trust or Allow, then follow Microsoft's guidance for the Windows Photos app; with iCloud Photos on, download originals to the device first. The page doesn't mention the Hidden album. Apple Community threads report hidden photos appearing in Windows File Explorer; the threads redirect for the fetcher, so this isn't stated on the site.
+- **Not documented:** whether Show Hidden Album and Use Face ID carry over to a new iPhone; whether photos imported to a Mac or PC over a cable stay hidden there; whether Google Photos' iPhone backup includes hidden photos (Google's help pages don't say; only a third-party guide and a forum thread do).
+
 ## Deleting an app (iOS 27)
 
 Source: Apple iPhone User Guide, "Remove or delete apps from iPhone", https://support.apple.com/guide/iphone/remove-or-delete-apps-iph248b543ca/27/ios/27, checked 2026-12-08.
