@@ -83,6 +83,24 @@ Sources, checked 2026-12-06:
 - **Adding photos:** in a note, tap the Attachments button, then choose an option (Apple's iOS 27 page doesn't name the library option). Photos and videos taken in Notes go to Photos too when Settings › Apps › Notes › Save to Photos is on.
 - **Encryption (Platform Security):** a 16-byte key is derived from the user's passphrase with PBKDF2 and SHA-256; the note and its attachments are encrypted with AES-GCM. Supported attachments include images, sketches, tables, maps and websites. Encrypted records sync through CloudKit.
 
+## Digital ID in Apple Wallet (US passport)
+
+Sources, checked 2026-12-17:
+- Apple Support, "Use your Digital ID in Apple Wallet" (published 2026-10-26), https://support.apple.com/en-us/123719
+- Apple Support, "Remove your ID cards from Apple Wallet" (published 2025-11-12), https://support.apple.com/en-us/118265
+- Apple Newsroom, "Apple introduces Digital ID…" (2025-11-12), https://www.apple.com/newsroom/2025/11/apple-introduces-digital-id-a-new-way-to-create-and-present-an-id-in-apple-wallet/
+- TSA, "Digital ID" (undated), https://www.tsa.gov/digital-id
+
+- **Requirements (123719):** iPhone 11 or later or Apple Watch Series 6 or later, iOS / watchOS 26.1 or later; Face ID or Touch ID on; Bluetooth on; two-factor authentication; stable Wi-Fi or cellular; an authentic, unexpired US passport; "Your device region set to United States."; passport holder 13 or older. One iPhone and one Apple Watch per Apple Account at a time.
+- **Create (123719):** Wallet › Add Card button › Driver's License or ID Cards › Digital ID › iPhone only or iPhone and Apple Watch › scan the photo page › place the iPhone on the passport chip › selfie › Face ID or Touch ID › onscreen steps. Voice Control, Switch Control or AssistiveTouch users can use the passcode instead.
+- **Present (123719):** double-click the side button › Digital ID › optional Present menu (Requested ID Information, Age & ID Photo, With Review) › hold the top of the iPhone near the reader › double-click to consent if asked.
+- **Where (123719, newsroom):** select TSA checkpoints for domestic travel (launched in beta at more than 250 US airports, November 2025); some businesses; apps with a "Verify with Apple Wallet" button; Safari websites that offer Verify Identity; on iPad or Mac with a nearby iPhone on the same Apple Account. Not a passport; "can't be used for international travel and border crossing".
+- **TSA:** "all passengers must still carry an acceptable compliant physical ID". TSA's page names Apple Wallet among Digital ID platforms but describes the passport-based option only for Google Wallet's ID pass.
+- **Privacy (123719, newsroom):** data encrypted; passport data stored on the device; "Apple can't see when and where you use your Digital ID"; only the information a transaction needs is presented, approved with Face ID or Touch ID.
+- **Remove (118265):** Wallet › the ID › Info button › scroll down › Remove Driver's License or Remove This ID › confirm (the page doesn't say which label a Digital ID shows). Apple Watch: Watch app › My Watch › Wallet & Apple Pay › the ID. Unpairing removes IDs from the watch. Erasing a lost device (Find My or iCloud.com) removes every card and ID.
+- **New iPhone (123719):** Setup Assistant › Wallet › select the ID › Continue; on an older iOS version you may need to remove it first.
+- **Not documented:** any non-US passport in Apple Wallet; iOS 27 changes (123719 doesn't mention iOS 27; MacRumors, 2026-08-26, reported menu changes and beta deactivations fixed by removing and re-adding).
+
 ## Location in photos
 
 Source: Apple Personal Safety User Guide, "Manage location metadata in Photos" (published September 2026),
