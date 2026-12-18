@@ -1,14 +1,14 @@
 ---
-title: "What Is a Calculator Vault App, and Is It Safe?"
-seoTitle: "Calculator Vault Apps Explained: Are They Safe?"
-description: "A calculator vault hides photos behind a working calculator. How the disguise works, what studies found in badly built vaults, and a checklist to pick one."
+title: "What Is a Calculator Vault App, How Do You Open One, and Is It Safe?"
+seoTitle: "Calculator Vault Apps: How to Open One, Is It Safe?"
+description: "A calculator vault hides photos behind a working calculator. How to open one and find it, what studies found in badly built vaults, and how to pick one."
 query: "calculator vault app"
 published: 2026-12-05
-updated: 2026-12-10
+updated: 2026-12-18
 checkedOn: "27.2"
 answer: "A calculator vault app is a private vault for photos and files disguised as a working calculator: typically, you type a secret code and press = to open it. It's only as safe as its encryption, because the disguise just keeps the app from being noticed, and research on older vault apps, mostly on Android, found many didn't encrypt files at all."
 takeaways:
-  - "A calculator vault opens as a real, working calculator. Typing your secret code and pressing = opens the hidden vault instead of a result."
+  - "A calculator vault opens as a real, working calculator. In most apps, typing the code you chose at setup and pressing = opens the hidden vault instead of a result. There's no universal default password."
   - "The disguise is camouflage: it stops a casual look, not a determined search. Encryption is what actually protects the files."
   - "In a 2022 study of 20 Android vault apps, researchers pulled files from 15 without rooting the phone, and only 5 tried to encrypt anything."
   - "Look for a calculator that really works, AES-256 encryption with keys made from your passcode, no account or cloud upload, and a way to export your originals."
@@ -20,7 +20,9 @@ faq:
   - q: "Are calculator vault apps safe?"
     a: "Well-built ones are. Look for AES-256 encryption with keys made from your passcode, files kept on your device, no account, and a way to export originals. Studies of older apps, mostly on Android, found many only hid files without encrypting them, and some stored PINs in plain text."
   - q: "How do you open a calculator vault?"
-    a: "Usually by typing your secret code into the calculator and pressing =. In Quantum, you type your passcode and press =. Pressing and holding the calculator's display for one second shows Quantum's normal passcode screen instead."
+    a: "Usually by typing the code you chose at setup into the calculator and pressing =, but the key and other ways in vary by app, so check its App Store listing. Some apps also open with Face ID. In Quantum, you type your 4-digit passcode and press =, or hold the display for one second to show its passcode screen."
+  - q: "Is there a default password for a calculator vault?"
+    a: "No. The apps we checked have you create your own code the first time you open them. Codes shared online, such as 11223344, are reset codes for one specific app (Calculator Lock by ZipoApps), not default passwords, so don't expect them to work in a different app."
   - q: "What happens if I forget my calculator vault code?"
     a: "It depends on the app. Some let you recover access through an email address you set up beforehand, which means there's a way in besides your code. Quantum can't reset a forgotten passcode because it has no backdoor, so choose one you'll remember."
   - q: "Do I need a calculator vault if my iPhone has a Hidden album?"
@@ -53,6 +55,30 @@ sources:
   - title: "Hide photos on your iPhone, iPad, Mac, or Apple Vision Pro with the Hidden album"
     url: "https://support.apple.com/en-us/104987"
     publisher: "Apple Support"
+  - title: "If you can't find an app on the Home Screen on your iPhone"
+    url: "https://support.apple.com/en-us/120630"
+    publisher: "Apple Support (September 14, 2026)"
+  - title: "Hide and unhide apps in your App Store purchase list"
+    url: "https://support.apple.com/en-us/108091"
+    publisher: "Apple Support (September 17, 2026)"
+  - title: "Remove or delete apps from iPhone"
+    url: "https://support.apple.com/guide/iphone/remove-or-delete-apps-iph248b543ca/ios"
+    publisher: "Apple iPhone User Guide (iOS 27)"
+  - title: "How to recover deleted photos on your iPhone, iPad, Mac, or Apple Vision Pro"
+    url: "https://support.apple.com/124460"
+    publisher: "Apple Support (September 15, 2025)"
+  - title: "Calculator Lock - Secure Vault (ZipoApps, version 3.8)"
+    url: "https://apps.apple.com/us/app/id6446200267"
+    publisher: "App Store listing, checked December 18, 2026"
+  - title: "Calculator# Hide Photos Videos (NewSoftwares.net, version 3.4.13)"
+    url: "https://apps.apple.com/us/app/id1165276801"
+    publisher: "App Store listing, checked December 18, 2026"
+  - title: "Photo Vault Secret Calculator (Content Arcade)"
+    url: "https://apps.apple.com/us/app/id1286725794"
+    publisher: "App Store listing, checked December 18, 2026"
+  - title: "Cloak: Secret Calculator Vault (Aquison Technologies, version 1.0.1)"
+    url: "https://apps.apple.com/app/id6826067809"
+    publisher: "App Store listing, checked December 18, 2026"
 related:
   - "compare/how-to-choose-a-photo-vault-app"
   - "learn/is-photo-vault-safe"
@@ -61,6 +87,8 @@ related:
   - "guides/hide-photos-on-iphone"
   - "learn/decoy-vault-explained"
   - "guides/lock-apps-on-iphone"
+  - "guides/forgot-photo-vault-password"
+  - "guides/photo-vault-recovery"
 shot: calculator
 shotAlt: "Quantum's calculator cover with 2,486 on the display above a full keypad and a violet equals key"
 changelog:
@@ -68,6 +96,8 @@ changelog:
     note: "First published."
   - date: 2026-12-10
     note: "Updated for Quantum 2.1: the app is now free for the first 10 items in a vault, and Quantum Pro costs $1.99 a month, $19.99 a year or $39.99 once."
+  - date: 2026-12-18
+    note: "Added \"How to set up and open a calculator vault\": why there's no default password, opening steps, a dated table of how four popular calculator vaults and Quantum open and reset (from their App Store listings), finding a calculator vault you've lost track of (iOS 27), and what to check after importing. New FAQ on default passwords; title and description now say \"how to open one\"."
 ---
 
 A calculator vault app looks and works like an ordinary calculator, but the right code turns it into a locked vault for photos, videos and files. It hides in plain sight, which is why the calculator is one of the most common vault disguises. Whether it's safe comes down to something the disguise can't show you: whether the files behind it are really encrypted.
@@ -87,6 +117,53 @@ Try it: this calculator works, and typing 2486 then = opens a demo vault.
 <CalculatorDemo eager={false} class="in-article" />
 
 Not every disguise holds up. In the 2022 "Casing the Vault" study of 20 popular Android vault apps, 10 offered a disguise such as a calculator or clock, but only 7 of those worked as the app they imitated. Only 5 of the 20 turned the disguise on automatically, and just 3 kept it in Android's app list, where a mismatched name or icon could give the app away. Size was another tell: the smallest calculator-disguised vault took 35.17 MB before any files were added, against 6.10 MB for a real calculator. The researchers tested Android only, though they note that many of these apps have iPhone versions with similar traits.
+
+## How to set up and open a calculator vault
+
+In most calculator vaults, you type the code you chose when you set the app up and press **=**. But there are dozens of these apps, often with near-identical names and icons, and the key, the code length and the way back in differ from one to the next.
+
+### The first time: you choose the code
+
+There's no universal default password for calculator vaults. The apps we checked have you create a code when you first open them: Photo Vault Secret Calculator's App Store listing, for example, says you'll be "asked to create your password" on first use. Some apps also have you add a recovery email or a security question, which becomes their way to let you back in later.
+
+Numbers you find online, such as **11223344**, aren't default passwords. They're reset codes that belong to one particular app (that one is Calculator Lock by ZipoApps), so don't expect them to work in another. If you've lost your code rather than never had one, go to [what to do when you forget a vault passcode](/guides/forgot-photo-vault-password/).
+
+### Opening it
+
+<Steps>
+1. Open the calculator vault app. It may sit on your Home Screen under a name like "Calculator", in App Library, or in the Hidden folder if you hid it (see below).
+2. Type your code on the calculator's keypad. The display shows the digits, as if you were starting a sum.
+3. Press **=**, or the key your app uses. The vault opens instead of a result.
+</Steps>
+
+If you get a number instead of your vault, you typed the wrong code or your app uses a different key. Stop and check the app's App Store listing or help pages before guessing more, because some vaults count wrong codes. Quantum, for example, counts a wrong 4-digit code followed by **=** as a failed attempt, and it can erase everything after 10 wrong tries in a row if you've turned that on.
+
+### How popular calculator vaults open
+
+What each app's own App Store listing says, checked in December 2026. Listings change with new versions, so treat this as a starting point.
+
+| App (developer) | How it opens | Other ways in | Forgotten code |
+|---|---|---|---|
+| Calculator Lock - Secure Vault (ZipoApps), version 3.8 | Your password, then **=** | Not described | Type **11223344=**, then answer your security question |
+| Calculator# Hide Photos Videos (NewSoftwares.net), version 3.4.13 | The listing doesn't name a key | Offers Face ID or Touch ID, a PIN, a pattern or a password | Retrieve it through your registered email |
+| Photo Vault Secret Calculator (Content Arcade) | Your password; the listing doesn't name a key | Not described | Not described |
+| Cloak: Secret Calculator Vault (Aquison Technologies), version 1.0.1 | A 4- to 6-digit PIN, then **=** | Face ID or Touch ID by holding **=**, once you turn it on | Hold **=** and answer your security question |
+| Quantum (the vault we make) | Your 4-digit passcode, then **=** | Hold the display for one second to show the passcode screen | No reset: it has no backdoor |
+
+### Can't find your calculator vault?
+
+A vault that looks like a calculator is easy to lose among real calculators, especially if you renamed it or changed its icon. Apple's steps for a missing app work for vaults too:
+
+- **Search.** Swipe down from the middle of the Home Screen and type the app's name. Hidden apps don't show up here.
+- **App Library.** Swipe left past your last Home Screen page and look through it, or drag the app back onto a Home Screen page.
+- **The Hidden folder.** If you hid the app, it's in the **Hidden** folder at the bottom of App Library, behind Face ID, Touch ID or your passcode. <Path to="Settings > Apps > Hidden Apps" /> lists every hidden app ([how hiding apps works](/guides/lock-apps-on-iphone/#find-your-hidden-apps-and-unhide-them)).
+- **Your App Store list.** If you're not sure which vault you installed, open the **App Store**, tap your photo or initials, then **Apps & Purchase History**, then **Your Apps**. It lists apps under their App Store names, not the name on your Home Screen.
+
+If the app is gone altogether, don't install it again and hope. Deleting an app deletes the data stored in it, so a fresh copy opens empty. Our guide to [photo vault recovery](/guides/photo-vault-recovery/) covers what can still be recovered, such as an older iPhone backup or the app's own cloud backup.
+
+### Using it day to day
+
+Putting a photo into a vault doesn't always take it out of your Photos library. Some apps offer to delete the original after the import (Quantum does); otherwise, it stays in your library until you delete it there. A deleted photo then waits in **Recently Deleted** for 30 days. If the goal is to keep a photo out of sight, check both places after you import. And export a copy of anything you can't lose before you switch phones: a vault's files usually don't move by themselves, as our guide to [moving a vault to a new iPhone](/guides/move-photo-vault-to-new-iphone/) explains.
 
 ## Why the disguise isn't what protects your files
 
