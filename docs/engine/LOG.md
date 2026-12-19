@@ -10,6 +10,15 @@ One entry per run, newest first. The engine appends here; people can too. Keep e
 - Follow-ups: ideas added to the backlog, things the reviewer should check
 ```
 
+## 2026-12-19 · new (second run)
+- Query: "photo vault transfer to computer" (and "photo vault app transfer to computer", "private photo vault transfer to pc") → /guides/transfer-photo-vault-to-computer/ (new)
+- Why: a new page was allowed (6 of 7). Search Console still has no query without a page: the AES-256 set belongs to learn/aes-256-encryption (refreshed 12-10 and 12-15; the window to 12-16 can't show the second refresh), so a third pass would be fake freshness. Of the `todo` rows: "hide photos on ipad" risks a page per device (doorway rule) and hide-photos-on-iphone already covers iPad; "free vs paid photo vault apps" would largely repeat this morning's keepsafe-alternatives table; "private photo vault alternatives" has thin demand and overlaps the same page. Transfer-to-computer is a distinct intent (move-photo-vault-to-new-iphone covers phone to phone, plus hidden photos to a Mac or PC), and its results are only App Store listings for transfer apps, with no article explaining that a vault has to be exported first.
+- Result: "New guide: Transfer photo vault files to a computer (Mac, Windows PC or USB drive)"
+- Follow-ups: VERIFIED-FACTS gains "Getting files from iPhone to a computer or a USB drive". The keepsafe-alternatives row is now `done` (#39). The iPad and free-vs-paid rows note why they were held back. Inbound links from move-photo-vault-to-new-iphone and photo-vault-recovery (body only; no fact changed, so `updated` is unchanged). Reviewer checks:
+  - On a device: does Quantum's Export › **Share** open the system share sheet with **AirDrop**? BRIEF says "anywhere"; the page assumes the share sheet.
+  - Files app Copy/Move button names weren't verifiable, so the USB step says only "move the exported files onto the drive". Check it reads clearly.
+  - Microsoft's iPhone import page returned 404, so the Windows step defers to "Microsoft's instructions" without button names.
+
 ## 2026-12-19 · new
 - Query: "keepsafe alternative" (and "apps like keepsafe", "best keepsafe alternative", "is keepsafe free", "keepsafe vs private photo vault") → /compare/keepsafe-alternatives/ (new)
 - Why: a new page was allowed (5 of 7). Search Console has no query without a page: the AES-256 set belongs to learn/aes-256-encryption, refreshed on 12-10 and 12-15, and the data window (11-19 to 12-16) can't show the second refresh yet. So the choice was the highest-scored `todo` backlog row: Keepsafe alternatives (60, the Switchers segment). Autocomplete has more demand for Keepsafe than for Private Photo Vault alternatives. The top result is a vault maker's post that puts its own app first, with no prices or export steps.
