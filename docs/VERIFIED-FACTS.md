@@ -368,6 +368,14 @@ Source: Apple iPhone User Guide, "Remove or delete apps from iPhone", https://su
 - Deleting an app "removes it and its data from your iPhone." Data the app stored in iCloud "isn't deleted when you delete the app."
 - Some built-in apps can be removed from the Home Screen but can't be deleted. The iOS 27 page doesn't mention offloading; don't cite it for that.
 
+## Cancelling an App Store subscription
+
+Source: Apple Support, "Cancel a subscription from Apple" (published 2026-09-29), https://support.apple.com/en-us/118428, checked 2026-12-19 (read as a summary through the fetcher).
+
+- **On iPhone:** open Settings › tap your name › Subscriptions › tap the subscription › Cancel Subscription (you may need to scroll). No Cancel button, or an expiration message in red, means it's already cancelled.
+- **Free trial:** "cancel it at least 24 hours before the trial ends."
+- **Not verified:** whether access continues to the end of the billing period; the page summary didn't say.
+
 ## Missing, offloaded and deleted apps; iCloud Backup retention
 
 Sources, checked 2026-12-12:
