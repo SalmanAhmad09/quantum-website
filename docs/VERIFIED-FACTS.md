@@ -360,6 +360,31 @@ Sources, checked 2026-12-17:
 - **Windows (120267):** install the Apple Devices app, connect, unlock, Trust or Allow, then follow Microsoft's guidance for the Windows Photos app; with iCloud Photos on, download originals to the device first. The page doesn't mention the Hidden album. Apple Community threads report hidden photos appearing in Windows File Explorer; the threads redirect for the fetcher, so this isn't stated on the site.
 - **Not documented:** whether Show Hidden Album and Use Face ID carry over to a new iPhone; whether photos imported to a Mac or PC over a cable stay hidden there; whether Google Photos' iPhone backup includes hidden photos (Google's help pages don't say; only a third-party guide and a forum thread do).
 
+### Getting files from iPhone to a computer or a USB drive
+
+Sources, checked 2026-12-19 (Apple's long user-guide pages were read through the fetcher in parts):
+- iPhone User Guide, "Use AirDrop to send items to nearby Apple devices", https://support.apple.com/guide/iphone/use-airdrop-to-send-items-iphcd8b9f0af/27/ios/27;
+- Apple Support, "Transfer photos from your iPhone or iPad" (published September 14, 2026), https://support.apple.com/en-us/120267;
+- Image Capture User Guide for Mac, https://support.apple.com/guide/image-capture/imgcp1003/mac;
+- Apple Support, "Use the Finder to share files between your Mac and your iPhone, iPad, iPod touch" (published October 6, 2026), https://support.apple.com/en-us/119585;
+- Apple Support, "Use Apple Devices to share files between your Windows computer and your iPhone or iPad" (published March 27, 2025), https://support.apple.com/en-us/120402;
+- iPhone User Guide, "Connect external storage devices to iPhone", https://support.apple.com/guide/iphone/external-storage-devices-iph95baac91f/27/ios/27;
+- iPhone User Guide, "Modify files and folders in Files on iPhone", https://support.apple.com/guide/iphone/modify-files-and-folders-iphc61044c11/27/ios/27;
+- Disk Utility User Guide, "Create a disk image using Disk Utility on Mac", https://support.apple.com/guide/disk-utility/create-a-disk-image-dskutl11888/mac;
+- Mac User Guide, "Protect data on your Mac with FileVault", https://support.apple.com/guide/mac-help/protect-data-on-your-mac-with-filevault-mh11785/mac;
+- Microsoft Support, "Device Encryption in Windows", https://support.microsoft.com/en-us/windows/device-encryption-in-windows-cf7e2b6f-3e70-4882-9532-18633605b7df.
+
+- **AirDrop (iOS 27):** Wi-Fi and Bluetooth on, within 30 feet (10 meters). iPhone: Control Center › touch and hold the top-left group › AirDrop › Contacts Only or Everyone for 10 Minutes. Send: open the item › Share (or the AirDrop button, depending on the app) › AirDrop › the recipient; enter the AirDrop code if asked. "Items sent between devices signed in to the same Apple Account are accepted and saved automatically." On a Mac: Control Center › AirDrop › the arrow › Contacts Only or Everyone; "Some items are saved automatically to the Downloads folder." Received on iPhone: most items are saved in the app they were sent from; some appear in Files.
+- **Mac import (120267):** connect with a cable; click Allow if the Mac asks to let the accessory connect; on the iPhone tap Trust; Photos › select the device in the sidebar if the Import screen doesn't appear. The page also names AirDrop and Image Capture ("import directly to a folder").
+- **Image Capture:** select the iPhone under Devices › select items › Import To pop-up › a folder or Other › **Download** or **Download All** (not "Import"). Action button: "Keep originals" / "Delete after import", depending on the device. Locked Hidden album items aren't imported with macOS 15.4 or later.
+- **Windows (120267):** Apple Devices app from the Microsoft Store › connect › unlock › Trust or Allow › then Microsoft's guidance for the Windows Photos app. With iCloud Photos on, "download the original, full resolution versions of your photos to your iPhone or iPad before you import to your PC." Microsoft's own iPhone import page returned 404 today; don't name its buttons.
+- **File sharing (119585, 120402):** Finder › select the device › Files tab; "If there's no Files section, none of your device's apps support file sharing"; drag files to a folder. Apple Devices on Windows: Files › the app › select in the Documents list › Save › choose a folder › Save.
+- **USB drives and SD cards:** connectors include the Lightning to USB (3) Camera Adapter and USB-C or Lightning SD card readers. Format: a single data partition, APFS, APFS (encrypted), macOS Extended (HFS+), exFAT, FAT32 or FAT. Hard drives may need power: a powered USB hub for USB-C iPhones, the Lightning to USB 3 Camera Adapter with a power adapter for Lightning. In Files: Browse › Locations › the drive. The page describes no separate eject step.
+- **Files (iOS 27):** delete: touch and hold a file › Delete. Copy and Move steps and the Files Recently Deleted retention were **not** verified (the fetcher couldn't reach that part of the page); don't name those buttons or a retention period.
+- **Encrypted disk image:** Disk Utility › File › New Image › Blank Image › name, size, Format › Encryption pop-up › password › Save. "If you forget this password, you won't be able to open the disk image and view any of the files." The page doesn't name the AES options.
+- **FileVault:** System Settings › Privacy & Security › FileVault; it keeps "someone from decrypting or getting access to your data without entering your login password."
+- **Windows device encryption:** Windows 10 and 11; Settings › Privacy & security › Device encryption. On by default when signed in with a Microsoft account or a work or school account, not with a local account. BitLocker management needs Pro, Enterprise or Education.
+
 ## Deleting an app (iOS 27)
 
 Source: Apple iPhone User Guide, "Remove or delete apps from iPhone", https://support.apple.com/guide/iphone/remove-or-delete-apps-iph248b543ca/27/ios/27, checked 2026-12-08.
