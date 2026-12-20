@@ -10,6 +10,14 @@ One entry per run, newest first. The engine appends here; people can too. Keep e
 - Follow-ups: ideas added to the backlog, things the reviewer should check
 ```
 
+## 2026-12-20 · new (second run)
+- Query: "can iphone photos be hacked" (and "can my / someone hack my iphone photos", "can iphone gallery be hacked", "can icloud photos be hacked") → /learn/can-iphone-photos-be-hacked/ (new)
+- Why: a new page was allowed (6 of 7). Search Console still has no query without a page: the AES-256 set belongs to learn/aes-256-encryption (refreshed 12-10 and 12-15), so a third pass would be fake freshness. Both `todo` rows are still held back (iPad: doorway risk; private photo vault alternatives: overlaps keepsafe-alternatives). Today's report lists "can private photos from iphone be hacked in online" as uncovered, and autocomplete returns a full set of "can iPhone / iCloud photos be hacked" phrasings. The results are antivirus vendors' general "can iPhones get hacked" posts and forum threads. None is about photos, cites Apple, or explains the two image-based iMessage exploits.
+- Result: "New explainer: Can iPhone photos be hacked? (how photos really leak, what to do if worried)"
+- Follow-ups: VERIFIED-FACTS gains "Apple Account security, phishing, threat notifications and image exploits". Inbound links from is-the-hidden-album-safe and are-iphone-photos-encrypted (body only; no fact changed, so `updated` is unchanged). Reviewer checks:
+  - Is the page distinct enough from the hacking section of is-the-hidden-album-safe? The routes table is similar; the rest is new.
+  - On a device: **Settings › [your name] › Sign-In & Security** shows two-factor authentication and Security Keys (the security-key steps beyond that screen weren't confirmed word for word).
+
 ## 2026-12-20 · new
 - Query: "free photo vault app for iphone" (and "free photo vault no ads", "free photo vault ios", "free photo vault reddit") → /compare/free-photo-vault-apps/ (new)
 - Why: a new page was allowed (5 of 7). Search Console (299 impressions, 108 queries) has no query without a page. The AES-256 set belongs to learn/aes-256-encryption, refreshed on 12-10 and 12-15, so a third pass would be fake freshness, and the shared-album and unlock queries were refreshed on 12-16. Of the `todo` rows, "free vs paid photo vault apps" had been held back only until free-plan limits were checked on each listing, so it wouldn't repeat the keepsafe-alternatives table. Today they were checked on six listings, two of them (Vault Photo Library, Obscura) not on any other page. The results for "free photo vault app for iphone" are only App Store listings; no article compares what the free plans include.
