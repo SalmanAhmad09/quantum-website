@@ -169,6 +169,27 @@ Sources, checked 2026-12-09:
 - **2014 celebrity photo leak:** Apple said it was "a very targeted attack on user names, passwords and security questions" and that none of the cases it investigated came from a breach of Apple's systems.
 - **Lockdown Mode:** for "the very few individuals" who face "extremely rare and highly sophisticated cyber attacks", such as mercenary spyware. Settings › Privacy & Security › scroll down › Lockdown Mode › Turn On Lockdown Mode › Turn On & Restart.
 
+### Apple Account security, phishing, threat notifications and image exploits
+
+Sources, checked 2026-12-20 (Apple pages read through the fetcher, quotes as returned):
+- Apple Support, "Two-factor authentication for Apple Account" (published August 13, 2026), https://support.apple.com/en-us/102660;
+- Apple Support, "About Security Keys for Apple Account" (published November 4, 2026), https://support.apple.com/en-us/102637;
+- Apple Support, "Recognize and avoid social engineering schemes including phishing messages, phony support calls, and other scams" (published June 15, 2026), https://support.apple.com/en-us/102568;
+- Apple Support, "If you think your Apple Account has been compromised" (published December 5, 2025), https://support.apple.com/en-us/102560 (re-read);
+- Apple Support, "About Apple threat notifications and protecting against mercenary spyware" (published August 13, 2026), https://support.apple.com/en-us/102174;
+- Apple Support, "About Lockdown Mode" (published September 14, 2026), https://support.apple.com/en-us/105120 (re-read);
+- Apple Support, "About the security content of iOS 16.6.1 and iPadOS 16.6.1" (released September 7, 2023), https://support.apple.com/en-us/106361;
+- The Citizen Lab, "FORCEDENTRY" (September 13, 2021) and "BLASTPASS" (September 7, 2023), citizenlab.ca.
+
+- **Two-factor authentication (102660):** designed so "you're the only one who can access your account" even if someone knows the password. Turn on: Settings › your name › Sign-In & Security › two-factor authentication › onscreen steps. Codes appear on trusted devices or are sent to the trusted phone number.
+- **Security keys (102637):** "extra protection ... against phishing attacks". At least two keys, up to six; iOS 16.3, iPadOS 16.3 or macOS Ventura 13.2 or later on every signed-in device. Steps start in Settings › your name › Sign-In & Security (the fetcher gave Two-Factor Authentication › Security Keys after that; not quoted word for word, so don't put the rest in a `<Path>`).
+- **Phishing (102568):** fake websites that look like Apple's sign-in page; messages that copy real companies. Apple will "never ask you to log in to any website, or to tap Accept in the two-factor authentication dialog", and never asks you to turn off a security feature. Never share passwords or verification codes.
+- **Compromised account (102560):** signs include activity or sign-ins you don't recognize, a two-factor code you didn't request, unrecognized devices, purchases or account details, a password that stops working, a device locked or put in Lost Mode by someone else. Steps: change or reset the password; fix personal and security information at account.apple.com; remove unrecognized devices under Devices; confirm you control every email address and phone number, and that SMS forwarding isn't set up; if locked out, iforgot.apple.com (account recovery, with a waiting period).
+- **Threat notifications (102174):** sent since 2021, "to users in over 150 countries in total", multiple times a year. Delivered as an alert on the Lock Screen and in Settings, an email to the account's addresses, and a banner at account.apple.com. Apple says they never ask you to click links, open files, install apps or profiles, or give passwords or codes. The vast majority of users will never be targeted. Advice: Lockdown Mode, update devices, expert help such as Access Now's Digital Security Helpline.
+- **Lockdown Mode (105120):** "Most message attachment types are blocked, other than certain images, video, and audio." Some complex web technologies blocked. Path as in "How hidden photos can leak" above.
+- **FORCEDENTRY (Citizen Lab, 2021):** zero-click iMessage exploit by NSO Group that "targets Apple's image rendering library" (CVE-2021-30860, a crafted PDF reaching CoreGraphics); fixed in iOS 14.8, released September 13, 2021.
+- **BLASTPASS (Citizen Lab, 2023; 106361):** "PassKit attachments containing malicious images" sent through iMessage, zero-click; CVE-2023-41064 (ImageIO, "Processing a maliciously crafted image may lead to arbitrary code execution", "may have been actively exploited") and CVE-2023-41061; fixed in iOS 16.6.1, released September 7, 2023. Citizen Lab: "Lockdown Mode blocks this particular attack."
+
 ### Lock Screen notification previews
 
 Source: iPhone User Guide, "Change notification settings on iPhone", https://support.apple.com/guide/iphone/change-notification-settings-iph7c3d96bab/ios.
