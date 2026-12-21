@@ -429,6 +429,30 @@ Sources, checked 2026-12-19 (Apple's long user-guide pages were read through the
 - **FileVault:** System Settings › Privacy & Security › FileVault; it keeps "someone from decrypting or getting access to your data without entering your login password."
 - **Windows device encryption:** Windows 10 and 11; Settings › Privacy & security › Device encryption. On by default when signed in with a Microsoft account or a work or school account, not with a local account. BitLocker management needs Pro, Enterprise or Education.
 
+### Hiding and locking files: Files, Preview, Pages, Numbers, Search (iOS 27)
+
+Sources, checked 2026-12-21 (the iPhone User Guide pages read through the fetcher past the table of contents; steps quoted, icons shown as button names):
+- iPhone User Guide, "Lock PDFs in Preview on iPhone" (iOS 27), https://support.apple.com/guide/iphone/lock-pdfs-iphe85f2ea31/27/ios/27;
+- MacMost, "10 Tips For Using the Preview App On Your iPhone" (2025-11-26), https://macmost.com/10-tips-for-using-the-preview-app-on-your-iphone.html;
+- Pages User Guide for iPhone, "Password-protect a Pages document", https://support.apple.com/guide/pages-iphone/tanca246d3ac/ios;
+- Numbers User Guide for iPhone, "Password-protect a spreadsheet", https://support.apple.com/guide/numbers-iphone/tan42502bf11/ios;
+- Apple Support, "Find files on your iPhone, iPad, or Apple Vision Pro" (published 2026-12-21), https://support.apple.com/102570;
+- Apple Support, "Where to find downloads on your iPhone or iPad" (published 2025-12-17), https://support.apple.com/102440;
+- iPhone User Guide (iOS 27): "Organize files and folders" (iphab82e0798), "Modify files and folders" (iphc61044c11), "Find and view files and folders" (iphe4bff8827), "Set up iCloud Drive" (iphbbcf8827d), "Search on iPhone" (iph3c511548).
+
+- **No per-file or per-folder lock:** Apple's iOS 27 Files pages describe tags, colors and icons (Customize Folder & Tags), Favorite, Copy, Move, Compress, Duplicate and Delete, but no lock or hide for a file or folder. The Files app itself can be locked (it isn't on the Personal Safety guide's can't-lock list) but not hidden (it came with the iPhone).
+- **Lock a PDF in Preview (iOS 27):** Preview app › open a PDF › Actions Menu button next to the file name › Lock › same password in Password and Verify (Require Password turns on automatically) › Done (or Close to cancel). "Important": to keep a copy that isn't password-protected, Actions Menu › Duplicate › choose a location › Save. Intro: lock a PDF "to prevent others from editing or deleting your work". The page covers PDFs only, and doesn't describe unlocking, changing the password, or recovery. MacMost: recipients "will need the password as well to open the file." **Not confirmed on an Apple page:** that the lock is an open password in other apps (MacMost only).
+- **Pages (iPhone):** More › Document Options › Set Password › Done. Change: More › Document Options › Change Password; remove: turn off Require Password, type the old password, Done. "Adding a password encrypts the file." No way to recover a forgotten password. A new password applies to that version and later. Shared file: stop sharing, add the password, share again. Face ID or Touch ID can open protected documents (Settings › Face ID & Passcode › Other Apps).
+- **Numbers (iPhone):** More › Set Password › Done (no "Spreadsheet Options" step). Change Password; remove by turning off Require Password and typing the old password. "Adding a password to a spreadsheet encrypts the file." "There's no way to recover your password if you forget it."
+- **Locations (102570):** On My [device] "for files saved locally on your device"; iCloud Drive for files, folders and downloads "that sync across your devices", including Pages, Numbers and Keynote documents; third-party services such as Box, Dropbox and OneDrive.
+- **Downloads (102440 and the iOS 27 guide):** downloaded files are in the Downloads folder in iCloud Drive; Browse › Downloads, or tap iCloud Drive if it isn't listed. Changing Safari's download location (Settings › Apps › Safari › Downloads in third-party guides) was **not** verified on an Apple page.
+- **Select several files:** More › Select › choose items › an option at the bottom (Share, Move or Delete).
+- **Browse screen:** Browse › More › Edit (or Edit Sidebar); turn a location off to hide it; Remove button for tags or Favorites.
+- **Recents:** Browse › Recents. No Apple page describes clearing Recents or removing one item; Apple Community answers (2020–2023) say it can't be done.
+- **iCloud Drive (iOS 27):** Settings › [your name] › iCloud › Drive › Sync this iPhone. Which apps save to iCloud: Settings › [your name] › iCloud › Saved to iCloud › See All.
+- **Search (iOS 27):** Settings › Search › scroll › tap an app › Show App in Search on or off. The page doesn't mention "Show Content in Search". Location-Based Suggestions: Settings › Privacy & Security › Location Services › System Services › Suggestions & Search.
+- **Not verified:** whether the file picker other apps open is locked when the Files app is locked; whether Show App in Search off also removes file contents from Search; the Files Recently Deleted location and its retention period.
+
 ## Deleting an app (iOS 27)
 
 Source: Apple iPhone User Guide, "Remove or delete apps from iPhone", https://support.apple.com/guide/iphone/remove-or-delete-apps-iph248b543ca/27/ios/27, checked 2026-12-08.
