@@ -66,6 +66,29 @@ Sources, checked 2026-12-09:
 - **iCloud Photos:** "any photos you delete or hide are deleted or hidden on all your devices" (iOS 27 guide). Turn on: Settings › [your name] › iCloud › Photos › Sync this [device]; sign in to the same Apple Account on each device; with iCloud Photos off, "you won't be able to access your photos and videos on the device" (iCloud guide).
 - **Not verified:** whether Photos search can find hidden items. No Apple page for iOS 27 says so either way; don't claim it.
 
+### Memories, featured photos, the Photos widget and Photo Shuffle
+
+Sources, checked 2026-12-21 (user-guide pages read through the fetcher past the navigation, as summaries rather than word for word; their links use `/27/ios/27`, and the pages don't print a version):
+- iPhone User Guide, "Hide people, memories, and holidays in Photos on iPhone", https://support.apple.com/guide/iphone/hide-people-memories-and-holidays-iph10a9dd2a1/ios;
+- iPhone User Guide, "Share or delete memories in Photos on iPhone", https://support.apple.com/guide/iphone/share-or-delete-memories-iph2af67b000/ios;
+- iPhone User Guide, "View your memories in Photos on iPhone", https://support.apple.com/guide/iphone/view-your-memories-iphd4f70e68f/ios;
+- Apple Personal Safety User Guide, "Feature a person, a place, or a memory less often in Photos" (September 2026), https://support.apple.com/guide/personal-safety/ipsa4c9edc62/web;
+- iPhone User Guide, "Add, edit, and remove widgets on iPhone", https://support.apple.com/guide/iphone/add-edit-and-remove-widgets-iphb8f1bf206/ios;
+- Apple Support, "Change your iPhone wallpaper" (published February 2, 2026; mentions iOS 26, not iOS 27), https://support.apple.com/en-us/102638;
+- iPhone User Guide, "Change notification settings on iPhone", https://support.apple.com/guide/iphone/change-notification-settings-iph7c3d96bab/ios;
+- iPhone User Guide, "Use iCloud Shared Photo Library on iPhone", https://support.apple.com/guide/iphone/use-icloud-shared-photo-library-iph1a6c849ab/ios.
+
+- **Turn off (iOS 27):** Photos › Collections › your account (top-right corner) › Show Featured Content off "to stop automatic featured photos and memories"; Show Holiday Events off stops holiday memories and featured content. Older pages and third-party guides give Settings › Photos; the iOS 27 user guide starts from Collections.
+- **Resets:** Photos › Collections › your account › Reset Suggested Memories, or Reset People & Pets Suggestions. The Personal Safety guide (September 2026) gives Settings › Apps › Photos › Featured Content for the same two buttons. Not device-checked which path iOS 27.2 shows; both may exist.
+- **One person:** open a photo of them › More › Don't Feature a Person (iOS 27 user guide; the Personal Safety guide says "Don't Feature This Person") › if several people, tap the person › Next › Feature This Person Less or Never Feature This Person › Confirm. Personal Safety guide: this applies to "memories, featured photos, and the Photos widget".
+- **A day or place:** Collections › swipe left under Memories or tap Memories › touch and hold a memory › Feature Less › Feature This Day Less, Feature This Place Less or Feature a Person Less (depends on the memory).
+- **Delete a memory:** Collections › Memories › touch and hold › Delete Memory. The page doesn't say whether photos in it are affected; don't claim either way.
+- **Not documented on iOS 27:** a per-photo "Remove from Featured Photos" option (third-party iOS 14-era guides only); whether Show Featured Content syncs between devices (iDownloadBlog 2024 says set it on each device); a memories-only notification switch.
+- **Widgets:** touch and hold a widget › Edit Widget (Edit Stack for a Smart Stack) › Done; most widgets can be adjusted. In a Smart Stack, the Remove button in a widget's upper-left corner while editing. The iOS 27 page doesn't name a single-widget remove button and doesn't describe the Photos widget's options. Today View works while locked only if Settings › Face ID & Passcode › Today View and Search is on.
+- **Photo Shuffle (102638):** Settings › Wallpaper › Add New Wallpaper › Photo Shuffle (top row) › categories (examples: People, Nature, Cities) or an album › frequency On Tap, On Lock, Hourly or Daily › Use Album or Use Featured Photos. Manually: Select Photos Manually › choose › checkmark button › ellipsis button for frequency › Add. Delete a wallpaper: touch and hold the Lock Screen › swipe up on it › trash button.
+- **Notifications:** Settings › Notifications › tap the app below Notification Style › Allow Notifications off.
+- **Shared Library:** "Content in a shared library is also added to everyone's memories, featured photos, and the Photos widget."
+
 ## Locked notes (Notes app, iOS 27)
 
 Sources, checked 2026-12-06:
