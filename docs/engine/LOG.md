@@ -10,6 +10,15 @@ One entry per run, newest first. The engine appends here; people can too. Keep e
 - Follow-ups: ideas added to the backlog, things the reviewer should check
 ```
 
+## 2026-12-21 · new
+- Query: "turn off memories on iphone" (and "stop photo memories on iphone", "remove photo from featured photos iphone", "featured photos iphone widget / lock screen") → /guides/turn-off-memories-on-iphone/ (new)
+- Why: a new page was allowed (5 of 7). Search Console (299 impressions, 108 queries) still has no query without a page: the AES-256 set belongs to learn/aes-256-encryption (refreshed 12-10 and 12-15), and a third pass would be fake freshness. Both `todo` rows are still held back (iPad: doorway risk; private photo vault alternatives: thin demand and overlaps keepsafe-alternatives). The `later` intruder-selfie row turned out to be answered by see-who-tried-to-unlock-iphone. Today's uncovered phrasings are all answered by hide-photos-on-iphone or is-the-hidden-album-safe. Autocomplete has a large set that no page covers: stopping Photos from resurfacing a person or a private photo in Memories, featured photos, the Photos widget and the Lock Screen. The results are Apple Community threads and 2018–2024 posts that give Settings › Photos, but iOS 27 moved the switches to Photos › Collections › your account.
+- Result: "New guide: Turn off Memories and featured photos on iPhone (iOS 27: people, widget, Lock Screen)"
+- Follow-ups: VERIFIED-FACTS gains "Memories, featured photos, the Photos widget and Photo Shuffle". The intruder-selfie row notes the overlap. Inbound links from hide-photos-on-iphone and hide-photos-from-shared-library (body only; no fact changed, so `updated` is unchanged). Reviewer checks:
+  - On an iOS 27.2 device: Photos › Collections › account button shows **Show Featured Content**, **Show Holiday Events** and both reset buttons? Does Settings › Apps › Photos still have them too?
+  - Is the person menu item **Don't Feature a Person** (user guide) or **Don't Feature This Person** (Personal Safety guide)?
+  - The Photos widget's Album option and Photo Shuffle labels come from MacRumors (iOS 17) and Apple's February 2026 wallpaper page (iOS 26); check them on iOS 27.
+
 ## 2026-12-20 · new (second run)
 - Query: "can iphone photos be hacked" (and "can my / someone hack my iphone photos", "can iphone gallery be hacked", "can icloud photos be hacked") → /learn/can-iphone-photos-be-hacked/ (new)
 - Why: a new page was allowed (6 of 7). Search Console still has no query without a page: the AES-256 set belongs to learn/aes-256-encryption (refreshed 12-10 and 12-15), so a third pass would be fake freshness. Both `todo` rows are still held back (iPad: doorway risk; private photo vault alternatives: overlaps keepsafe-alternatives). Today's report lists "can private photos from iphone be hacked in online" as uncovered, and autocomplete returns a full set of "can iPhone / iCloud photos be hacked" phrasings. The results are antivirus vendors' general "can iPhones get hacked" posts and forum threads. None is about photos, cites Apple, or explains the two image-based iMessage exploits.
