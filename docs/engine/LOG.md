@@ -10,6 +10,15 @@ One entry per run, newest first. The engine appends here; people can too. Keep e
 - Follow-ups: ideas added to the backlog, things the reviewer should check
 ```
 
+## 2026-12-22 · refresh (second run)
+- Query: "has aes 256 been cracked" (and "can aes-256 be cracked", "can aes 256 be cracked", "aes cracked") → /learn/aes-256-encryption/ (refresh)
+- Why: at the weekly cap (7 of 7), so refresh only. Search Console 2026-11-22 to 12-19 shows "has aes 256 been cracked" up to 17 impressions at position 8.5 (3 in the window to 12-07), and the "cracked" set has 42 impressions at positions 8.5–15 with 0 clicks. Earlier runs held off a third pass because there was nothing new to add. Today's research found the news behind the growth: Anthropic's July 2026 AI-found attack on 7-round AES-128 and the NSA's December 2, 2026 advisory citing AI discoveries, plus the October 2024 D-Wave "military-grade" story. The page covered none of the three; the ranking results are 2009 news and vendor posts.
+- Result: "Refresh: aes-256-encryption ("has it been cracked" pos 8.5; 2024 quantum, 2026 AI stories)"
+- Follow-ups: two table rows, the H3s "Did a quantum computer crack AES in 2024?" and "Did AI crack AES in 2026?", an NSA paragraph, and seoTitle "Has AES-256 Been Cracked? AI, Quantum and the Math". Backlog: lock-notes row set to `done` (#45); the crack-time tool row gains today's numbers (about 53 impressions, 0 clicks). Reviewer checks:
+  - The NSA quotes come through The Register (nsa.gov returned 403), and IR 8547's source title is the draft's.
+  - The annealer-vs-Grover sentence has no cited line.
+  - Whether to change the page's `query` to "has aes 256 been cracked".
+
 ## 2026-12-22 · new
 - Query: "how to lock notes on iphone" (and "lock notes on iphone not working", "locked notes iphone forgot password", "locked notes not opening / disappeared", "lock notes with face id", "lock notes folder", "lock all notes") → /guides/lock-notes-on-iphone/ (new)
 - Why: a new page was allowed (6 of 7 in the report's window). Search Console (299 impressions, 108 queries) still has no query without a page: the AES-256 set is answered in depth by learn/aes-256-encryption (title already says "has it ever been cracked", refreshed 12-10 and 12-15), so a third pass a week later would be fake freshness; the shared-album question is answered by hide-photos-from-shared-library's FAQ. The top `todo` row was lock notes on iPhone. Apple's own pages rank for the head term, but none of the results gives the troubleshooting together (why Lock is missing, what Reset Password really does, why locked notes don't turn up in search), and the non-Apple results are 2022 syndicated how-tos.
