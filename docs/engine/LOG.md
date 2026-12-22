@@ -10,6 +10,15 @@ One entry per run, newest first. The engine appends here; people can too. Keep e
 - Follow-ups: ideas added to the backlog, things the reviewer should check
 ```
 
+## 2026-12-22 · new
+- Query: "how to lock notes on iphone" (and "lock notes on iphone not working", "locked notes iphone forgot password", "locked notes not opening / disappeared", "lock notes with face id", "lock notes folder", "lock all notes") → /guides/lock-notes-on-iphone/ (new)
+- Why: a new page was allowed (6 of 7 in the report's window). Search Console (299 impressions, 108 queries) still has no query without a page: the AES-256 set is answered in depth by learn/aes-256-encryption (title already says "has it ever been cracked", refreshed 12-10 and 12-15), so a third pass a week later would be fake freshness; the shared-album question is answered by hide-photos-from-shared-library's FAQ. The top `todo` row was lock notes on iPhone. Apple's own pages rank for the head term, but none of the results gives the troubleshooting together (why Lock is missing, what Reset Password really does, why locked notes don't turn up in search), and the non-Apple results are 2022 syndicated how-tos.
+- Result: "New guide: Lock notes on iPhone (iOS 27: passcode or password, won't lock, forgot it)"
+- Follow-ups: VERIFIED-FACTS "Locked notes" gains a 2026-12-22 block (102537, 102476, Notes settings). Backlog: the three merged `doing` rows (#42–#44) set to `done`. Inbound links from hide-photos-on-iphone and hide-files-on-iphone (body only; no fact changed, so `updated` is unchanged). Reviewer checks:
+  - On an iOS 27.2 device: is the button **Note Actions** and does the open step show **View Note**? Does Notes offer a Face ID switch under Settings › Apps › Notes › Password?
+  - "Move a Quick Note into an ordinary folder" comes from Apple Community threads, not Apple's pages.
+  - The weekly cap is now 7 of 7; the next run should refresh unless the window moves.
+
 ## 2026-12-21 · new (second run)
 - Query: "how to hide files on iphone" (and "lock files on iphone", "hide recent files on iphone", "hide files from search", "lock files folder on iphone", "password lock files on iphone") → /guides/hide-files-on-iphone/ (new)
 - Why: a new page was allowed (6 of 7, so this is the 7th). Search Console (299 impressions, 108 queries) still has no query without a page: the AES-256 set belongs to learn/aes-256-encryption and the crack-time tool (a third refresh would be fake freshness; the tool's title is a hand edit, see the `later` row). Today's uncovered phrasings are answered by hide-photos-on-iphone, is-the-hidden-album-safe and move-photo-vault-to-new-iphone. Both `todo` rows are still held back (iPad: doorway risk; private photo vault alternatives: thin demand). Autocomplete for "hide files on iphone" and "lock files on iphone" returns about 20 phrasings no page covers, in the documents cluster BRIEF §5 names ("Protectors"), and Quantum stores files. The results are 2018–2024 posts and forum threads; none covers Preview's Lock PDF (iOS 26 and later) or where Downloads sync.

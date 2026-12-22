@@ -1,0 +1,200 @@
+---
+title: "How to Lock Notes on iPhone (iOS 27), and What to Do When It Won't Lock"
+seoTitle: "How to Lock Notes on iPhone (iOS 27)"
+description: "Lock a note on iPhone with your passcode or a Notes password, fix a missing Lock button, and what to do if you forget the password. iOS 27 steps."
+query: "how to lock notes on iphone"
+published: 2026-12-22
+updated: 2026-12-22
+checkedOn: "27.2"
+answer: "Open the note, tap the Note Actions button, then tap Lock, and choose whether notes open with your iPhone passcode or a separate Notes password (Settings › Apps › Notes › Password). If Lock is missing, the note has something Apple won't lock, such as a video, PDF or tag, or it's a Quick Note, a shared note or one in a Gmail or other email account."
+takeaways:
+  - "Notes can lock with your iPhone passcode or with a custom password that's only for Notes. Only the custom password keeps out someone who knows your iPhone passcode."
+  - "Apple won't lock notes with video, audio, PDF or file attachments, notes with tags, Quick Notes, notes shared in iCloud, or notes in Gmail, Yahoo and other email accounts. Photos, sketches and tables are fine."
+  - "A locked note's title stays visible in the notes list, and opening one locked note unlocks all of them in that account for several minutes. Tap Lock Now to close them sooner."
+  - "Apple can't recover a forgotten Notes password. Reset Password only sets a password for notes you lock from then on; older notes still need the old one."
+  - "Apple documents no way to lock a folder or every note at once. To lock the whole app, use Require Face ID on the Notes icon."
+cta: documents
+faq:
+  - q: "Can you lock a folder in Notes on iPhone?"
+    a: "Not on iOS 27. Apple's guide describes locking single notes only, with no lock for a folder or for all notes at once. Lock each note, or lock the whole Notes app: touch and hold its icon, tap Require Face ID, and the app asks for Face ID or your passcode every time it opens."
+  - q: "How do I lock notes with Face ID?"
+    a: "Go to Settings › Apps › Notes › Password, choose your device passcode or a custom password, and turn on Face ID (or Touch ID). Apple advises against relying on Face ID as the only way in, because if you forget a custom password and Face ID stops working, those notes can't be opened."
+  - q: "What happens if I forget my Notes password?"
+    a: "Apple can't recover it. Try the hint, which Notes shows after three wrong tries, and any older passwords you've used. Reset Password in Settings › Apps › Notes › Password only sets a new password for notes you lock from then on; notes locked with the forgotten password stay locked."
+  - q: "Why can't I lock a note on my iPhone?"
+    a: "The note probably has something Apple won't lock: a video, audio, PDF or file attachment, a Keynote, Pages or Numbers document, or a tag. Quick Notes, notes shared in iCloud and notes in Gmail, Yahoo or other email accounts can't be locked either. Remove the cause or copy the content into a new iCloud note."
+  - q: "Can someone see my locked notes if they know my iPhone passcode?"
+    a: "Yes, if your notes lock with the device passcode. They can't if you use a custom Notes password they don't know, though they can still see each locked note's title. Anyone who picks up your phone in the few minutes after you open a locked note can also see it, so tap Lock Now when you're done."
+  - q: "Are locked notes encrypted?"
+    a: "Yes. Apple's Platform Security guide says a locked note and its attachments are end-to-end encrypted with AES-GCM, under a key derived from your passphrase with PBKDF2 and SHA-256. Apple doesn't say the title is encrypted, and it stays visible in the notes list."
+sources:
+  - title: "Lock your notes on iPhone"
+    url: "https://support.apple.com/guide/iphone/lock-notes-iphf177bb154/27/ios/27"
+    publisher: "Apple iPhone User Guide (iOS 27)"
+  - title: "How to lock or unlock notes on your iPhone or iPad"
+    url: "https://support.apple.com/en-us/102537"
+    publisher: "Apple Support (December 11, 2025)"
+  - title: "If you're missing notes on your iPhone, iPad, or iPod touch"
+    url: "https://support.apple.com/en-us/102476"
+    publisher: "Apple Support (May 12, 2026)"
+  - title: "Change Notes settings on iPhone"
+    url: "https://support.apple.com/guide/iphone/change-notes-settings-iph92579feda/27/ios/27"
+    publisher: "Apple iPhone User Guide (iOS 27)"
+  - title: "Secure features in the Notes app"
+    url: "https://support.apple.com/guide/security/secure-features-in-the-notes-app-sec1782bcab1/web"
+    publisher: "Apple Platform Security (December 19, 2024)"
+  - title: "Lock or hide an app on iPhone"
+    url: "https://support.apple.com/guide/iphone/lock-or-hide-an-app-iph00f208d05/ios"
+    publisher: "Apple iPhone User Guide (iOS 27)"
+related:
+  - "guides/lock-apps-on-iphone"
+  - "guides/hide-photos-on-iphone"
+  - "guides/hide-files-on-iphone"
+  - "guides/hide-passport-and-id-photos-on-iphone"
+  - "learn/are-iphone-photos-encrypted"
+shot: add
+shotAlt: "Quantum's Add to vault sheet with Photos, Camera, Scan, Files, Note and Folder options, above the words Encrypted on this iPhone"
+changelog:
+  - date: 2026-12-22
+    note: "First published."
+---
+
+The Notes app can lock a single note behind your iPhone passcode or a password of its own. Setting it up takes a minute. The questions come later: why some notes have no **Lock** option, what happens to locked notes when you forget the password, and who can still see them. This guide covers all three, with the steps checked against Apple's iOS 27 documentation.
+
+## Choose how your notes lock: passcode or Notes password
+
+Notes gives you two ways to lock, and the difference is who else can get in. The device passcode is simpler; a custom Notes password keeps out anyone who knows your iPhone passcode.
+
+| | Your iPhone passcode | A custom Notes password |
+|---|---|---|
+| Who can open your locked notes | Anyone who knows the passcode of a device signed in to your Apple Account | Only someone who knows the Notes password |
+| Works on your other devices | Yes: each device uses its own passcode (a Mac uses its login password) | Yes: the same password on every device signed in to the account |
+| Needs | iOS 16 or later, and iCloud Keychain turned on | iOS 9.3 or later |
+| If you forget the Notes password | Doesn't apply: there's no separate password | Apple can't recover it, and those notes stay locked |
+
+If a partner, parent or friend knows your iPhone passcode, choose the custom password. Each iCloud account, and the **On My iPhone** account, can have a password of its own.
+
+## Set up a Notes password
+
+You set the lock method once, in Settings, and every note you lock in that account uses it.
+
+<Steps>
+1. Go to <Path to="Settings > Apps > Notes > Password" />. If you have more than one notes account, choose the account first.
+2. Tap **Use Device Passcode**, or tap **Use Custom Password** and enter a password and a hint.
+3. If you like, turn on Face ID (or Touch ID) so you don't have to type the password each time.
+</Steps>
+
+Apple says not to rely on Face ID or Touch ID as the only way to unlock your notes. If you forget a custom password and Face ID stops working, there's no way back in. Save the password somewhere safe, such as the **Passwords** app.
+
+## Lock a note
+
+Once a password is set, locking a note takes two taps. You can lock notes stored in iCloud or on your iPhone.
+
+<Steps>
+1. In **Notes**, open the note.
+2. Tap the **Note Actions** button (Apple's support article calls it **More**), then tap **Lock**.
+</Steps>
+
+If you haven't set a password yet, Notes asks you to set one the first time you tap **Lock**. A lock icon appears at the top of the note.
+
+To open a locked note, tap it, tap **View Note** (or the **Lock** button), then use Face ID, Touch ID, your passcode or your Notes password. To take the lock off for good, open the note, tap the **Note Actions** button, then tap **Remove**. Apple says that removes the lock on every device signed in to the same Apple Account.
+
+## Re-lock notes after you open them
+
+Opening one locked note unlocks every locked note in that account for several minutes. That's convenient, and it's also the moment someone else can see them.
+
+To lock them all again straight away, tap **Lock Now** at the top of the notes list, or tap the **Unlock** button in the open note. Apple's support article says they also lock again when you close Notes or your iPhone goes to sleep.
+
+## Why the Lock option is missing or a note won't lock
+
+If **Lock** doesn't appear, or a note refuses to lock, the note has something Apple won't encrypt or it lives somewhere that can't be locked. Check these in order:
+
+| Cause | Fix |
+|---|---|
+| A video, audio recording, PDF or other file attachment, or a Keynote, Pages or Numbers document | Remove the attachment. Photos, sketches, tables, maps and web links are fine |
+| A tag, such as #private | Delete the tag. To stop # words turning into tags, turn off **Auto Convert to Tag** in <Path to="Settings > Apps > Notes" /> |
+| It's a Quick Note | Move it into an ordinary folder first |
+| It's shared in iCloud | Stop sharing it, then lock it |
+| It's in Gmail, Yahoo, Outlook or another email account | Copy the content into a new note in **iCloud** or **On My iPhone** |
+| It uses features from a newer version of Notes | Update every device that uses this account, then try again |
+| You're signed in with a Managed Apple Account (from work or school) | These accounts can't lock notes; use a personal account |
+| **Use Device Passcode** doesn't work | Make sure iCloud Keychain is on; Apple says passcode locking needs it |
+
+The email-account case catches many people: notes saved in a Gmail or Yahoo account show up in Notes, but they're stored with that email provider, and Apple can't lock them. To see which account a note is in, tap back to the **Folders** list. To keep notes on this iPhone only, turn on the **"On My iPhone" Account** in <Path to="Settings > Apps > Notes" />.
+
+## Forgot your Notes password?
+
+If you set a custom password and forgot it, Apple can't help you open notes locked with it. Before you give up, try these:
+
+1. **Use the hint.** Apple's Platform Security guide says Notes shows your hint after three wrong tries.
+2. **Try Face ID or Touch ID.** If you turned it on earlier, it may still open the note. Copy what's inside into a new note while you can.
+3. **Try older passwords.** A note keeps the password it was locked with. Apple says that if you enter an old password on a note, Notes can offer to update that note to your current password.
+
+If none of those work, you can stop the problem spreading. Go to <Path to="Settings > Apps > Notes > Password" />, choose the account, tap **Reset Password**, enter your Apple Account password and confirm. Then set a new password or choose **Use Device Passcode**.
+
+Be clear about what that does: the new password applies only to notes you lock from then on. Notes locked with the forgotten password stay locked, and resetting doesn't delete them, so if you remember the old password later it still works.
+
+To change a password you still know, go to the same screen and tap **Change Password**. You'll need the old password, then a new one and a hint.
+
+## Locked notes disappeared or won't open
+
+A locked note that seems to have vanished is usually in another folder or account, and Notes search won't find it by its contents.
+
+- **Search sees titles only.** Apple says Notes search checks only the titles of locked notes. Search for a word in the title, with **All Accounts** selected.
+- **Check Recently Deleted.** In the **Folders** list, tap **Recently Deleted**. It appears only if you've deleted notes recently. To restore one, tap **Edit**, select the note, tap **Move** and choose a folder.
+- **Check your accounts.** In <Path to="Settings > Apps > Notes" />, tap **Notes Accounts**, then make sure Notes is turned on for each account.
+- **Browse each folder.** Tap through every folder in the **Folders** list, since a note may have been moved.
+
+If a note is there but your password doesn't open it, it was probably locked with an older password. See the section above.
+
+## Who can still see your locked notes
+
+A lock protects what's inside a note, not the fact that it exists. Know these limits before you rely on it:
+
+- **The title shows.** Apple says a locked note's title stays visible in the notes list. Give private notes a plain title.
+- **Your passcode opens them,** if you chose **Use Device Passcode**. Use a custom password if someone else knows your passcode.
+- **The minutes after you open one.** Everything in that account is unlocked until you tap **Lock Now**, close Notes or your iPhone sleeps.
+- **Photos taken in Notes.** When **Save to Photos** is on in <Path to="Settings > Apps > Notes" />, photos and videos you take in Notes are saved to your photo library too, outside the lock. Turn it off if you photograph private things that way.
+- **The Lock Screen.** In <Path to="Settings > Apps > Notes" />, **Access Notes from Lock Screen** chooses between creating a new note and resuming the last one. Turn it off if you'd rather Notes didn't open from the Lock Screen at all.
+
+What a lock does well is encryption. Apple's Platform Security guide says a locked note and its attachments are end-to-end encrypted with AES-GCM, under a key derived from your password with PBKDF2 and SHA-256, and synced through iCloud in that encrypted form. For how that compares with your ordinary photos and notes in iCloud, see [are iPhone photos encrypted?](/learn/are-iphone-photos-encrypted/)
+
+## Lock the whole Notes app
+
+To keep someone from browsing your notes list at all, titles included, lock the Notes app itself. It then asks for Face ID, Touch ID or your passcode every time it opens.
+
+<Steps>
+1. On the Home Screen, touch and hold the **Notes** icon until the Quick Actions menu opens.
+2. Tap **Require Face ID** (on other iPhones, **Require Touch ID** or **Require Passcode**).
+3. Tap **Require Face ID** again to confirm.
+</Steps>
+
+Apple says a locked app's content also stays out of search, notification previews and Siri suggestions. Notes came with your iPhone, so it can be locked but not hidden, and the app lock opens with your iPhone passcode. Using both is the strongest free setup: the app lock hides the list, and a custom Notes password protects what matters. Our guide to [locking and hiding apps on iPhone](/guides/lock-apps-on-iphone/) explains how to undo it.
+
+<CtaCard angle="documents" type="guide" />
+
+## When a vault app is the better fix
+
+Locked notes are a good free fix for text and a few photos. They fall short in three places: they can't hold videos or PDFs, their titles stay visible, and with **Use Device Passcode** anyone who knows your iPhone passcode can open them. A vault app keeps everything behind a passcode of its own. The trade-offs: a forgotten vault passcode usually can't be reset, the good ones cost money, and moving to a new iPhone means exporting first.
+
+Quantum, the vault we make, keeps notes alongside photos, videos and documents:
+
+- **Notes, scans and files together.** The **Add to vault** sheet has **Note**, **Scan** (a private document scanner), **Files**, **Photos** and **Camera**, so a PDF or a video can sit next to the note it belongs with.
+- **Names are encrypted too.** Every item is sealed with AES-256-GCM under a key of its own, and names, folders and thumbnails are encrypted, so there's no visible title. Read how on our [security page](/security/).
+- **Its own passcode.** It opens with a 4-digit passcode, not Face ID, so knowing your iPhone passcode isn't enough. It can also open as a working [calculator](/features/calculator-vault/).
+- **One iPhone only.** Quantum never syncs or uploads anything, and it has no account. That also means your vault notes don't appear on your iPad or Mac the way iCloud notes do.
+
+Quantum is free for your first 10 items in a vault. Quantum Pro removes the limit: $1.99 a month, $19.99 a year, or $39.99 once (US prices; they vary by country). There's no free trial, and like a Notes password, there's no passcode reset, so choose one you'll remember.
+
+## Which lock should you use?
+
+| Your situation | Best fit |
+|---|---|
+| Nobody else knows your iPhone passcode | A locked note with **Use Device Passcode** |
+| A partner or family member knows your passcode | A locked note with a **custom Notes password** |
+| You don't want anyone to see the note titles | **Lock the Notes app** as well |
+| A photo of an ID or a letter | A locked note with a custom password; see [where to keep passport and ID photos](/guides/hide-passport-and-id-photos-on-iphone/) |
+| A PDF or other document | A password in Preview or Pages; see [how to hide and lock files on iPhone](/guides/hide-files-on-iphone/) |
+| Videos, PDFs and notes behind a code of their own | A **vault app** |
+
+For photos rather than notes, start with [how to hide photos on iPhone](/guides/hide-photos-on-iphone/).
