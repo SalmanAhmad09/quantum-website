@@ -106,6 +106,22 @@ Sources, checked 2026-12-06:
 - **Adding photos:** in a note, tap the Attachments button, then choose an option (Apple's iOS 27 page doesn't name the library option). Photos and videos taken in Notes go to Photos too when Settings › Apps › Notes › Save to Photos is on.
 - **Encryption (Platform Security):** a 16-byte key is derived from the user's passphrase with PBKDF2 and SHA-256; the note and its attachments are encrypted with AES-GCM. Supported attachments include images, sketches, tables, maps and websites. Encrypted records sync through CloudKit.
 
+Added 2026-12-22 (for guides/lock-notes-on-iphone), sources:
+- Apple Support, "How to lock or unlock notes on your iPhone or iPad" (published 2025-12-11), https://support.apple.com/en-us/102537
+- Apple Support, "If you're missing notes on your iPhone, iPad, or iPod touch" (published 2026-05-12), https://support.apple.com/en-us/102476
+- Apple iPhone User Guide, "Change Notes settings on iPhone" (iOS 27), https://support.apple.com/guide/iphone/change-notes-settings-iph92579feda/27/ios/27
+- The iOS 27 "Lock your notes" page and Platform Security page above, rechecked 2026-12-22.
+
+- **Can't be locked (iOS 27 user guide, rechecked):** also notes that "use features from a newer version of Notes". 102537 adds Keynote, Pages or Numbers documents, IMAP accounts (Yahoo, Gmail, Hotmail), Managed Apple Accounts, and shared notes (stop sharing first).
+- **Device passcode lock (102537):** needs iCloud Keychain. Each device uses its own passcode (Mac: login password). Switch: Settings › Apps › Notes › Password › Use Device Passcode, authenticate with the previous Notes password.
+- **Open and re-lock (102537):** tap the note › View Note › authenticate. Notes stay unlocked for several minutes and lock again when you close Notes or the device sleeps. Remove (Note Actions/More › Remove) applies on all devices with the same Apple Account. 102537 calls the button "More"; the iOS 27 guide calls it "Note Actions".
+- **Change (102537):** Settings › Apps › Notes › Password › account › Change Password (old password, then new password and hint).
+- **Reset (102537):** Settings › Apps › Notes › Password › account › Reset Password › Apple Account password › confirm › new password or Use Device Passcode. Doesn't unlock old notes. Entering an old password on a note can prompt to update that note to the current password.
+- **Hint (Platform Security):** shown after three incorrect attempts. Older notes stay viewable if the old passphrase is remembered.
+- **Missing notes (102476):** Recently Deleted (shown only if there are recently deleted notes; restore with Edit › select › Move); Notes search with All Accounts selected checks only the titles of locked notes; Settings › Apps › Notes › Notes Accounts › account › Notes on; browse each folder. The page doesn't say how long Recently Deleted keeps notes.
+- **Notes settings (iOS 27 guide):** Password ("Lock important notes"), "On My iPhone" Account, Auto Convert to Tag ("#text" to a tag when typing a space), Save to Photos, Access Notes from Lock Screen (Always Create New Note or Resume Last Note, or off), Search.
+- **Not documented on iOS 27:** a lock for a folder or for all notes at once. 9to5Mac reports Siri gaining lock/unlock actions in iOS 27.3 (not yet `IOS.current`; not used).
+
 ## Digital ID in Apple Wallet (US passport)
 
 Sources, checked 2026-12-17:
