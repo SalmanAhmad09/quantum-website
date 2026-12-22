@@ -1,21 +1,21 @@
 ---
 title: "What Is AES-256 Encryption, and Has Anyone Ever Cracked It?"
-seoTitle: "What Is AES-256, and Has It Ever Been Cracked?"
-description: "AES-256 has never been cracked. How long brute force would take on ordinary and quantum computers (working shown), and the attacks behind the headlines."
+seoTitle: "Has AES-256 Been Cracked? AI, Quantum and the Math"
+description: "AES-256 has never been cracked. What the 2024 quantum and 2026 AI headlines really showed, and how long brute force would take, with the working shown."
 query: "what is aes 256 encryption"
 published: 2026-12-05
-updated: 2026-12-15
+updated: 2026-12-22
 answer: "AES-256 is the Advanced Encryption Standard, the cipher NIST published in 2001, used with a 256-bit key, which allows 2²⁵⁶ (about 1.16 × 10⁷⁷) possible keys. Trying half of them at a billion billion (10¹⁸) guesses a second would take about 1.8 × 10⁵¹ years, which is why real attacks target passwords and devices instead of the cipher."
 takeaways:
   - "AES is the Advanced Encryption Standard (NIST FIPS 197, 2001), and the 256 is the key length in bits: 2²⁵⁶ ≈ 1.16 × 10⁷⁷ possible keys. Searching half of them at 10¹⁸ guesses a second would take about 1.8 × 10⁵¹ years."
   - "A quantum computer would still need about 2¹²⁸ steps (Grover's algorithm): about 1.1 × 10²² years at one step a nanosecond, and a million machines would only be about 1,000 times faster."
-  - "No one has cracked AES-256. The best attack on the full cipher (2011) needs about 2²⁵⁴·⁴ operations instead of 2²⁵⁶, and the 'cracked' headlines are about shortened versions, related keys or keys stolen from a device."
+  - "No one has cracked AES-256. The best attack on the full cipher (2011) needs about 2²⁵⁴·⁴ operations instead of 2²⁵⁶. The 'cracked' headlines, including the 2024 quantum-annealer story and the 2026 AI result, are about other ciphers, shortened versions, related keys or keys stolen from a device."
   - "Attackers go after the password or the device instead, which is why key stretching such as PBKDF2 and secrets that stay on the device matter."
   - "Quantum seals every file with AES-256-GCM under a key of its own, and uses post-quantum X-Wing for break-in records."
 cta: encryption
 faq:
   - q: "Has AES-256 ever been cracked?"
-    a: "No. The best published attack on the full cipher, from 2011, needs about 2²⁵⁴·⁴ operations instead of 2²⁵⁶, still far beyond any computer, and NIST says current applications can keep using AES-256. Real-world 'cracks' guess weak passwords or steal keys from a device; they don't break the cipher."
+    a: "No. The best published attack on the full cipher, from 2011, needs about 2²⁵⁴·⁴ operations instead of 2²⁵⁶, still far beyond any computer. The 2024 quantum-computer story attacked other, smaller ciphers, and the 2026 AI result sped up an attack on 7-round AES-128. Real-world 'cracks' guess weak passwords or steal keys from a device."
   - q: "Can AES-256-GCM be cracked?"
     a: "Not through AES itself. GCM adds a tamper check, and it has one firm rule: the IV (initialization vector, a value used once per encryption) must never repeat under the same key. MDN's guidance is blunt: \"never reuse an IV with the same key.\" Well-built software picks IVs for you."
   - q: "Is AES-256 more secure than AES-128?"
@@ -72,6 +72,21 @@ sources:
   - title: "AES-256 crypto cracked in 50 secs using €200 of kit one metre away"
     url: "https://www.theregister.com/2017/06/23/aes_256_cracked_50_seconds_200_kit/"
     publisher: "The Register"
+  - title: "Crypto-apocalypse soon? Chinese researchers find a potential quantum attack on classical encryption (October 2024)"
+    url: "https://www.theregister.com/2024/10/14/china_quantum_attack"
+    publisher: "The Register"
+  - title: "No, the Chinese Have Not Broken Modern Encryption Systems with a Quantum Computer"
+    url: "https://www.schneier.com/blog/archives/2024/10/no-the-chinese-have-not-broken-modern-encryption-systems-with-a-quantum-computer.html"
+    publisher: "Schneier on Security"
+  - title: "Discovering cryptographic weaknesses with Claude (July 2026)"
+    url: "https://www.anthropic.com/research/discovering-cryptographic-weaknesses"
+    publisher: "Anthropic"
+  - title: "NSA pushes post-quantum cryptography, but quantum computers not the cause (December 2026)"
+    url: "https://www.theregister.com/security/2026/12/02/nsa-pushes-post-quantum-cryptography-but-quantum-computers-not-the-cause/5314095"
+    publisher: "The Register"
+  - title: "NIST IR 8547: Transition to Post-Quantum Cryptography Standards (final, October 2026)"
+    url: "https://csrc.nist.gov/pubs/ir/8547/final"
+    publisher: "NIST"
 related:
   - "guides/forgot-photo-vault-password"
   - "guides/move-photo-vault-to-new-iphone"
@@ -81,6 +96,8 @@ related:
 shot: seal-scan
 shotAlt: "Quantum's sealing animation turning a photo named IMG_4102.HEIC into rows of random hex bytes, captioned Scrambled. AES-256 turns it into noise. Even its name."
 changelog:
+  - date: 2026-12-22
+    note: "Added the recent \"AES cracked\" stories to \"Has AES-256 been cracked?\": the October 2024 D-Wave quantum-annealer paper (it attacked PRESENT, GIFT-64 and RECTANGLE, not AES), Anthropic's July 2026 AI-found speed-up for an attack on 7-round AES-128, and the NSA's December 2026 post-quantum advisory. Two new table rows; the search title now leads with \"Has AES-256 been cracked?\"."
   - date: 2026-12-15
     note: "Added how long a quantum computer would take to crack AES-256, with the working shown: Grover's 2¹²⁸ steps (about 1.1 × 10²² years at one step a nanosecond), why splitting the work across machines barely helps, an AES-128 vs AES-256 table, and NIST's gate estimates. New FAQ on quantum computers and passwords; the GCM FAQ moved into the body. Added Gidney's 2025 RSA estimate for contrast."
   - date: 2026-12-10
@@ -132,7 +149,7 @@ Try your own assumptions with our [encryption crack-time calculator](/tools/encr
 
 ## Has AES-256 been cracked?
 
-No. In 25 years of public study, nobody has shown a practical way to recover an AES-256 key from data that was encrypted correctly. Cryptographers have published real attacks, though, and they explain every "AES cracked" headline you'll find.
+No. In 25 years of public study, nobody has shown a practical way to recover an AES-256 key from data that was encrypted correctly, and that's still true after the 2024 quantum-computer story and the 2026 AI result. Cryptographers have published real attacks, though, and they explain every "AES cracked" headline you'll find.
 
 | Attack | Year | What it showed | Why it doesn't open correctly encrypted files |
 |---|---|---|---|
@@ -140,6 +157,8 @@ No. In 25 years of public study, nobody has shown a practical way to recover an 
 | Related-key | 2009 | Key recovery in about 2⁹⁹·⁵ steps | Needs data encrypted under several keys related in a pattern the attacker picks |
 | Reduced-round | 2009 | Shortened versions broken: 9 rounds in about 2³⁹ steps, 10 in about 2⁴⁵ | Real AES-256 runs 14 rounds, and these also need related keys |
 | Side channels | 2005, 2017 | Keys read from a machine's memory cache or radio leakage while it encrypts | They attack one device's implementation, not the cipher, and need the attacker's code or equipment right next to it |
+| Quantum annealing | 2024 | Attacks on PRESENT, GIFT-64 and RECTANGLE, small ciphers that share AES's basic design | They aren't AES, and the machine used can't run the quantum search that threatens AES |
+| AI-assisted | 2026 | A 200–800 times faster attack on AES-128 cut to 7 of its 10 rounds | Real AES-128 runs 10 rounds and AES-256 runs 14, and the attack assumes about 2¹⁰⁵ blocks encrypted for the attacker |
 
 ### The best attack on full AES-256 barely beats guessing
 
@@ -163,6 +182,26 @@ A side-channel attack watches a device while it encrypts, through timing, power 
 - **Radio leakage (2017).** Researchers at the Dutch security firm Fox-IT pulled an AES-256 key from a test board's electromagnetic emissions with under €200 of equipment. In lab tests it took about 50 seconds from 30 cm and about five minutes from 1 meter.
 
 These attacks are real, and they're why the quality of the code around the cipher matters. But they read the key from one machine as it works. They don't let anyone decrypt a copied file without that key, and they need the attacker's program on your device or their equipment beside it.
+
+### Did a quantum computer crack AES in 2024?
+
+No. In October 2024, headlines said Chinese scientists had used a quantum computer to crack "military-grade" encryption, and some named AES, but the paper behind them didn't attack AES.
+
+The team, led by Wang Chao at Shanghai University, published in the Chinese Journal of Computers in September 2024. They used a D-Wave quantum annealer, a special-purpose machine built for optimization problems, not the general-purpose kind of quantum computer that Grover's algorithm needs. Their targets were PRESENT, GIFT-64 and RECTANGLE, small "lightweight" ciphers that share AES's basic design, a substitution-permutation network.
+
+The cryptographer Bruce Schneier answered the story about a week later, under a headline saying the Chinese had not broken modern encryption with a quantum computer. His conclusion: "Cryptography is safe, and will be for a long time."
+
+### Did AI crack AES in 2026?
+
+No. In July 2026, Anthropic reported that its AI model, Claude Mythos Preview, had found a technique that, by Anthropic's estimate, makes the best known attack on a shortened AES-128, 7 of its 10 rounds, about 200 to 800 times faster.
+
+That's a genuine research result, but it's a long way from a break:
+
+- **It's a shortened cipher.** Real AES-128 runs 10 rounds and AES-256 runs 14. Attacks on reduced-round versions measure the safety margin; they don't open real files.
+- **It needs impossible amounts of help.** The attacks it builds on assume the attacker can have 2¹⁰⁵ chosen blocks, about 4 × 10³¹, encrypted under your key.
+- **The authors say so.** Anthropic's own assessment is that "no production software will have to change as a result."
+
+In December 2026, the NSA told the operators of US national security systems to move to post-quantum cryptography immediately, saying AI companies had disclosed discoveries affecting some cryptographic systems in use. According to The Register, the advisory named no affected algorithm and said recent AI advances "do not present an immediate and widespread threat". Post-quantum migration replaces public-key algorithms, the kind used for signatures and key exchange, which is what NIST's final transition plan (IR 8547, October 2026) covers; [the quantum section below](#could-a-quantum-computer-crack-aes-256) explains why AES is in a different position.
 
 So when encrypted data does get opened in practice, the way in is the password that produces the key, or a device that's already unlocked.
 
