@@ -10,6 +10,15 @@ One entry per run, newest first. The engine appends here; people can too. Keep e
 - Follow-ups: ideas added to the backlog, things the reviewer should check
 ```
 
+## 2026-12-23 · refresh
+- Query: "see who tried to unlock my iphone" plus "can i see if someone unlocked my iphone", "can i see my iphone unlock history" and "how to check if someone went through your iphone" → /guides/see-who-tried-to-unlock-iphone/ (refresh)
+- Why: at the weekly cap (7 of 7), so refresh only. The AES-256 page was refreshed yesterday (#46), so a third pass would be fake freshness. The crack-time tool's title is still a hand edit (`later` row), and hide-photos-from-shared-library already answers "will it disappear" (FAQ and section). This page ranks at 4.9 for "can a user see who i locked their iphones" (8 impr., 0 clicks). Autocomplete shows the "unlocked" half of the intent, which the page didn't answer: it covered only failed attempts. The results are carrier-unlock threads and an anti-spyware vendor's blog.
+- Result: "Refresh: see-who-tried-to-unlock-iphone (pos 4.9; adds 'did someone unlock it?' checks)"
+- Follow-ups: VERIFIED-FACTS gains "Signs someone unlocked an iPhone" (2026-12-23). Backlog: the AES row set to `done` (#46). Reviewer checks:
+  - On an iOS 27.2 device: do the Photos Utilities collections for recently edited, saved and shared photos exist under those names? Is there a recently viewed one?
+  - Does Reset Face ID trigger the Security Delay with Stolen Device Protection on?
+  - The FAQ "Does Stolen Device Protection work at home?" was replaced to stay at 6; its answer now sits in a takeaway and the body.
+
 ## 2026-12-22 · refresh (second run)
 - Query: "has aes 256 been cracked" (and "can aes-256 be cracked", "can aes 256 be cracked", "aes cracked") → /learn/aes-256-encryption/ (refresh)
 - Why: at the weekly cap (7 of 7), so refresh only. Search Console 2026-11-22 to 12-19 shows "has aes 256 been cracked" up to 17 impressions at position 8.5 (3 in the window to 12-07), and the "cracked" set has 42 impressions at positions 8.5–15 with 0 clicks. Earlier runs held off a third pass because there was nothing new to add. Today's research found the news behind the growth: Anthropic's July 2026 AI-found attack on 7-round AES-128 and the NSA's December 2, 2026 advisory citing AI discoveries, plus the October 2024 D-Wave "military-grade" story. The page covered none of the three; the ranking results are 2009 news and vendor posts.

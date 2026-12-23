@@ -541,6 +541,25 @@ Sources, checked 2026-12-13:
 - **GrapheneOS duress PIN/password:** wipes the device (and installed eSIMs) when entered where device credentials are requested; "cannot be interrupted"; both a duress PIN and a duress password are needed to turn it on.
 - **VeraCrypt hidden volume:** "no part of the (unmounted) hidden volume can be distinguished from random data" when the precautions are followed. Its precautions page lists ways deniability fails: an adversary who sees the volume at several points in time can tell which sectors change, and a decoy system that is rarely used invites the inference that a hidden one exists.
 
+### Signs someone unlocked an iPhone: Face ID, Touch ID, Screen Time, Photos Utilities, device list (checked 2026-12-23)
+
+Sources:
+- iPhone User Guide, "Set up Face ID on iPhone" (links marked /ios/27), https://support.apple.com/guide/iphone/set-up-face-id-iph6d162927a/ios;
+- Apple Personal Safety User Guide, "Secure your iPhone or iPad with Face ID" (October 2025), https://support.apple.com/guide/personal-safety/ips037f76104/web;
+- Apple Personal Safety User Guide, "Manage Touch ID fingerprints" (October 2025), https://support.apple.com/guide/personal-safety/ipseededc3a8/web;
+- Apple Personal Safety User Guide, "Checklist 1: Limit device and account access" (October 2024), https://support.apple.com/guide/personal-safety/ipsb8deced49/web;
+- Apple Support 102649, "Review devices signed in to your Apple Account" (published September 14, 2026), https://support.apple.com/en-us/102649;
+- iPhone User Guide, "Find receipts, QR codes, recently edited photos, and more on iPhone" (iOS 27), https://support.apple.com/guide/iphone/iph995007f21/ios;
+- iPhone User Guide, "Set up Screen Time for yourself on iPhone" (iOS 27), https://support.apple.com/guide/iphone/set-up-screen-time-for-yourself-iphbfa595995/ios.
+
+- **No unlock history:** none of these pages describes a record of when an iPhone was unlocked or by whom. State it as "Apple documents no unlock history".
+- **Alternate appearance:** Settings › Face ID & Passcode › Set Up an Alternate Appearance (iOS 27 guide). Personal Safety: if there's an alternate appearance you don't want, or someone may have added one without permission, "reset Face ID and then set it up again": Settings › Face ID & Passcode › Reset Face ID. Not found on Apple's pages: a way to see whose face is enrolled, a per-appearance delete, or a limit on appearances (forums say one alternate; don't state it).
+- **Touch ID:** Settings › Touch ID & Passcode; place a finger on the Home button to identify your print if they're unnamed; tap a fingerprint › Delete Fingerprint. Apple suggests naming prints. Same page: "consider potential impacts to your safety" before changing or deleting.
+- **Checklist 1 (Personal Safety):** change the device passcode; review devices signed in to your Apple Account; "Check your devices for an unexpected Face ID or Touch ID fingerprint"; review installed apps; look for an unknown MDM configuration profile. Its device-list path "Settings › [your name] › Devices" is the October 2024 wording; 102649 (September 2026) says tap [your name], then scroll down to the list of devices, tap one › Remove from Account.
+- **Photos Utilities (iOS 27):** Photos › Collections › scroll down › Utilities › a collection. Apple: "you can revisit photos that you captured, or recently edited, saved, or shared"; Hidden and Recently Deleted are locked by default. The article as fetched names no "Recently Viewed" collection (iOS 18 coverage did); not device-checked, so don't name the individual collections in bold.
+- **Screen Time history:** Settings › Screen Time › Daily Average › Week or Day; the summary includes most used apps and how often you pick up your devices; "swipe left and right on your summaries to view your history". No per-hour or first-pickup detail on the iOS 27 page.
+- **iPhone Storage "Last Used" date:** only third-party guides describe it; Apple's 108429 doesn't. Left out.
+
 ## AES cryptanalysis (published attacks)
 
 Checked 2026-12-10. IACR ePrint and Springer return 403 or a login redirect to the fetcher, so the ePrint figures are confirmed from search-result abstracts plus at least one fetched secondary source each. A person should open the ePrint links once.

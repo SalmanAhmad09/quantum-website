@@ -1,16 +1,16 @@
 ---
 title: "How to See Who Tried to Unlock Your iPhone (and Your Private Apps)"
 seoTitle: "How to See Who Tried to Unlock Your iPhone"
-description: "Apple doesn't log who tried your iPhone passcode. Here are the signs your iPhone does show, what to turn on, and what vault break-in photos can catch."
+description: "Apple doesn't log who tried or unlocked your iPhone. The signs it does show, how to remove a second face or fingerprint, and what vault break-in photos catch."
 query: "see who tried to unlock my iphone"
 published: 2026-12-05
-updated: 2026-12-16
+updated: 2026-12-23
 checkedOn: "27.2"
-answer: "Apple doesn't document any way to see who tried to unlock your iPhone: no log of failed passcode attempts, no photo, just an iPhone Unavailable screen with a wait after several wrong passcodes in a row. Turn on Stolen Device Protection and lock private apps with Face ID; a vault app's break-in photos record wrong guesses at that app, not at your Lock Screen."
+answer: "Apple documents no way to see who tried to unlock your iPhone, or who unlocked it: no log, no photo, just an iPhone Unavailable screen with a wait after several wrong passcodes. Remove any face or fingerprint you didn't add, turn on Stolen Device Protection and lock private apps; a vault app's break-in photos catch wrong guesses at that app, not at your Lock Screen."
 takeaways:
   - "Apple doesn't document a log of failed iPhone passcode attempts or a photo of who made them. The clearest sign is iPhone Unavailable, which comes with a wait from the fourth wrong passcode in a row."
-  - "Stolen Device Protection (iOS 17.3 and later) makes sensitive actions, including opening a locked app, need Face ID or Touch ID away from familiar places like home and work."
-  - "Choose Always under Require Security Delay and those protections apply at home too, which matters if someone close to you knows your passcode."
+  - "There's no unlock history either. Someone whose face or fingerprint is set up on your iPhone unlocks it with no wrong guesses, so reset Face ID or delete fingerprints you don't recognize, then change your passcode."
+  - "Stolen Device Protection (iOS 17.3 and later) makes sensitive actions, including opening a locked app, need Face ID or Touch ID away from familiar places. Choose Always under Require Security Delay and that applies at home too."
   - "Locking an app with Require Face ID keeps what's inside out of notification previews, search and Siri suggestions."
   - "Vault apps' intruder photos only catch wrong passcodes typed into that app. Quantum's break-in alerts cover Quantum, not your iPhone's Lock Screen."
 cta: breakins
@@ -21,10 +21,10 @@ faq:
     a: "Apple doesn't document any feature that does this. Vault apps with intruder photos, including Quantum, photograph people who keep entering wrong passcodes into that app, not into your iPhone's Lock Screen. Be wary of any app that promises more."
   - q: "Does my iPhone keep a log of failed unlock attempts?"
     a: "Apple doesn't document a log of failed passcode attempts that you can view. Vault apps such as Quantum keep their own log of wrong passcodes, but only for attempts to open the app itself."
+  - q: "Can I see if someone unlocked my iPhone?"
+    a: "Not directly. Apple documents no unlock history. Screen Time shows the apps used and pickups for each day, and Photos' Utilities collections show photos recently edited, saved or shared, but neither says who held the phone. Check Settings › Face ID & Passcode and Touch ID & Passcode for a face or fingerprint you didn't add."
   - q: "What should I do if I think someone knows my iPhone passcode?"
-    a: "Change your passcode, then turn on Stolen Device Protection and choose Always under Require Security Delay, so sensitive actions need Face ID or Touch ID even at home. Lock the apps that hold private things with Require Face ID, and use a vault passcode they don't know."
-  - q: "Does Stolen Device Protection work at home?"
-    a: "Not by default. Its extra checks apply only away from familiar places, such as your home and work. If you choose Always under Require Security Delay, Apple applies the Face ID or Touch ID requirement and the security delay everywhere."
+    a: "Change your passcode, reset Face ID if they may have added their face, then turn on Stolen Device Protection and choose Always under Require Security Delay, so sensitive actions need Face ID or Touch ID even at home. Lock the apps that hold private things, and use a vault passcode they don't know."
   - q: "Will a break-in photo catch someone who knows my vault passcode?"
     a: "No. Break-in photos are taken after a wrong passcode, so anyone who knows the right one gets in without triggering one. Use a vault passcode that's different from your iPhone passcode, and don't share it."
 sources:
@@ -52,6 +52,27 @@ sources:
   - title: "Get a verification code and sign in with two-factor authentication"
     url: "https://support.apple.com/en-us/102606"
     publisher: "Apple Support"
+  - title: "Set up Face ID on iPhone"
+    url: "https://support.apple.com/guide/iphone/set-up-face-id-iph6d162927a/ios"
+    publisher: "Apple iPhone User Guide"
+  - title: "Secure your iPhone or iPad with Face ID"
+    url: "https://support.apple.com/guide/personal-safety/ips037f76104/web"
+    publisher: "Apple Personal Safety User Guide"
+  - title: "Manage Touch ID fingerprints"
+    url: "https://support.apple.com/guide/personal-safety/ipseededc3a8/web"
+    publisher: "Apple Personal Safety User Guide"
+  - title: "Checklist 1: Limit device and account access"
+    url: "https://support.apple.com/guide/personal-safety/ipsb8deced49/web"
+    publisher: "Apple Personal Safety User Guide"
+  - title: "Review devices signed in to your Apple Account"
+    url: "https://support.apple.com/en-us/102649"
+    publisher: "Apple Support"
+  - title: "Find receipts, QR codes, recently edited photos, and more on iPhone"
+    url: "https://support.apple.com/guide/iphone/iph995007f21/ios"
+    publisher: "Apple iPhone User Guide"
+  - title: "Manage information sharing with Safety Check on iPhone"
+    url: "https://support.apple.com/guide/iphone/manage-information-sharing-with-safety-check-iph42f0b2d53/ios"
+    publisher: "Apple iPhone User Guide"
 related:
   - "learn/calculator-vault-apps"
   - "guides/forgot-photo-vault-password"
@@ -66,9 +87,11 @@ changelog:
     note: "Updated for Quantum 2.1: the app is now free for the first 10 items in a vault, and Quantum Pro costs $1.99 a month, $19.99 a year or $39.99 once."
   - date: 2026-12-16
     note: "Added \"Signs someone tried to unlock your iPhone\": the iPhone Unavailable screen and its waits, Face ID asking for the passcode, Screen Time Pickups and Apple Account sign-in requests, with what each can't tell you. New FAQ on telling whether someone tried."
+  - date: 2026-12-23
+    note: "Added \"Can you see if someone unlocked your iPhone?\": there's no unlock history, so check for a second Face ID appearance or an extra fingerprint (and how to remove them), Screen Time, Photos' Utilities collections and your Apple Account's device list, with what each can't show. New FAQ on unlocks; the Stolen Device Protection FAQ folded into the takeaways."
 ---
 
-If you think someone has been trying your passcode, you'll want to know who. Your best tools are protections that make a known passcode far less useful, plus a vault that records wrong guesses at your most private files. Here's how each one works on iOS 27, and what each one can't do.
+If you think someone has been trying your passcode, or got into your iPhone, you'll want to know who. Your best tools are protections that make a known passcode far less useful, plus a vault that records wrong guesses at your most private files. Here's how each one works on iOS 27, and what each one can't do.
 
 ## Can you see who tried to unlock your iPhone?
 
@@ -100,6 +123,38 @@ To check Pickups, open <Path to="Settings > Screen Time" />, tap **Daily Average
 If a sign-in request you didn't start appears on your iPhone, don't tap **Allow**, because that shows the verification code. Then change your Apple Account password.
 
 If you see these signs and suspect someone close to you, the steps below matter more than the signs: change your passcode, turn on Stolen Device Protection with **Always**, and [lock the apps that hold private things](/guides/lock-apps-on-iphone/).
+
+## Can you see if someone unlocked your iPhone?
+
+No. Apple documents no unlock history either: no list of when your iPhone was unlocked or by whom. And someone who knows your passcode, or whose face or fingerprint is set up on your iPhone, leaves none of the wrong-guess signs above. What you can check is how someone could get in, and a few traces of what was used.
+
+| What to check | Where | What it can show | What it can't |
+|---|---|---|---|
+| A second face | **Settings › Face ID & Passcode** | Face ID can recognize an alternate appearance as well as yours. Whoever's face that is unlocks your iPhone as you | Whose face it is. Apple's Face ID pages describe no way to see whose face is enrolled, so reset Face ID if you're unsure |
+| An extra fingerprint | **Settings › Touch ID & Passcode** | Every fingerprint set up on the iPhone, which you can name and delete | When one was added, or by whom |
+| Apps that were used | **Settings › Screen Time › Daily Average** | Your most used apps and your pickups, day by day; swipe left and right for earlier days | Who was holding the phone |
+| Photos edited, saved or shared | **Photos › Collections › Utilities** | Apple's iOS 27 guide describes collections of photos you recently edited, saved or shared there, so a photo sent from your iPhone that you don't remember sending may show up | Photos that were only looked at. Apple's iOS 27 guide doesn't mention a collection for viewed photos |
+| Devices on your Apple Account | **Settings › [your name]**, then scroll down | Every device signed in to your Apple Account. Tap one you don't recognize and tap **Remove from Account** | Who used your iPhone itself |
+
+The first two rows matter most, because a face or fingerprint someone added works every time, with no passcode and no wrong guesses. Apple's Personal Safety guide lists checking for "an unexpected Face ID or Touch ID fingerprint" among its first steps when someone may have access to your device.
+
+### Remove a face or fingerprint you didn't add
+
+Apple's fix for an alternate appearance you didn't add is to reset Face ID, then set it up again with only your face.
+
+<Steps>
+1. Open <Path to="Settings > Face ID & Passcode" /> and enter your passcode.
+2. Tap **Reset Face ID**. This removes every appearance, yours included.
+3. Set up Face ID again with your own face, and don't add an alternate appearance unless it's yours.
+</Steps>
+
+On an iPhone with Touch ID, open <Path to="Settings > Touch ID & Passcode" />. If the fingerprints aren't named, place your finger on the Home button to see which one is yours. Tap any fingerprint that isn't yours, then tap **Delete Fingerprint**.
+
+Then change your passcode, because anyone who knows it can add their face or fingerprint again. If Stolen Device Protection is on, adding or removing Face ID or Touch ID can come with its one-hour Security Delay, away from familiar places or everywhere if you chose **Always**. For apps you don't recognize or other signs of tampering, see [can iPhone photos be hacked?](/learn/can-iphone-photos-be-hacked/).
+
+<Callout type="privacy" title="If you're worried about someone close to you">
+Removing someone's access can be noticed. Apple's Personal Safety guide asks you to "consider potential impacts to your safety" before you change or delete anything. To review what you share, such as your location or shared photos, use <Path to="Settings > Privacy & Security > Safety Check" />, which has a **Quick Exit** button at the top right of every screen.
+</Callout>
 
 ## Make a known passcode less useful with Stolen Device Protection
 
@@ -176,6 +231,7 @@ Match the fix to what you're worried about.
 | Your situation | Best fit |
 |---|---|
 | You want to know who tried your iPhone passcode | Apple doesn't document a way, so focus on the protections above |
+| Someone may unlock it with their own face or fingerprint | **Reset Face ID** or delete the fingerprint, then change your passcode |
 | You found **iPhone Unavailable** and it wasn't you | Change your passcode, then turn on **Stolen Device Protection** with **Always** |
 | Someone at home may know your passcode | Change it, turn on **Stolen Device Protection** with **Always**, and **lock private apps** |
 | You lend your phone to family or friends | **Lock the apps that matter**, or use **Guided Access** |
