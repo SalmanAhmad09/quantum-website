@@ -10,6 +10,15 @@ One entry per run, newest first. The engine appends here; people can too. Keep e
 - Follow-ups: ideas added to the backlog, things the reviewer should check
 ```
 
+## 2026-12-24 · refresh
+- Query: "how to hide photos on ipad" plus "hidden photos on ipad not locked", "how to hide hidden photos on ipad", "hide icloud photos on ipad" and "stop iphone photos showing on ipad" → /guides/hide-photos-on-iphone/ (refresh)
+- Why: at the weekly cap (7 of 7), so refresh only. Search Console's no-page queries all belong to pages refreshed in the last two days (AES-256 #46, see-who-tried #47), the shared-library guide already answers "will it disappear", and the crack-time set (about 58 impressions, 0 clicks) is a hand edit on a tool. The `todo` iPad row said its iPad-specific problems should be a refresh of this guide rather than a page per device. Today's autocomplete shows them (ten "how to hide photos on ipad …" phrasings, plus a "stop iPhone photos showing on iPad" set answered only by Apple Community threads). The guide had iPad only in two lines.
+- Result: "Refresh: hide-photos-on-iphone (adds iPad: iPadOS 27 steps, family iPad, stop photos syncing)"
+- Follow-ups: VERIFIED-FACTS gains "Hiding photos on iPad, and turning off iCloud Photos on one device". Backlog: see-who-tried row set to `done` (#47); iPad row `doing`; new `later` row for stop-syncing-to-iPad. Reviewer checks:
+  - On an iPad with iPadOS 27: is the button **Actions**? Does it say **Sync this iPad** and what is the remove option called?
+  - Do Show Hidden Album and Use Face ID/Touch ID set on the iPad stay independent of the iPhone's settings? The page tells readers to set them on the iPad itself without claiming either way.
+  - Does removing photos from the iPad after turning off iCloud Photos leave them in iCloud and on the iPhone? Apple's page implies it but doesn't say it; the page adds a "check first" line.
+
 ## 2026-12-23 · refresh
 - Query: "see who tried to unlock my iphone" plus "can i see if someone unlocked my iphone", "can i see my iphone unlock history" and "how to check if someone went through your iphone" → /guides/see-who-tried-to-unlock-iphone/ (refresh)
 - Why: at the weekly cap (7 of 7), so refresh only. The AES-256 page was refreshed yesterday (#46), so a third pass would be fake freshness. The crack-time tool's title is still a hand edit (`later` row), and hide-photos-from-shared-library already answers "will it disappear" (FAQ and section). This page ranks at 4.9 for "can a user see who i locked their iphones" (8 impr., 0 clicks). Autocomplete shows the "unlocked" half of the intent, which the page didn't answer: it covered only failed attempts. The results are carrier-unlock threads and an anti-spyware vendor's blog.
