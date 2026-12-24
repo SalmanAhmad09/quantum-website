@@ -66,6 +66,20 @@ Sources, checked 2026-12-09:
 - **iCloud Photos:** "any photos you delete or hide are deleted or hidden on all your devices" (iOS 27 guide). Turn on: Settings › [your name] › iCloud › Photos › Sync this [device]; sign in to the same Apple Account on each device; with iCloud Photos off, "you won't be able to access your photos and videos on the device" (iCloud guide).
 - **Not verified:** whether Photos search can find hidden items. No Apple page for iOS 27 says so either way; don't claim it.
 
+### Hiding photos on iPad, and turning off iCloud Photos on one device
+
+Sources, checked 2026-12-24 (user-guide pages read through the fetcher past the navigation; their links use `/27/ipados/27`, and the pages don't print a version):
+- Apple iPad User Guide, "Delete or hide photos and videos on iPad" (iPadOS 27), https://support.apple.com/guide/ipad/delete-or-hide-photos-and-videos-ipad4c96c1b6/27/ipados/27;
+- Apple iPad User Guide, "Lock or hide an app on iPad" (iPadOS 27), https://support.apple.com/guide/ipad/lock-or-hide-an-app-ipad4026f2de/27/ipados/27;
+- Apple Support, "How to turn off iCloud Photos" (published September 14, 2026), https://support.apple.com/102179.
+
+- **Hide on iPad:** "Tap [the Actions button], then tap Hide" (the iPad guide names it **Actions**, the iPhone guide **More**). Several: Select, choose, Actions › Hide. Hidden items "can't be viewed anywhere else".
+- **View / unhide on iPad:** Collections › Hidden (below Utilities) › View Album › unlock the iPad; open the item › Actions › Unhide. The iPad guide doesn't mention a sidebar (104987 does: "you may need to open the sidebar first").
+- **Lock and Show Hidden Album on iPad:** Hidden and Recently Deleted are locked by default and unlock with Face ID, Touch ID or the passcode; Settings › Apps › Photos › Use Face ID / Use Touch ID / Use Passcode, and Show Hidden Album. Same paths as iPhone. **Not verified:** whether these two switches sync between devices (the site tells readers to set them on the iPad itself).
+- **iCloud Photos on iPad:** "any photos you delete or hide are deleted or hidden on all your devices"; Recently Deleted keeps items 30 days "before being permanently removed from all devices".
+- **Lock an app on iPad:** touch and hold › Require Face ID (or Touch ID or Passcode); "The locked or hidden status of an app doesn't sync with iCloud", "it's only locked or hidden on that iPad"; built-in apps can't be hidden.
+- **Turn off iCloud Photos on one device (102179):** download originals first; Settings › [your name] › iCloud › under Saved to iCloud, Photos › deselect "Sync this [Device]"; then **Download Photos & Videos** (a copy of the iCloud photos saved to the device) or **Remove from iPhone** (removes them without a copy; the iPad label wasn't seen, so the site says "the option that removes them"). Afterwards "uploads of new photos, edits, and deletions no longer sync between that device and other devices". The page doesn't say outright that removing from one device leaves iCloud and other devices untouched; turning iCloud Photos off everywhere deletes the iCloud copies 30 days later.
+
 ### Memories, featured photos, the Photos widget and Photo Shuffle
 
 Sources, checked 2026-12-21 (user-guide pages read through the fetcher past the navigation, as summaries rather than word for word; their links use `/27/ios/27`, and the pages don't print a version):
