@@ -427,6 +427,18 @@ Sources, checked 2026-12-07:
 - **Restoring a backup:** "If you already set up your device, erase it before you follow these steps." For iCloud: at the Hello screen, continue to the **Transfer Your Apps & Data** screen and tap **From iCloud Backup**.
 - **"This device only" Keychain items:** "always protected with the UID when being copied from the device during a backup, rendering it useless if it's restored to a different device." Don't describe Quick Start's handling of these items: Apple's page doesn't, and developer-forum reports conflict.
 
+### Moving from a Samsung Galaxy: Secure Folder and Move to iOS (checked 2026-12-26)
+
+Sources, checked 2026-12-26 (read through the fetcher, as summaries with short quotes):
+- Apple Support, "Move from Android to iPhone or iPad" (published December 3, 2026), https://support.apple.com/en-us/118670;
+- Samsung US Support, "Use the Secure Folder on your Galaxy phone or tablet" (no date on the page), https://www.samsung.com/us/support/answer/ANS10001401;
+- Samsung UK Support, "What is the Secure Folder and how do I use it?" (updated May 14, 2026), https://www.samsung.com/uk/support/mobile-devices/what-is-the-secure-folder-and-how-do-i-use-it/.
+
+- **Move to iOS (118670):** transfers "contacts, message history, SMS messages, camera photos and videos, photo albums, files and folders", accessibility and display settings, web bookmarks, mail accounts, WhatsApp messages and media, Voice Memos, call history and calendars; some free apps that exist on both stores. "Music, books, and PDFs need to be moved over manually." The page doesn't mention Secure Folder or any hidden or private content.
+- **Secure Folder (Samsung UK):** a place for "photos, videos, files, apps and data" you want private; "protected by the defence-grade Samsung Knox security platform", which encrypts the data stored there; passcode or biometric lock; the icon can be hidden.
+- **Secure Folder (Samsung US):** accessible only on the device, not from the web or a computer. Adding an app gives "a copy of the app" in the folder. Lock: PIN, password or pattern, plus fingerprint on supported devices. Hide: Quick Settings toggle, or turn off "Add Secure Folder to Apps screen"; rename and change the icon. Forgotten lock: reset with the Samsung account only if Reset with Samsung account was on; otherwise remove the folder and its contents. "Backing up Secure Folder is no longer supported" (restore from older backups still offered). Switching phones: Smart Switch, selecting Secure Folder on the new device. Uninstall offers to move media files out first and removes everything else. Optional "enhanced encryption" stops apps and notifications in the folder until it's decrypted.
+- **Not verified:** whether Move to iOS can read anything inside Secure Folder (neither page says; the site says "don't count on it"); Samsung's step-by-step for moving items out of Secure Folder (the site links to Samsung's page instead of giving Android steps). **iPhone side:** no Apple iOS 27 page describes installing a second copy of an app; the site states it as "Apple's guides describe no way".
+
 ### Hidden photos on a new iPhone, and importing to a Mac or PC
 
 Sources, checked 2026-12-17:
