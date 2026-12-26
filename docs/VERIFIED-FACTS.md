@@ -166,6 +166,18 @@ https://support.apple.com/guide/personal-safety/manage-location-metadata-in-phot
 - **Stop tagging new photos:** Settings › Privacy & Security › Location Services › Camera › Never.
 - **Share without location:** in the share sheet tap Options and turn off Location. "Location Not Included" shows above the Options button.
 
+Rechecked 2026-12-26 for guides/remove-location-from-photos-on-iphone (the Personal Safety page above still says September 2026), plus:
+- iPhone User Guide, "See photo and video information on iPhone", https://support.apple.com/guide/iphone/see-photo-and-video-information-iph0edb9c18f/ios (iOS 27 guide; the article text names no version);
+- iPhone User Guide, "Share photos and videos on iPhone", https://support.apple.com/guide/iphone/share-photos-and-videos-iphf28f17237/ios;
+- iPhone User Guide, "Control the location information you share on iPhone", https://support.apple.com/guide/iphone/control-the-location-information-you-share-iph3dd5f9be/ios.
+
+- **Info panel (User Guide):** swipe up or tap Info; shows people and pets, caption, Visual Look Up, the capturing device, date and time, camera metadata (lens, shutter speed, file size), where it was taken, who shared it, albums.
+- **Adjust (User Guide):** More › Adjust Info › Adjust Date & Time or Adjust Location. Batch: tap Select, tap the thumbnails, then the same steps. **Revert** in the same step restores the original date, time or location. The User Guide doesn't name No Location; the Personal Safety guide does (single photo). Intego (2026-11-04) describes No Location on a multi-selection; not on an Apple page.
+- **Personal Safety:** the camera-side Location Services setting is the only way location metadata gets collected ("only when Camera has access"); share steps start in Photos or the camera roll. No multi-photo steps for iPhone or iPad.
+- **Sharing (User Guide):** "Sharing a photo or video includes sharing its associated metadata, such as date and time, location, device, and captions." Options lists Keywords, the file format (Automatic, Current, Most Compatible) and All Photos Data ("the original file with edit history and metadata", AirDrop only). The fetched text did **not** list a Location switch under Options; the Personal Safety guide (September 2026) does. Neither says whether the switch stays off for the next share.
+- **Location Services (User Guide):** Settings › Privacy & Security › Location Services; "If you turn off Location Services, many important iPhone features stop working." Precise Location off shares an approximate location; the page doesn't say how that affects photos, so don't claim it does.
+- **Not documented:** a one-tap way to clear location from the whole library; whether No Location syncs through iCloud Photos; whether Messages, Mail or other apps strip location from photos attached inside them. Digital Trends (updated 2024-03-10) says No Location leaves the location in the original's EXIF, visible when the original is copied over USB; secondary source, describe it as theirs.
+
 ## iPhone privacy settings (iOS 27)
 
 Checked 2026-12-05 for the iPhone Privacy Checkup (`src/lib/tools/privacy-checkup.ts`), which cites each page below. Re-check them, and the checkup, at every iOS release.
