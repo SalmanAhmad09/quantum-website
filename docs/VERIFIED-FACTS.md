@@ -414,6 +414,36 @@ Sources, checked 2026-12-11:
 - **Saved copies:** photos saved or downloaded from a shared album "stay in your library even if the shared album is deleted."
 - **Not documented:** a way to hide one shared album from view while staying in it, or what deleting or hiding the original in your own library does to its copy in a shared album.
 
+### Deleting photos permanently, and the copies that remain (checked 2026-12-27)
+
+Sources, checked 2026-12-27 (read through the fetcher, as summaries with short quotes; the iOS 27 user guide past its navigation):
+- Apple Support, "Delete photos on your iPhone or iPad" (published December 21, 2026), https://support.apple.com/en-us/104967;
+- iPhone User Guide, "Delete or hide photos and videos on iPhone" (iOS 27), https://support.apple.com/guide/iphone/delete-or-hide-photos-and-videos-iphb4defbde9/27/ios/27;
+- Apple Support, "How to recover deleted photos …" (published September 15, 2025), https://support.apple.com/124460;
+- iCloud User Guide, "Delete and recover photos and videos on iCloud.com", https://support.apple.com/guide/icloud/mm08b49040b5/icloud;
+- iPhone User Guide, "Delete messages and attachments" (iOS 27), https://support.apple.com/guide/iphone/delete-messages-and-attachments-iph2c9c4bfcb/ios;
+- Google Photos Help, "Delete photos & videos" (iPhone & iPad), https://support.google.com/photos/answer/6128858?co=GENIE.Platform%3DiOS;
+- iCloud User Guide, "Manage your iCloud backups", https://support.apple.com/guide/icloud/mm122d3ef202/icloud;
+- Apple Support, "How to back up your iPhone or iPad with iCloud" (published September 24, 2026), https://support.apple.com/en-us/108366;
+- Apple Support, "Locate and manage backups of your iPhone, iPad, and iPod touch" (published October 20, 2026), https://support.apple.com/en-us/108809;
+- Apple Support, "What to do before you sell, give away, or trade in your iPhone or iPad" (published December 17, 2026), https://support.apple.com/en-us/109511;
+- Apple Platform Deployment, "Erase Apple devices" (October 25, 2023), https://support.apple.com/guide/deployment/dep0a819891e/web;
+- Apple Support, "About iOS 17 Updates" (iOS 17.5.1 entry), https://support.apple.com/en-us/118723, and 9to5Mac, "Apple elaborates on rare iOS 17.5 bug that resurfaced deleted photos" (May 23, 2024).
+
+- **Delete (iOS 27 guide):** while viewing, tap the Delete button "to delete a photo from your iPhone and other devices where iCloud Photos is turned on"; several: library or a collection › Select › tap items › Delete button. 104967 calls it the Trash button and gives "Delete Photo" as the single-photo confirmation.
+- **Recently Deleted (iOS 27 guide):** kept "for 30 days before being permanently removed"; Collections › Recently Deleted (below Utilities) › View Album › unlock › Select › choose › More › Recover or Delete. 104967 adds "Recover All" and "Delete All", and confirmations "Delete from All Devices" or (Shared Library) "Delete Photos I Added"; says permanently deleted items can't be recovered. 124460: "After 30 days, it's permanently deleted and you can't get it back." Neither describes how Delete All is reached exactly (104967's summary says "select none"); the site names the option without steps.
+- **iCloud Photos (iOS 27 guide):** "any photos you delete or hide are deleted or hidden on all your devices"; after 30 days removed "from your iPhone, iCloud, and other devices associated with your Apple Account."
+- **Shared Library (104967, iCloud guide):** if someone else deletes an item, it disappears for you too; "Only the person who added the photo or video to the shared library can permanently delete it before 30 days have passed."
+- **Synced from a computer (104967):** can't be deleted in Photos; a gray Trash button may mean you need to stop syncing photos from the computer.
+- **iCloud.com:** icloud.com/photos › select › Delete button; deleted items go to Recently Deleted; select there › Delete to remove before 30 days; deleting there "is also deleted from all your devices that have iCloud Photos turned on."
+- **Messages (iOS 27 guide):** deleting on your iPhone works "without affecting what your recipients see"; "You can't delete messages, attachments, and conversations for anyone else." Undo Send within 2 minutes deletes from both phones. Recently Deleted "for up to 30 days"; conversation list › Filter › Recently Deleted › select › Delete button › Delete; "This can't be undone."
+- **Google Photos (Google Help):** "When you delete items from the Google Photos app, they are also deleted from your device"; a deleted backed-up item stays in the trash 30 days; permanently deleted items can't be restored. The page doesn't say what deleting in Apple's Photos does to the Google copy.
+- **Deleting backups:** iCloud: Settings › [your name] › iCloud › iCloud Backup › tap the device › Turn Off and Delete from iCloud (or Delete & Turn Off Backup); "iCloud stops automatically backing up the device." Back up: same screen › Back Up Now; automatic needs Back Up This [Device] on (108366). Computer (108809): Finder or Apple Devices › the device › General › Manage Backups › right-click › Delete › OK; deleted backups can't be recovered; Archive keeps a backup from being replaced by later ones.
+- **Before selling (109511):** back up; Settings › your name › Sign Out (iOS 26 or later: then Erase this iPhone or Sign Out But Don't Erase); Settings › General › Transfer or Reset iPhone › Erase All Content and Settings › passcode › Erase iPhone. Content in iCloud isn't deleted.
+- **Erase (deployment guide):** erasing "obliterates all the keys in effaceable storage" and "renders all user data cryptographically inaccessible."
+- **iOS 17.5 bug (118723, 9to5Mac):** 17.5.1 fixed "a rare issue where photos that experienced database corruption could reappear". Apple told 9to5Mac the photos "did not fully delete" from the device, iCloud Photos wasn't involved, and after Erase All Content and Settings "all files and content are permanently deleted."
+- **Not verified:** whether deleting a photo in your own library removes its copy in a shared album (Apple doesn't say; the site says delete it in the album); what a single deleted file's storage holds forensically (Apple documents keys only for a full erase); whether iCloud keeps more than one backup per device.
+
 ## Backups, Quick Start and moving to a new iPhone
 
 Sources, checked 2026-12-07:

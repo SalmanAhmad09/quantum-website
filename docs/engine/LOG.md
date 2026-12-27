@@ -10,6 +10,18 @@ One entry per run, newest first. The engine appends here; people can too. Keep e
 - Follow-ups: ideas added to the backlog, things the reviewer should check
 ```
 
+## 2026-12-27 · new
+- Query: "how to permanently delete photos from iphone" (and "… and icloud", "… from iphone messages", "how to permanently delete hidden photos", "can permanently deleted photos be recovered iphone") → /guides/permanently-delete-photos-on-iphone/ (new)
+- Why: a new page was allowed (5 of 7 in the report's window, 0 open engine pull requests).
+  - Search Console's no-page queries all belong to existing pages or a tool: the AES-256 and crack-time sets, see-who-tried, and the shared-album questions.
+  - The only `todo` row (private photo vault alternatives) is still thin and overlaps keepsafe-alternatives. The report's uncovered phrasings are answered by existing guides or are off-lane (taking passport photos).
+  - Autocomplete shows a photo-privacy intent no page targets: about 20 phrasings for deleting permanently and recovering. The results are Apple's 104967, Apple Community threads and recovery-software sellers; none lists the copies that survive a delete.
+  - Considered and set aside: a post-quantum cryptography explainer (head terms held by NIST, IBM and Cloudflare; low install intent), "why are my photos showing up on another phone" (overlaps the `later` iPad-sync row), and "hide screenshots iphone" (thin, answered by hide-photos-on-iphone).
+- Result: "New guide: Permanently delete photos on iPhone (iOS 27: Recently Deleted, every other copy)"
+- Follow-ups: VERIFIED-FACTS gains "Deleting photos permanently, and the copies that remain (checked 2026-12-27)". Backlog: secure-folder row set to `done` (#50); new `doing` row. Inbound links from hide-passport-and-id-photos-on-iphone and is-the-hidden-album-safe (body only; `updated` unchanged). Reviewer checks:
+  - On an iOS 27.2 device: the Recently Deleted confirmation (**Delete from All Devices**), the Shared Library option **Delete Photos I Added**, and the iCloud Backup delete label (Apple's guide gives two).
+  - Body is about 2,100 words, above the usual guide range; trim the vault section if wanted.
+
 ## 2026-12-26 · new (second run)
 - Query: "does iphone have a secure folder" (and "… like samsung", "… for photos", "… equivalent", "does iphone have a locked folder", "secure folder iphone app") → /guides/secure-folder-on-iphone/ (new)
 - Why: a new page was allowed (6 of 7 in the report's window, 0 open engine pull requests). Search Console's no-page queries are unchanged: the crack-time set (about 53 impressions, 0 clicks) is a hand edit on a tool and below the backlog's 100-a-month trigger, and the rest belong to pages refreshed this week. The only `todo` row (private photo vault alternatives) is still thin and overlaps keepsafe-alternatives, and the report's uncovered phrasings are answered by existing guides. Autocomplete shows a Samsung-switcher intent no page answers: about 15 "does iphone have a secure folder …" phrasings. It suits Switchers and Hiders, and the results are a 2021 Apple Community thread, Samsung's own pages and App Store apps named after the feature. Considered and set aside: "stop WhatsApp saving photos" (tagged off-target:other-apps in the strategy research) and "delete hidden photos" (already answered in hide-photos-on-iphone and is-the-hidden-album-safe).
