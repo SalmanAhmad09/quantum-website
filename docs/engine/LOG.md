@@ -10,6 +10,15 @@ One entry per run, newest first. The engine appends here; people can too. Keep e
 - Follow-ups: ideas added to the backlog, things the reviewer should check
 ```
 
+## 2026-12-27 · new (second run)
+- Query: "does iphone have guest mode" (and "iphone guest mode", "how to turn on guest mode on iphone", "how to put iphone in guest mode", "guest account on iphone") → /guides/guest-mode-on-iphone/ (new)
+- Why: a new page was allowed (6 of 7 in the report's window, 0 open engine pull requests). Search Console's no-page queries are unchanged and all belong to existing pages or the tool: the AES-256 "cracked" set (page refreshed 12-22), the crack-time set (about 53 impressions, 0 clicks; a hand edit, still under the 100-a-month trigger), see-who-tried (refreshed 12-23) and the shared-album questions (already answered). The only `todo` row (private photo vault alternatives) is still thin and overlaps keepsafe-alternatives, and the report's uncovered phrasings are off-lane (taking passport photos, Android gallery recovery) or answered. Autocomplete shows about 15 guest-mode phrasings, and "a phone handed over" is one of CONTENT-STYLE's lead adult situations. Guided Access steps existed in three pages, but none answered "guest mode". The results are 2013–2018 posts, a 2025 Guided Access how-to, forum threads and App Store apps.
+- Result: "New guide: Does iPhone have a guest mode? What to use instead (iOS 27)"
+- Follow-ups: VERIFIED-FACTS gains "Lending an iPhone: no guest mode, Assistive Access, Focus, Private Browsing, Shared iPad". Backlog: permanently-delete row set to `done` (#51); new `doing` row; new `later` row for handing an iPhone in for repair; the crack-time row gains today's numbers. Inbound links from lock-apps-on-iphone and see-who-tried-to-unlock-iphone (body only; `updated` unchanged). Reviewer checks:
+  - "Apple's iOS 27 guides describe no guest mode" is a negative claim.
+  - On an iOS 27.2 device: do banners still appear during a Guided Access session? (Apple doesn't say; the page recommends Do Not Disturb without claiming either way.)
+  - The Safari tab-bar swipe to Private Browsing, as Apple's iOS 27 page words it.
+
 ## 2026-12-27 · new
 - Query: "how to permanently delete photos from iphone" (and "… and icloud", "… from iphone messages", "how to permanently delete hidden photos", "can permanently deleted photos be recovered iphone") → /guides/permanently-delete-photos-on-iphone/ (new)
 - Why: a new page was allowed (5 of 7 in the report's window, 0 open engine pull requests).

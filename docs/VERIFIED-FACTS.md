@@ -361,6 +361,27 @@ Sources:
 - Crash Detection and Emergency Services aren't available during a session.
 - **Re-checked 2026-12-16 (111795, published July 24, 2026):** the session menu is called "Session Settings (or Options)" on Apple's page. Its switches: Side/Top/Home Button, Volume Buttons, Motion, Software Keyboards, **Touch** ("ignores all screen touches") and Time Limit. If Guided Access was set up for an app before, the next session there starts with the previous settings. Setup also has Time Limits, Accessibility Shortcut and Display Auto-Lock. The page says "on iOS 18, iPadOS 18, or earlier, double-click instead" for pausing; on iOS 27 it's a triple-click.
 
+### Lending an iPhone: no guest mode, Assistive Access, Focus, Private Browsing, Shared iPad (checked 2026-12-27)
+
+Sources, checked 2026-12-27 (read through the fetcher, as summaries with short quotes):
+- Apple Support, "Use Guided Access on iPhone or iPad" (published July 24, 2026), https://support.apple.com/en-us/111795;
+- Apple Assistive Access User Guide, "Set up Assistive Access on iPhone" (links point to iOS 27), https://support.apple.com/guide/assistive-access-iphone/devcd5016d31/ios;
+- Apple Assistive Access User Guide, "Understand certain differences in Assistive Access on iPhone" (links point to iOS 27), https://support.apple.com/guide/assistive-access-iphone/dev473e94873/ios;
+- iPhone User Guide, "Turn a Focus on or off on iPhone" (iOS 27), https://support.apple.com/guide/iphone/turn-a-focus-on-or-off-iph5c3f5b77b/27/ios/27;
+- iPhone User Guide, "Browse the web privately in Safari on iPhone" (iOS 27), https://support.apple.com/guide/iphone/browse-the-web-privately-iphb01fc3c85/27/ios/27;
+- Apple Platform Deployment, "Shared iPad overview" (published December 16, 2026), https://support.apple.com/guide/deployment/dep9a34c2ba2;
+- Android Help, "Delete, switch, or add users", https://support.google.com/android/answer/2865483.
+
+- **No guest mode on iPhone:** no Apple iOS 27 page found describes a guest mode, guest account or second user on iPhone (a negative claim; the site words it as "Apple's iOS 27 guides describe no …"). iOS 27.2.1's "guest key" (MacRumors) is a Home key for visitors, not a user profile.
+- **Guided Access (111795):** "With Guided Access, you can temporarily restrict your device to a single app." Time Limit shows "Time Expired … Triple-click to enter the Guided Access passcode." The page says nothing about notifications or incoming calls during a session; don't claim either way.
+- **Assistive Access setup:** Settings › Accessibility › Assistive Access › Set Up Assistive Access › Continue; confirm the Apple Account belongs to the person who'll use it (or Change Apple Account); choose apps; Rows or Grid; confirm the device passcode; set an Assistive Access passcode, optionally a recovery Apple Account ("Without one, forgetting the passcode means resetting the iPhone"); Start Using Assistive Access. Later: Start Assistive Access in the same menu. Built to make it "easier for people with cognitive disabilities to use iPhone independently."
+- **Assistive Access exit:** "triple-click the side button (on an iPhone with Face ID) or the Home button (on other iPhone models), tap Exit Assistive Access, then enter the Assistive Access passcode."
+- **Assistive Access differences:** "there is no Settings app or notifications in Assistive Access"; apps don't prompt for permissions, which are set during setup; "To review or change an app's permissions, you must exit Assistive Access." Not stated: whether apps that weren't added can be reached.
+- **Focus (iOS 27):** "Open Control Center, tap Focus, then tap the Focus you want to turn on (for example, Do Not Disturb)"; tap the Focus that's on to turn it off (also by touching and holding the Focus icon on the Lock Screen). People who message you "will see that you've silenced notifications", but "they can still notify you if something is urgent."
+- **Private Browsing (iOS 27):** Safari › Tabs button › swipe right along the tab bar to Private Browsing (tap Unlock if locked). Private tabs "don't appear in History" and aren't shared with your other devices. Lock: Settings › Apps › Safari › Require Face ID to Unlock Private Browsing (supported models).
+- **Shared iPad:** "multiple users can sign in to the same device with their Managed Apple Account"; "requires a device management service and Managed Apple Accounts that an organization issues and owns"; "at least 32 GB of storage and be supervised"; only iPad models listed. Temporary Session (iPadOS 13.4 or later) needs no user name or password; "When a guest logs out, all their data—including browsing history—is removed."
+- **Android guest profile:** "for someone using your device for a short time"; each profile has its own storage; files and messages (texts, email, photos, music) aren't shared between profiles.
+
 ### Locking photos and albums (iOS 27)
 
 Sources, checked 2026-12-16:
