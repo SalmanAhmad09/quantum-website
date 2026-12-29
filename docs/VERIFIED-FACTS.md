@@ -80,6 +80,25 @@ Sources, checked 2026-12-24 (user-guide pages read through the fetcher past the 
 - **Lock an app on iPad:** touch and hold › Require Face ID (or Touch ID or Passcode); "The locked or hidden status of an app doesn't sync with iCloud", "it's only locked or hidden on that iPad"; built-in apps can't be hidden.
 - **Turn off iCloud Photos on one device (102179):** download originals first; Settings › [your name] › iCloud › under Saved to iCloud, Photos › deselect "Sync this [Device]"; then **Download Photos & Videos** (a copy of the iCloud photos saved to the device) or **Remove from iPhone** (removes them without a copy; the iPad label wasn't seen, so the site says "the option that removes them"). Afterwards "uploads of new photos, edits, and deletions no longer sync between that device and other devices". The page doesn't say outright that removing from one device leaves iCloud and other devices untouched; turning iCloud Photos off everywhere deletes the iCloud copies 30 days later.
 
+### Keeping certain photos off iCloud: iCloud Photos, iCloud Backup, turning off and deleting (checked 2026-12-29)
+
+Sources, checked 2026-12-29 (read through the fetcher, as summaries with short quotes; the user-guide page past its navigation):
+- iPhone User Guide, "Back up and sync your photos and videos with iCloud on iPhone" (links use `/27/ios/27`), https://support.apple.com/guide/iphone/use-icloud-photos-iph961b96c4d/27/ios/27;
+- Apple Support, "How to turn off iCloud Photos" (published September 14, 2026), https://support.apple.com/102179;
+- Apple Support, "Hide photos … with the Hidden album" (published March 16, 2026), https://support.apple.com/en-us/104987;
+- Apple Support, "What does iCloud back up?" (published December 17, 2026), https://support.apple.com/en-us/108770;
+- Apple Support, "Manage your iCloud storage on your Apple device" (published December 14, 2026), https://support.apple.com/108922;
+- Apple Support, "Manage your photo and video storage" (published December 17, 2026), https://support.apple.com/en-us/105061.
+
+- **No per-photo choice (iOS 27 guide):** "iCloud automatically uploads every photo and video you take to iCloud." No Apple page describes excluding a photo or album; 102179 covers only turning iCloud Photos off for a device or the account.
+- **Turn on / originals (iOS 27 guide):** Settings › your name › iCloud › Photos › Sync this iPhone. "Optimize iPhone Storage is turned on by default"; it keeps full-resolution originals in iCloud "with storage-saving versions kept on your iPhone". Turn off: Photos › iPhone Storage › **Download and Keep Originals**. Sync Immediately › For Today prioritizes new items and turns off after one day; pauses in Low Power Mode or Low Data Mode (not a way to stop uploads).
+- **Hidden photos (104987):** "If you use iCloud Photos, the photos that you hide on one device are hidden on your other devices too."
+- **Turn off on all devices (102179):** download originals; if you own a Shared Photo Library, delete it; Settings › your name › iCloud › **Storage** (iOS 17 or earlier: Manage Account Storage) › iCloud Photos › **Turn Off and Delete Photos** (iOS 17 or earlier: Turn Off & Delete from iCloud). "Photos and videos stored in iCloud delete 30 days after you stop using the service"; **Undo Delete** on iOS before then.
+- **iCloud Backup and photos (108770):** with iCloud Photos off, "iCloud Backup may include photos and videos"; with it on, they aren't part of the daily backup. Backup includes "App data for downloaded apps", including Apple apps that don't sync with iCloud; it doesn't include data already in iCloud or in iCloud Drive.
+- **Leave an app out of iCloud Backup (108922):** Settings › your name › iCloud › Storage or Manage Account Storage › Backups › the device › turn off the app › **Turn Off**; this "removes all of its information from iCloud". Some apps are always backed up. "If you don't use iCloud Photos, your Photos Library is part of your iCloud Backup"; the page shows its size as **Photo Library** and says to "turn off Photos in Backup". **Not device-checked:** the switch's exact label on iOS 27.2, and whether a given third-party app (a vault) appears in the list.
+- **Storage (105061):** 5 GB free; deleting on one device deletes everywhere you use iCloud Photos.
+- **Not documented:** deleting at icloud.com after iCloud Photos is off on the iPhone leaving the iPhone's copies alone (implied by 102179's "deletions no longer sync", not stated); a Photos share-sheet "Save to Files" step for iOS 27 (not found on an Apple page; the site doesn't give it).
+
 ### Memories, featured photos, the Photos widget and Photo Shuffle
 
 Sources, checked 2026-12-21 (user-guide pages read through the fetcher past the navigation, as summaries rather than word for word; their links use `/27/ios/27`, and the pages don't print a version):
