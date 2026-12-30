@@ -10,6 +10,15 @@ One entry per run, newest first. The engine appends here; people can too. Keep e
 - Follow-ups: ideas added to the backlog, things the reviewer should check
 ```
 
+## 2026-12-30 · refresh
+- Query: "has aes 256 been cracked" (and "can aes-256 be cracked", "can aes 256 be cracked", "aes cracked") → /learn/aes-256-encryption/ (refreshed)
+- Why: at the weekly cap (6 new pages in 7 days plus 1 open engine pull request), so a refresh. The AES "cracked" set is the largest Search Console cluster on an article: about 42 impressions, 0 clicks, positions 8.5–15. Searching it showed the live question had moved on: Anthropic and OpenAI's December 5 joint statement on AI-found cryptography weaknesses and the New York Times' December 7 report that they involve elliptic curves, which the page didn't cover (it had only the NSA's December 2 advisory). The crack-time set (about 53, 0 clicks) is still the tool's and under the hand-edit trigger; the shared-album question and see-who-tried are already answered.
+- Result: "Refresh: aes-256-encryption (December 2026 AI cryptography news; position 8.5 → aim for top 5)"
+- Follow-ups: VERIFIED-FACTS gains the joint statement, CNSA 2.0's AES-256 and X-Wing's either-holds claim (under "AES cryptanalysis"). Backlog: keep-photos-off-icloud set to `done` (#55); the AES row set to `doing`; the crack-time row gains today's numbers. Reviewer checks:
+  - The NYT report is read through The Block's summary, not the Times itself; the page attributes it and says neither company confirmed it.
+  - NSA's CNSA 2.0 PDFs return 403; the AES-256 listing comes from an IETF profile written by NSA authors.
+  - The X-Wing sentence in the Quantum section applies the IETF draft's security claim to the app's break-in records.
+
 ## 2026-12-29 · new
 - Query: "how to keep certain photos off icloud" (and "how to not upload certain / hidden photos to icloud", "keep hidden photos off icloud", "exclude photos from icloud", "remove photos from icloud but keep on iphone") → /guides/keep-photos-off-icloud/ (new)
 - Why: a new page was allowed (5 of 7 in the report's window plus 1 open engine pull request). Search Console's no-page queries are unchanged and all belong to existing pages or the tool: the AES-256 "cracked" set (refreshed 12-22, only a week of data since), the crack-time set (about 53 impressions, 0 clicks; a hand edit, under the trigger), see-who-tried (refreshed 12-23) and the shared-album questions (answered). The only `todo` row (private photo vault alternatives) is still thin. The report's uncovered phrasings ("without Face ID", "different passcode", "transfer without iCloud") are already answered in hide-photos-on-iphone, is-the-hidden-album-safe and move-photo-vault-to-new-iphone. Autocomplete shows about 15 "keep / not upload / exclude photos from iCloud" phrasings no page targets; the results are Apple's 102179, Apple Community threads and an old HowToGeek post, and none covers iOS 27's Shared Albums requirement or the iCloud Backup side effect. Hider and Protector readers with a direct vault fit (never uploads; stays out of iCloud Photos).
