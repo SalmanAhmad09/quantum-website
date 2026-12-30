@@ -4,18 +4,18 @@ seoTitle: "Has AES-256 Been Cracked? AI, Quantum and the Math"
 description: "AES-256 has never been cracked. What the 2024 quantum and 2026 AI headlines really showed, and how long brute force would take, with the working shown."
 query: "what is aes 256 encryption"
 published: 2026-12-05
-updated: 2026-12-22
+updated: 2026-12-30
 answer: "AES-256 is the Advanced Encryption Standard, the cipher NIST published in 2001, used with a 256-bit key, which allows 2²⁵⁶ (about 1.16 × 10⁷⁷) possible keys. Trying half of them at a billion billion (10¹⁸) guesses a second would take about 1.8 × 10⁵¹ years, which is why real attacks target passwords and devices instead of the cipher."
 takeaways:
   - "AES is the Advanced Encryption Standard (NIST FIPS 197, 2001), and the 256 is the key length in bits: 2²⁵⁶ ≈ 1.16 × 10⁷⁷ possible keys. Searching half of them at 10¹⁸ guesses a second would take about 1.8 × 10⁵¹ years."
   - "A quantum computer would still need about 2¹²⁸ steps (Grover's algorithm): about 1.1 × 10²² years at one step a nanosecond, and a million machines would only be about 1,000 times faster."
-  - "No one has cracked AES-256. The best attack on the full cipher (2011) needs about 2²⁵⁴·⁴ operations instead of 2²⁵⁶. The 'cracked' headlines, including the 2024 quantum-annealer story and the 2026 AI result, are about other ciphers, shortened versions, related keys or keys stolen from a device."
+  - "No one has cracked AES-256. The best attack on the full cipher (2011) needs about 2²⁵⁴·⁴ operations instead of 2²⁵⁶. The 'cracked' headlines are about other ciphers, shortened versions, related keys or stolen keys, and December 2026's AI findings were reported to involve elliptic curves, not AES; the NSA's post-quantum suite still uses AES-256."
   - "Attackers go after the password or the device instead, which is why key stretching such as PBKDF2 and secrets that stay on the device matter."
   - "Quantum seals every file with AES-256-GCM under a key of its own, and uses post-quantum X-Wing for break-in records."
 cta: encryption
 faq:
   - q: "Has AES-256 ever been cracked?"
-    a: "No. The best published attack on the full cipher, from 2011, needs about 2²⁵⁴·⁴ operations instead of 2²⁵⁶, still far beyond any computer. The 2024 quantum-computer story attacked other, smaller ciphers, and the 2026 AI result sped up an attack on 7-round AES-128. Real-world 'cracks' guess weak passwords or steal keys from a device."
+    a: "No. The best published attack on the full cipher, from 2011, needs about 2²⁵⁴·⁴ operations instead of 2²⁵⁶, still far beyond any computer. The 2024 quantum story attacked smaller ciphers, July 2026's AI result targeted 7-round AES-128, and December 2026's AI findings were reported to involve elliptic curves. Real 'cracks' guess weak passwords or steal keys."
   - q: "Can AES-256-GCM be cracked?"
     a: "Not through AES itself. GCM adds a tamper check, and it has one firm rule: the IV (initialization vector, a value used once per encryption) must never repeat under the same key. MDN's guidance is blunt: \"never reuse an IV with the same key.\" Well-built software picks IVs for you."
   - q: "Is AES-256 more secure than AES-128?"
@@ -87,6 +87,18 @@ sources:
   - title: "NIST IR 8547: Transition to Post-Quantum Cryptography Standards (final, October 2026)"
     url: "https://csrc.nist.gov/pubs/ir/8547/final"
     publisher: "NIST"
+  - title: "Joint statement from Anthropic and OpenAI on recent advances in cryptography (December 5, 2026)"
+    url: "https://www.anthropic.com/news/joint-statement-cryptography"
+    publisher: "Anthropic"
+  - title: "Anthropic, OpenAI discover 'serious' weakness in elliptic-curve cryptography: NYT (December 8, 2026)"
+    url: "https://www.theblock.co/news/web3/2026-12-08-anthropic-openai-weakness-elliptic-curve-cryptography-nyt-451185"
+    publisher: "The Block"
+  - title: "Commercial National Security Algorithm (CNSA) Suite 2.0 Profile for TLS and DTLS (draft-becker-cnsa2-tls-profile-06, October 2026)"
+    url: "https://www.ietf.org/archive/id/draft-becker-cnsa2-tls-profile-06.html"
+    publisher: "IETF"
+  - title: "X-Wing: general-purpose hybrid post-quantum KEM (draft-connolly-cfrg-xwing-kem)"
+    url: "https://datatracker.ietf.org/doc/draft-connolly-cfrg-xwing-kem/"
+    publisher: "IETF"
 related:
   - "guides/forgot-photo-vault-password"
   - "guides/move-photo-vault-to-new-iphone"
@@ -96,6 +108,8 @@ related:
 shot: seal-scan
 shotAlt: "Quantum's sealing animation turning a photo named IMG_4102.HEIC into rows of random hex bytes, captioned Scrambled. AES-256 turns it into noise. Even its name."
 changelog:
+  - date: 2026-12-30
+    note: "Added \"Did AI break encryption in December 2026?\": the December 5 joint statement from Anthropic and OpenAI (no algorithm named, no immediate threat, NIST's post-quantum standards unaffected), the New York Times report that the findings involve elliptic-curve cryptography (unconfirmed by either company), and why AES-256 stays in the NSA's post-quantum suite. New table row; the cracked FAQ and takeaway cover it; the Quantum section now says what X-Wing's hybrid design means if elliptic curves weaken."
   - date: 2026-12-22
     note: "Added the recent \"AES cracked\" stories to \"Has AES-256 been cracked?\": the October 2024 D-Wave quantum-annealer paper (it attacked PRESENT, GIFT-64 and RECTANGLE, not AES), Anthropic's July 2026 AI-found speed-up for an attack on 7-round AES-128, and the NSA's December 2026 post-quantum advisory. Two new table rows; the search title now leads with \"Has AES-256 been cracked?\"."
   - date: 2026-12-15
@@ -149,7 +163,7 @@ Try your own assumptions with our [encryption crack-time calculator](/tools/encr
 
 ## Has AES-256 been cracked?
 
-No. In 25 years of public study, nobody has shown a practical way to recover an AES-256 key from data that was encrypted correctly, and that's still true after the 2024 quantum-computer story and the 2026 AI result. Cryptographers have published real attacks, though, and they explain every "AES cracked" headline you'll find.
+No. In 25 years of public study, nobody has shown a practical way to recover an AES-256 key from data that was encrypted correctly, and that's still true after the 2024 quantum-computer story and 2026's two rounds of AI headlines. Cryptographers have published real attacks, though, and they explain every "AES cracked" headline you'll find.
 
 | Attack | Year | What it showed | Why it doesn't open correctly encrypted files |
 |---|---|---|---|
@@ -158,7 +172,8 @@ No. In 25 years of public study, nobody has shown a practical way to recover an 
 | Reduced-round | 2009 | Shortened versions broken: 9 rounds in about 2³⁹ steps, 10 in about 2⁴⁵ | Real AES-256 runs 14 rounds, and these also need related keys |
 | Side channels | 2005, 2017 | Keys read from a machine's memory cache or radio leakage while it encrypts | They attack one device's implementation, not the cipher, and need the attacker's code or equipment right next to it |
 | Quantum annealing | 2024 | Attacks on PRESENT, GIFT-64 and RECTANGLE, small ciphers that share AES's basic design | They aren't AES, and the machine used can't run the quantum search that threatens AES |
-| AI-assisted | 2026 | A 200–800 times faster attack on AES-128 cut to 7 of its 10 rounds | Real AES-128 runs 10 rounds and AES-256 runs 14, and the attack assumes about 2¹⁰⁵ blocks encrypted for the attacker |
+| AI-assisted | 2026 (July) | A 200–800 times faster attack on AES-128 cut to 7 of its 10 rounds | Real AES-128 runs 10 rounds and AES-256 runs 14, and the attack assumes about 2¹⁰⁵ blocks encrypted for the attacker |
+| AI-found weaknesses | 2026 (December) | Weaknesses in "some" internet cryptography, unnamed; reported to be elliptic-curve cryptography | No one has named AES, and the fix both companies back, post-quantum migration, replaces public-key algorithms and keeps AES-256 |
 
 ### The best attack on full AES-256 barely beats guessing
 
@@ -191,7 +206,7 @@ The team, led by Wang Chao at Shanghai University, published in the Chinese Jour
 
 The cryptographer Bruce Schneier answered the story about a week later, under a headline saying the Chinese had not broken modern encryption with a quantum computer. His conclusion: "Cryptography is safe, and will be for a long time."
 
-### Did AI crack AES in 2026?
+### Did AI crack AES in July 2026?
 
 No. In July 2026, Anthropic reported that its AI model, Claude Mythos Preview, had found a technique that, by Anthropic's estimate, makes the best known attack on a shortened AES-128, 7 of its 10 rounds, about 200 to 800 times faster.
 
@@ -201,7 +216,23 @@ That's a genuine research result, but it's a long way from a break:
 - **It needs impossible amounts of help.** The attacks it builds on assume the attacker can have 2¹⁰⁵ chosen blocks, about 4 × 10³¹, encrypted under your key.
 - **The authors say so.** Anthropic's own assessment is that "no production software will have to change as a result."
 
-In December 2026, the NSA told the operators of US national security systems to move to post-quantum cryptography immediately, saying AI companies had disclosed discoveries affecting some cryptographic systems in use. According to The Register, the advisory named no affected algorithm and said recent AI advances "do not present an immediate and widespread threat". Post-quantum migration replaces public-key algorithms, the kind used for signatures and key exchange, which is what NIST's final transition plan (IR 8547, October 2026) covers; [the quantum section below](#could-a-quantum-computer-crack-aes-256) explains why AES is in a different position.
+### Did AI break encryption in December 2026?
+
+Not AES, as far as anyone has said. On December 5, 2026, Anthropic and OpenAI said in a joint statement that researchers testing unreleased models at each company had separately found weaknesses in the math behind some of the cryptography that protects the internet. They named no algorithm, and said the findings "aren't an immediate threat to the public" and don't affect NIST's post-quantum standards.
+
+Here's what's known, and what's only reported:
+
+- **What the companies said.** They reported the weaknesses to the US government, aren't publishing their methods, and are moving their own systems to post-quantum cryptography in the first half of 2027, years earlier than planned. They describe post-quantum algorithms as relying on different math that doesn't share the weaknesses.
+- **What the government said.** Three days earlier, on December 2, the NSA told the operators of US national security systems to move to post-quantum cryptography immediately, saying AI companies had disclosed discoveries affecting some cryptographic systems in use. According to The Register, the advisory named no affected algorithm and said recent AI advances "do not present an immediate and widespread threat".
+- **What was reported.** On December 7, The New York Times reported, citing people familiar with the matter, that the findings involve elliptic-curve cryptography, the public-key math used to agree on keys and sign data in web browsing, messaging and crypto wallets. Its sources disagreed on how practical the attack is, and one said it affects only a weaker version. Neither company has confirmed which algorithm is involved.
+
+Three things put AES in a different position:
+
+1. **Different job.** Elliptic curves and other public-key methods agree on keys and prove who sent something. AES is the symmetric cipher that then encrypts the data with the agreed key.
+2. **The fix keeps AES.** Post-quantum migration replaces public-key algorithms, which is what NIST's final transition plan (IR 8547, October 2026) covers. The NSA's own post-quantum suite, CNSA 2.0, lists AES-256 next to the new ML-KEM-1024 and ML-DSA-87, and an October 2026 profile for TLS, the protocol behind secure websites, written by NSA authors, requires AES-256 in GCM mode.
+3. **No one has named it.** None of the statements or reports above says AES is affected.
+
+For files already encrypted with AES-256, there's nothing to change. What may change is the key exchange and signatures inside apps and websites, and those fixes arrive as software updates, so keeping your iPhone and apps up to date is the practical step. [The quantum section below](#could-a-quantum-computer-crack-aes-256) explains why AES also holds up against quantum computers.
 
 So when encrypted data does get opened in practice, the way in is the password that produces the key, or a device that's already unlocked.
 
@@ -274,7 +305,7 @@ Quantum, the photo vault we make, seals every file with AES-256-GCM under a key 
 - **Passcode plus device secret.** Keys come from your passcode, stretched with PBKDF2-SHA256 at 600,000 rounds, combined with a 256-bit secret held in this iPhone's Keychain. Guessing the passcode on another computer isn't enough without that secret.
 - **Names too.** File names, folders and thumbnails are encrypted, not just the files.
 - **Apple's crypto library, Apple's hardware.** Quantum is built on Apple's CryptoKit rather than its own AES code, and Apple's hardware encryption wraps it all.
-- **Post-quantum sealing for break-in records.** Break-in records are sealed with X-Wing, a hybrid of the post-quantum ML-KEM-768 and X25519, a long-established elliptic-curve method. Photos and files rely on AES-256, which quantum computers threaten far less than public-key cryptography.
+- **Post-quantum sealing for break-in records.** Break-in records are sealed with X-Wing, a hybrid of the post-quantum ML-KEM-768 and X25519, a long-established elliptic-curve method. X-Wing's specification says it stays secure as long as either of the two holds (along with the SHA3 hash it uses), so a weakness in elliptic curves alone wouldn't open those records. Photos and files rely on AES-256, which quantum computers threaten far less than public-key cryptography.
 - **No account, no cloud.** No server ever holds your files, and it works offline. The only thing the app sends is anonymous usage statistics, never anything about your vault.
 
 <Shot name="explainer" alt="Quantum's Security screen listing PBKDF2-SHA256 with 600,000 rounds combined with a 256-bit key in the Keychain, AES-256-GCM with a separate key for every file, encrypted names and thumbnails, and post-quantum sealing with ML-KEM-768 and X25519">Quantum's in-app Security screen lists each layer.</Shot>
