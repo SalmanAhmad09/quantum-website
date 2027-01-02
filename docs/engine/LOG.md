@@ -10,6 +10,15 @@ One entry per run, newest first. The engine appends here; people can too. Keep e
 - Follow-ups: ideas added to the backlog, things the reviewer should check
 ```
 
+## 2027-01-02 · new
+- Query: "do phone repair shops look at your pictures" (and "can phone repair shops see your photos", "iphone repair asking for passcode", "why do phone repair need passcode", "what to do before sending iphone for repair", "does iphone have repair mode / maintenance mode") → /guides/iphone-repair-privacy/ (new)
+- Why: a new page was allowed (4 of 7 in the report's window plus 1 open engine pull request). Search Console's no-page queries are unchanged and all belong to existing pages or the tool: the AES-256 "cracked" set (refreshed 12-30, merged in #56), the crack-time set (about 53 impressions, 0 clicks; a hand edit, under the trigger), see-who-tried and the shared-album questions (answered). The only `todo` row (private photo vault alternatives) is still thin. The report's uncovered phrasings (without Face ID, different passcode, transfer without iCloud, iPhone model numbers) are answered or doorway variations. The `later` repair row is one of CONTENT-STYLE's lead adult situations; autocomplete now shows about 15 phrasings for it, and Apple's iOS 27 service pages (Ready for Repair, Repair Assistant, Diagnostics mode) could be verified. The results are forum threads, a 2019 iFixit post and thin FAQ pages.
+- Result: "New guide: Can repair shops see your photos? Protect your iPhone before a repair (iOS 27)"
+- Follow-ups: VERIFIED-FACTS gains "Preparing an iPhone for repair". Backlog: AES row set to `done` (#56); repair row set to `doing`; the crack-time row gains today's numbers. Inbound links from can-apple-see-my-photos and lock-apps-on-iphone (body only; `updated` unchanged). Reviewer checks:
+  - "Shops usually say they need it to test the repair" has no primary source (forum posts and repair-shop pages).
+  - The Stolen Device Protection advice is applied from Apple's "open a locked app" rule to a repair counter; Apple doesn't mention repairs there.
+  - On an iOS 27.2 device: the eSIM choice during Erase All Content and Settings.
+
 ## 2026-12-30 · refresh
 - Query: "has aes 256 been cracked" (and "can aes-256 be cracked", "can aes 256 be cracked", "aes cracked") → /learn/aes-256-encryption/ (refreshed)
 - Why: at the weekly cap (6 new pages in 7 days plus 1 open engine pull request), so a refresh. The AES "cracked" set is the largest Search Console cluster on an article: about 42 impressions, 0 clicks, positions 8.5–15. Searching it showed the live question had moved on: Anthropic and OpenAI's December 5 joint statement on AI-found cryptography weaknesses and the New York Times' December 7 report that they involve elliptic curves, which the page didn't cover (it had only the NSA's December 2 advisory). The crack-time set (about 53, 0 clicks) is still the tool's and under the hand-edit trigger; the shared-album question and see-who-tried are already answered.

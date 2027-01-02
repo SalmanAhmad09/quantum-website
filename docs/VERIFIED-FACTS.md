@@ -363,6 +363,31 @@ Sources, checked 2026-12-28 (read through the fetcher, as summaries with short q
 - **Family Sharing (108783):** when you share iCloud+, "your photos, documents, and other information stay private, even though you're sharing access to the service." 108380 doesn't mention photos or a family album.
 - **Not verified:** whether Apple Support agents can view an iPhone screen remotely; whether Enhanced Visual Search is on by default on iOS 27; anything about Apple scanning iCloud Mail or other services.
 
+### Preparing an iPhone for repair: passcode, erase, Repair Assistant, Diagnostics mode, repair terms (checked 2027-01-02)
+
+Sources, checked 2027-01-02 (read through the fetcher, as summaries with short quotes):
+- Apple Support, "Prepare your iPhone or iPad for a service appointment" (published November 18, 2026), https://support.apple.com/en-us/109519;
+- Apple Support, "How to use Ready for Repair or Trade In" (published November 30, 2026), https://support.apple.com/en-us/122189;
+- Apple, "Apple Inc. Repair Terms & Conditions" (US; no date shown), https://www.apple.com/legal/sales-support/terms/repair/retail_repair_us_terms_conditions.html;
+- Apple Support, "When and how to use diagnostics mode with iPhone and iPad" (published September 18, 2026), https://support.apple.com/en-us/101944;
+- Apple Support, "Use Repair Assistant to finish an iPhone or iPad repair" (published November 5, 2026), https://support.apple.com/en-us/120579;
+- iPhone User Guide, "Erase iPhone" (iOS 27), https://support.apple.com/guide/iphone/erase-iphone-iph7a2a9399b/27/ios/27;
+- Apple Support, "What to do before you sell, give away, or trade in …" (published December 17, 2026), https://support.apple.com/en-us/109511;
+- Apple Support, "About Stolen Device Protection for iPhone" (December 1, 2026), https://support.apple.com/en-us/120340, and "Use locked apps with Stolen Device Protection" (June 11, 2026), https://support.apple.com/en-us/125690;
+- Apple Platform Security, "Passcodes and passwords" (December 19, 2024), https://support.apple.com/guide/security/passcodes-and-passwords-sec20230a10d/web;
+- Samsung Canada, "Use Maintenance mode on your Galaxy phone or tablet" (updated July 28, 2026).
+
+- **Passcode (109519):** besides the lines above, "Neither Apple nor Apple Authorized Service Providers will ask for this information" (the passcode, Apple Account password and security details). Also says Parts and Service History with **Finish Repair** pending can mean an out-of-warranty fee or a service denial; if Find My can't be changed on the device, use another device or icloud.com/find.
+- **Ready for Repair (122189):** "secure and findable in the Find My app"; turn off before sending: **Turn Off** next to Repair or Trade In.
+- **Repair terms (US):** "it is your sole responsibility to back up"; "recommended that you back up your device and wipe it"; "Data loss during service is always a possibility." Nothing about passcodes or what technicians may view.
+- **Diagnostics mode (101944):** part of Recovery Assistant; iPhone 14 models and later (plus some iPads), Wi-Fi; turn off, then hold the side button while it starts, tap Diagnostics Mode. Test photos "appear only during the test and aren't saved". Doesn't say whether the passcode is needed.
+- **Repair Assistant (120579):** update iOS; Settings › General › About › Parts & Service History › **Restart & Finish Repair**; Wi-Fi (no captive or 802.1X networks), more than 20% battery, latest iOS. Passcode not mentioned.
+- **Erase (iOS 27 User Guide):** Settings › General › Transfer or Reset iPhone › Erase All Content and Settings › passcode or Apple Account password if asked › **Continue**. Keep or erase the eSIM (erased: call the carrier). Computer: Restore iPhone needs Find My signed out. **109511:** erasing with Erase All Content and Settings turns off Find My and Activation Lock; iCloud content isn't deleted.
+- **Stolen Device Protection:** needs Find My on, and Find My can't be turned off while it's on; "Open a locked app" is on the Face ID-only list away from familiar locations (125690: "with no option to use your passcode"); changing the passcode and turning the feature off are behind the hour's Security Delay. The pages don't describe what happens when Face ID hardware doesn't work.
+- **Data Protection (Platform Security):** setting a passcode "automatically enables Data Protection"; the passcode is "entangled with the device's UID"; brute force must happen on the device.
+- **Samsung Maintenance mode:** "conceals your personal data, including photos, videos, contacts, and messages"; separate profile; One UI 5 or later; mandatory for Samsung repairs from September 1, 2024.
+- **Not verified:** whether any Apple technician step needs the passcode typed in (beyond "some software support"); whether a vault's "this device only" Keychain secret comes back when the *same* iPhone is restored from a backup after an erase (the site says to export first and not count on it); independent shops' policies (Apple doesn't document them).
+
 ### App Privacy Report
 
 Sources:
